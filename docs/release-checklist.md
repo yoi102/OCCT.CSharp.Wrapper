@@ -4,12 +4,12 @@
 
 ## 发布前置状态核对
 
-在执行以下外部步骤前，确认目标预览版本（当前开发版 `8.0.1-preview.25`，最新三平台本机验证基线 `8.0.1-preview.24`）已满足：
+在执行以下外部步骤前，确认目标预览版本（最新三平台本机验证 MIT 基线 **`8.0.1-preview.25`**，`win-x64` 桌面未签名预览包已上 NuGet.org 与 GitHub Prerelease `v8.0.1-preview.25`；当前开发版 **`8.0.1-preview.26`** 新增 `packages/icon.png` 包图标与 `.nuspec` 仓库元数据，待执行生产打包与三平台本机矩阵）已满足：
 
-- [ ] 根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
-- [ ] [THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
-- [ ] 三平台（`win-x64` 桌面、`win-x64` GLES、`linux-x64`）均已完成 `Pack`、`inspect_feed`（含 `<license type="file">licenses/LICENSE_MIT.txt</license>`）、不可变候选整理与本机消费矩阵。
-- [ ] 严格 `REGEN-01`（`tools/delivery.py compare-generation`）返回 `status: "passed"`（0 差异，含 `modules.cmake`）。
+- [x]（`preview.25` 已核验；`preview.26` 随打包复核）根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
+- [x]（`preview.25` 已核验；`preview.26` 随打包复核）[THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
+- [x]（`preview.25` 已通过 `p106`/`g85`/`lp40`；`preview.26` 待执行）三平台（`win-x64` 桌面、`win-x64` GLES、`linux-x64`）均已完成 `Pack`、`inspect_feed`（含 `<license type="file">licenses/LICENSE_MIT.txt</license>`；`preview.26+` 同时强制核验 `icon.png` 与 `<icon>icon.png</icon>`）、不可变候选整理与本机消费矩阵。
+- [x]（`preview.25` 已通过 `p106` vs `r106` 15,579/15,579 零差异；`preview.26` 待执行）严格 `REGEN-01`（`tools/delivery.py compare-generation`）返回 `status: "passed"`（0 差异，含 `modules.cmake`）。
 
 ---
 
@@ -37,7 +37,7 @@
 
 ## 门禁 2：人工 UI 验收（`Viewer.Wpf`）
 
-自动化脚本 `ui105-01`（9/9）仅验证脚本可观测项，发布前需由真人操作一次发布版 `Viewer.Wpf.exe` 并勾选留档：
+自动化脚本 `ui106-01` / `ui105-01`（9/9）仅验证脚本可观测项，发布前需由真人操作一次发布版 `Viewer.Wpf.exe` 并勾选留档：
 
 1. [ ] 从目标版本的本地 `feed/` 发布 `samples/Viewer.Wpf`（`dotnet publish -c Release -r win-x64`），记录发布目录路径与 `SHA256SUMS`。
 2. [ ] 启动 `Viewer.Wpf.exe`，确认主窗口正常显示、无异常弹窗。
@@ -63,7 +63,7 @@
 
 ## 门禁 4：LGPL 2.1 + OCCT Exception 对应源码与合规交付
 
-公开发布二进制 NuGet 包时，必须在同一发布渠道（如 GitHub Release）随附完整对应源码（Complete Corresponding Source）：
+公开发布二进制 NuGet 包时，必须在同一发布渠道（如 GitHub Release）随附完整对应源码（Complete Corresponding Source）。`v8.0.1-preview.25` 已在 GitHub Prerelease 附带上游 `occt-8.0.1.tar.gz` 与 `win-x64` 桌面 `SHA256SUMS`；后续版本（如 `8.0.1-preview.26`）及 GLES/Linux 发布按相同要求执行：
 
 1. **上游 OCCT 8.0.1 原始源码归档**：
    - `OCCT-b8f597c677811d1f9f4d8a97f5ae2825c0353a42.tar.gz`

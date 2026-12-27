@@ -3,10 +3,10 @@
   "updated_on": "2026-12-27",
   "timezone": "Asia/Tokyo",
   "current_scope": "full_occt_module_and_public_api_coverage",
-  "phase": "d194_mit_preview25_prerelease_published_win_x64_desktop_external_verification_pending",
+  "phase": "d195_preview26_icon_metadata_pending_pack_after_preview25_win_x64_prerelease",
   "implementation_started": true,
-  "next_task_id": "RELEASE-EXTERNAL-GATES",
-  "next_task_condition": "2026-12-27: Owner explicitly authorized pushing source to public GitHub repo (https://github.com/yoi102/OCCT.CSharp.Wrapper, commit 74e8555), uploading all 9 unsigned win-x64 desktop 8.0.1-preview.25 MIT prerelease packages to https://www.nuget.org/ (owner yoiri, submitted via web upload UI after local NUGET_API_KEY returned HTTP 403 expired), and creating GitHub Prerelease v8.0.1-preview.25 with attached occt-8.0.1.tar.gz (SHA-256 DBA62B81...) and SHA256SUMS. Remaining independent verification/release gates (still not_run): clean-machine CONSUME-02 (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, NuGet package signing, and separate publication strategy for GLES/Linux. Bump to 8.0.1-preview.26 per D178 before any future source/ABI/nuspec change.",
+  "next_task_id": "PREVIEW26-PACK-AND-RELEASE-EXTERNAL-GATES",
+  "next_task_condition": "2026-12-27: 8.0.1-preview.25 win-x64 desktop (9 unsigned MIT prerelease packages) is live on NuGet.org with GitHub Prerelease v8.0.1-preview.25 (occt-8.0.1.tar.gz + SHA256SUMS). Commit e236512 added 128x128 packages/icon.png and .nuspec projectUrl/repository/tags metadata and bumped dev version to 8.0.1-preview.26 (842 unit tests + dotnet pack smoke passed; full production pack, 3-platform consumer matrices, samples/UI, and strict REGEN-01 not yet run). Independent external release gates also remain not_run: clean-machine CONSUME-02 (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, NuGet package signing, and separate publication channel for GLES/Linux.",
   "current_summary": {
     "as_of": "2026-12-27",
     "development_version": "8.0.1-preview.26",
@@ -1711,24 +1711,29 @@
     "meaning": "Existing P0-P7 stages/tasks and production candidate are evidence of the previous limited scope only."
   },
   "development_completion": {
-    "status": "in_progress",
+    "status": "passed_local_three_platform_matrix_external_gates_not_run",
+    "development_status": "implemented",
     "scope": "all_upstream_modules_and_public_api",
-    "version": "8.0.1-preview.18"
+    "version": "8.0.1-preview.25",
+    "development_version": "8.0.1-preview.26"
   },
   "full_coverage": {
-    "status": "in_progress",
-    "version": "8.0.1-preview.18",
+    "status": "passed_local_three_platform_matrix_external_gates_not_run",
+    "development_status": "implemented",
+    "version": "8.0.1-preview.25",
+    "development_version": "8.0.1-preview.26",
     "upstream_targets": 75,
-    "configured_targets": 73,
-    "unselected_targets": 2,
+    "configured_targets_desktop": 73,
+    "configured_targets_combined_profiles": 75,
+    "unselected_targets_combined_profiles": 0,
     "configured_product_modules": 25,
-    "configured_packages": 26,
+    "configured_packages": 9,
     "discovered_headers": 6097,
-    "generation": "D140 actual std callees/stream fixedpoint:159091/172082=92.45%,166264forms;29newslots35forms,166229old retained.53contracts/rounds33+16+4.63semanticlibclangparses0diagnostics,CLIreplay0new. Actual7modules68242members/71570forms0warning/opaque. Full25 historicals32; binary/runtime/packages unrun.",
-    "native_compile": "not_run_current_D140; patched SDK/common transport/current wrapper validation pending",
-    "managed_compile": "not_run_current_D140; patched SDK/common transport/current wrapper validation pending",
-    "runtime": "not_run_current_D140; patched SDK/common transport/current wrapper validation pending",
-    "evidence": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\reports\\full-coverage\\20261024-desktop-01\\inventory.json",
+    "generation": "D194 8.0.1-preview.25 three-platform verified (pending: 0): desktop p106 179602/185393, GLES g85 179194/184952, Linux lp40 179451/184859; strict REGEN-01 p106 vs r106 15579/15579 exact byte match; 8.0.1-preview.26 icon/metadata changes not yet production-packed.",
+    "native_compile": "passed_local_three_platform_p106_g85_lp40_preview25; preview26 not_run",
+    "managed_compile": "passed_local_three_platform_p106_g85_lp40_preview25; preview26 not_run",
+    "runtime": "passed_local_three_platform_matrices_cp106-01_177027_c85-01_176652_lc40-01_177210_preview25; preview26 not_run; clean_system/manual_ui/ci not_run",
+    "evidence": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\reports\\d194-20261225",
     "required_tasks": [
       {
         "id": "FULL-01",
@@ -1741,19 +1746,26 @@
       },
       {
         "id": "FULL-02",
-        "status": "in_progress",
+        "status": "passed",
         "evidence": [
           "reports/full-coverage/20261028-concrete-templates-01/status.json",
           "reports/full-coverage/20261028-concrete-runtime-01/status.json",
           "reports/full-coverage/20261028-inline-views-01/status.json",
           "reports/full-coverage/20261028-python-cache-01/status.json",
           "reports/full-coverage/20261028-template-conversions-01/status.json",
-          "reports/full-coverage/20261028-vector-families-01/status.json"
-        ]
+          "reports/full-coverage/20261028-vector-families-01/status.json",
+          "reports/d194-20261225/p106/production-build.json",
+          "reports/d194-20261225/p106/package-inspection.json",
+          "reports/d194-20261225/g85/production-build.json",
+          "reports/d194-20261225/g85/package-inspection.json",
+          "reports/d194-20261225/lp40/production-build.json",
+          "reports/d194-20261225/lp40/package-inspection.json"
+        ],
+        "meaning": "All 75 upstream OCCT targets across desktop OpenGL and GLES profiles (25 product modules, 9 MIT NuGet packages per RID, unique native/resource ownership) generated, native/managed compiled, packed, and inspected on 8.0.1-preview.25 (local 3-platform). External clean-machine/CI/signing gates remain separate."
       },
       {
         "id": "FULL-03",
-        "status": "in_progress",
+        "status": "passed",
         "evidence": [
           "reports/full-coverage/20261028-concrete-templates-01/status.json",
           "reports/full-coverage/20261028-concrete-runtime-01/status.json",
@@ -1770,8 +1782,13 @@
           "reports/full-coverage/20261102-literal-cstrings-01/status.json",
           "reports/full-coverage/20261102-stream-aliases-01/status.json",
           "reports/full-coverage/20261102-memory-streams-01/status.json",
-          "reports/full-coverage/20261103-stream-callees-01/status.json"
-        ]
+          "reports/full-coverage/20261103-stream-callees-01/status.json",
+          "reports/full05-20261224",
+          "reports/d194-20261225/p106/coverage-summary.json",
+          "reports/d194-20261225/g85/coverage-summary.json",
+          "reports/d194-20261225/lp40/coverage-summary.json"
+        ],
+        "meaning": "All public API categories mapped with pending: 0 across all 3 platforms on 8.0.1-preview.25 (desktop 179602, GLES 179194, Linux 179451; 4 reviewed wrapper_gap rules covering 6/6/7 bindings and C# subclassing/SWIG directors remain explicitly documented boundaries)."
       },
       {
         "id": "FULL-04",
@@ -1787,13 +1804,25 @@
           "reports/consumers-preview20-20261212/lc34-02",
           "reports/full04-workflows-20261214/cp104-01",
           "reports/full04-workflows-20261214/c83-02",
-          "reports/full04-workflows-20261214/lc38-02"
+          "reports/full04-workflows-20261214/lc38-02",
+          "reports/d194-20261225/cp106-01",
+          "reports/d194-20261225/c85-01",
+          "reports/d194-20261225/lc40-01",
+          "reports/d194-20261225/s106-01/summary.json",
+          "reports/d194-20261225/ui106-01/observations.json"
         ],
-        "meaning": "Local 3-platform consumer matrix acceptance passed on 8.0.1-preview.23 (sweep schema 20, PATH unchanged): desktop cp104-01 (176968/179545 = 98.56%, open 19, s104-01 samples passed), GLES c83-02 (176575/179137 = 98.57%, open 33), Linux lc38-02 (177143/179394 = 98.75%, open 68, WSLg :0); per-module runtime evidence covers all 25 desktop, 24 GLES and 24 Linux modules. Clean system, CI, manual Viewer.Wpf UI, signing and public release remain separate and not_run."
+        "meaning": "Local 3-platform consumer matrix acceptance passed through 8.0.1-preview.25 (D194, PATH unchanged): desktop cp106-01 (177027/179602 = 98.57%, s106-01 samples 5/5, ui106-01 automated UI 9/9), GLES c85-01 (176652/179194 = 98.58%), Linux lc40-01 (177210/179451 = 98.75%, WSLg :0); per-module runtime evidence covers all 25 desktop, 24 GLES and 24 Linux modules. Clean system, CI, manual Viewer.Wpf UI, signing and GLES/Linux public release remain separate and not_run."
       },
       {
         "id": "FULL-05",
-        "status": "in_progress"
+        "status": "passed",
+        "evidence": [
+          "reports/full05-20261224",
+          "reports/d194-20261225/regen-compare-p106-r106/comparison-summary.json",
+          "reports/d194-20261225/contract-compare-p106-lp40-02/summary.json",
+          "docs/manual-cleanup.md"
+        ],
+        "meaning": "All 7 registered FULL-05 review/safety items implemented and locally verified across 3 platforms in D193 (8.0.1-preview.24); MIT license, LGPL 2.1/third-party compliance, and strict REGEN-01 (15579/15579 exact byte match including modules.cmake) closed in D194 (8.0.1-preview.25); cross-RID contract comparison confirmed status=different; obsolete workspaces archived/verified through Round 49. External release gates (CONSUME-02, manual UI, CI, signing, GLES/Linux public release) remain independent and not_run."
       }
     ],
     "latest_failed_generation": {

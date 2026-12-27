@@ -4,8 +4,8 @@
 
 | RID | 原生约定 | 源码入口 | 当前生产验证 |
 |---|---|---|---|
-| win-x64 | MSVC、Release /MD、PE x64、VC++ Runtime | build.ps1 / production.py | `8.0.1-preview.24`（D193）：桌面 p105/cp105-02（177,008/179,602，s105-01、ui105-01 9/9）与 GLES g84/c84-01（176,654/179,194）均通过本机矩阵（`passed_local_matrix_only`）；干净系统、人工 UI 与 CI 未运行 |
-| linux-x64 | Clang 22.1.3 + LLD、ELF64、Ubuntu 24.04 sysroot（glibc 2.39、libstdc++ 13）、$ORIGIN | production.py + production-linux-x64.json | `8.0.1-preview.24`（D193）：lp39 打包与不可变候选完成；lc39-07（WSLg `:0`）165/165 ×2、负面 7/7、运行归因 177,209/179,451（`passed_local_matrix_only`）；干净系统、CI、合包未运行 |
+| win-x64 | MSVC、Release /MD、PE x64、VC++ Runtime | build.ps1 / production.py | `8.0.1-preview.25`（D194，MIT）：桌面 `p106`/`cp106-01`（177,027/179,602，`s106-01` 5/5、`ui106-01` 9/9、严格 `REGEN-01` 15,579/15,579 零差异）与 GLES `g85`/`c85-01`（176,652/179,194）均一次通过本机矩阵（`passed_local_matrix_only`）；`win-x64` 桌面版 9 个未签名 MIT 预览包已上传 NuGet.org 并附 GitHub Prerelease `v8.0.1-preview.25`。当前开发版 `8.0.1-preview.26`（包图标与 `.nuspec` 仓库元数据）待打包验证；干净系统、人工 UI、CI 与签名未运行 |
+| linux-x64 | Clang 22.1.3 + LLD、ELF64、Ubuntu 24.04 sysroot（glibc 2.39、libstdc++ 13）、$ORIGIN | production.py + production-linux-x64.json | `8.0.1-preview.25`（D194，MIT）：`lp40` 全新 Clang 解析、打包与不可变候选完成；`lc40-01`（WSLg `:0`）165/165 ×2、负面 7/7、运行归因 177,210/179,451（`passed_local_matrix_only`）；当前开发版 `8.0.1-preview.26` 待打包验证；干净系统、CI、合包与公开发布未运行 |
 | linux-arm64 | 原生 ARM64 工具组和 ELF64 | 同上，独立工具锁 | not_run |
 | osx-x64 | Xcode/Clang SDK、薄 Mach-O x64、@rpath | 同上，独立工具锁 | not_run |
 | osx-arm64 | 原生 ARM64 SDK、薄 Mach-O arm64 | 同上，独立工具锁 | not_run |
@@ -63,7 +63,7 @@ Unix 仍需在实际目标主机使用以下命令；当前只有 Windows 本机
   --output reports/managed-contracts/<new-comparison-id>
 ```
 
-此命令只写兼容性比较报告，不生成合并包、上传或执行 native。2026-12-24 已对 `8.0.1-preview.24` 的两份真实不可变候选（桌面 `p105` 与 Linux `lp39`）执行 `Compare-ManagedContracts.py`（`reports/full05-20261224/contract-compare-p105-lp39-02/summary.json`），核验通过且结果明确为 `status=different`（Windows 专属 `OCCT.Wrapper.D3DHost`、`WNT_*`/`Xw_*`、平台导出及 LLP64/LP64 枚举宽度差异），因此维持按 RID 独立候选分发，不执行合包。详细边界见 tools/ManagedContract/README.md。
+此命令只写兼容性比较报告，不生成合并包、上传或执行 native。2026-12-24（`8.0.1-preview.24` `p105` vs `lp39`，`reports/full05-20261224/contract-compare-p105-lp39-02/summary.json`）与 2026-12-26（`8.0.1-preview.25` `p106` vs `lp40`，`reports/d194-20261225/contract-compare-p106-lp40-02/summary.json`）均已对真实不可变候选执行 `Compare-ManagedContracts.py`，核验通过且结果明确为 `status=different`（Windows 专属 `OCCT.Wrapper.D3DHost`、`WNT_*`/`Xw_*`、平台导出及 LLP64/LP64 枚举宽度差异），因此维持按 RID 独立候选分发，不执行合包。详细边界见 tools/ManagedContract/README.md。
 
 合包及重新消费入口如下；必须先具备各目标平台独立候选：
 
