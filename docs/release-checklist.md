@@ -4,12 +4,12 @@
 
 ## 发布前置状态核对
 
-在执行以下外部步骤前，确认目标预览版本（最新三平台本机验证 MIT 基线 **`8.0.1-preview.25`**，`win-x64` 桌面未签名预览包已上 NuGet.org 与 GitHub Prerelease `v8.0.1-preview.25`；当前开发版 **`8.0.1-preview.26`** 新增 `packages/icon.png` 包图标与 `.nuspec` 仓库元数据，待执行生产打包与三平台本机矩阵）已满足：
+在执行以下外部步骤前，确认目标预览版本（当前最新三平台本机验证 MIT 候选 **`8.0.1-preview.26`**，含 128×128 `packages/icon.png` 包图标与 `.nuspec` 仓库元数据，证据归档 `reports/preview26-20261228/`，发布归档与 `CONSUME-02` 干净机离线验收包已整理于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.26\`，尚未推送 NuGet.org/GitHub Release；线上 NuGet.org 当前为 `8.0.1-preview.25` `win-x64` 桌面未签名预览包）已满足：
 
-- [x]（`preview.25` 已核验；`preview.26` 随打包复核）根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
-- [x]（`preview.25` 已核验；`preview.26` 随打包复核）[THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
-- [x]（`preview.25` 已通过 `p106`/`g85`/`lp40`；`preview.26` 待执行）三平台（`win-x64` 桌面、`win-x64` GLES、`linux-x64`）均已完成 `Pack`、`inspect_feed`（含 `<license type="file">licenses/LICENSE_MIT.txt</license>`；`preview.26+` 同时强制核验 `icon.png` 与 `<icon>icon.png</icon>`）、不可变候选整理与本机消费矩阵。
-- [x]（`preview.25` 已通过 `p106` vs `r106` 15,579/15,579 零差异；`preview.26` 待执行）严格 `REGEN-01`（`tools/delivery.py compare-generation`）返回 `status: "passed"`（0 差异，含 `modules.cmake`）。
+- [x]（`preview.25`、`preview.26` 均已核验）根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
+- [x]（`preview.25`、`preview.26` 均已核验）[THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
+- [x]（`preview.26` 已通过 `p107`/`g86`/`lp41` 与 `cp107-01`/`c86-01`/`lc41-01`）三平台（`win-x64` 桌面、`win-x64` GLES、`linux-x64`）均已完成 `Pack`、`inspect_feed`（含 `<license type="file">licenses/LICENSE_MIT.txt</license>`、`icon.png` 与 `<icon>icon.png</icon>`）、不可变候选整理与本机消费矩阵。
+- [x]（`preview.26` 已通过 `p107` vs `r107` 15,579/15,579 零差异）严格 `REGEN-01`（`tools/delivery.py compare-generation`）返回 `status: "passed"`（0 差异，含 `modules.cmake`）。
 
 ---
 
@@ -37,7 +37,7 @@
 
 ## 门禁 2：人工 UI 验收（`Viewer.Wpf`）
 
-自动化脚本 `ui106-01` / `ui105-01`（9/9）仅验证脚本可观测项，发布前需由真人操作一次发布版 `Viewer.Wpf.exe` 并勾选留档：
+自动化脚本 `ui106-01` / `ui105-01`（9/9；`preview.26` 的 `ui107-01`/`ui107-02` 因熄屏白屏待亮屏复测 `ui107-03`）仅验证脚本可观测项，发布前需由真人操作一次发布版 `Viewer.Wpf.exe`（`preview.26` 可直接运行 `G:\proCache\OCCT.CSharp.Wrapper\s107-01\中文 日本語 publish\Viewer.Wpf\Viewer.Wpf.exe`）并勾选留档：
 
 1. [ ] 从目标版本的本地 `feed/` 发布 `samples/Viewer.Wpf`（`dotnet publish -c Release -r win-x64`），记录发布目录路径与 `SHA256SUMS`。
 2. [ ] 启动 `Viewer.Wpf.exe`，确认主窗口正常显示、无异常弹窗。
