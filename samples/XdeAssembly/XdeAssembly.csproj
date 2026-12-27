@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.25</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.26</WrapperVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="OCCT.Wrapper.DataExchange" Version="[$(WrapperVersion)]" />

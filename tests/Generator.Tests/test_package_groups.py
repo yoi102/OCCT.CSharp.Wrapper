@@ -135,7 +135,7 @@ class PackageGroups(unittest.TestCase):
             for target in ("lib/net10.0/OCCT.Wrapper.DataExchange.dll", "lib/net10.0/OCCT.Wrapper.STEP.dll",
                            "runtimes/win-x64/native/OCCT.Wrapper.DataExchange.Native.dll", "runtimes/win-x64/native/OCCT.Wrapper.STEP.Native.dll",
                            CONTENT + "occt/manifests/DataExchange.json", CONTENT + "occt/manifests/STEP.json",
-                           "buildTransitive/OCCT.Wrapper.DataExchange.targets", "README.md"):
+                           "buildTransitive/OCCT.Wrapper.DataExchange.targets", "README.md", "icon.png"):
                 self.assertIn(target, targets)
             self.assertFalse(any("Foundation" in target or "OCCT.Wrapper.Modeling" in target for target in targets))
             self.assertEqual(1, sum(target.startswith("buildTransitive/") for target in targets))

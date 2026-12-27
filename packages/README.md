@@ -1,7 +1,7 @@
 # OCCT.CSharp.Wrapper NuGet Packages
 
 SWIG-generated Open CASCADE Technology (OCCT 8.0.1) bindings for **.NET 10** (`net10.0`).
-Production **8.0.1-preview.25** ships seven product packages (covering 25 module
+Production **8.0.1-preview.26** ships seven product packages (covering 25 module
 assemblies and their native bridges) plus two dependency-only meta-packages:
 
 - `OCCT.Wrapper.Modeling`: Foundation, Geometry, Topology, Modeling, Mesh

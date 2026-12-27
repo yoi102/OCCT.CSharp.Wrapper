@@ -7,8 +7,23 @@ from __future__ import annotations
 from pathlib import Path
 from xml.sax.saxutils import escape
 import json
+import struct
 
 from .model import confined, meta_packages, read_json, sha256, write_json
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+MAX_ICON_BYTES = 1024 * 1024
+
+
+def _verify_icon(path: Path) -> None:
+    data = path.read_bytes()
+    if len(data) > MAX_ICON_BYTES:
+        raise ValueError(f"Package icon exceeds 1 MiB NuGet limit: {path} ({len(data)} bytes)")
+    if len(data) < 24 or not data.startswith(PNG_SIGNATURE) or data[12:16] != b"IHDR":
+        raise ValueError(f"Package icon must be a valid PNG image: {path}")
+    width, height = struct.unpack(">II", data[16:24])
+    if (width, height) != (128, 128):
+        raise ValueError(f"Package icon must be 128x128 px for NuGet: {path} ({width}x{height})")
 from .binary import dependency_closure, inspect
 from .versioning import validate_version
 from .occt_features import verify_dependency_files
@@ -165,6 +180,10 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
                     raise ValueError("Third-party notice differs between modules of one package: " + item["package_path"])
         files.extend(third_party.values())
         files.append({"source": str(workspace / "packages" / "README.md"), "package_path": "README.md"})
+        icon_path = workspace / "packages" / "icon.png"
+        if icon_path.is_file():
+            _verify_icon(icon_path)
+        files.append({"source": str(icon_path), "package_path": "icon.png"})
         paths = [item["package_path"].casefold() for item in files]
         if len(paths) != len(set(paths)):
             raise ValueError("Package would contain duplicate entries: " + name)
@@ -177,6 +196,10 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
     <id>OCCT.Wrapper.{name}</id><version>{version}</version><authors>OCCT.CSharp.Wrapper contributors</authors>
     <description>{summary}, .NET 10, {rid}. MIT-licensed wrapper bundling OCCT (LGPL-2.1 with OCCT exception); validation is recorded separately.</description>
     <license type="file">licenses/LICENSE_MIT.txt</license>
+    <projectUrl>https://github.com/yoi102/OCCT.CSharp.Wrapper</projectUrl>
+    <repository type="git" url="https://github.com/yoi102/OCCT.CSharp.Wrapper.git" />
+    <icon>icon.png</icon>
+    <tags>occt opencascade cad brep step iges 3d geometry swig csharp dotnet</tags>
     <readme>README.md</readme><requireLicenseAcceptance>false</requireLicenseAcceptance>
     <dependencies><group targetFramework="net10.0">{dependencies}</group></dependencies>
     <contentFiles><files include="any/net10.0/occt/**/*" buildAction="None" copyToOutput="false" flatten="false" /></contentFiles>

@@ -6,7 +6,7 @@ param(
     [Parameter(Mandatory, ParameterSetName='Build')][string]$BuildRun,
     [Parameter(Mandatory, ParameterSetName='Merged')][string]$MergedCandidate,
     [Parameter(Mandatory)][string]$Python,
-    [string]$Version = '8.0.1-preview.25',
+    [string]$Version = '8.0.1-preview.26',
     [ValidateSet('win-x64')][string]$Rid = 'win-x64',
     [string]$WrongArchitectureBinary,
     # Signature-verified private targeting pack (tools/Prepare-TargetingPack.py)

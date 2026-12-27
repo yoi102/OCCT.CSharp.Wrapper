@@ -54,7 +54,7 @@ OCCTWRAP_PYTHON=/absolute/python3 sh ./build.sh \
 
 `binary.py` 从实际文件读取 PE imports/delay imports、ELF64 NEEDED/SONAME/RPATH、Mach-O64 load commands/install name。架构必须等于 RID，依赖必须由当前包组或显式 OS/CRT 前置条件解释；包的传递依赖必须到达原生文件拥有者。未知第三方导入会失败，不从本机 PATH 自动补 DLL。Linux 包内依赖使用 $ORIGIN，macOS 使用 @rpath/@loader_path；不允许开发机绝对路径。当前只支持小端 ELF64 和单架构小端 Mach-O64，fat/universal 图像会被拒绝。
 
-`delivery.inspect_feed` 再读取实际 nupkg，检查当前配置的完整产品包组（9 包布局：7 产品包 + `Essentials` + `All`）、统一版本、精确依赖、net10.0、指定 RID、manifest/实际资产哈希、唯一运行时归属、`.nuspec` 中 `<license type="file">licenses/LICENSE_MIT.txt</license>` 声明、全部许可证/声明文件（`LICENSE_MIT.txt`、`LICENSE_LGPL_21.txt`、`OCCT_LGPL_EXCEPTION.txt`、`THIRD-PARTY-NOTICES.md`）及 All 无重复资产。静态扫描不证明实际加载、Linux 符号最低版本、CRT 已安装或干净机器可用。
+`delivery.inspect_feed` 再读取实际 nupkg，检查当前配置的完整产品包组（9 包布局：7 产品包 + `Essentials` + `All`）、统一版本、精确依赖、net10.0、指定 RID、manifest/实际资产哈希、唯一运行时归属、`.nuspec` 中 `<license type="file">licenses/LICENSE_MIT.txt</license>` 与 `<icon>icon.png</icon>` 声明、有效 PNG 图标 `icon.png`、全部许可证/声明文件（`LICENSE_MIT.txt`、`LICENSE_LGPL_21.txt`、`OCCT_LGPL_EXCEPTION.txt`、`THIRD-PARTY-NOTICES.md`）及 All 无重复资产。静态扫描不证明实际加载、Linux 符号最低版本、CRT 已安装或干净机器可用。
 
 ## 消费资产来源
 

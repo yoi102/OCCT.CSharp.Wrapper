@@ -128,9 +128,14 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
             license_node = metadata.find("n:license", NS)
             if license_node is None or license_node.attrib.get("type") != "file" or (license_node.text or "").strip() != "licenses/LICENSE_MIT.txt":
                 raise ValueError("Package nuspec must declare <license type=\"file\">licenses/LICENSE_MIT.txt</license>: " + group)
-            for required in ("README.md", "licenses/LICENSE_MIT.txt", "licenses/LICENSE_LGPL_21.txt", "licenses/OCCT_LGPL_EXCEPTION.txt", "licenses/THIRD-PARTY-NOTICES.md"):
+            icon_node = metadata.find("n:icon", NS)
+            if icon_node is None or (icon_node.text or "").strip() != "icon.png":
+                raise ValueError("Package nuspec must declare <icon>icon.png</icon>: " + group)
+            for required in ("README.md", "icon.png", "licenses/LICENSE_MIT.txt", "licenses/LICENSE_LGPL_21.txt", "licenses/OCCT_LGPL_EXCEPTION.txt", "licenses/THIRD-PARTY-NOTICES.md"):
                 if required not in names:
                     raise ValueError("Required notice is missing from " + group + ": " + required)
+            if not archive.read("icon.png").startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError("Package icon.png must be a valid PNG image: " + group)
             rows.append({"package": group, "modules": layout[group]["modules"], "depends_on": layout[group]["depends_on"],
                          "path": package.name, "sha256": sha256(package), "entries": len(names), "assets": assets})
             found.add(group)

@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <WrapperRid Condition="'$(WrapperRid)' == ''">win-x64</WrapperRid>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.25</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.26</WrapperVersion>
     <Version>$(WrapperVersion)</Version>
     <WrapperGeneratedRoot Condition="'$(WrapperGeneratedRoot)' == ''">$(MSBuildThisFileDirectory)../generated/production</WrapperGeneratedRoot>
     <WrapperNativeRoot>$(MSBuildThisFileDirectory)../artifacts/$(WrapperRid)/$(Configuration)/native-build</WrapperNativeRoot>

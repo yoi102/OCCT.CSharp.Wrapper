@@ -53,9 +53,11 @@ def write_feed(feed: Path, config: dict, plan: dict, rid="win-x64", skip=(), pay
         files = {identifier + ".nuspec": f'''<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"><metadata>
 <id>{identifier}</id><version>{VERSION}</version><description>fixture</description>
 <license type="file">licenses/LICENSE_MIT.txt</license>
+<icon>icon.png</icon>
 <dependencies><group targetFramework="net10.0">{graph}</group></dependencies>
 </metadata></package>'''.encode(),
-                 "README.md": b"fixture only", "licenses/LICENSE_MIT.txt": b"fixture mit",
+                 "README.md": b"fixture only", "icon.png": b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x80\x00\x00\x00\x80",
+                 "licenses/LICENSE_MIT.txt": b"fixture mit",
                  "licenses/LICENSE_LGPL_21.txt": b"fixture license",
                  "licenses/OCCT_LGPL_EXCEPTION.txt": b"fixture exception", "licenses/THIRD-PARTY-NOTICES.md": b"fixture notice",
                  f"buildTransitive/{identifier}.targets": b"<Project />"}
@@ -173,7 +175,50 @@ class MetaPackages(unittest.TestCase):
             self.assertIn("<description>SWIG-generated OCCT All, .NET 10, win-x64.", (output / "All.nuspec").read_text(encoding="utf-8"))
             self.assertIn("<description>SWIG-generated OCCT Foundation, .NET 10, win-x64.", (output / "Foundation.nuspec").read_text(encoding="utf-8"))
             self.assertIn('<license type="file">licenses/LICENSE_MIT.txt</license>', (output / "Foundation.nuspec").read_text(encoding="utf-8"))
+            self.assertIn("<icon>icon.png</icon>", (output / "Foundation.nuspec").read_text(encoding="utf-8"))
+            self.assertIn("<projectUrl>https://github.com/yoi102/OCCT.CSharp.Wrapper</projectUrl>", (output / "Foundation.nuspec").read_text(encoding="utf-8"))
+            self.assertIn('target="icon.png"', (output / "Foundation.nuspec").read_text(encoding="utf-8"))
             self.assertEqual("MIT", report["wrapper_license"])
+
+    def test_wrapper_package_icon_is_valid_and_enforced(self):
+        icon = (REPOSITORY / "packages/icon.png").read_bytes()
+        self.assertTrue(icon.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(b"IHDR", icon[12:16])
+        self.assertEqual((128, 128), (int.from_bytes(icon[16:20], "big"), int.from_bytes(icon[20:24], "big")))
+        self.assertLessEqual(len(icon), 1024 * 1024)
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            config = {"wrapper_version": VERSION, "source_lock": "lock.json", "install_root": "install", "resources": [], "modules": modules()}
+            write_json(workspace / "lock.json", {"downloads": [{"id": "occt", "version": "8.0.1"}]})
+            plan = {"modules": config["modules"][:2], "abi_fingerprint": "fixture-abi"}
+            for module in plan["modules"]:
+                name = "OCCT.Wrapper." + module["name"]
+                bridge = workspace / "native/bin" / (name + ".Native.dll")
+                bridge.parent.mkdir(parents=True, exist_ok=True)
+                bridge.write_bytes(pe_image())
+                assembly = workspace / "managed" / name / "bin/Release/net10.0" / (name + ".dll")
+                assembly.parent.mkdir(parents=True)
+                assembly.write_bytes(b"fixture managed")
+            (workspace / "packages").mkdir(parents=True)
+            (workspace / "packages/icon.png").write_bytes(b"not a png")
+            with self.assertRaisesRegex(ValueError, "valid PNG"):
+                prepare(workspace, config, {"toolkit_owners": {}}, plan, workspace / "native", "win-x64", "Release", workspace / "out-bad")
+            (workspace / "packages/icon.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x40\x00\x00\x00\x40")
+            with self.assertRaisesRegex(ValueError, "128x128"):
+                prepare(workspace, config, {"toolkit_owners": {}}, plan, workspace / "native", "win-x64", "Release", workspace / "out-dim")
+
+            no_icon_tag = f'''<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"><metadata>
+<id>OCCT.Wrapper.Foundation</id><version>{VERSION}</version><description>fixture</description>
+<license type="file">licenses/LICENSE_MIT.txt</license>
+<dependencies><group targetFramework="net10.0"></group></dependencies>
+</metadata></package>'''.encode()
+            write_feed(workspace / "missing-icon-tag", config, plan, extra={"Foundation": {"OCCT.Wrapper.Foundation.nuspec": no_icon_tag}})
+            with self.assertRaisesRegex(ValueError, "must declare <icon>icon.png</icon>"):
+                inspect_feed(workspace / "missing-icon-tag", config, plan, "win-x64")
+
+            write_feed(workspace / "bad-icon-bytes", config, plan, extra={"Foundation": {"icon.png": b"not-a-png"}})
+            with self.assertRaisesRegex(ValueError, "icon.png must be a valid PNG"):
+                inspect_feed(workspace / "bad-icon-bytes", config, plan, "win-x64")
 
     def test_wrapper_mit_license_is_consistent_and_enforced(self):
         root_mit = (REPOSITORY / "LICENSE").read_bytes()

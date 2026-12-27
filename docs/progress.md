@@ -14,7 +14,7 @@
 - **GLES**：g59 用旧 GLES 配置打包、feed 检查通过，但消费者编译失败，原因是 GLES 配置漏了桌面已有的 27 个特性类别（D172）。配置已补齐并加单测。g60 全新构建 OCCT 成功，但 Clang 索引因 RWGltf_GltfJsonParser 的 rapidjson 诊断只有桌面命令的审核记录而失败；GLES 改用独立审核清单（D173）。g61 在新工作副本中复用 g60 的 OCCT 并重放其 AST，于 2026-11-19 09:06 UTC 打包完成（9 个 nupkg，feed 检查通过；生成、native、managed 各 156489 个成员，排除 13486 个，分母 169975；Rendering 不含 D3DHost）。GLES 消费矩阵 c61-01 通过 passed_local_matrix_only：两种部署各 51/51（.NET 10.0.15 / 10.0.13），7 个负例通过，9 包 247 个发布资产，186 个运行期归属成员。本次运行前未记录持久 PATH 快照，只记录了运行后哈希。
 - **SWIG 输入覆盖**：159256/172082 = 92.55%，剩 12826 个成员，168785 个调用形式（D163）。这是输入层面的数字。
 - **工具链**：2026-12-09 的 Visual Studio 更新改动了系统 .NET 和少量辅助文件，冻结的 SDK 10.0.402 与全部编译器未变；win-x64 工具锁以 vs_servicing_update 迁移重新冻结（D185，2026-12-11）。此前系统 .NET SDK 10.0.402 已按用户要求修复（D170）；`C:\Program Files\dotnet\sdk\10.0.403` 空目录仍在，未处理。
-- **生成器单测**：841 项，839 通过，2 项平台跳过，0 失败（2026-12-27，含 D195 新增 7 项 `test_workspace_config.py`）。
+- **生成器单测**：842 项，840 通过，2 项平台跳过，0 失败（2026-12-27，含 D195 7 项与包图标校验 1 项）。
 - **未运行**：Viewer.Wpf 人工 UI 验收（自动 UI 检查 `ui106-01`/`ui105-01` 九项均通过）；干净系统 `CONSUME-02`、CI `workflow_dispatch`、NuGet 包签名与 GLES/Linux 公开发布未执行（`win-x64` 桌面版 `8.0.1-preview.25` 未签名预览包已于 2026-12-27 经所有者授权上传至 NuGet.org 与 GitHub Prerelease）。
 - **Cadoryx 缺口 W1/W2/W4/W5/W6（D174）**：已在生成器中实现并补单测（588 项，2 项平台跳过），消费者新增运行用例。W6 结果对象改为默认构造加复制赋值；W1 窗口句柄限一个审核构造并以 IsWindow 校验；W2 SetWindow 省略默认上下文指针；W5 OperationsFlags 映射为 ulong 掩码；W4 填充外观隐式复制工厂。桌面 p61（w61）在生成阶段因新审核未按规范化类型比较而失败（证据保留，D174），修正并补单测后，p62（w62）生成通过，但 native 编译失败：OCCT 的 Standard_Macro.hxx 定义了 NOUSER，IsWindow 不可见（证据保留，D174）。IsWindow 已移到不含 OCCT 头的独立源文件。p63（w63）打包得到 9 个包，生成和两侧编译成员各 156854；消费矩阵 cp63-01 两种部署 56/56（含 5 个新用例），7 项负面检查通过，PATH 不变（passed_local_matrix_only，干净系统和 CI 未运行）。GLES g62 打包得到 9 个包，成员 156508；消费矩阵 c62-01 同样 56/56，7 项负面检查通过，PATH 不变。D174 本机验证完成。
 - **Linux（D176）**：linux-x64 在 WSL2 Ubuntu 24.04 上首次完成本机全流程。lp16 打包 9 个包，SWIG/native/托管各 156701 个成员（Windows 为 156854）；消费矩阵 lc16-03 依赖框架与自包含各 54/54、7 项负面场景通过（passed_local_matrix_only）。干净系统、CI、合包、Linux GLES 未做。恢复与细节见 reports/linux-x64-20261120/README.md。
@@ -24,6 +24,11 @@
 - **下一任务**：按 [release-checklist.md](release-checklist.md) 执行外部发布门禁（独立干净系统验证 `CONSUME-02`、人工 UI 验收、手动触发 `.github/workflows/production-candidate.yml`、LGPL 对应源码整理、包签名与公共发布授权）；后续任何改动源码或 ABI 的新打包须按 D178 先递增版本至 `8.0.1-preview.26`。
 
 ## 最近记录
+
+**2026-12-27 原创 128×128 NuGet 包图标（`packages/icon.png`）与 `.nuspec` 仓库元数据接入（开发版本按 D178 升为 `8.0.1-preview.26`，未打包）。**
+- 新增原创 128×128 RGBA 透明圆角 PNG 图标 [packages/icon.png](../packages/icon.png)（34,486 字节，无文字/无商标冲突，适配亮/暗主题），并在 `.gitattributes` 锁定 `*.png binary`；同步在三语 README（`README.md` / `README.zh-CN.md` / `README.ja.md`）顶部展示。
+- 更新 `generator/occtwrap/packaging.py`、`delivery.py` 与 `multi_rid.py`：强校验 `packages/icon.png`（PNG 头、128×128、≤1 MiB），在 `.nuspec` 中声明 `<icon>icon.png</icon>`、`<projectUrl>`、`<repository type="git">` 与 `<tags>`，并由 `delivery.inspect_feed` 强制核验 `icon.png` 与 `<icon>` 标签。
+- 按 D178（`8.0.1-preview.25` 9 包已于 NuGet.org 完成索引上线并不可变），同步递增开发配置、项目、消费者与示例版本至 **`8.0.1-preview.26`**；全套生成器单测 **842 项**（840 通过、2 项平台跳过、0 失败），冻结 `.NET SDK 10.0.402` 实测 `dotnet pack` + `inspect_feed` 冒烟通过（0 图标/许可告警，持久 PATH 不变）。真实 `8.0.1-preview.26` 生产打包与消费矩阵尚未执行。
 
 **2026-12-27 D195：中日英三语 README 整理与可配置本地工作副本目录（默认仓库内 `.work/`，去除 `tools/` 全部硬编码 `G:\proCache`）。**
 - 新增 [generator/config/workspace.json](../generator/config/workspace.json)（默认 `"cache_root": ".work"`）与 [generator/occtwrap/workspace_config.py](../generator/occtwrap/workspace_config.py)，支持 `--cache-root`、`OCCTWRAP_CACHE_ROOT`、git 忽略的 `artifacts/local-workspace.json`（或 `OCCTWRAP_WORKSPACE_CONFIG`）及仓库默认 `.work/` 优先级解析；`.work/` 已加入 `.gitignore` 且不计入 `source_inventory`，创建仓库内 `.work/` 时自动写入中性 `<Project />` `Directory.Build.props`/`targets`。

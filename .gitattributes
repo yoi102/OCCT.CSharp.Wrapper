@@ -3,3 +3,4 @@
 LICENSE text eol=lf
 packages/licenses/LICENSE_MIT.txt text eol=lf
 *.docx binary
+*.png binary

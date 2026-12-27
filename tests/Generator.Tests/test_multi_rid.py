@@ -47,10 +47,12 @@ def fixture(root: Path, rid: str, resource=b"shared resource", signed=False, gro
             identifier + ".nuspec": f'''<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"><metadata>
 <id>{identifier}</id><version>{VERSION}</version><description>fixture</description>
 <license type="file">licenses/LICENSE_MIT.txt</license>
+<icon>icon.png</icon>
 <dependencies><group targetFramework="net10.0">{graph}</group></dependencies>
 </metadata></package>'''.encode(),
             "[Content_Types].xml": b'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="dll" ContentType="application/octet-stream" /></Types>',
-            "README.md": b"fixture only", "licenses/LICENSE_MIT.txt": b"fixture mit",
+            "README.md": b"fixture only", "icon.png": b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x80\x00\x00\x00\x80",
+            "licenses/LICENSE_MIT.txt": b"fixture mit",
             "licenses/LICENSE_LGPL_21.txt": b"fixture license",
             "licenses/OCCT_LGPL_EXCEPTION.txt": b"fixture exception", "licenses/THIRD-PARTY-NOTICES.md": b"fixture notice",
             f"buildTransitive/{identifier}.targets": b"<Project />",

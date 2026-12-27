@@ -82,7 +82,7 @@ def compose_package(packages: dict[str, Path], canonical: str, group: str, modul
             if ".signature.p7s" in names:
                 raise ValueError("Do not remove or invalidate input package signatures during composition.")
             shared = {name: zip_hash(archive, name) for name in names
-                      if name == "README.md" or name.startswith("licenses/") or name.startswith(CONTENT) and name not in manifest_names.values()}
+                      if name in ("README.md", "icon.png") or name.startswith("licenses/") or name.startswith(CONTENT) and name not in manifest_names.values()}
             if common is None:
                 common = shared
             elif shared != common:

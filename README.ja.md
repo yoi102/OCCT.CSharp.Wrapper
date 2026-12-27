@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="packages/icon.png" alt="OCCT.CSharp.Wrapper" width="96" height="96" />
+</p>
+
 # OCCT.CSharp.Wrapper
 
 [English](README.md) | [简体中文](README.zh-CN.md) | **日本語**

@@ -10,7 +10,7 @@ from occtwrap.versioning import validate_version
 class ProductVersion(unittest.TestCase):
     def test_release_matches_occt_and_preview_counter_is_independent(self):
         lock = {"downloads": [{"id": "occt", "version": "8.0.1"}]}
-        for version in ("8.0.1-preview.1", "8.0.1-preview.25"):
+        for version in ("8.0.1-preview.1", "8.0.1-preview.26"):
             self.assertEqual(version, validate_version({"wrapper_version": version}, lock))
 
     def test_old_scheme_mismatch_nonpreview_and_noncanonical_counter_are_rejected(self):
@@ -23,7 +23,7 @@ class ProductVersion(unittest.TestCase):
     def test_upstream_upgrade_requires_a_matching_product_version(self):
         lock = {"downloads": [{"id": "occt", "version": "8.1.0"}]}
         with self.assertRaises(ValueError):
-            validate_version({"wrapper_version": "8.0.1-preview.25"}, lock)
+            validate_version({"wrapper_version": "8.0.1-preview.26"}, lock)
         self.assertEqual("8.1.0-preview.1", validate_version({"wrapper_version": "8.1.0-preview.1"}, lock))
 
     def test_duplicate_or_nonrelease_source_is_not_a_version_authority(self):

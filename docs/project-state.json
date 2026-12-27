@@ -9,7 +9,7 @@
   "next_task_condition": "2026-12-27: Owner explicitly authorized pushing source to public GitHub repo (https://github.com/yoi102/OCCT.CSharp.Wrapper, commit 74e8555), uploading all 9 unsigned win-x64 desktop 8.0.1-preview.25 MIT prerelease packages to https://www.nuget.org/ (owner yoiri, submitted via web upload UI after local NUGET_API_KEY returned HTTP 403 expired), and creating GitHub Prerelease v8.0.1-preview.25 with attached occt-8.0.1.tar.gz (SHA-256 DBA62B81...) and SHA256SUMS. Remaining independent verification/release gates (still not_run): clean-machine CONSUME-02 (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, NuGet package signing, and separate publication strategy for GLES/Linux. Bump to 8.0.1-preview.26 per D178 before any future source/ABI/nuspec change.",
   "current_summary": {
     "as_of": "2026-12-27",
-    "development_version": "8.0.1-preview.25",
+    "development_version": "8.0.1-preview.26",
     "last_consumer_validated_candidate": "8.0.1-preview.25 (D194, MIT): p106 win-x64 (cp106-01 177027/179602, s106-01 samples 5/5, ui106-01 Viewer.Wpf UI 9/9, strict REGEN-01 15579/15579 exact bytes), g85 GLES (c85-01 176652/179194), lp40 linux-x64 (lc40-01 177210/179451, WSLg :0), MIT immutable candidates assembled, local matrices only; previous three-platform candidate 8.0.1-preview.24 (p105/cp105-02, g84/c84-01, lp39/lc39-07)",
     "packages": {
       "product_modules": 25,
@@ -57,8 +57,8 @@
       "gc_fault_matrix": "not_run"
     },
     "generator_unit_tests": {
-      "total": 841,
-      "passed": 839,
+      "total": 842,
+      "passed": 840,
       "skipped": 2,
       "failed": 0,
       "date": "2026-12-27"
@@ -268,7 +268,7 @@
       "manual_viewer_ui_acceptance": "not_run",
       "ci_workflow_dispatch": "not_run",
       "signing": "not_run",
-      "public_release": "submitted_prerelease_nuget_org_win_x64_desktop_unsigned_9_of_9_owner_yoiri"
+      "public_release": "live_indexed_prerelease_nuget_org_win_x64_desktop_unsigned_9_of_9_owner_yoiri"
     }
   },
   "full05_d193_preview24": {
