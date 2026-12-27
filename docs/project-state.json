@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-26",
+  "updated_on": "2026-12-27",
   "timezone": "Asia/Tokyo",
   "current_scope": "full_occt_module_and_public_api_coverage",
-  "phase": "d194_mit_preview25_three_platform_verified_external_gates_pending",
+  "phase": "d194_mit_preview25_prerelease_published_win_x64_desktop_external_verification_pending",
   "implementation_started": true,
   "next_task_id": "RELEASE-EXTERNAL-GATES",
-  "next_task_condition": "2026-12-26: D194 (8.0.1-preview.25, MIT) completed full three-platform local verification (all 3 platforms built from the exact same frozen 918-file source set, 0 .cs diffs vs preview.24, 27/27 MIT nupkgs verified, persistent PATH unchanged): desktop p106/cp106-01 (177027/179602, open 39, s106-01 samples 5/5, ui106-01 Viewer.Wpf UI 9/9, strict REGEN-01 p106 vs r106 PASSED 15579/15579 exact bytes including modules.cmake), GLES g85/c85-01 (176652/179194, open 36), Linux lp40/lc40-01 (177210/179451, open 81, WSLg :0, fresh Clang parse), cross-RID managed contract comparison p106 vs lp40 confirmed status=different, 94 reviewed rules with 0 unused across all 3 platforms, archived in reports/d194-20261225/ (72 files + SHA256SUMS). Remaining external/owner release gates (see docs/release-checklist.md): clean-machine CONSUME-02 (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, LGPL corresponding-source release assets, signing, and public release. Bump to 8.0.1-preview.26 per D178 before any future source/ABI change.",
+  "next_task_condition": "2026-12-27: Owner explicitly authorized pushing source to public GitHub repo (https://github.com/yoi102/OCCT.CSharp.Wrapper, commit 74e8555), uploading all 9 unsigned win-x64 desktop 8.0.1-preview.25 MIT prerelease packages to https://www.nuget.org/ (owner yoiri, submitted via web upload UI after local NUGET_API_KEY returned HTTP 403 expired), and creating GitHub Prerelease v8.0.1-preview.25 with attached occt-8.0.1.tar.gz (SHA-256 DBA62B81...) and SHA256SUMS. Remaining independent verification/release gates (still not_run): clean-machine CONSUME-02 (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, NuGet package signing, and separate publication strategy for GLES/Linux. Bump to 8.0.1-preview.26 per D178 before any future source/ABI/nuspec change.",
   "current_summary": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "development_version": "8.0.1-preview.25",
     "last_consumer_validated_candidate": "8.0.1-preview.25 (D194, MIT): p106 win-x64 (cp106-01 177027/179602, s106-01 samples 5/5, ui106-01 Viewer.Wpf UI 9/9, strict REGEN-01 15579/15579 exact bytes), g85 GLES (c85-01 176652/179194), lp40 linux-x64 (lc40-01 177210/179451, WSLg :0), MIT immutable candidates assembled, local matrices only; previous three-platform candidate 8.0.1-preview.24 (p105/cp105-02, g84/c84-01, lp39/lc39-07)",
     "packages": {
@@ -218,13 +218,15 @@
     },
     "external_release_gates": {
       "wrapper_license": "decided_MIT_and_enforced",
-      "lgpl_corresponding_source_plan": "documented_and_bundled_in_notices_and_release_checklist",
-      "per_rid_distribution_policy": "confirmed_separate_per_rid_feeds",
+      "lgpl_corresponding_source_plan": "published_in_github_prerelease_v8.0.1-preview.25_with_occt-8.0.1.tar.gz",
+      "per_rid_distribution_policy": "confirmed_separate_per_rid_feeds_only_win_x64_desktop_on_nuget_org",
+      "github_repository": "https://github.com/yoi102/OCCT.CSharp.Wrapper",
+      "github_prerelease": "https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25",
       "clean_machine_consume_02": "not_run",
       "manual_viewer_ui_acceptance": "not_run",
       "ci_workflow_dispatch": "not_run",
       "signing": "not_run",
-      "public_release": "not_authorized"
+      "public_release": "submitted_prerelease_nuget_org_win_x64_desktop_unsigned_9_of_9_owner_yoiri"
     }
   },
   "full05_d193_preview24": {
