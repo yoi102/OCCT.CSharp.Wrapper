@@ -25,6 +25,11 @@
 
 ## 最近记录
 
+**2026-12-27 清理第 49 轮（[manual-cleanup.md](manual-cleanup.md)）：清理作者仓库残留、修剪 `8.0.1-preview.25` 构建中间产物与可再生二进制、归档并删除已被取代的 `preview.24`/`preview.18`/`preview.16` 废弃工作副本。**
+- **作者仓库**：删除 75 个 git 忽略的 `bin`/`obj`/`__pycache__` 目录（956 文件，14.96 MiB），`git status` 干净。
+- **Windows 侧（`G:\proCache\OCCT.CSharp.Wrapper`）**：修剪 `w106`（28.93 GiB）、`g85`（28.71 GiB）的构建中间产物（保留不可变候选 `8.0.1-preview.25-{p106,gles-g85}`、`reports`、`feed`、`occt-install`/`occt-build`），原地修剪 `cp106-01`（4.58 GiB）、`c85-01`（4.63 GiB）、`s106-01`（3.15 GiB）的可再生二进制，逐文件 SHA-256 归档校验（`evidence-archive-20261227-round49`，1.16 GiB）后删除已取代的 `w105`/`g84`/`cp105-02`/`c84-01`/`s105-01`/`ui105-01`/`regen-compare-p105-r105`/`contract-compare-p105-lp39-02`/`contract-compare-p106-lp40`/`w96`/`g76`/`cp95-12`/`w93` 与 89 个旧根日志；Windows 毛清理 **89.93 GiB**、净释放 **88.80 GiB**，G: 盘可用空间由 221.68 GiB（238.03 GB）升至 **310.77 GiB（333.68 GB）**，持久 `PATH` 不变。
+- **WSL 侧（`OCCT-Ubuntu-24.04`）**：修剪 `lp40` 构建中间产物（5.88 GiB，**保留 `bindings` 2,778 个 AST 文件作为 Linux AST 重放根**并复核 `source_inventory` 逐字节一致）与 `lc40-01` 可再生二进制（10.26 GiB），归档（`evidence-archive-20261227-linux-r49`，0.30 GiB）后删除已取代的 `lp39`（4.98 GiB）与 `lc39-07`（1.48 GiB），合计清理 **22.60 GiB**，发行版已用由 77 GiB 降至 **54 GiB**并已完成 `fstrim`（`ext4.vhdx` 79.92 GiB 压缩需管理员操作）。全部复用链（`w54`/`g60`/`w74`/`g81`/WSL `lp03`/`lp40`）、`g60` `observed_in`、`feeds/*` 与三平台 `preview.25` 不可变候选复核完好。
+
 **2026-12-27 原创 128×128 NuGet 包图标（`packages/icon.png`）与 `.nuspec` 仓库元数据接入（开发版本按 D178 升为 `8.0.1-preview.26`，未打包）。**
 - 新增原创 128×128 RGBA 透明圆角 PNG 图标 [packages/icon.png](../packages/icon.png)（34,486 字节，无文字/无商标冲突，适配亮/暗主题），并在 `.gitattributes` 锁定 `*.png binary`；同步在三语 README（`README.md` / `README.zh-CN.md` / `README.ja.md`）顶部展示。
 - 更新 `generator/occtwrap/packaging.py`、`delivery.py` 与 `multi_rid.py`：强校验 `packages/icon.png`（PNG 头、128×128、≤1 MiB），在 `.nuspec` 中声明 `<icon>icon.png</icon>`、`<projectUrl>`、`<repository type="git">` 与 `<tags>`，并由 `delivery.inspect_feed` 强制核验 `icon.png` 与 `<icon>` 标签。
