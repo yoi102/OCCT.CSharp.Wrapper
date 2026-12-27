@@ -12,6 +12,7 @@ import sys
 workspace=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(workspace/'generator'))
 from occtwrap.clang_index import AstReader,canonical
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.model import read_json,write_json,sha256
 from occtwrap.provenance import now
 
@@ -25,10 +26,10 @@ args=parser.parse_args()
 selected_headers=set(args.header or HEADERS)
 if any(Path(name).name!=name or not name.endswith('.hxx') for name in selected_headers):
     raise ValueError('Inspection headers must be exact native header basenames')
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed=resolve_cache_root(workspace)
 root=args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:
-    raise ValueError('Use an isolated G-drive source/output workspace')
+    raise ValueError('Use an isolated configured cache source/output workspace')
 root.mkdir(exist_ok=False)
 state={'status':'in_progress','started_at':now(),'scope':'Original persistent-template AST observations only',
     'new_compiler_invocations':0,'SWIG':'not_run','syntax_native_managed_runtime_packages':'not_run'}

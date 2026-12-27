@@ -7,6 +7,7 @@ import sys
 workspace=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(workspace/'generator'))
 from occtwrap.model import read_json,write_json,sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import now
 from occtwrap.inline_cstrings import choose_batches,extract_batch
 
@@ -18,10 +19,10 @@ parser.add_argument('--extract',type=Path)
 parser.add_argument('--symbols',nargs='*')
 parser.add_argument('--reuse',type=Path,help='Reuse exact completed raw-AST batch outputs after identity/hash checks')
 args=parser.parse_args()
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed=resolve_cache_root(workspace)
 root=args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:
-    raise ValueError('Use a fresh isolated G-drive source/output workspace')
+    raise ValueError('Use a fresh isolated configured cache source/output workspace')
 index=read_json(args.index)
 if args.extract:
     if root.exists():raise ValueError('Do not overwrite extracted raw AST evidence')

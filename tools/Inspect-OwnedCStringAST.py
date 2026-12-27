@@ -7,6 +7,7 @@ import sys
 workspace = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(workspace / 'generator'))
 from occtwrap.model import read_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import tool_environment
 from occtwrap.owned_cstring_probe import probe
 
@@ -15,9 +16,9 @@ for name in ('inputs', 'descriptor', 'bindings', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--reuse', type=Path)
 args = parser.parse_args()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 if not workspace.is_relative_to(allowed) or not args.output.resolve().is_relative_to(allowed):
-    raise ValueError('Use isolated G-drive source/output directories')
+    raise ValueError('Use isolated configured cache source/output directories')
 index, discovery, config = [read_json(args.inputs / (name + '.json')) for name in ('index', 'discovery', 'config')]
 descriptor = read_json(args.descriptor)
 lock = read_json(workspace / 'versions/production/win-x64.lock.json')

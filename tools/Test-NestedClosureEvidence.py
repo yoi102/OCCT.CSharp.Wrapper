@@ -5,6 +5,7 @@ import argparse, json, os, re, shutil, sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'generator'))
 from occtwrap.model import Header, read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import inventory, source_inventory, now, tool_environment, run_logged
 from occtwrap.emit import emit
 from occtwrap.clang_index import compiler_flags,index_batch,probe_traits
@@ -21,9 +22,9 @@ parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
 workspace = Path(__file__).resolve().parents[1]
 root = args.output.resolve()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root == allowed:
-    raise ValueError('Use a new G-drive diagnostic workspace and output')
+    raise ValueError('Use a new configured cache diagnostic workspace and output')
 root.mkdir(exist_ok=False)
 state = {'status':'in_progress','started_at':now(),'commands':[],'source_fingerprint':source_inventory(workspace)['fingerprint'],
          'scope':'Real OpenGl_GraduatedTrihedron public copy and private defaulted Axis destructor via actual Clang source/header evidence and production emit/SWIG/native/managed/IL/runtime; no GL resources, full production or packages'}

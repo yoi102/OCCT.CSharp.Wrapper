@@ -7,6 +7,7 @@ import sys
 workspace = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(workspace / 'generator'))
 from occtwrap.model import read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import now, tool_environment
 from occtwrap.persistent_factories import storage_plan, source
 from occtwrap.canonical_types import canonical_results
@@ -17,10 +18,10 @@ parser = argparse.ArgumentParser(description=__doc__)
 for name in ('inputs', 'descriptor', 'inheritance', 'factory-asts', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 args = parser.parse_args()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 root = args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root == allowed:
-    raise ValueError('Use a fresh isolated G-drive workspace')
+    raise ValueError('Use a fresh isolated configured cache workspace')
 root.mkdir(exist_ok=False)
 state = {'status': 'in_progress', 'started_at': now(), 'new_API_inputs': 0, 'SWIG': 'not_run',
          'wrapper_compile_runtime_packages': 'not_run'}

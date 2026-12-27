@@ -5,12 +5,12 @@ import argparse, os, re, shutil, sys, traceback
 parser = argparse.ArgumentParser(description='Qualify nested values/Handles, fixed-array fields, actual AIS options and BOPAlgo parameters; not full production or NuGet acceptance.')
 parser.add_argument('--descriptor', type=Path, required=True)
 parser.add_argument('--sdk-run', type=Path, required=True, help='Self-contained successful upstream SDK production run with original inventory/config/discovery')
-parser.add_argument('--output', type=Path, required=True, help='New result directory on G:/proCache')
+parser.add_argument('--output', type=Path, required=True, help='New result directory under the configured workspace cache root')
 args = parser.parse_args()
 workspace = Path(__file__).resolve().parents[1]
-if not workspace.is_relative_to(Path('G:/proCache').resolve()) or not args.output.resolve().is_relative_to(Path('G:/proCache').resolve()):
-    raise ValueError('Run this test from a New-LocalWorkspace.py G-drive snapshot and write results on G:/proCache.')
 sys.path.insert(0,str(workspace / 'generator'))
+from occtwrap.workspace_config import require_isolated_workspace_and_output
+require_isolated_workspace_and_output(workspace, args.output)
 from occtwrap.model import Header, read_json, write_json, sha256
 from occtwrap.clang_index import compiler_flags, index_batch, probe_traits, probe_enum_storage
 from occtwrap.field_traits import probe_fields

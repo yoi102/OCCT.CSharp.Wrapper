@@ -12,16 +12,15 @@ from occtwrap.source_batches import cumulative_config
 from occtwrap.emit import emit
 from occtwrap.member_evidence import variants
 from occtwrap.projects import emit_native_plan
+from occtwrap.workspace_config import require_isolated_workspace_and_output
 
 parser=argparse.ArgumentParser(description=__doc__)
 for name in ('descriptor','source-root','base-inputs','output'):parser.add_argument('--'+name,type=Path,required=True)
 parser.add_argument('--replay-configured',type=Path,help='Verify unchanged earlier CMake fixture evidence, without configuring it again')
 parser.add_argument('--fixtures-only',action='store_true',help='Only source/CMake fixtures; let the API category runner emit inputs once')
 args=parser.parse_args()
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
 output=args.output.resolve()
-if not workspace.is_relative_to(allowed) or not output.is_relative_to(allowed):
-    raise ValueError('Use isolated G-drive source/output paths')
+allowed=require_isolated_workspace_and_output(workspace,output)
 output.mkdir(parents=True,exist_ok=False)
 state={'status':'in_progress','started_at':now(),'source_fingerprint':source_inventory(workspace)['fingerprint'],
        'scope':'Frozen source overlay and actual CMake source selection fixture only',
@@ -41,7 +40,7 @@ try:
         replayed=bool(replay and (replay/'cmake-configure.command.json').is_file())
         if replayed:
             root=replay.resolve(strict=True)
-            if not root.is_relative_to(allowed):raise ValueError('CMake replay must stay in the G-drive evidence root')
+            if not root.is_relative_to(allowed):raise ValueError('CMake replay must stay in the configured workspace cache root')
             prepared=read_json(root/'overlay/source-overrides.json')
             current=identity(workspace,config)
             if any(prepared[k]!=current[k] for k in ('manifest_sha256','fingerprint','replacements')):

@@ -27,6 +27,7 @@ import tarfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 from occtwrap.model import confined, read_json, sha256, write_json
 from occtwrap.provenance import inventory, now
+from occtwrap.workspace_config import require_cache_output
 
 VCPKG_COMMIT = "74e6536215718009aae747d86d84b78376bf9e09"
 ANGLE_COMMIT = "d9fc4a372074b1079c193c422fc4a180e79b6636"
@@ -118,10 +119,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     workspace = Path(__file__).resolve().parents[1]
-    allowed = Path("G:/proCache/OCCT.CSharp.Wrapper").resolve(strict=True)
     output = args.output.resolve()
-    if output == allowed or not output.is_relative_to(allowed) or output.is_relative_to(workspace):
-        raise ValueError("Use a new child directory under the G-drive cache")
+    require_cache_output(workspace, output)
     output.mkdir(parents=True, exist_ok=False)
     logs = output / "logs"
     logs.mkdir()

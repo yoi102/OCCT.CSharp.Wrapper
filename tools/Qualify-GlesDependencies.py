@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 from occtwrap.model import read_json, write_json, sha256
 from occtwrap.provenance import inventory, now, run_logged, source_inventory, tool_environment, verify_tools
 from occtwrap.toolchain_migration import verify_native_input_lock
+from occtwrap.workspace_config import require_cache_output
 
 
 def main():
@@ -19,10 +20,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     workspace = Path(__file__).resolve().parents[1]
-    allowed = Path("G:/proCache/OCCT.CSharp.Wrapper").resolve(strict=True)
     output = args.output.resolve()
-    if not workspace.is_relative_to(allowed) or output == allowed or not output.is_relative_to(allowed) or output.is_relative_to(workspace):
-        raise ValueError("Use an independent G-drive source workspace and new output directory")
+    require_cache_output(workspace, output, require_isolated_workspace=True)
     output.mkdir(parents=True, exist_ok=False)
     report = {"status": "in_progress", "started_at": now(), "commands": [],
               "source_fingerprint": source_inventory(workspace)["fingerprint"],

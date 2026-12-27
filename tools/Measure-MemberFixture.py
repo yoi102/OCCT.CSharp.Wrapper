@@ -11,10 +11,9 @@ parser.add_argument('--sdk-run', type=Path, required=True, help='Self-contained 
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
 workspace = Path(__file__).resolve().parents[1]
-cache = Path('G:/proCache').resolve()
-if not workspace.is_relative_to(cache) or not args.output.resolve().is_relative_to(cache):
-    raise ValueError('Use a New-LocalWorkspace.py G-drive snapshot and a new G-drive output directory.')
 sys.path.insert(0, str(workspace / 'generator'))
+from occtwrap.workspace_config import require_isolated_workspace_and_output
+require_isolated_workspace_and_output(workspace, args.output)
 from occtwrap.model import Header, read_json, write_json, sha256
 from occtwrap.clang_index import compiler_flags, index_batch, probe_traits, probe_enum_storage
 from occtwrap.field_traits import probe_fields

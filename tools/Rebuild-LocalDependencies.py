@@ -1,4 +1,4 @@
-"""Rebuild missing win-x64 dependencies in a new physical G-drive run.
+"""Rebuild missing win-x64 dependencies in a new isolated workspace run.
 
 Emits candidate locks only. The author locks are never overwritten by this tool;
 runtime qualification and strict resolve_build_profile must precede promotion.
@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 from occtwrap.model import read_json, sha256, write_json
 from occtwrap.provenance import inventory, now, run_logged, tool_environment, verify_tools
 from occtwrap.toolchain_migration import verify_native_input_lock
+from occtwrap.workspace_config import require_cache_output
 
 
 def extract_source(dependency, output):
@@ -255,9 +256,7 @@ def main():
     args = parser.parse_args()
     workspace = Path(__file__).resolve().parents[1]
     output = args.output.resolve()
-    allowed = Path("G:/proCache/OCCT.CSharp.Wrapper").resolve(strict=True)
-    if output == allowed or not output.is_relative_to(allowed) or output.is_relative_to(workspace):
-        raise ValueError("Use a new child directory under G:/proCache/OCCT.CSharp.Wrapper")
+    require_cache_output(workspace, output)
     output.mkdir(exist_ok=False)
     state = {"status": "in_progress", "started_at": now(), "commands": [], "steps": {}}
     write_json(output / "rebuild.json", state)

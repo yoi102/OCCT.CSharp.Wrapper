@@ -8,6 +8,7 @@ import sys
 workspace=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(workspace/'generator'))
 from occtwrap.model import read_json,write_json,sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import now,tool_environment
 from occtwrap.canonical_types import canonical_results
 
@@ -20,10 +21,10 @@ parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--closure',action='store_true',help='Capture transitive concrete base definitions, fields, methods and semantic template arguments')
 parser.add_argument('--explicit-observations',type=Path,help='Diagnose CIndex implicit-child omissions using extern declarations of exact original AST specializations')
 args=parser.parse_args()
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed=resolve_cache_root(workspace)
 root=args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:
-    raise ValueError('Use an isolated G-drive source/output workspace')
+    raise ValueError('Use an isolated configured cache source/output workspace')
 root.mkdir(exist_ok=False)
 state={'status':'in_progress','started_at':now(),'scope':'Canonical base/alias declaration and access observations only',
     'proxy_inputs':'not_run','SWIG':'not_run','native_compile':'not_run','managed_compile':'not_run','runtime':'not_run','packages':'not_run'}

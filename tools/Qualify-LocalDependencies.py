@@ -13,6 +13,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 from occtwrap.model import read_json, sha256, write_json
 from occtwrap.provenance import inventory, now, run_logged, tool_environment
+from occtwrap.workspace_config import require_cache_output
 
 
 def main():
@@ -24,9 +25,7 @@ def main():
     workspace = Path(__file__).resolve().parents[1]
     root = args.candidate.resolve(strict=True)
     output = args.output.resolve()
-    allowed = Path("G:/proCache/OCCT.CSharp.Wrapper").resolve(strict=True)
-    if output == allowed or not output.is_relative_to(allowed) or output.is_relative_to(workspace):
-        raise ValueError("Use a new child directory under the G-drive cache")
+    require_cache_output(workspace, output)
     output.mkdir(exist_ok=False)
     report = {"status": "in_progress", "started_at": now(), "commands": [], "scope":
               "Native dependency lifecycle/data/loading qualification; not OCCT API coverage or physical rendering"}

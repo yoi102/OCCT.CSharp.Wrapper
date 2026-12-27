@@ -1,6 +1,6 @@
 # 自动生成开发入口
 
-当前模式：继续全部开发并进行适用本机验证，编译/测试在 G:\proCache\OCCT.CSharp.Wrapper 的独立副本执行。完整 p14 已完成生产生成、native/managed 编译和独立包消费；具体计数与证据见 progress.md。干净系统延期，Windows Sandbox 禁止，CI/公共发布不执行。
+当前模式：继续全部开发并进行适用本机验证，编译/测试在可配置的独立工作副本执行（默认仓库根目录下的 `.work/`，见 `generator/config/workspace.json`，可通过 `--cache-root`、`OCCTWRAP_CACHE_ROOT` 或 `artifacts/local-workspace.json` 覆盖）。具体计数与最新三平台证据见 progress.md。干净系统延期，Windows Sandbox 禁止，CI/公共发布不执行。
 
 ## 不逐类迁移
 
@@ -131,31 +131,31 @@ NativeLong.i 固定 C# long/ulong 的 64 位签名；Windows 的 native long 仍
 
 运行成员证据由显式、线程局部的原生追踪作用域记录，普通应用默认不追踪。每个已标记的 native 动作成功返回后记录 binding ID；追踪分配失败使证据读取失败，不影响 native 动作或泄漏构造结果。消费者仅接受通过场景的 ID，失败/崩溃/未追踪工作线程不计数；成员必须覆盖全部准入参数形式。`tools/Attribute-RuntimeMembers.py` 对应编译报告、实际加载 bridge 哈希、托管程序集哈希和 ABI，输出独立 runtime-members 与 coverage。它只证明被观察到的执行，不等于全部语义正确、泄漏自由或生产 Gate 通过。
 
-可重复的当前类别端到端入口为 `tools/Test-RuntimeMemberEvidence.py --descriptor <实际工具描述> --occt-install <冻结安装> --enum-abi-index <实际Clang测量索引> --field-index <实际Clang字段索引> --output <G盘新目录>`，在 G 盘独立源码副本运行。测量索引必须含 bool/char/默认底层枚举的 measured_abi；字段索引须匹配当前 Fixture.hxx 并包含实际 canonical/读写测量，不能省略后用假值补齐。入口固定实际 OpenCASCADE_DIR 并禁用 CMake package registry，部署及核验全部五个 Toolkit。运行归因须等于本轮计划全部成员/形式，同时不得低于已保留的 111/112；原 29/30 和后续 80/81 固定计数已随新增类别更新。该类别入口已实际通过，但其计数不进入生产覆盖。
+可重复的当前类别端到端入口为 `tools/Test-RuntimeMemberEvidence.py --descriptor <实际工具描述> --occt-install <冻结安装> --enum-abi-index <实际Clang测量索引> --field-index <实际Clang字段索引> --output <新的工作缓存目录>`，在独立源码副本运行。测量索引必须含 bool/char/默认底层枚举的 measured_abi；字段索引须匹配当前 Fixture.hxx 并包含实际 canonical/读写测量，不能省略后用假值补齐。入口固定实际 OpenCASCADE_DIR 并禁用 CMake package registry，部署及核验全部五个 Toolkit。运行归因须等于本轮计划全部成员/形式，同时不得低于已保留的 111/112；原 29/30 和后续 80/81 固定计数已随新增类别更新。该类别入口已实际通过，但其计数不进入生产覆盖。
 
 需要 Python 3.11+、锁定 SWIG 和实际可用 Clang，以及完整编译器/SDK 身份。按 [交付入口](delivery.md)使用实际工具描述和 versions/production/<rid>.lock.json。win-x64 已完成工具锁和 Clang 最小实跑，完整生产构建仍须独立成功证据。
 
-嵌套类型的独立入口为 `tools/Test-NestedRecordEvidence.py --descriptor <实际工具描述> --sdk-run <含原始SDK清单的生产run> --output <G盘新目录>`。先用 New-LocalWorkspace.py 建立 G 盘源码副本，再从副本执行；入口拒绝在作者目录生成。它实际索引、测量 fixture 与两个 OCCT AIS 嵌套类型，走生产 emit/SWIG、两侧编译、IL 和运行归因，要求本次选定的全部非基础类参数形式执行。原始 SDK 的完整 inventory、实际依赖资产及 native 加载路径/哈希均核对。该直接程序集测试与全量生产、NuGet 消费分别记录。
+嵌套类型的独立入口为 `tools/Test-NestedRecordEvidence.py --descriptor <实际工具描述> --sdk-run <含原始SDK清单的生产run> --output <新的工作缓存目录>`。先用 New-LocalWorkspace.py 建立独立源码副本，再从副本执行；入口拒绝在作者目录生成。它实际索引、测量 fixture 与两个 OCCT AIS 嵌套类型，走生产 emit/SWIG、两侧编译、IL 和运行归因，要求本次选定的全部非基础类参数形式执行。原始 SDK 的完整 inventory、实际依赖资产及 native 加载路径/哈希均核对。该直接程序集测试与全量生产、NuGet 消费分别记录。
 
-该入口现还包含固定数组字段、不可赋值的可复制值及实际 BOPAlgo 周期参数。标准 111/112 fixture 的新测量入口为 `tools/Measure-MemberFixture.py --descriptor <实际工具描述> --sdk-run <含原始SDK清单的生产run> --output <G盘新目录>`；将其 index.json 同时传给 Test-RuntimeMemberEvidence.py 的 --enum-abi-index 和 --field-index。实际重新测量不冒充旧路径恢复，也不自动关闭完整生产 Gate。
+该入口现还包含固定数组字段、不可赋值的可复制值及实际 BOPAlgo 周期参数。标准 111/112 fixture 的新测量入口为 `tools/Measure-MemberFixture.py --descriptor <实际工具描述> --sdk-run <含原始SDK清单的生产run> --output <新的工作缓存目录>`；将其 index.json 同时传给 Test-RuntimeMemberEvidence.py 的 --enum-abi-index 和 --field-index。实际重新测量不冒充旧路径恢复，也不自动关闭完整生产 Gate。
 
     pwsh -NoProfile -File ./build.ps1 -Profile Production -Modules All -Action Pack -Python <真实Python路径> -ToolDescriptor <本机描述文件.json> -ToolchainLock versions/production/win-x64.lock.json
 
-该命令会进行真实构建和打包，应在 G 盘独立副本中执行。它不运行运行时测试、消费矩阵、CI 或公共发布。运行失败必须保留本轮目录并修复，再使用新 run ID。项目不能在没有生成输入时编成空包装库，打包不能在缺失原生/资源清单时假装完成。
+该命令会进行真实构建和打包，应在独立工作副本中执行。它不运行运行时测试、消费矩阵、CI 或公共发布。运行失败必须保留本轮目录并修复，再使用新 run ID。项目不能在没有生成输入时编成空包装库，打包不能在缺失原生/资源清单时假装完成。
 
 ## 独立覆盖报告
 
-`tools/Report-ProductionCoverage.py --build-run <原生产run> --output <新的G盘目录>` 检查生成快照哈希、实际公开代理声明，以及存在时的 native 导出、程序集哈希、托管元数据/IL 证据，输出类级清单和精简成员摘要。不会回写构建 run。加入 `--runtime-members <已归因的runtime-members.json>` 时，先核对原编译/消费/加载证据的路径和哈希，再统计运行。
+`tools/Report-ProductionCoverage.py --build-run <原生产run> --output <新的工作缓存目录>` 检查生成快照哈希、实际公开代理声明，以及存在时的 native 导出、程序集哈希、托管元数据/IL 证据，输出类级清单和精简成员摘要。不会回写构建 run。加入 `--runtime-members <已归因的runtime-members.json>` 时，先核对原编译/消费/加载证据的路径和哈希，再统计运行。
 
 类分母为索引中的原生类，不将命名空间工具类或合成容器实例塞入该分母。native 类计数要求非空准入成员的全部参数形式均归因到实际导出；没有可归因成员的类单列不计。managed 类要求实际程序集中的 public 类型和全部准入成员 IL。运行分别给出至少一个原生动作被通过场景执行的类数，以及全部准入参数形式均被执行的类数；两者都不表示该类全部行为或生命周期已穷尽验证。未测量阶段保持 null。
 
 ## 标量指针与嵌套实现闭包
 
-D084的buffer view仅按generator/config/buffer-views.json的精确原声明、符号、头哈希及长度/权限合同准入。Foundation唯一生成DoubleBufferView/UInt64BufferView，其他模块导入；每次访问验证owner token和公共base alias，再读取原accessor/长度，不缓存vector重分配前指针。显式父释放立即失效，地址复用不能复活旧view；Share保留root CLR owner，view释放清除该引用。工具为tools/Test-BufferViewEvidence.py --descriptor <实际工具描述> --sdk-run <原SDK生产run> --output <G盘新目录>。定点通过不代表其他指针/借用存储、并发Dispose或全模块通过。
+D084的buffer view仅按generator/config/buffer-views.json的精确原声明、符号、头哈希及长度/权限合同准入。Foundation唯一生成DoubleBufferView/UInt64BufferView，其他模块导入；每次访问验证owner token和公共base alias，再读取原accessor/长度，不缓存vector重分配前指针。显式父释放立即失效，地址复用不能复活旧view；Share保留root CLR owner，view释放清除该引用。工具为tools/Test-BufferViewEvidence.py --descriptor <实际工具描述> --sdk-run <原SDK生产run> --output <新的工作缓存目录>。定点通过不代表其他指针/借用存储、并发Dispose或全模块通过。
 
-D085的tools/Test-NestedClosureEvidence.py使用同类参数，真实索引OpenGl_GraduatedTrihedron/其base和独立implementation_records，再验证原cxx析构的Clang范围。private_nested_destructor_slices只把审核过的原默认析构闭包唯一编入所属bridge，私有记录不产生C#类型或公开API分母。工具同时检查实际COFF定义、真实C#构造/复制/虚调用、托管IL和运行来源。隐式copy是生成helper，实际执行但不伪造为显式原声明。未初始化GPU资源，完整渲染和初始化后资源复制须另验。均须先用New-LocalWorkspace.py建立独立G盘源码副本。
+D085的tools/Test-NestedClosureEvidence.py使用同类参数，真实索引OpenGl_GraduatedTrihedron/其base和独立implementation_records，再验证原cxx析构的Clang范围。private_nested_destructor_slices只把审核过的原默认析构闭包唯一编入所属bridge，私有记录不产生C#类型或公开API分母。工具同时检查实际COFF定义、真实C#构造/复制/虚调用、托管IL和运行来源。隐式copy是生成helper，实际执行但不伪造为显式原声明。未初始化GPU资源，完整渲染和初始化后资源复制须另验。均须先用New-LocalWorkspace.py建立独立源码副本。
 
-D086的 tools/Test-ArgumentVectorEvidence.py 在独立G盘源码副本中验证 generator/config/argument-vectors.json 的精确源码、声明、符号和仅调用期间借用合同。Foundation唯一生成 Utf8Arguments，其他模块通过import使用；受检count、null终止的临时数组及列表owner均保留到原生调用返回。该测试包含真实 ViewerTest_CmdParser::Parse、UTF-8和引用生命周期、故障及finalizer；未审核的可变/持久化指针数组仍不准入。
+D086的 tools/Test-ArgumentVectorEvidence.py 在独立源码副本中验证 generator/config/argument-vectors.json 的精确源码、声明、符号和仅调用期间借用合同。Foundation唯一生成 Utf8Arguments，其他模块通过import使用；受检count、null终止的临时数组及列表owner均保留到原生调用返回。该测试包含真实 ViewerTest_CmdParser::Parse、UTF-8和引用生命周期、故障及finalizer；未审核的可变/持久化指针数组仍不准入。
 
 D087的native-definitions link_exports将审核过的私有实现符号仅从实际拥有的bridge导出；native targets按既有无环模块图链接其他bridge。tools/Test-NestedClosureEvidence.py实际核验COFF定义、Rendering PE导出与D3DHost PE导入并跨程序集调用。符号导出只表示实现闭包，不新增私有C# API或扩大运行覆盖结论。
 
@@ -211,35 +211,35 @@ BindingNumericConversions对bool保留原非零语义；普通浮点到整数使
 
 ## 逐成员显式原生body入口（D101）
 
-concrete_template_member_types是concrete_template_types的显式唯一子集。只有该入口使用extern class显式声明及每个原public非模板成员的真实显式实例化；保留未定义/警告成员及完整原声明，不能普通use-site全放开。manifest逐一绑定source、诊断、命令、原AST哈希，qualify再解析并核对原台账和body资格，合并成功body后仍走普通traits/linkage/emit/SWIG。工具为Test-ConcreteMemberIndex.py --descriptor <冻结实际工具> --sdk-run <真实SDK生产run> --type 'NCollection_Vec2<unsigned int>' --output <新G目录>；--generate增加实际SWIG，--build增加bridge/managed和PE/IL归因，均不执行runtime或NuGet验收。失败必须换新run保留原输出。
+concrete_template_member_types是concrete_template_types的显式唯一子集。只有该入口使用extern class显式声明及每个原public非模板成员的真实显式实例化；保留未定义/警告成员及完整原声明，不能普通use-site全放开。manifest逐一绑定source、诊断、命令、原AST哈希，qualify再解析并核对原台账和body资格，合并成功body后仍走普通traits/linkage/emit/SWIG。工具为Test-ConcreteMemberIndex.py --descriptor <冻结实际工具> --sdk-run <真实SDK生产run> --type 'NCollection_Vec2<unsigned int>' --output <新的工作缓存目录>；--generate增加实际SWIG，--build增加bridge/managed和PE/IL归因，均不执行runtime或NuGet验收。失败必须换新run保留原输出。
 
 当前协议已对uint原40非模板成员证明39body，原abs歧义和通用构造未完成；实际SWIG43/44已生成，双侧编译/运行按报告更新，未启用生产成员模式。short已作为第十具体类型的待验收候选配置，完整循环和p47仍运行，不以独立边界预检查代替10000次最终归因。
 
-D102补充：Test-ConcreteTemplateEvidence.py --unsigned-pair可在独立G盘副本对D101已证明body的uint子集运行两程序集、原生来源、成员归因、10,000次、分配失败与GC/释放检查。实际43原成员/44形式+8辅助共51/52通过，52点/520失败、64finalizer和四来源通过；原abs/generic未实现且未生产接入。C4146仅按原Vec2:153完整消息/当前精确uint选择审核，保留诊断并实跑模回绕，不全局禁用。
+D102补充：Test-ConcreteTemplateEvidence.py --unsigned-pair可在独立源码副本对D101已证明body的uint子集运行两程序集、原生来源、成员归因、10,000次、分配失败与GC/释放检查。实际43原成员/44形式+8辅助共51/52通过，52点/520失败、64finalizer和四来源通过；原abs/generic未实现且未生产接入。C4146仅按原Vec2:153完整消息/当前精确uint选择审核，保留诊断并实跑模回绕，不全局禁用。
 
 ## 无符号绝对值的明确等效映射（D104）
 
 generator/config/unsigned-vector-abs.json以真实头哈希/完整原声明/存储身份规定等效操作，enable_unsigned_vector_abs只在已资格的具体原类型上启用。unsigned_vector_abs.qualify核对原body失败manifest与实际歧义诊断、完整拥有/析构traits；原声明不改为defined。Policy只对经该资格的精确槽允许semantic adapter；emit输出独立copy并用kind=semantic_adapter、original_native_body与semantic_adapter_contracts保留区别，其他native动作仍是原调用。无符号绝对值为恒等，源先释放不影响返回值；原std::abs函数体保持失败，非伪造原实现。
 
-Test-ConcreteTemplateEvidence.py --unsigned-pair --unsigned-abs在独立G盘副本验证此映射与全部旧uint场景，52/53四层归因、10,000次、58点/580故障及四来源通过。--unsigned-pair单独运行仍保留D102子集，不会隐式启用映射。每个隔离.NET入口显式DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=0，当前实际验证独立比较持久用户/系统PATH前后摘要与注册表类型。
+Test-ConcreteTemplateEvidence.py --unsigned-pair --unsigned-abs在独立源码副本验证此映射与全部旧uint场景，52/53四层归因、10,000次、58点/580故障及四来源通过。--unsigned-pair单独运行仍保留D102子集，不会隐式启用映射。每个隔离.NET入口显式DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=0，当前实际验证独立比较持久用户/系统PATH前后摘要与注册表类型。
 
 
 ## 固定长度标量数组引用（D122）
 
 `fixed_array_arguments`启用`generator/config/fixed-array-arguments.json`的精确声明/符号、owner、参数及原头/实现哈希合同。当前覆盖全部6个已识别的int[3]/bool[3]/double[2]参数引用声明，const输入和mutable输出分别适配；不是任意数组/指针的自动放行。原API经`.Elements()`传入真正C++数组引用，保持原生调用与写入顺序，MeshTool在原AddTriangle前核对非空Structure。其他数组、指针、返回数组和jmpbuf仍需独立协议。
 
-Foundation唯一生成Int32Array3、BooleanArray3、DoubleArray2，支持`From(params T[])`精确长度构造、`ToArray()`、复制构造、Length/GetValue/SetValue和Dispose。原生存储自有且零初始化，副本独立；不公开Elements或地址，辅助代理不计OCCT原声明分母。用`tools/Test-FixedArrayInputs.py --descriptor <冻结工具描述> --base-inputs <前轮合格inputs> --output <全新G盘目录>`在New-LocalWorkspace创建的副本执行整类emit/定点SWIG/source归因，保留全部旧形式。该入口不调用Clang、native/managed编译、运行或打包；D122当前只有输入和生成证据，二进制/异常部分写入/GC/故障行为待生成阶段后集中验收。
+Foundation唯一生成Int32Array3、BooleanArray3、DoubleArray2，支持`From(params T[])`精确长度构造、`ToArray()`、复制构造、Length/GetValue/SetValue和Dispose。原生存储自有且零初始化，副本独立；不公开Elements或地址，辅助代理不计OCCT原声明分母。用`tools/Test-FixedArrayInputs.py --descriptor <冻结工具描述> --base-inputs <前轮合格inputs> --output <新的工作缓存目录>`在New-LocalWorkspace创建的副本执行整类emit/定点SWIG/source归因，保留全部旧形式。该入口不调用Clang、native/managed编译、运行或打包；D122当前只有输入和生成证据，二进制/异常部分写入/GC/故障行为待生成阶段后集中验收。
 
 
 ## 内联实例字面量C-string（D123）
 
 `instance_literal_cstring_returns`仅允许AstReader以独立开关记录的实例ASCII字面量返回，完整原native身份、原头/物理body范围及SHA均须匹配。原调用仍执行并保持虚分派，然后检查非空并复制到独立UTF8字符串；不以源字面量替换实际调用，不映射动态字段、分支/空返回或未知字节缓冲。原静态字面量协议继续保留。
 
-`tools/Replay-InlineCStringAst.py --index <上轮index> --bindings <原生产bindings> --output <全新G盘目录>`按原TU和模块归属复用完整压缩AST，不调用Clang；`--reuse <原失败或成功replay>`严格核对相同base/原命令/AST/source/符号后复用完整批次。`tools/Test-InlineCStringInputs.py --descriptor <冻结描述> --base-inputs <上轮合格inputs> --replay <成功replay> --output <全新G盘目录>`只做累计输入和实际定点SWIG归因，并完整核对原索引除新origin外无变化。未实例化模板可以有同打印签名，审核不能用签名字典覆盖原声明。当前71项分类为49字面量/22动态；仅28槽具备owner支持并生成，另外21个owner缺口保持待办。二进制/运行/GC/故障/包仍集中后验。
+`tools/Replay-InlineCStringAst.py --index <上轮index> --bindings <原生产bindings> --output <新的工作缓存目录>`按原TU和模块归属复用完整压缩AST，不调用Clang；`--reuse <原失败或成功replay>`严格核对相同base/原命令/AST/source/符号后复用完整批次。`tools/Test-InlineCStringInputs.py --descriptor <冻结描述> --base-inputs <上轮合格inputs> --replay <成功replay> --output <新的工作缓存目录>`只做累计输入和实际定点SWIG归因，并完整核对原索引除新origin外无变化。未实例化模板可以有同打印签名，审核不能用签名字典覆盖原声明。当前71项分类为49字面量/22动态；仅28槽具备owner支持并生成，另外21个owner缺口保持待办。二进制/运行/GC/故障/包仍集中后验。
 
 
 ## 实测容器别名唯一性（D125）
 
 canonical_container_aliases要求真实冻结Clang语义观察。container_aliases.py用独立小型struct的三个字段测量全局uint8_t、std::uint8_t与unsigned char的canonical身份，绑定source、MSVC cstdint/stdint.h、完整flags、Clang/libclang文件和成功C API结果；漂移或手填映射拒绝。此辅助观察不增加OCCT分母，生产索引采集一次，后续重新资格复用。
 
-containers.CanonicalKeys在实际容器存储中只保留一个原生身份，同时接受实测同义写法查询；递归数组/Map/Handle及snapshot依赖共用规则。原native API参数/返回拼写、声明和调用ID不改写；未知本地同名类型和嵌套cv/ref不混同。3组重复uint8容器统一为unsigned char规范实例，696→693，没有删除原API或压制SWIG诊断。Test-ContainerAliasInputs.py在独立G盘目录测量/复用一次alias证据、核对全部旧ID、累计emit并对受影响容器和实际调用方做定点SWIG；--alias-evidence可重资格精确旧观察，不重复解析。当前11成员12形式及31实际C#源码通过，不代表新累计、双侧编译或运行通过。
+containers.CanonicalKeys在实际容器存储中只保留一个原生身份，同时接受实测同义写法查询；递归数组/Map/Handle及snapshot依赖共用规则。原native API参数/返回拼写、声明和调用ID不改写；未知本地同名类型和嵌套cv/ref不混同。3组重复uint8容器统一为unsigned char规范实例，696→693，没有删除原API或压制SWIG诊断。Test-ContainerAliasInputs.py在独立工作缓存目录测量/复用一次alias证据、核对全部旧ID、累计emit并对受影响容器和实际调用方做定点SWIG；--alias-evidence可重资格精确旧观察，不重复解析。当前11成员12形式及31实际C#源码通过，不代表新累计、双侧编译或运行通过。

@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 from occtwrap.model import read_json, write_json, sha256
 from occtwrap.provenance import inventory, now
+from occtwrap.workspace_config import require_cache_output
 
 
 def main():
@@ -23,10 +24,9 @@ def main():
     parser.add_argument("--tool-lock", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    allowed = Path("G:/proCache/OCCT.CSharp.Wrapper").resolve(strict=True)
+    workspace = Path(__file__).resolve().parents[1]
     output = args.output.resolve()
-    if output == allowed or not output.is_relative_to(allowed):
-        raise ValueError("Use a new directory inside the G-drive project cache")
+    require_cache_output(workspace, output)
     output.mkdir(parents=True, exist_ok=False)
     state = {"status": "in_progress", "started_at": now(), "runtime": "not_run", "author_locks": "unchanged"}
     write_json(output / "merge.json", state)

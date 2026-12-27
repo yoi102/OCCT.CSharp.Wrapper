@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse, shutil, sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'generator'))
 from occtwrap.model import Record, Method, Parameter, read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import inventory, source_inventory, now, tool_environment, run_logged
 from occtwrap.emit import _value, _namespace
 from occtwrap.policy import Policy
@@ -14,8 +15,8 @@ parser.add_argument('--sdk-run',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--repro',action='store_true',help='Build only the original truncation/replacement/input regression probes')
 args=parser.parse_args();workspace=Path(__file__).resolve().parents[1];root=args.output.resolve()
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
-if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:raise ValueError('Use an isolated new G-drive workspace/output')
+allowed=resolve_cache_root(workspace)
+if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:raise ValueError('Use an isolated new configured cache workspace/output')
 root.mkdir(exist_ok=False)
 state={'status':'started','started_at':now(),'commands':[],'modes':[],'source_fingerprint':source_inventory(workspace)['fingerprint'],
        'scope':'UTF-8 protocol and allocation/exception fixture through actual SWIG/native/managed, plus selected real OCCT string adapters; not full API or package acceptance'}

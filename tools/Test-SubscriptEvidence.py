@@ -5,6 +5,7 @@ import argparse, os, re, shutil, sys, traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'generator'))
 from occtwrap.model import Header, read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import inventory, source_inventory, now, tool_environment, run_logged
 from occtwrap.clang_index import compiler_flags, index_batch, probe_traits, probe_enum_storage
 from occtwrap.field_traits import probe_fields
@@ -20,9 +21,9 @@ parser.add_argument('--sdk-run',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 args=parser.parse_args()
 workspace=Path(__file__).resolve().parents[1]
-root=args.output.resolve();allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+root=args.output.resolve();allowed=resolve_cache_root(workspace)
 if not workspace.is_relative_to(allowed) or root==allowed or not root.is_relative_to(allowed):
-    raise ValueError('Use a new G-drive source snapshot/output')
+    raise ValueError('Use a new configured cache source snapshot/output')
 root.mkdir(exist_ok=False)
 state={'status':'started','started_at':now(),'commands':[],'source_fingerprint':source_inventory(workspace)['fingerprint'],
        'scope':'Actual Clang-indexed const/mutable subscripts, cross-module copies/shared Handles and real OCCT stats enum overloads; not full API or NuGet acceptance'}

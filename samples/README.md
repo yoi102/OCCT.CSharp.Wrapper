@@ -1,6 +1,6 @@
 # 生产包消费示例
 
-四个示例已通过完整 p14 本地 nupkg 的发布构建及资产来源检查；三个控制台示例及 STEP→OBJ 实际运行通过。WPF 自动 UI 状态为 `passed_automated_local_ui`，人工验收独立。所有构建与日志位于 G:\proCache，证据见 docs/progress.md。
+五个示例已在 `8.0.1-preview.25`（`s106-01`）通过本地 nupkg 的发布构建及资产来源检查；四个控制台示例及 STEP→OBJ 实际运行通过。WPF 自动 UI 状态为 `passed_automated_local_ui`（`ui106-01` 九项通过），人工验收独立。历史有限范围 p14 证据及最新运行证据均见 `docs/progress.md`；新运行默认输出到可配置的本地工作缓存目录（默认仓库根目录下的 `.work/`，可通过 `OCCTWRAP_CACHE_ROOT`、`artifacts/local-workspace.json` 或 `generator/config/workspace.json` 配置）。
 
 示例解决方案是 OCCT.CSharp.Wrapper.Samples.slnx。它与产品模块解决方案分开：先从同一冻结工具组生成/构建/打包生产模块，然后让示例消费精确版本 8.0.1-preview.25 的本地 nupkg。示例不引用产品工程、不复制私有 native DLL，也不自行写 P/Invoke。
 
@@ -16,7 +16,7 @@ Common 内是消费端的工作流源码。OcafDocuments/AssemblyModel 管理应
 
 ## 使用方式
 
-批量本机验证入口为 `tools/Test-ProductionSamples.py --build-run <成功Pack报告目录> --descriptor <实际工具描述> --output <新的G盘目录>`。它保留实际示例工程的 PackageReference，记录还原/发布命令和逐文件来源，运行四个控制台示例及 MeshExport 的 STEP 导入。WPF 在这里只编译；自动界面检查用 `tools/Test-ViewerUi.ps1 -Viewer <发布的 Viewer.Wpf.exe> -StepFile <ModelingStep 写出的 STEP> -Output <新目录>`，旋转与缩放只在鼠标键盘空闲时发送真实鼠标输入。人工界面验收保持独立。
+批量本机验证入口为 `tools/Test-ProductionSamples.py --build-run <成功Pack报告目录> --descriptor <实际工具描述> --output <新的工作缓存目录>`。它保留实际示例工程的 PackageReference，记录还原/发布命令和逐文件来源，运行四个控制台示例及 MeshExport 的 STEP 导入。WPF 在这里只编译；自动界面检查用 `tools/Test-ViewerUi.ps1 -Viewer <发布的 Viewer.Wpf.exe> -StepFile <ModelingStep 写出的 STEP> -Output <新目录>`，旋转与缩放只在鼠标键盘空闲时发送真实鼠标输入。人工界面验收保持独立。
 
 先按 docs/generator.md 构建候选包，设置只从该 feed 解析 OCCT.Wrapper.* 的 NuGet package source mapping。生产消费矩阵会自动生成这种配置；手动运行示例也应使用相同候选与独立输出目录。
 

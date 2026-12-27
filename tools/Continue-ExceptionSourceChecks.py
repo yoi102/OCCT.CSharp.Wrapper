@@ -8,6 +8,7 @@ import sys
 workspace = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(workspace/'generator'))
 from occtwrap.model import read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import now, source_inventory, tool_environment, sdk_inventory, run_logged, inventory
 from occtwrap.member_evidence import generated
 from occtwrap.exception_diagnostics import review
@@ -17,10 +18,10 @@ parser.add_argument('--descriptor', type=Path, required=True)
 parser.add_argument('--qualification', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 root, prior = args.output.resolve(), args.qualification.resolve(strict=True)
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root == allowed or not prior.is_relative_to(allowed):
-    raise ValueError('Use an isolated G-drive source and fresh output directory')
+    raise ValueError('Use an isolated configured cache source and fresh output directory')
 root.mkdir(exist_ok=False)
 state = {'status': 'in_progress', 'started_at': now(), 'source_fingerprint': source_inventory(workspace)['fingerprint'],
          'scope': 'Unchanged focused SWIG evidence, reviewed upstream deprecation and remaining source-only syntax checks',

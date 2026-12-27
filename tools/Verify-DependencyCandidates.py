@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 from occtwrap.model import read_json, sha256, write_json
 from occtwrap.occt_features import resolve_build_profile
 from occtwrap.provenance import inventory, now
+from occtwrap.workspace_config import require_cache_output
 
 
 def main():
@@ -25,9 +26,7 @@ def main():
     args = parser.parse_args()
     workspace = Path(__file__).resolve().parents[1]
     output = args.output.resolve()
-    allowed = Path("G:/proCache/OCCT.CSharp.Wrapper").resolve(strict=True)
-    if output == allowed or not output.is_relative_to(allowed) or output.is_relative_to(workspace):
-        raise ValueError("Use a new child directory under the G-drive cache")
+    require_cache_output(workspace, output)
     output.mkdir(exist_ok=False)
     report = {"status": "in_progress", "started_at": now(), "scope": "Strict candidate input verification only"}
     write_json(output / "verification.json", report)

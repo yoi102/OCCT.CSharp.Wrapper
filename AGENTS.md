@@ -61,7 +61,7 @@
 - P0 手写加法或版本探针只证明工具链，P1 必须通过真实 SWIG gp_Pnt/gp_Vec。
 - P1 包消费只引用本地 nupkg，不以 ProjectReference 或开发机 OCCT PATH 代替。
 - 干净环境须有实际日志；本机清理进程环境后运行不能自动宣称“干净机器验证通过”。
-- 后续编译、测试、缓存和大体积中间产物使用 `G:\proCache\OCCT.CSharp.Wrapper` 的独立工作副本；入口为 tools/New-LocalWorkspace.py。作者目录保留源码、文档和必要结果摘要，不复制旧 bin/obj/generated/产物到新副本，不删除历史证据。
+- 后续编译、测试、缓存和大体积中间产物使用可配置的独立工作副本目录（默认仓库根目录下的 `.work/`，定义在 `generator/config/workspace.json`，可通过 `--cache-root`、`OCCTWRAP_CACHE_ROOT` 或 git 忽略的 `artifacts/local-workspace.json` 覆盖；历史本机运行曾位于 `G:\proCache\OCCT.CSharp.Wrapper`）；入口为 `tools/New-LocalWorkspace.py`。作者目录保留源码、文档和必要结果摘要，不复制旧 bin/obj/generated/产物到新副本，不删除历史证据。
 - 2026-11-25 用户要求“如果不需要的、你直接帮我删除、不需要我确认”，取代 2026-10-29 的“只登记、由用户手动删除”：本项目自己产生的废弃工作副本、诊断目录、日志和旧包，AI 核对归档后可直接删除并登记到 docs/manual-cleanup.md 及对应 JSON 台账；有疑问的保留或先问。删除前核对当前锁和活动进程，并完整归档、逐文件校验唯一来源与失败证据；待满足条件的目录与必须保留的输入分别记录。
 - 输出按版本、RID、配置和 run ID 隔离。一次失败不能复用旧产物冒充本轮成功。
 - 用户要求构建/验证不得再污染 PATH。工具和 SDK 路径只放当前进程或子进程环境，禁止持久写入用户/系统 PATH；每个隔离 .NET 入口必须显式设置 `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=0`，不能仅依赖继承的用户设置或已失效的 `DOTNET_SKIP_FIRST_TIME_EXPERIENCE`。新建 `DOTNET_CLI_HOME` 的验证应核对运行前后持久 PATH 不变。

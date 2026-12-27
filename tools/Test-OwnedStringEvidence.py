@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import argparse,copy,os,re,shutil,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'generator'))
 from occtwrap.model import Header,read_json,write_json,sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import inventory,source_inventory,now,tool_environment,run_logged
 from occtwrap.emit import emit
 from occtwrap.clang_index import compiler_flags,index_batch,probe_traits
@@ -17,8 +18,8 @@ parser.add_argument('--descriptor',type=Path,required=True)
 parser.add_argument('--sdk-run',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 args=parser.parse_args();workspace=Path(__file__).resolve().parents[1];root=args.output.resolve()
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
-if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:raise ValueError('Use a new G-drive workspace/output')
+allowed=resolve_cache_root(workspace)
+if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:raise ValueError('Use a new configured cache workspace/output')
 root.mkdir(exist_ok=False)
 state={'status':'in_progress','started_at':now(),'commands':[],'source_fingerprint':source_inventory(workspace)['fingerprint'],
        'scope':'Exact reviewed OCCT Ascii/Extended string owned storage embedded in actual Graphic3d shader variable and synthetic nested value, with cross-module SWIG/native/managed/IL/runtime and wrapper allocation faults; no blanket raw pointers/full production/package acceptance'}

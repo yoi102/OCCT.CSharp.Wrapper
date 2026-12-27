@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 from occtwrap.model import confined, read_json, sha256, write_json
 from occtwrap.provenance import inventory, now, run_logged, source_inventory, tool_environment, verify_tools
+from occtwrap.workspace_config import require_cache_output
 
 
 def load_extractor():
@@ -235,10 +236,8 @@ def main():
                         help="prepared-source-audit.json from tools/Prepare-AngleSource.py when the original audit is gone")
     args = parser.parse_args()
     workspace = Path(__file__).resolve().parents[1]
-    allowed = Path("G:/proCache/OCCT.CSharp.Wrapper").resolve(strict=True)
     output = args.output.resolve()
-    if not workspace.is_relative_to(allowed) or not output.is_relative_to(allowed) or output == allowed or output.is_relative_to(workspace):
-        raise ValueError("Use an independent G-drive source workspace and a fresh output directory")
+    require_cache_output(workspace, output, require_isolated_workspace=True)
     output.mkdir(parents=True, exist_ok=False)
     state = {"status": "in_progress", "started_at": now(), "group": args.group, "commands": [],
              "source_fingerprint": source_inventory(workspace)["fingerprint"], "runtime": "not_run", "author_locks": "unchanged"}

@@ -9,6 +9,7 @@ import sys
 workspace=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(workspace/'generator'))
 from occtwrap.model import read_json,write_json,sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import now,source_inventory,tool_environment,sdk_inventory,run_logged
 from occtwrap.source_batches import cumulative_config
 from occtwrap.emit import emit
@@ -19,10 +20,10 @@ from occtwrap.projects import emit_native_plan
 parser=argparse.ArgumentParser(description=__doc__)
 for name in ('descriptor','base-inputs','output'):parser.add_argument('--'+name,type=Path,required=True)
 args=parser.parse_args()
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed=resolve_cache_root(workspace)
 root=args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:
-    raise ValueError('Use isolated G-drive source/output directories')
+    raise ValueError('Use isolated configured cache source/output directories')
 root.mkdir(parents=True,exist_ok=False)
 state={'status':'in_progress','started_at':now(),'source_fingerprint':source_inventory(workspace)['fingerprint'],
        'scope':'Source-qualified retained CString call-form migration and affected-module SWIG only',

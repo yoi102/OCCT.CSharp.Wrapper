@@ -57,11 +57,22 @@
       "gc_fault_matrix": "not_run"
     },
     "generator_unit_tests": {
-      "total": 834,
-      "passed": 832,
+      "total": 841,
+      "passed": 839,
       "skipped": 2,
       "failed": 0,
-      "date": "2026-12-25"
+      "date": "2026-12-27"
+    },
+    "workspace_cache_config": {
+      "decision": "D195",
+      "default_cache_root": ".work",
+      "repo_default_config": "generator/config/workspace.json",
+      "local_override_config": "artifacts/local-workspace.json",
+      "env_vars": [
+        "OCCTWRAP_CACHE_ROOT",
+        "OCCTWRAP_WORKSPACE_CONFIG"
+      ],
+      "cli_override": "--cache-root"
     },
     "wrapper_license": "MIT (owner decided 2026-12-25, D194; LICENSE + packages/licenses/LICENSE_MIT.txt + THIRD-PARTY-NOTICES.md)",
     "local_cache": "G:/proCache/OCCT.CSharp.Wrapper cleaned through Round 48 (2026-12-25, docs/manual-cleanup.md): G: free 220.22 GiB (236.46 GB), WSL used 77 GiB / 1007 GiB (ext4.vhdx awaits admin compact); keep reuse chain (w54, w74, g60, g81, WSL lp03), current 8.0.1-preview.25 three-platform MIT candidates/matrices (w106, g85, cp106-01, c85-01, s106-01, ui106-01, regen-compare-p106-r106, contract-compare-p106-lp40-02, WSL lp40, lc40-01), feeds/*, evidence-archive-*, tools, third-party, deps-20261119-02, and toolchain qualification dirs",
@@ -78,6 +89,37 @@
     ],
     "toolchain": "win-x64 lock re-frozen on 2026-12-11 via the vs_servicing_update migration (D185) after a Visual Studio update; SDK 10.0.402 and all compilers unchanged",
     "latest_packed": "8.0.1-preview.25 (D194, three-platform MIT): desktop p106/cp106-01 (177027/179602, strict REGEN-01 15579/15579 exact bytes, s106-01 5/5, ui106-01 9/9, candidate 8.0.1-preview.25-p106), GLES g85/c85-01 (176652/179194, candidate 8.0.1-preview.25-gles-g85), linux-x64 lp40/lc40-01 (177210/179451, WSLg :0, candidate 8.0.1-preview.25-linux-lp40); all three consumer matrices passed on first try (local only, 0 .cs diffs vs preview.24)"
+  },
+  "d195_trilingual_readme_and_configurable_workspace": {
+    "id": "D195",
+    "date": "2026-12-27",
+    "status": "passed_unit_tests_and_default_workspace_smoke",
+    "development_status": "implemented",
+    "production_pack_rerun": "not_run",
+    "readme_files": [
+      "README.md",
+      "README.zh-CN.md",
+      "README.ja.md"
+    ],
+    "workspace_config_module": "generator/occtwrap/workspace_config.py",
+    "default_workspace_config": "generator/config/workspace.json",
+    "tools_updated_count": 88,
+    "remaining_procache_in_tools": 0,
+    "generator_unit_tests": {
+      "total": 841,
+      "passed": 839,
+      "skipped": 2,
+      "failed": 0
+    },
+    "default_workspace_smoke": {
+      "command": "tools/New-LocalWorkspace.py --run-id d195-smoke --source-only",
+      "status": "passed",
+      "copied_files": 924,
+      "resolved_cache_root": "<repo>/.work",
+      "git_ignored": true,
+      "path_unchanged": true
+    },
+    "note": "Workspace tooling and trilingual README/docs update only; latest three-platform locally validated MIT package candidate remains D194 8.0.1-preview.25. Bump to 8.0.1-preview.26 per D178 before any new package build."
   },
   "d194_mit_and_regen01_preview25": {
     "id": "D194",

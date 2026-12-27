@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'generator'))
 from occtwrap.model import Header, read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import inventory, source_inventory, now, tool_environment, run_logged
 from occtwrap.clang_index import compiler_flags, index_batch, merge_fragments, probe_traits
 from occtwrap.concrete_templates import probe
@@ -36,9 +37,9 @@ if args.unsigned_abs and not (args.unsigned_pair or args.with_unsigned_conversio
 if args.unsigned_pair and args.with_unsigned_conversions:
     parser.error('Select the standalone unsigned subset or the full eleven-type closure')
 workspace, root = Path(__file__).resolve().parents[1], args.output.resolve()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root == allowed:
-    raise ValueError('Use a new G-drive workspace/output')
+    raise ValueError('Use a new configured cache workspace/output')
 root.mkdir(exist_ok=False)
 state = {'status': 'in_progress', 'started_at': now(), 'commands': [], 'source_fingerprint': source_inventory(workspace)['fingerprint'],
          'scope': 'Explicit Vec2/Vec3/Vec4<int/float/double> plus Vec2<short> APIs including retained pointer/scalar-reference views, exact conversion constructors, hidden friend/default forms, two actual assemblies/bridges, all admitted forms and allocation faults; not full production or package acceptance'}

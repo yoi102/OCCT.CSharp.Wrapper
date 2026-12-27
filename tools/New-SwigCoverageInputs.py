@@ -13,6 +13,7 @@ import sys
 workspace = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(workspace/'generator'))
 from occtwrap.model import read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import inventory, sdk_inventory, source_inventory, tool_environment, now
 from occtwrap.filtered_methods import replay
 from occtwrap.inline_template_storage import probe as storage_probe, recipes
@@ -29,9 +30,9 @@ parser.add_argument('--generate', action='store_true')
 parser.add_argument('--literal-replay', type=Path, help='Reparse prior filtered AST after exact commands, source headers and log hashes are verified; no repeated Clang invocation')
 args = parser.parse_args()
 root = args.output.resolve()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root == allowed:
-    raise ValueError('Use a new isolated G-drive source/output workspace')
+    raise ValueError('Use a new isolated configured cache source/output workspace')
 root.mkdir(exist_ok=False)
 state = {'status': 'in_progress', 'started_at': now(), 'source_fingerprint': source_inventory(workspace)['fingerprint'],
          'scope': 'Combined canonical SWIG inputs, twenty qualified scalar identities, original transient Handle mappings and AST-proved static literal return copies',

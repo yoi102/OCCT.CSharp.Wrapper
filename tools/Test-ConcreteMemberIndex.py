@@ -10,6 +10,7 @@ from types import SimpleNamespace
 workspace = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(workspace/'generator'))
 from occtwrap.model import Header, read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import inventory, source_inventory, now, tool_environment, verify_tools, run_logged
 from occtwrap.clang_index import compiler_flags, probe_traits
 from occtwrap.concrete_templates import probe, qualify
@@ -30,10 +31,10 @@ parser.add_argument('--build', action='store_true', help='Also build and attribu
 parser.add_argument('--unsigned-abs', action='store_true', help='Qualify explicitly reviewed unsigned abs identity mappings; retain original warned/failed bodies')
 parser.add_argument('--conversions', action='store_true', help='Instantiate all reviewed cross-element constructor pairs within the selected dimensions')
 args = parser.parse_args()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 root = args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root == allowed:
-    raise ValueError('Use an isolated G-drive source workspace and a new output directory')
+    raise ValueError('Use an isolated configured cache source workspace and a new output directory')
 root.mkdir(exist_ok=False)
 state = {'status': 'in_progress', 'started_at': now(), 'source_fingerprint': source_inventory(workspace)['fingerprint'],
          'scope': 'Explicit class declaration plus every original non-template member body; no SWIG, product native/managed, runtime or NuGet acceptance'}

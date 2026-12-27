@@ -9,6 +9,7 @@ import sys
 workspace = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(workspace / 'generator'))
 from occtwrap.model import read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.type_names import normalize_index_types
 from occtwrap.style_values import qualify, native_traits, required_headers
 from occtwrap.document_cursors import qualify as qualify_cursors
@@ -18,10 +19,10 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--inputs', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 root = args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root == allowed:
-    raise ValueError('Use an isolated G-drive source and output directory')
+    raise ValueError('Use an isolated configured cache source and output directory')
 inputs = args.inputs.resolve(strict=True)
 plan = read_json(inputs / 'binding-plan.json')
 index = normalize_index_types(read_json(inputs / 'index.json'))

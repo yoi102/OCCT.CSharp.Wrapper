@@ -199,6 +199,7 @@
 | D192 | 2026-12-16 | 只有个别成员不能实例化的隐式模板实例：逐个成员判断，其余成员照常生成（IntPolyh_Array 的三个实例，39 个成员）；随 preview.23 | 本文件 |
 | D193 | 2026-12-25 | FULL-05 七项技术复核与安全修复（可修改引用视图/Handle 写回、隐藏友元排除原因、BVH_Transform、对象数组指针、审核成员模板、OpenGl_GlFunctions 寿命、VrmlData 迭代器）；8.0.1-preview.24 三平台本机候选、示例、自动 UI、契约比对与 REGEN-01 实测 | 本文件 |
 | D194 | 2026-12-25 | 所有者确立 Wrapper 采用 MIT 许可证、完善 LGPL 2.1/第三方合规与 `Interface_ParamSet` 对应源码披露、确立按 RID 独立分发，并修复 `modules.cmake` 绝对路径以通过严格 REGEN-01（升为 `8.0.1-preview.25`） | 本文件 |
+| D195 | 2026-12-27 | 整理中日英三语 README，去除硬编码 `G:\proCache`，本地工作副本/缓存目录改为可配置并默认位于当前仓库根目录 `.work/` | 本文件 |
 
 ## D011 全部开发先行，验证暂缓
 
@@ -1060,6 +1061,16 @@ p85（w83，preview.8）：SWIG 与原生各 173374，托管编译失败（CS011
 4. 发现 OCCT 缺陷：`gce_MakeCirc` 三点重合时不给 `TheError` 赋值就返回（`gce_MakeCirc.cxx:48-54`）。包与 ABI 未变。
 
 （p84 轮）生成器单测 659 项，2 项平台跳过。新增 4 个消费用例（`d179-using-directive-base`、`d179-used-template-instance`、`d179-size-result-is-64-bit`、`d179-function-address-field`）均在 cp84-01 两种部署中通过。
+
+## D195 中日英三语 README 与可配置的本地工作副本目录（2026-12-27）
+
+状态：已实现并通过生成器单测（841 项：839 通过、2 项平台跳过、0 失败）与默认 `.work/` 隔离工作副本实测；本轮仅涉及工具路径配置与文档/README，不改动生成绑定与包 ABI（最新三平台已验证 MIT 候选仍为 D194 的 `8.0.1-preview.25`；后续若重新打包须按 D178 递增为 `8.0.1-preview.26`）。
+
+1. **用户要求。** 2026-12-27 用户明确要求整理 README 并提供中、日、英三语版本，同时取消硬编码的 `G:\proCache`，将本地工作副本/缓存目录改为可配置，且默认落在当前仓库所在文件夹。
+2. **可配置工作副本与缓存根目录。** 新增 [generator/config/workspace.json](../generator/config/workspace.json)（默认 `"cache_root": ".work"`，相对仓库根目录解析，已加入 `.gitignore` 且不进入 `source_inventory`）与 [generator/occtwrap/workspace_config.py](../generator/occtwrap/workspace_config.py)。解析优先级从高到低为：① 命令行 `--cache-root`（或显式 `--output`）；② 环境变量 `OCCTWRAP_CACHE_ROOT`；③ 隔离副本 `workspace.json` 记录的 `cache_root`；④ 本地覆盖配置文件（`OCCTWRAP_WORKSPACE_CONFIG` 或 git 忽略且不入 `source_inventory` 的 `artifacts/local-workspace.json`）；⑤ 仓库默认 `generator/config/workspace.json`；⑥ 兜底 `<repo>/.work`。创建仓库内默认 `.work/` 时自动写入中性 `<Project />` `Directory.Build.props`/`Directory.Build.targets`，隔离独立消费输出免受仓库根目录 MSBuild 属性污染，同时继续禁止输出落入 `SOURCE_DIRECTORIES`、`external/`、`.git/`、`generated/`、`reports/` 或仓库祖先目录。
+3. **脚本迁移。** 更新 [tools/New-LocalWorkspace.py](../tools/New-LocalWorkspace.py)（新增 `--cache-root` 与 `--run-id`，`--output` 变为可选并在 `workspace.json` 写入 `cache_root`），并将 `tools/` 下其余 87 个脚本中的硬编码 `Path('G:/proCache/OCCT.CSharp.Wrapper')` / `Path('G:/proCache')` / `G-drive` 全部替换为 `occtwrap.workspace_config` 辅助函数；全部 `tools/*.py` 与 `generator/occtwrap/*.py` 编译检查 0 错误，剩余 `proCache`/`G-drive` 引用 0 处。历史锁文件与历史审计证据元数据保持原样不改写。
+4. **中日英三语 README 与文档同步。** 整理 [README.md](../README.md)（English）、[README.zh-CN.md](../README.zh-CN.md)（简体中文）与 [README.ja.md](../README.ja.md)（日本語），顶部互链切换，消除旧版 preview.1/p14 冲突叙述，统一基于 D194 `8.0.1-preview.25`（MIT）与 D195 `.work/` 可配置工作目录说明（三语各 42 条相对链接全数校验有效）。同步更新 `AGENTS.md`、`docs/ai-start-here.md`、`samples/README.md`、`docs/generator.md`、`docs/delivery.md`、`docs/development-deliverables.md`。
+5. **验证。** 新增 [tests/Generator.Tests/test_workspace_config.py](../tests/Generator.Tests/test_workspace_config.py)（7 项单测），全套生成器单测 **841 项**（839 通过、2 项平台跳过、0 失败）；实跑 `tools/New-LocalWorkspace.py --run-id d195-smoke --source-only` 确认默认在 `<repo>/.work/d195-smoke/workspace` 准备 924 文件、写入 MSBuild 隔离文件、不被 `git status` 跟踪、隔离检查通过且持久 PATH 不变（随后清理临时 `.work/`）。未执行新的 OCCT/SWIG 生产打包或消费矩阵，不冒充新包验证。
 
 ## D194 MIT 许可证确立、LGPL/第三方合规完善与严格 REGEN-01 修复（2026-12-25 至 2026-12-26）
 

@@ -13,6 +13,7 @@ import sys
 workspace = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(workspace/'generator'))
 from occtwrap.model import read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import inventory, sdk_inventory, source_inventory, tool_environment, run_logged, now
 from occtwrap.clang_index import AstReader
 from occtwrap.concrete_templates import roots
@@ -27,10 +28,10 @@ parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--header', action='append', help='Focused source probe; omitted means every indexed allocation declaration')
 parser.add_argument('--generate', action='store_true')
 args = parser.parse_args()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 output = args.output.resolve()
 if not workspace.is_relative_to(allowed) or not output.is_relative_to(allowed) or output == allowed:
-    raise ValueError('Use an isolated G-drive source workspace and a fresh output directory')
+    raise ValueError('Use an isolated configured cache source workspace and a fresh output directory')
 output.mkdir(exist_ok=False)
 state = {'status': 'in_progress', 'started_at': now(), 'source_fingerprint': source_inventory(workspace)['fingerprint'],
          'scope': 'Filtered Clang declaration indexing and optional real SWIG C# source generation only',

@@ -115,7 +115,7 @@ def main() -> int:
     parser.add_argument("--sdk-version", required=True)
     parser.add_argument("--framework", action="append", help="Shared framework; default Microsoft.NETCore.App and Microsoft.WindowsDesktop.App")
     parser.add_argument("--target-framework", default="net10.0")
-    parser.add_argument("--output", type=Path, required=True, help="New directory under G:/proCache/OCCT.CSharp.Wrapper")
+    parser.add_argument("--output", type=Path, required=True, help="New directory under the configured workspace cache root")
     arguments = parser.parse_args()
     frameworks = arguments.framework or ["Microsoft.NETCore.App", "Microsoft.WindowsDesktop.App"]
     output = arguments.output.resolve()

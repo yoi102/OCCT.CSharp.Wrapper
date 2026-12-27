@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,re,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'generator'))
 from occtwrap.model import read_json,write_json,sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import tool_environment,run_logged,source_inventory,now
 
 parser=argparse.ArgumentParser(description=__doc__)
@@ -13,9 +14,9 @@ parser.add_argument('--cmake-source',type=Path,help='Optional preserved pre-fix 
 parser.add_argument('--expect-redefinition',action='store_true')
 args=parser.parse_args();workspace=Path(__file__).resolve().parents[1];root=args.output.resolve()
 source=(args.cmake_source or workspace).resolve(strict=True)
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed=resolve_cache_root(workspace)
 if not all(p.is_relative_to(allowed) and p!=allowed for p in (workspace,root,source)):
-    raise ValueError('Use G-drive source snapshots and output')
+    raise ValueError('Use configured cache source snapshots and output')
 root.mkdir(exist_ok=False);descriptor=read_json(args.descriptor)
 tools={key:Path(value['path']).as_posix() for key,value in descriptor['tools'].items()}
 environment=tool_environment(descriptor)

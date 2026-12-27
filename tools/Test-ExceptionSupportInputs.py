@@ -11,6 +11,7 @@ import sys
 workspace = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(workspace/'generator'))
 from occtwrap.model import Record, read_json, write_json, sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import now, source_inventory, tool_environment, sdk_inventory, run_logged
 from occtwrap.source_batches import cumulative_config
 from occtwrap.support_bases import qualify as qualify_bases, emit as emit_base
@@ -30,10 +31,10 @@ parser.add_argument('--base-inputs', type=Path, required=True)
 parser.add_argument('--support-bundle', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
-allowed = Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed = resolve_cache_root(workspace)
 root = args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root == allowed:
-    raise ValueError('Use a fresh isolated G-drive source/output workspace')
+    raise ValueError('Use a fresh isolated configured cache source/output workspace')
 root.mkdir(exist_ok=False)
 state = {'status': 'in_progress', 'started_at': now(), 'source_fingerprint': source_inventory(workspace)['fingerprint'],
     'scope': 'Actual external inheritance support and complete OCCT exception family inputs/focused SWIG/source syntax only',

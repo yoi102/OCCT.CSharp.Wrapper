@@ -1,8 +1,8 @@
 # AI 工作入口
 
-更新日期：2026-12-26
+更新日期：2026-12-27
 
-项目用 SWIG 将正式 OCCT 封装为模块化 C# NuGet，首期只支持 .NET 10 和 Windows x64，未来可能扩展多平台。全部开发指令覆盖此前 P0/P1 限制；2026-10-23 用户已允许本机验证，版本采用 OCCT 版本加 preview 编号，编译/测试产物放 G:\proCache；用户还明确要求使用 SWIG 批量生成，不逐类手工迁移。Windows Sandbox 仍禁止。
+项目用 SWIG 将正式 OCCT 封装为模块化 C# NuGet，首期只支持 .NET 10 和 Windows x64，未来可能扩展多平台。全部开发指令覆盖此前 P0/P1 限制；2026-10-23 用户已允许本机验证，版本采用 OCCT 版本加 preview 编号；2026-12-27（D195）用户要求去除硬编码的 `G:\proCache`，本地编译/测试独立工作副本改为可配置目录，默认位于当前仓库根目录下的 `.work/`（通过 `generator/config/workspace.json`、`artifacts/local-workspace.json`、`OCCTWRAP_CACHE_ROOT` 或 `--cache-root` 配置）；用户还明确要求使用 SWIG 批量生成，不逐类手工迁移。Windows Sandbox 仍禁止。
 
 ## 阅读顺序
 
@@ -28,7 +28,7 @@
 - **当前源码本机验证（2026-11-19）**：桌面 p60 完成 SWIG、native/managed 编译和 9 包 Pack，并通过 feed 检查；PowerShell 消费矩阵 c60-03 通过（两种部署各 51/51，7 个负例）；示例 s60-01 通过（Viewer.Wpf 只构建）。GLES 配置补齐 27 个漏掉的类别（D172）；g60 在 Clang 诊断审核失败，改用 GLES 独立审核清单（D173），g61 复用 g60 的 OCCT 和 AST 打包完成，GLES 消费矩阵 c61-01 通过（两种部署各 51/51，7 个负例）。
 - **SWIG 输入覆盖**：159256/172082 = 92.55%，剩 12826 个成员（D163）；p60 实际生成 156835 个成员，索引分母 170388。
 - **未运行**：Viewer.Wpf 人工验收未做（自动 UI 检查 `ui106-01`/`ui105-01` 九项均通过）。干净系统、CI、签名与公共发布未执行或未授权（MIT 许可与 LGPL 对应源码方案已于 D194 确立）。
-- **生成器单测**：834 项，832 通过，2 项平台跳过，0 失败（2026-12-25）。
+- **生成器单测**：841 项，839 通过，2 项平台跳过，0 失败（2026-12-27，含 D195 `test_workspace_config.py`）。
 - **本机缓存**：G:\proCache\OCCT.CSharp.Wrapper 已于 2026-11-19 重建（D166）；当前输入与证据目录和已替代目录分别登记在 [manual-cleanup.md](manual-cleanup.md)。
 - **Cadoryx 缺口（D174）**：W1/W2/W4/W5/W6 已在生成器实现；p61、p62 的失败均已修正；桌面 p63 已打包，消费矩阵 cp63-01 56/56 通过；GLES g62 与消费矩阵 c62-01 56/56 通过（都仅本机矩阵）。Cadoryx 换包消息未送达，见 reports/full-coverage/20261119-local-validation-01/cadoryx-p63-migration.md。
 - **Linux（D176）与 Windows 回归（D177）**：linux-x64 本机全流程通过（lp16、lc16-03）；当前共用源码的 Windows 回归 p67/cp67-01 通过，覆盖与 p63 相同。细节见 reports/linux-x64-20261120/README.md 与 D177。待办：合包、Linux GLES、干净系统与 CI；版本已升为 preview.3（D178）：桌面 p68/cp68-01、Linux lp17/lc17-01、GLES g63/c63-01 均通过（仅本机）。
@@ -87,9 +87,9 @@ docs/implementation-plan.md、docs/validation.md 和 docs/decisions.md。
 遵守用户要求，不使用 Windows Sandbox；未执行的干净系统验收单独记录。
 允许从官方渠道下载所需源码和工具；先核验现有环境并校验下载。
 遇到可修复问题直接修复并保留日志，无法运行的 Gate 如实记录。
-在 G:\proCache\OCCT.CSharp.Wrapper 的独立工作副本进行适用本机生成、编译、测试和包消费。
+在可配置的独立工作副本（默认仓库内 `.work/`，可通过 `OCCTWRAP_CACHE_ROOT` / `artifacts/local-workspace.json` / `--cache-root` 修改）进行适用本机生成、编译、测试和包消费。
 不要启动 Windows Sandbox、CI 或公共发布；干净系统验收延期。
-版本前三段与冻结 OCCT 一致，后缀为 -preview.N；当前最新本机验证候选 8.0.1-preview.24（D193，FULL-05 本机完成）；干净系统、人工 UI、CI、许可与公共发布独立待办。
+版本前三段与冻结 OCCT 一致，后缀为 -preview.N；当前最新本机验证候选 8.0.1-preview.25（D194，MIT 三平台本机完成）；干净系统、人工 UI、CI、签名与公共发布独立待办。
 ```
 
 ## 文件维护方式

@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generator"))
 from occtwrap.emit import _value, _namespace
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.model import Method, Parameter, Record, read_json, sha256, write_json
 from occtwrap.policy import Policy
 from occtwrap.provenance import now, run_logged, source_inventory, tool_environment, fingerprint
@@ -23,10 +24,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     workspace = Path(__file__).resolve().parents[1]
-    allowed = Path("G:/proCache/OCCT.CSharp.Wrapper").resolve(strict=True)
+    allowed = resolve_cache_root(workspace)
     root = args.output.resolve()
     if not workspace.is_relative_to(allowed) or root == allowed or not root.is_relative_to(allowed):
-        raise ValueError("Use an isolated G-drive source snapshot and a new G-drive output")
+        raise ValueError("Use an isolated configured cache source snapshot and a new configured cache output")
     root.mkdir(exist_ok=False)
     state = {"status": "in_progress", "started_at": now(), "commands": [], "modes": [],
              "scope": "Synthetic tracked-value copy/acquisition, action-exit refresh and actual registry node allocation faults; not full SDK or OCCT API qualification",

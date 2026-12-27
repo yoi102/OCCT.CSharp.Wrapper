@@ -9,6 +9,7 @@ import sys
 workspace=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(workspace/'generator'))
 from occtwrap.model import read_json,write_json,sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import now,source_inventory,tool_environment,sdk_inventory,run_logged
 from occtwrap.source_batches import cumulative_config
 from occtwrap.emit import emit
@@ -26,9 +27,9 @@ category='stream_alias' if args.category=='aliases' else 'memory_stream'
 bundle_key='stream_alias_captures' if args.category=='aliases' else 'native_memory_streams'
 contract_key='stream_alias_contracts' if args.category=='aliases' else 'stream_argument_contracts'
 observed_category='stream_alias' if args.category=='aliases' else 'stream_arguments'
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True);root=args.output.resolve()
+allowed=resolve_cache_root(workspace);root=args.output.resolve()
 if not workspace.is_relative_to(allowed) or not root.is_relative_to(allowed) or root==allowed:
-    raise ValueError('Use a fresh isolated G-drive source/output workspace')
+    raise ValueError('Use a fresh isolated configured cache source/output workspace')
 root.mkdir(parents=True,exist_ok=False)
 state={'status':'in_progress','started_at':now(),'source_fingerprint':source_inventory(workspace)['fingerprint'],
     'scope':category+' original source qualification and affected-module SWIG only','Clang_invocations_in_this_step':0,

@@ -8,6 +8,7 @@ from functools import partial
 workspace=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(workspace/'generator'))
 from occtwrap.model import read_json,sha256
+from occtwrap.workspace_config import resolve_cache_root
 from occtwrap.provenance import tool_environment
 from occtwrap.owned_cstring_probe import probe
 from occtwrap.stream_arguments import candidates,observation,pending_observation,promote_files
@@ -17,9 +18,9 @@ for name in ('inputs','descriptor','bindings','output'):parser.add_argument('--'
 parser.add_argument('--reuse',type=Path)
 parser.add_argument('--contexts',type=Path)
 args=parser.parse_args()
-allowed=Path('G:/proCache/OCCT.CSharp.Wrapper').resolve(strict=True)
+allowed=resolve_cache_root(workspace)
 if not workspace.is_relative_to(allowed) or not args.output.resolve().is_relative_to(allowed):
-    raise ValueError('Use isolated G-drive source and output paths')
+    raise ValueError('Use isolated configured cache source and output paths')
 index,discovery,config=[read_json(args.inputs/(name+'.json')) for name in ('index','discovery','config')]
 config['semantic_diagnostic_reviews']=read_json(workspace/'generator/config/production.json')['semantic_diagnostic_reviews']
 current=read_json(workspace/'generator/config/production.json')

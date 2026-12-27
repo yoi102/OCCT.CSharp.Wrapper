@@ -68,7 +68,7 @@ tools/Test-ProductionConsumers.ps1 接受 `-BuildRun <成功Pack的报告目录>
 
 消费者源码可以来自较新的独立副本。原 feed 始终按 Pack 命令记录的工作目录解析，并核对 run 的原位置、源码指纹及打包时的 package-inspection；不会把消费脚本所在目录当作原构建根目录。显式传入 Inspect-ConsumerAssets.py 的 --workspace 时，该值必须等于原构建根。
 
-`tools/Test-ProductionSamples.py --build-run <成功Pack报告目录> --descriptor <实际工具描述> --output <新的G盘输出目录>` 复制实际示例工程与 Common 源码，使用严格包源映射和独立缓存还原/发布四个示例。每个示例按候选依赖图选择完整传递包组并复核缓存与部署哈希；三个命令行示例实际运行，MeshExport 同时读取 ModelingStep 的 STEP 输出。WPF 只编译/发布，不自动启动 UI。Windows 宿主的 net10.0-windows7.0 必须显式提供给来源检查，产品包继续只有 lib/net10.0。实际结果见 progress；新增入口不等于已通过运行。
+`tools/Test-ProductionSamples.py --build-run <成功Pack报告目录> --descriptor <实际工具描述> --output <新的工作缓存输出目录>` 复制实际示例工程与 Common 源码，使用严格包源映射和独立缓存还原/发布五个示例。每个示例按候选依赖图选择完整传递包组并复核缓存与部署哈希；三个命令行示例实际运行，MeshExport 同时读取 ModelingStep 的 STEP 输出。WPF 只编译/发布，不自动启动 UI。Windows 宿主的 net10.0-windows7.0 必须显式提供给来源检查，产品包继续只有 lib/net10.0。实际结果见 progress；新增入口不等于已通过运行。
 
 多 RID 输入使用 --merged-candidate 与显式 --rid；原单 RID 输入使用 --build-run。合包会核对共同源码、所选托管 DLL 与元数据证据及各 RID ABI，随后检查缓存中全部 native 资产；portable target 包含所有 RID 的 runtimeTargets，RID target 和 publish/deps 仅包含所选 native。Windows/Unix 负例保留 schema 2 外层，仅改动当前 RID。合包命令与边界见 [平台矩阵](platforms.md)。schema 2 合成规则与清单场景已通过；真实多 RID 合包、Unix 运行仍未执行。当前 win-x64 单 RID 包矩阵已通过，不能据此替代其他分支。
 
