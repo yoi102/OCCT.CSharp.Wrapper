@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scope": "supplemental semantic call-target indexing only; not a replacement for the production executable/SDK lock",
+  "captured_at": "2026-11-20T04:33:08.988302+00:00",
+  "rid": "linux-x64",
+  "production_toolchain_fingerprint": "A853A7830A19C918B630A5B4CFEA8CCE0CB8BEC882E82393A399239E74B7E952",
+  "library": "<sdk:clang>/lib/libclang.so.22.1.3",
+  "sha256": "BEB73A0B3BFA2B42E64D30AF2744426E31794F38E00469BF507DEE753B9B2F2F",
+  "version": "clang version 22.1.3 (https://github.com/llvm/llvm-project e9846648fd6183ee6d8cbdb4502213fcf902a211)",
+  "primary_clang_sha256": "05148FEEA3DE2D50A7A1A7C51AEDDDB2CDE03DA93038F0D6B13F49422C6D744F",
+  "emits_objects": false,
+  "standard_library_include": "/opt/occtwrap/sysroot/ubuntu-24.04-x86_64/usr/include/c++/13"
+}

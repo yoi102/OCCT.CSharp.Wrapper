@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- D180: multi-thread stress of proxy destruction against packed wrapper packages (see Program.cs).
+       Built from a copy outside the repository, so no Directory.Build.* applies, and restored from a local feed only. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.25</WrapperVersion>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(RuntimeIdentifiers)' == ''">win-x64</RuntimeIdentifier>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OCCT.Wrapper.OCAF" Version="[$(WrapperVersion)]" />
+    <PackageReference Include="OCCT.Wrapper.Modeling" Version="[$(WrapperVersion)]" />
+  </ItemGroup>
+</Project>

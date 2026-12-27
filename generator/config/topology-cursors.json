@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "declarations": [
+    {
+      "signature": "TopoDS_Iterator::Initialize(const TopoDS_Shape &,const bool,const bool)",
+      "native_symbol": "?Initialize@TopoDS_Iterator@@QEAAXAEBVTopoDS_Shape@@_N1@Z",
+      "kind": "CXXMethodDecl",
+      "result": "void",
+      "parameters": [
+        {
+          "name": "S",
+          "type": "const TopoDS_Shape &",
+          "default": null
+        },
+        {
+          "name": "cumOri",
+          "type": "const bool",
+          "default": "<native-default>"
+        },
+        {
+          "name": "cumLoc",
+          "type": "const bool",
+          "default": "<native-default>"
+        }
+      ],
+      "static": false,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "installed_native_export",
+      "definition_available": false
+    },
+    {
+      "signature": "TopoDS_Iterator::More() const",
+      "native_symbol": "?More@TopoDS_Iterator@@QEBA_NXZ",
+      "kind": "CXXMethodDecl",
+      "result": "bool",
+      "parameters": [],
+      "static": false,
+      "const": true,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::Next()",
+      "native_symbol": "?Next@TopoDS_Iterator@@QEAAXXZ",
+      "kind": "CXXMethodDecl",
+      "result": "void",
+      "parameters": [],
+      "static": false,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "installed_native_export",
+      "definition_available": false
+    },
+    {
+      "signature": "TopoDS_Iterator::TopoDS_Iterator()",
+      "native_symbol": "??0TopoDS_Iterator@@QEAA@XZ",
+      "kind": "CXXConstructorDecl",
+      "result": "",
+      "parameters": [],
+      "static": false,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::TopoDS_Iterator(const TopoDS_Shape &,const bool,const bool)",
+      "native_symbol": "??0TopoDS_Iterator@@QEAA@AEBVTopoDS_Shape@@_N1@Z",
+      "kind": "CXXConstructorDecl",
+      "result": "",
+      "parameters": [
+        {
+          "name": "S",
+          "type": "const TopoDS_Shape &",
+          "default": null
+        },
+        {
+          "name": "cumOri",
+          "type": "const bool",
+          "default": "<native-default>"
+        },
+        {
+          "name": "cumLoc",
+          "type": "const bool",
+          "default": "<native-default>"
+        }
+      ],
+      "static": false,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::Value() const",
+      "native_symbol": "?Value@TopoDS_Iterator@@QEBAAEBVTopoDS_Shape@@XZ",
+      "kind": "CXXMethodDecl",
+      "result": "const TopoDS_Shape &",
+      "parameters": [],
+      "static": false,
+      "const": true,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::begin()",
+      "native_symbol": "?begin@TopoDS_Iterator@@QEAA?AV?$NCollection_ForwardRangeIterator@VTopoDS_Iterator@@@@XZ",
+      "kind": "CXXMethodDecl",
+      "result": "NCollection_ForwardRangeIterator<TopoDS_Iterator>",
+      "parameters": [],
+      "static": false,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::end() const",
+      "native_symbol": "?end@TopoDS_Iterator@@QEBA?AUNCollection_ForwardRangeSentinel@@XZ",
+      "kind": "CXXMethodDecl",
+      "result": "NCollection_ForwardRangeSentinel",
+      "parameters": [],
+      "static": false,
+      "const": true,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::operator delete(void *)",
+      "native_symbol": "??3TopoDS_Iterator@@SAXPEAX@Z",
+      "kind": "CXXMethodDecl",
+      "result": "void",
+      "parameters": [
+        {
+          "name": "theAddress",
+          "type": "void *",
+          "default": null
+        }
+      ],
+      "static": true,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::operator delete(void *,void *)",
+      "native_symbol": "??3TopoDS_Iterator@@SAXPEAX0@Z",
+      "kind": "CXXMethodDecl",
+      "result": "void",
+      "parameters": [
+        {
+          "name": "argument0",
+          "type": "void *",
+          "default": null
+        },
+        {
+          "name": "argument1",
+          "type": "void *",
+          "default": null
+        }
+      ],
+      "static": true,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::operator delete[](void *)",
+      "native_symbol": "??_VTopoDS_Iterator@@SAXPEAX@Z",
+      "kind": "CXXMethodDecl",
+      "result": "void",
+      "parameters": [
+        {
+          "name": "theAddress",
+          "type": "void *",
+          "default": null
+        }
+      ],
+      "static": true,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::operator new(unsigned long long)",
+      "native_symbol": "??2TopoDS_Iterator@@SAPEAX_K@Z",
+      "kind": "CXXMethodDecl",
+      "result": "void *",
+      "parameters": [
+        {
+          "name": "theSize",
+          "type": "unsigned long long",
+          "default": null
+        }
+      ],
+      "static": true,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::operator new(unsigned long long,void *)",
+      "native_symbol": "??2TopoDS_Iterator@@SAPEAX_KPEAX@Z",
+      "kind": "CXXMethodDecl",
+      "result": "void *",
+      "parameters": [
+        {
+          "name": "argument0",
+          "type": "unsigned long long",
+          "default": null
+        },
+        {
+          "name": "theAddress",
+          "type": "void *",
+          "default": null
+        }
+      ],
+      "static": true,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::operator new[](unsigned long long)",
+      "native_symbol": "??_UTopoDS_Iterator@@SAPEAX_K@Z",
+      "kind": "CXXMethodDecl",
+      "result": "void *",
+      "parameters": [
+        {
+          "name": "theSize",
+          "type": "unsigned long long",
+          "default": null
+        }
+      ],
+      "static": true,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "visible_definition",
+      "definition_available": true
+    },
+    {
+      "signature": "TopoDS_Iterator::updateCurrentShape()",
+      "native_symbol": "?updateCurrentShape@TopoDS_Iterator@@AEAAXXZ",
+      "kind": "CXXMethodDecl",
+      "result": "void",
+      "parameters": [],
+      "static": false,
+      "const": false,
+      "access": "private",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "missing_native_definition",
+      "definition_available": false
+    }
+  ],
+  "sources": [
+    {
+      "header": "TopoDS_Iterator.hxx",
+      "file": "TopoDS_Iterator.hxx",
+      "sha256": "40C7760B4B2FF635B5C4E614AB2823F40B2FEF8F14D77E8D9D27F84DC8D51391"
+    },
+    {
+      "header": "TopoDS_Iterator.hxx",
+      "file": "TopoDS_Iterator.cxx",
+      "sha256": "12B3DD5B8B76096BCBBEE07FD59A06C633A626D892295BF759198CA934F25FB5"
+    },
+    {
+      "header": "TopoDS_TShape.hxx",
+      "file": "TopoDS_TShape.hxx",
+      "sha256": "3304A56AC5866D8CEFD5D16459AD06222C080253C0A1F581B43A8D8774AB145E"
+    },
+    {
+      "header": "TopoDS_Shape.hxx",
+      "file": "TopoDS_Shape.hxx",
+      "sha256": "9535F666D49437F72151A484DAF9F60D065AC59D0DC765866211427E94085F65"
+    },
+    {
+      "header": "NCollection_List.hxx",
+      "file": "NCollection_List.hxx",
+      "sha256": "A16CCC74B4EFC4B8A41AD2F2745F49C09A3F49EF72D03C12B5690BFF8C595BE6"
+    },
+    {
+      "header": "NCollection_TListIterator.hxx",
+      "file": "NCollection_TListIterator.hxx",
+      "sha256": "CD6ADE3A1985C78CDCF6C32AEF05C4AED59A79B6CD202351D99FA48D2656E2ED"
+    },
+    {
+      "header": "NCollection_BaseList.hxx",
+      "file": "NCollection_BaseList.hxx",
+      "sha256": "853715A23420A5B9C42F4C25504BB642109F085D418890370A978AAB5B8D00A2"
+    },
+    {
+      "header": "NCollection_BaseList.hxx",
+      "file": "NCollection_BaseList.cxx",
+      "sha256": "C83AC53DB89036128BD24B96BE644F05EA07F320C7A9CC50F20E22F8EC0FE171"
+    },
+    {
+      "header": "NCollection_ListNode.hxx",
+      "file": "NCollection_ListNode.hxx",
+      "sha256": "BB81BD9B62B55DC911E8C078ACA64484E053AE2BD1D6524F893B8D7357057D75"
+    }
+  ]
+}

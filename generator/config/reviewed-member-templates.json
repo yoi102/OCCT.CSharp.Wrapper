@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "description": "D193 (FULL-05 #5): reviewed non-template instantiations of OCCT member function templates.",
+  "members": [
+    {
+      "type": "StdObjMgt_ReadData",
+      "module": "OCAF",
+      "template_signature": "StdObjMgt_ReadData::CreatePersistentObject(const int,Instantiator)",
+      "managed_name": "CreatePersistentObject",
+      "result": "void",
+      "parameters": [
+        {
+          "name": "theRef",
+          "type": "const int"
+        },
+        {
+          "name": "theObject",
+          "type": "const opencascade::handle<StdObjMgt_Persistent> &"
+        }
+      ],
+      "body": "$self->CreatePersistentObject(theRef, [&]() { return theObject; });",
+      "dependencies": [
+        "opencascade::handle<StdObjMgt_Persistent>"
+      ],
+      "required_records": [
+        "StdObjMgt_Persistent"
+      ],
+      "sources": [
+        {
+          "header": "StdObjMgt_ReadData.hxx",
+          "file": "StdObjMgt_ReadData.hxx",
+          "sha256": "3D4D4FD5341080B016845A25F4745C2D7C68E224712B7441CBF37F4400259B4C"
+        }
+      ],
+      "semantics": "instantiates_StdObjMgt_ReadData_CreatePersistentObject_with_handle_returning_lambda"
+    }
+  ]
+}

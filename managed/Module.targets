@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="RequireGeneratedOcctBindings" BeforeTargets="CoreCompile" Condition="'$(IncludeBuildOutput)' != 'false'">
+    <Error Condition="!Exists('$(WrapperGeneratedRoot)/binding-plan.json')" Text="Production bindings have not been generated. After verification resumes, use the Production build entry with its complete tool descriptor and RID tool lock; see docs/delivery.md." />
+  </Target>
+  <Target Name="RequireOcctPackageManifest" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('$(NuspecFile)')" Text="Use the Production Pack action after verification resumes to prepare manifests from the matching build; see docs/delivery.md." />
+  </Target>
+</Project>

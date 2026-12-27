@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="OCCT.Wrapper.Rendering.csproj" />
+    <Compile Include="$(NestedClosureGeneratedRoot)/csharp/D3DHost/*.cs" />
+  </ItemGroup>
+</Project>

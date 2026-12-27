@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "scope": "Hash-locked owning Handle iterator values and compiler-typed internal ownership/state access; not borrowed pointer iterator admission",
+  "win-x64": [
+    {
+      "type": "Interface_EntityIterator",
+      "module": "DataExchange",
+      "header": "Interface_EntityIterator.hxx",
+      "header_sha256": "6F816673777EBC1AE2DEC588511EC40516DE5EA422F28F02F89C6EF852C42339",
+      "source": "Interface_EntityIterator.cxx",
+      "source_sha256": "85460D8C2994BE07CF122FBAC484E2D53456FDC1F899BC399C9FE530F0E1AA38",
+      "fields": {
+        "thecurr": "opencascade::handle<Interface_IntVal>",
+        "thelist": "opencascade::handle<NCollection_HSequence<opencascade::handle<Standard_Transient>>>"
+      },
+      "guards": [
+        {
+          "signature": "Interface_EntityIterator::Next() const",
+          "native_symbol": "?Next@Interface_EntityIterator@@QEBAXXZ",
+          "role": "cursor_increment",
+          "field": "thecurr"
+        },
+        {
+          "signature": "Interface_EntityIterator::Value() const",
+          "native_symbol": "?Value@Interface_EntityIterator@@QEBAAEBV?$handle@VStandard_Transient@@@opencascade@@XZ",
+          "role": "cursor_value",
+          "field": "thecurr"
+        },
+        {
+          "signature": "Interface_EntityIterator::AddList(const opencascade::handle<NCollection_HSequence<opencascade::handle<Standard_Transient>>> &)",
+          "native_symbol": "?AddList@Interface_EntityIterator@@QEAAXAEBV?$handle@V?$NCollection_HSequence@V?$handle@VStandard_Transient@@@opencascade@@@@@opencascade@@@Z",
+          "role": "nonnull_handle",
+          "field": "thelist",
+          "parameter": 0
+        },
+        {
+          "signature": "Interface_EntityIterator::NbTyped(const opencascade::handle<Standard_Type> &) const",
+          "native_symbol": "?NbTyped@Interface_EntityIterator@@QEBAHAEBV?$handle@VStandard_Type@@@opencascade@@@Z",
+          "role": "nonnull_items",
+          "field": "thelist"
+        },
+        {
+          "signature": "Interface_EntityIterator::Typed(const opencascade::handle<Standard_Type> &) const",
+          "native_symbol": "?Typed@Interface_EntityIterator@@QEBA?AV1@AEBV?$handle@VStandard_Type@@@opencascade@@@Z",
+          "role": "nonnull_items",
+          "field": "thelist"
+        },
+        {
+          "signature": "Interface_EntityIterator::SelectType(const opencascade::handle<Standard_Type> &,const bool)",
+          "native_symbol": "?SelectType@Interface_EntityIterator@@QEAAXAEBV?$handle@VStandard_Type@@@opencascade@@_N@Z",
+          "role": "nonnull_items",
+          "field": "thelist"
+        }
+      ]
+    },
+    {
+      "type": "IFSelect_SelectionIterator",
+      "module": "DataExchange",
+      "header": "IFSelect_SelectionIterator.hxx",
+      "header_sha256": "13594BD872CA5823430275B19EB39273E31571B5F02A6DF7ECE3F1272591B3CA",
+      "source": "IFSelect_SelectionIterator.cxx",
+      "source_sha256": "86B69295BC811B09E4E31E8BFD29061964FCA718C42915BF20C345D178C371A1",
+      "fields": {
+        "thecurr": "int",
+        "thelist": "opencascade::handle<NCollection_HSequence<opencascade::handle<IFSelect_Selection>>>"
+      },
+      "guards": [
+        {
+          "signature": "IFSelect_SelectionIterator::IFSelect_SelectionIterator(const opencascade::handle<IFSelect_Selection> &)",
+          "native_symbol": "??0IFSelect_SelectionIterator@@QEAA@AEBV?$handle@VIFSelect_Selection@@@opencascade@@@Z",
+          "role": "nonnull_handle",
+          "field": "thelist",
+          "parameter": 0
+        },
+        {
+          "signature": "IFSelect_SelectionIterator::Next()",
+          "native_symbol": "?Next@IFSelect_SelectionIterator@@QEAAXXZ",
+          "role": "integer_increment",
+          "field": "thecurr"
+        },
+        {
+          "signature": "IFSelect_SelectionIterator::AddFromIter(IFSelect_SelectionIterator &)",
+          "native_symbol": "?AddFromIter@IFSelect_SelectionIterator@@QEAAXAEAV1@@Z",
+          "role": "distinct_lists",
+          "field": "thelist",
+          "parameter": 0
+        }
+      ]
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "Interface_EntityIterator",
+      "module": "DataExchange",
+      "header": "Interface_EntityIterator.hxx",
+      "header_sha256": "6F816673777EBC1AE2DEC588511EC40516DE5EA422F28F02F89C6EF852C42339",
+      "source": "Interface_EntityIterator.cxx",
+      "source_sha256": "85460D8C2994BE07CF122FBAC484E2D53456FDC1F899BC399C9FE530F0E1AA38",
+      "fields": {
+        "thecurr": "opencascade::handle<Interface_IntVal>",
+        "thelist": "opencascade::handle<NCollection_HSequence<opencascade::handle<Standard_Transient>>>"
+      },
+      "guards": [
+        {
+          "signature": "Interface_EntityIterator::Next() const",
+          "native_symbol": "_ZNK24Interface_EntityIterator4NextEv",
+          "role": "cursor_increment",
+          "field": "thecurr"
+        },
+        {
+          "signature": "Interface_EntityIterator::Value() const",
+          "native_symbol": "_ZNK24Interface_EntityIterator5ValueEv",
+          "role": "cursor_value",
+          "field": "thecurr"
+        },
+        {
+          "signature": "Interface_EntityIterator::AddList(const opencascade::handle<NCollection_HSequence<opencascade::handle<Standard_Transient>>> &)",
+          "native_symbol": "_ZN24Interface_EntityIterator7AddListERKN11opencascade6handleI21NCollection_HSequenceINS1_I18Standard_TransientEEEEE",
+          "role": "nonnull_handle",
+          "field": "thelist",
+          "parameter": 0
+        },
+        {
+          "signature": "Interface_EntityIterator::NbTyped(const opencascade::handle<Standard_Type> &) const",
+          "native_symbol": "_ZNK24Interface_EntityIterator7NbTypedERKN11opencascade6handleI13Standard_TypeEE",
+          "role": "nonnull_items",
+          "field": "thelist"
+        },
+        {
+          "signature": "Interface_EntityIterator::Typed(const opencascade::handle<Standard_Type> &) const",
+          "native_symbol": "_ZNK24Interface_EntityIterator5TypedERKN11opencascade6handleI13Standard_TypeEE",
+          "role": "nonnull_items",
+          "field": "thelist"
+        },
+        {
+          "signature": "Interface_EntityIterator::SelectType(const opencascade::handle<Standard_Type> &,const bool)",
+          "native_symbol": "_ZN24Interface_EntityIterator10SelectTypeERKN11opencascade6handleI13Standard_TypeEEb",
+          "role": "nonnull_items",
+          "field": "thelist"
+        }
+      ]
+    },
+    {
+      "type": "IFSelect_SelectionIterator",
+      "module": "DataExchange",
+      "header": "IFSelect_SelectionIterator.hxx",
+      "header_sha256": "13594BD872CA5823430275B19EB39273E31571B5F02A6DF7ECE3F1272591B3CA",
+      "source": "IFSelect_SelectionIterator.cxx",
+      "source_sha256": "86B69295BC811B09E4E31E8BFD29061964FCA718C42915BF20C345D178C371A1",
+      "fields": {
+        "thecurr": "int",
+        "thelist": "opencascade::handle<NCollection_HSequence<opencascade::handle<IFSelect_Selection>>>"
+      },
+      "guards": [
+        {
+          "signature": "IFSelect_SelectionIterator::IFSelect_SelectionIterator(const opencascade::handle<IFSelect_Selection> &)",
+          "native_symbol": "_ZN26IFSelect_SelectionIteratorC1ERKN11opencascade6handleI18IFSelect_SelectionEE",
+          "role": "nonnull_handle",
+          "field": "thelist",
+          "parameter": 0
+        },
+        {
+          "signature": "IFSelect_SelectionIterator::Next()",
+          "native_symbol": "_ZN26IFSelect_SelectionIterator4NextEv",
+          "role": "integer_increment",
+          "field": "thecurr"
+        },
+        {
+          "signature": "IFSelect_SelectionIterator::AddFromIter(IFSelect_SelectionIterator &)",
+          "native_symbol": "_ZN26IFSelect_SelectionIterator11AddFromIterERS_",
+          "role": "distinct_lists",
+          "field": "thelist",
+          "parameter": 0
+        }
+      ]
+    }
+  ]
+}

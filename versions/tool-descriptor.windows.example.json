@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "template_replace_paths_before_use",
+  "rid": "win-x64",
+  "abi": {"cpp_standard": 17, "configuration": "Release", "crt": "MultiThreadedDLL", "compiler_family": "MSVC"},
+  "tools": {
+    "python": {"path": "REPLACE_WITH_ABSOLUTE_PYTHON_EXE", "version_arguments": ["--version"]},
+    "clang": {"path": "REPLACE_WITH_ABSOLUTE_CLANG_EXE", "version_arguments": ["--version"]},
+    "swig": {"path": "REPLACE_WITH_ABSOLUTE_SWIG_EXE", "version_arguments": ["-version"]},
+    "cmake": {"path": "REPLACE_WITH_ABSOLUTE_CMAKE_EXE", "version_arguments": ["--version"]},
+    "ninja": {"path": "REPLACE_WITH_ABSOLUTE_NINJA_EXE", "version_arguments": ["--version"]},
+    "dotnet": {"path": "REPLACE_WITH_ABSOLUTE_DOTNET_EXE", "version_arguments": ["--version"]},
+    "cxx": {"path": "REPLACE_WITH_ABSOLUTE_CL_EXE", "version_arguments": ["/?"]},
+    "linker": {"path": "REPLACE_WITH_ABSOLUTE_LINK_EXE", "version_arguments": ["/?"]},
+    "rc": {"path": "REPLACE_WITH_ABSOLUTE_RC_EXE", "version_arguments": ["/?"]},
+    "mt": {"path": "REPLACE_WITH_ABSOLUTE_MT_EXE", "version_arguments": ["/?"]}
+  },
+  "swig_library": "REPLACE_WITH_MATCHING_SWIG_LIB_DIRECTORY",
+  "sdk_roots": {
+    "msvc": "REPLACE_WITH_ABSOLUTE_MSVC_TOOLS_ROOT",
+    "windows_sdk": "REPLACE_WITH_ABSOLUTE_WINDOWS_SDK_ROOT",
+    "clang": "REPLACE_WITH_ABSOLUTE_CLANG_INSTALL_ROOT",
+    "python": "REPLACE_WITH_ABSOLUTE_PYTHON_INSTALL_ROOT",
+    "dotnet": "REPLACE_WITH_ABSOLUTE_DOTNET_INSTALL_ROOT",
+    "cmake": "REPLACE_WITH_ABSOLUTE_CMAKE_INSTALL_ROOT",
+    "ninja": "REPLACE_WITH_ABSOLUTE_NINJA_DIRECTORY",
+    "swig": "REPLACE_WITH_ABSOLUTE_SWIG_INSTALL_ROOT"
+  },
+  "environment": {
+    "INCLUDE": "REPLACE_WITH_SEMICOLON_SEPARATED_CAPTURED_MSVC_AND_SDK_INCLUDE_DIRECTORIES",
+    "LIB": "REPLACE_WITH_SEMICOLON_SEPARATED_CAPTURED_X64_LIBRARY_DIRECTORIES"
+  },
+  "path_directories": []
+}

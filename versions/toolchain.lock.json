@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "framework": "net10.0",
+  "rid": "win-x64",
+  "configuration": "Release",
+  "cpp_standard": 17,
+  "crt": "MultiThreadedDLL",
+  "dotnet_sdk": "10.0.402",
+  "cmake": "4.4.2",
+  "ninja": "1.13.2",
+  "msvc_tools": "14.44.35207",
+  "msvc_compiler": "19.44.35229.0",
+  "windows_sdk": "10.0.26100.0",
+  "source_policy": "Fixed official sources and SHA256; no floating latest resolution during builds.",
+  "downloads": [
+    {
+      "id": "occt", "version": "8.0.1",
+      "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/archive/b8f597c677811d1f9f4d8a97f5ae2825c0353a42.tar.gz",
+      "archive": "external/downloads/occt-8.0.1.tar.gz",
+      "sha256": "DBA62B81078DD43CEC23FEBA89432BE301582341001EDAD1B93342AD8BDA35EA",
+      "destination": "external",
+      "expected_path": "external/OCCT-b8f597c677811d1f9f4d8a97f5ae2825c0353a42/CMakeLists.txt"
+    },
+    {
+      "id": "swig", "version": "4.5.1",
+      "commit": "88649f559942c29a228fa783dd01581e217bcb20",
+      "url": "https://github.com/swig/swig/archive/88649f559942c29a228fa783dd01581e217bcb20.tar.gz",
+      "archive": "external/downloads/swig-4.5.1-source.tar.gz",
+      "sha256": "1F54FBBCBA9224389B5AE9EDE91365677E652BE33B81CA3671A79221F7E2F56E",
+      "destination": "external",
+      "expected_path": "external/swig-88649f559942c29a228fa783dd01581e217bcb20/CMakeLists.txt"
+    },
+    {
+      "id": "winflexbison", "version": "2.5.25", "bison_version": "3.8.2",
+      "url": "https://github.com/lexxmark/winflexbison/releases/download/v2.5.25/win_flex_bison-2.5.25.zip",
+      "archive": "external/downloads/win_flex_bison-2.5.25.zip",
+      "sha256": "8D324B62BE33604B2C45AD1DD34AB93D722534448F55A16CA7292DE32B6AC135",
+      "destination": "external/winflexbison-2.5.25",
+      "expected_path": "external/winflexbison-2.5.25/win_bison.exe"
+    },
+    {
+      "id": "windows-sdk-cpp-x64", "version": "10.0.26100.9169",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x64/10.0.26100.9169/microsoft.windows.sdk.cpp.x64.10.0.26100.9169.nupkg",
+      "archive": "external/downloads/windows-sdk-cpp-x64.nupkg",
+      "sha256": "DF6226A051E320942ABFBD57848B43D18772996ECD66BEADAD240F2A56ED2F7B",
+      "destination": "external/windows-sdk-cpp-x64",
+      "expected_path": "external/windows-sdk-cpp-x64/c/um/x64/gdi32.lib"
+    }
+  ],
+  "swig_build": { "method": "official CMake source build", "WITH_PCRE": false },
+  "occt_build": { "modules": ["FoundationClasses"], "BUILD_RELEASE_DISABLE_EXCEPTIONS": false, "USE_TBB": false }
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "kind": "vs_servicing_update",
+  "status": "qualified_for_native_input_reuse",
+  "recorded_at": "2026-12-11T07:27:35.972535+00:00",
+  "previous_lock": "versions/production/history/win-x64-before-vs-servicing-20261211.lock.json",
+  "previous_lock_sha256": "84DDB5CF34FFC27EA6F77BAE70E85DA72EBBB6D9FA7DE83EB85986602E79CD46",
+  "current_lock_sha256": "1D89B42DCA1D7F11387B9181D3577DA8FD38834665ABD1BDF9DCB48A24E64821",
+  "previous_fingerprint": "005FA6638B46634E22D3394668154EB9B960107B6EFE689FC2F48CF07DD09436",
+  "current_fingerprint": "EB2F8A9ADF5AC69A80C07A1835E3A616420CE2B8F0DB9B83C7A9591A10BF6FC8",
+  "bundled_runtime": "10.0.13",
+  "capture": "reports/toolchains/20261211-vs-servicing-capture-04/toolchain.observed.json",
+  "capture_sha256": "FD8F1DB67C5DD29B9F217CE6005D8EA11B6B5A090E32020CE9786DE5D10C6CAD",
+  "dotnet_root": {
+    "added": 25488,
+    "removed": 26082,
+    "changed": [
+      "ThirdPartyNotices.txt",
+      "dnx.cmd",
+      "dotnet.exe"
+    ]
+  },
+  "serviced_files": {
+    "vc_auxiliary": {
+      "changed": [
+        {
+          "path": "lib/onecore/x64/VSCustomNativeHeapEtwProvider.lib",
+          "previous_sha256": "4685B98337BD68E46FDE99668381BA5CFBF650EAB4A265773D5CDBFD15445B60",
+          "current_sha256": "E1C2CD1F4A4F3A9768DBA1763307B4BCBF6070D2A2669288C62E96E558F80881"
+        },
+        {
+          "path": "lib/onecore/x86/VSCustomNativeHeapEtwProvider.lib",
+          "previous_sha256": "25F3E175E47DDEEBD5D8999F132E7F1D4E2C1EDC1BA1601CF3475463E80F4961",
+          "current_sha256": "ABB33ED69EA28208798AA16BCEEDB6EE3FC3A8C347321C9692534EC5CA81399E"
+        },
+        {
+          "path": "lib/x64/VSCustomNativeHeapEtwProvider.lib",
+          "previous_sha256": "50F1E8C9C4A20C18FC8F8F1A6C8B850DDA0A88937DB0AEE847E9B60F4CC54A47",
+          "current_sha256": "4969C56FE400D3869748B11D67ABF7736169241F2D8A0103FD566E65E49A73D6"
+        },
+        {
+          "path": "lib/x86/VSCustomNativeHeapEtwProvider.lib",
+          "previous_sha256": "BCDCBB4A86B49A6C790EA9DC6BBFA0759ECB7851E892E5D8EE9903BCD132ECCE",
+          "current_sha256": "EE90EF24E9A5B60D4DFD9C746D5671548DFFDCA5C551F51F9BD143E67BC44AA1"
+        },
+        {
+          "path": "redist/GraphicsDbgRedist/x64/1033/VsGraphicsResources.dll",
+          "previous_sha256": "B4C3BA71E7DEBA0BCFE17FF357F619C58D48F5D25CCB86A0F637254D39464518",
+          "current_sha256": "1BA983393D29689B068F6D3CEEFB413778DFF0D733734D3BB8C485CE84F04104"
+        },
+        {
+          "path": "redist/GraphicsDbgRedist/x64/1041/VsGraphicsResources.dll",
+          "previous_sha256": "1EF5C3B3B94ED6FB43CB4971D0D657294F940A18B9F8AE0A55FAC26227E3488D",
+          "current_sha256": "973623B346D15671CCEE2860171F51740DEE7376E3764C91DF9CF93B98B20598"
+        },
+        {
+          "path": "redist/GraphicsDbgRedist/x64/2052/VsGraphicsResources.dll",
+          "previous_sha256": "BE55D18C557B962EA04D029B91A130E2C528EDE0A33D3B2CDD471CD669568EEA",
+          "current_sha256": "4106ABA05316197701FD092BB4F7839EE5006178B1808D0193D777E630A31460"
+        },
+        {
+          "path": "redist/GraphicsDbgRedist/x64/VsGraphicsHelper.dll",
+          "previous_sha256": "53A74125CEA0118A46803DA9067D9BE6BCE1660D5703C2BD2F7012B6B1D88A4A",
+          "current_sha256": "0892251A3C3865FE1C4D8E41A63B53A1F1500B8725A950FEAE27CDD7C9A27EC9"
+        },
+        {
+          "path": "redist/GraphicsDbgRedist/x86/1033/VsGraphicsResources.dll",
+          "previous_sha256": "56E066EBE56D121AB46C921558F9861B706CBEE8583729F5CFD6BDD451FF2EB7",
+          "current_sha256": "871F51964455262AE88BA72B6ADC68BEC2F829FD16DE4AF408A23649C5A85F97"
+        },
+        {
+          "path": "redist/GraphicsDbgRedist/x86/1041/VsGraphicsResources.dll",
+          "previous_sha256": "48792E28220A2B2E36454C7F54431455E0CC978330B54633F76BCA5513ED7480",
+          "current_sha256": "E447B349321CCDAC0FD695E7FEC22F931CA56B4B075A79CEAD80DA5B6524ACAE"
+        },
+        {
+          "path": "redist/GraphicsDbgRedist/x86/2052/VsGraphicsResources.dll",
+          "previous_sha256": "1A4B8BDF097BAAEA319BEAAC829ED2CED9778D7BE97C3AFB77D8BFE67B3C0DAC",
+          "current_sha256": "3808D164324F8DDB2779AA28EADFE9B3587F6990FAB8A8C000C28B79D81C8798"
+        },
+        {
+          "path": "redist/GraphicsDbgRedist/x86/VsGraphicsHelper.dll",
+          "previous_sha256": "F809A51C7813DB3B82DF4DD0FC3EBEFC08742D4DEFA44143F3A4E579FC167BE6",
+          "current_sha256": "2699AF14C1E85D52DE982DC94ED3D0D279A082720A2D314C7A78F39B5484AD8A"
+        }
+      ],
+      "added": [],
+      "removed": []
+    },
+    "windows_sdk": {
+      "changed": [
+        {
+          "path": "bin/10.0.26100.0/arm64/Microsoft.Diagnostics.Tracing.EventSource.dll",
+          "previous_sha256": "91405CBC9B93E19DB3668C21D8CB92997B3DAA767FB58C125DA1438BE2E34526",
+          "current_sha256": "5F51966BF7F0CF1BDAC68349738C148F08A6EFEA30CC987F55683F3CD6A9BC8E"
+        },
+        {
+          "path": "bin/10.0.26100.0/arm64/ServicingCommon.dll",
+          "previous_sha256": "00385B839CD1FA0FFC2E28D06868AAAA0F71936B5978E0FC6DA66D7CBD16CFB9",
+          "current_sha256": "792CB4ABF95B49EDF0151441C10C0965AA0F87E0B2CCC93FFE6C7B90FAD5EEDB"
+        },
+        {
+          "path": "bin/10.0.26100.0/x64/Microsoft.Diagnostics.Tracing.EventSource.dll",
+          "previous_sha256": "59961FBFF4456870111C8802AC6FC0E2C2B48A3B21925AFFC74C7D13DD4ECD3F",
+          "current_sha256": "7A0209FB0B2259309EE3A29E879D95E1B9826DF017FD36AFCB1B10F4193E919F"
+        },
+        {
+          "path": "bin/10.0.26100.0/x64/ServicingCommon.dll",
+          "previous_sha256": "F469074774958CBB105C74ACCFEE4817B20F5884CD8ACF71077702EDA3E3D44D",
+          "current_sha256": "5B65FF5E11F09AB2D736DCAFAF1390D9D98705E44E2768D3FD8A9BFF0C08D07E"
+        },
+        {
+          "path": "bin/10.0.26100.0/x86/Microsoft.Diagnostics.Tracing.EventSource.dll",
+          "previous_sha256": "BEE37D4C45372D23AAC732CBF5C130BE4EC0DA05893EC95C9C2363354C0B1520",
+          "current_sha256": "7568A2050FC2FDC91EF9612531A026A4D76CA4D73BFA8519864BC9B9CB2E88A7"
+        },
+        {
+          "path": "bin/10.0.26100.0/x86/ServicingCommon.dll",
+          "previous_sha256": "60C20D0E09BB7A0A14EE735884BEC92A0C4928A6318D0D768A0BB81F6562CD80",
+          "current_sha256": "8C7BCAAF526CDA69F044394D4E141184310EC99E11ACF38148C203DCFB7216E7"
+        }
+      ],
+      "added": [
+        {
+          "path": "Lib/10.0.26100.0/um/x64/ComDlg32.Lib",
+          "sha256": "CF352AF0A3563907CEFD36121963651FE4CC57260EBF6CF1B1E4CFC7758EF922",
+          "shadowed_by": "<sdk:sdk_supplement>/c/um/x64/ComDlg32.Lib"
+        },
+        {
+          "path": "Lib/10.0.26100.0/um/x64/Gdi32.Lib",
+          "sha256": "FB44EF338E7F43E859D749DA5F8CE3C5743A16DAFE067C52E5C5E5625FE1D2B2",
+          "shadowed_by": "<sdk:sdk_supplement>/c/um/x64/Gdi32.Lib"
+        },
+        {
+          "path": "Lib/10.0.26100.0/um/x64/GlU32.Lib",
+          "sha256": "088B605B8BDBD5C9413790F727AC39901D8784BF3B34C5FC1F244D57B58A673B",
+          "shadowed_by": "<sdk:sdk_supplement>/c/um/x64/GlU32.Lib"
+        },
+        {
+          "path": "Lib/10.0.26100.0/um/x64/OpenGL32.Lib",
+          "sha256": "4A59B4F30C5E36F4258BEA5004A22F276B27FA28B297E7D899D89DC63C10E762",
+          "shadowed_by": "<sdk:sdk_supplement>/c/um/x64/OpenGL32.Lib"
+        },
+        {
+          "path": "Lib/10.0.26100.0/um/x64/WinSpool.Lib",
+          "sha256": "E39FCCAF3A598E83A03695E2EEE768D79AC8228A1BB67AD472CA6C10CC7A3A69",
+          "shadowed_by": "<sdk:sdk_supplement>/c/um/x64/WinSpool.Lib"
+        },
+        {
+          "path": "Lib/10.0.26100.0/um/x64/shell32.lib",
+          "sha256": "C6A7EE4C2F67832D9D73700FF778CDDD818C57F5B5355195E0DEA00B79D2FE8E",
+          "shadowed_by": "<sdk:sdk_supplement>/c/um/x64/shell32.lib"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "qualification": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\vs-servicing-20261211-01\\vs-servicing-qualification.json",
+    "sha256": "249DD077363881BD116542F39E203F9CC8B191ED76B76659878E01DEF8838C5B"
+  },
+  "reuse_authorized": "native inputs only (third-party builds, OCCT install, Clang AST evidence); never SWIG/C#/native bridge/managed outputs"
+}

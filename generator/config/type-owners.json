@@ -1,0 +1,4 @@
+{
+  "scope": "P1 curated types only; full OCCT declaration index is not built",
+  "owners": { "gp_Pnt": "Foundation", "gp_Vec": "Foundation" }
+}

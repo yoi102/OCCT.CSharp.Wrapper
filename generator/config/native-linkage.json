@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "upstream": "OCCT 8.0.1",
+  "evidence": "G:/proCache/ocw43/workspace/artifacts/compile-01/native-build.log",
+  "win-x64": [
+    {
+      "signature": "LDOM_BasicAttribute::SetValue(const LDOMBasicString &,const opencascade::handle<LDOM_MemManager> &)",
+      "unavailable_dependency": "??0LDOMString@@AEAA@AEBVLDOMBasicString@@AEBV?$handle@VLDOM_MemManager@@@opencascade@@@Z",
+      "evidence": "G:/proCache/ocw59/link-remainder-01/OCAF/link.log",
+      "reason": "OCCT 8.0.1 inline LDOM_BasicAttribute::SetValue calls a private LDOMString constructor absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "Select3D_SensitiveCircle::Select3D_SensitiveCircle(const opencascade::handle<SelectMgr_EntityOwner> &,const gp_Circ &,const bool,const int)",
+      "unavailable_dependency": "??_7Select3D_SensitiveCircle@@6B@",
+      "evidence": "G:/proCache/ocw59/link-remainder-01/Visualization/link.log",
+      "reason": "OCCT 8.0.1 legacy four-argument inline delegating constructor requires an unavailable Select3D_SensitiveCircle vftable data export; the exported three-argument constructor remains eligible"
+    },
+    {
+      "signature": "BRepMesh_Delaun::ProcessConstraints()",
+      "unavailable_dependencies": [
+        "?insertInternalEdges@BRepMesh_Delaun@@AEAAXXZ",
+        "?frontierAdjust@BRepMesh_Delaun@@AEAAXXZ"
+      ],
+      "evidence": "G:/proCache/ocw59/workspace/reports/runs/p12/native-build.log",
+      "reason": "OCCT 8.0.1 inline BRepMesh_Delaun::ProcessConstraints calls private insertInternalEdges and frontierAdjust absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "StepFile_ReadData::~StepFile_ReadData()",
+      "unavailable_dependency": "?ClearRecorder@StepFile_ReadData@@QEAAXH@Z",
+      "reason": "OCCT 8.0.1 inline StepFile_ReadData destructor calls ClearRecorder absent from installed DLL exports; owning proxy destruction is unavailable without an upstream patch"
+    },
+    {
+      "signature": "LDOM_BasicText::SetData(const LDOMBasicString &,const opencascade::handle<LDOM_MemManager> &)",
+      "unavailable_dependency": "??0LDOMString@@AEAA@AEBVLDOMBasicString@@AEBV?$handle@VLDOM_MemManager@@@opencascade@@@Z",
+      "reason": "OCCT 8.0.1 inline LDOM_BasicText::SetData calls a private LDOMString constructor absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "LDOM_MemManager::Hash(const char *,const int)",
+      "unavailable_dependency": "?Hash@HashTable@LDOM_MemManager@@CAHPEBDH@Z",
+      "reason": "OCCT 8.0.1 inline LDOM_MemManager::Hash calls private HashTable::Hash absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "BRepMesh_Delaun::Frontier() const",
+      "unavailable_dependency": "?getEdgesByType@BRepMesh_Delaun@@AEBA?AV?$handle@V?$NCollection_Shared@V?$NCollection_PackedMap@H@@X@@@opencascade@@W4BRepMesh_DegreeOfFreedom@@@Z",
+      "evidence": "G:/proCache/OCCT.CSharp.Wrapper/evidence-archive-20261124/w80/workspace/reports/runs/p82/native-build.log",
+      "reason": "OCCT 8.0.1 inline BRepMesh_Delaun::Frontier calls private getEdgesByType absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "BRepMesh_Delaun::InternalEdges() const",
+      "unavailable_dependency": "?getEdgesByType@BRepMesh_Delaun@@AEBA?AV?$handle@V?$NCollection_Shared@V?$NCollection_PackedMap@H@@X@@@opencascade@@W4BRepMesh_DegreeOfFreedom@@@Z",
+      "evidence": "G:/proCache/OCCT.CSharp.Wrapper/evidence-archive-20261124/w80/workspace/reports/runs/p82/native-build.log",
+      "reason": "OCCT 8.0.1 inline BRepMesh_Delaun::InternalEdges calls private getEdgesByType absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "BRepMesh_Delaun::FreeEdges() const",
+      "unavailable_dependency": "?getEdgesByType@BRepMesh_Delaun@@AEBA?AV?$handle@V?$NCollection_Shared@V?$NCollection_PackedMap@H@@X@@@opencascade@@W4BRepMesh_DegreeOfFreedom@@@Z",
+      "evidence": "G:/proCache/OCCT.CSharp.Wrapper/evidence-archive-20261124/w80/workspace/reports/runs/p82/native-build.log",
+      "reason": "OCCT 8.0.1 inline BRepMesh_Delaun::FreeEdges calls private getEdgesByType absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "TCollection_ExtendedString::TCollection_ExtendedString(const std::u16string_view &)",
+      "unavailable_dependency": "?allocate@TCollection_ExtendedString@@AEAAXH@Z",
+      "evidence": "G:/proCache/OCCT.CSharp.Wrapper/w85/diag-link-dg88n.log",
+      "reason": "OCCT 8.0.1 inline TCollection_ExtendedString u16string_view constructor calls private allocate absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "TCollection_ExtendedString::operator=(const std::u16string_view &)",
+      "unavailable_dependency": "?reallocate@TCollection_ExtendedString@@AEAAXH@Z",
+      "evidence": "G:/proCache/OCCT.CSharp.Wrapper/w85/diag-link-dg88n.log",
+      "reason": "OCCT 8.0.1 inline TCollection_ExtendedString u16string_view assignment calls private reallocate absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "TCollection_ExtendedString::AssignCat(const std::u16string_view &)",
+      "unavailable_dependency": "?reallocate@TCollection_ExtendedString@@AEAAXH@Z",
+      "evidence": "G:/proCache/OCCT.CSharp.Wrapper/w85/diag-link-dg88n.log",
+      "reason": "OCCT 8.0.1 inline TCollection_ExtendedString::AssignCat(u16string_view) calls private reallocate absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "TCollection_ExtendedString::operator+=(const std::u16string_view &)",
+      "unavailable_dependency": "?reallocate@TCollection_ExtendedString@@AEAAXH@Z",
+      "evidence": "G:/proCache/OCCT.CSharp.Wrapper/w85/diag-link-dg88n.log",
+      "reason": "OCCT 8.0.1 inline TCollection_ExtendedString::operator+=(u16string_view) through AssignCat calls private reallocate absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "step::parser::basic_symbol<step::parser::by_kind>::basic_symbol()",
+      "unavailable_dependency": "??0by_kind@parser@step@@QEAA@XZ",
+      "evidence": "reports/native-linkage-20261126/step-parser-link.txt",
+      "reason": "OCCT 8.0.1 inline step::parser::basic_symbol<step::parser::by_kind>::basic_symbol needs parser internals absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "step::parser::basic_symbol<step::parser::by_kind>::basic_symbol(step::parser::basic_symbol<step::parser::by_kind> &&)",
+      "unavailable_dependency": "??0by_kind@parser@step@@QEAA@$$QEAU012@@Z",
+      "evidence": "reports/native-linkage-20261126/step-parser-link.txt",
+      "reason": "OCCT 8.0.1 inline step::parser::basic_symbol<step::parser::by_kind>::basic_symbol needs parser internals absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "step::parser::basic_symbol<step::parser::by_kind>::clear()",
+      "unavailable_dependency": "?clear@by_kind@parser@step@@QEAAXXZ",
+      "evidence": "reports/native-linkage-20261126/step-parser-link.txt",
+      "reason": "OCCT 8.0.1 inline step::parser::basic_symbol<step::parser::by_kind>::clear needs parser internals absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "step::parser::basic_symbol<step::parser::by_kind>::name() const",
+      "unavailable_dependency": "?kind@by_kind@parser@step@@QEBA?AW4symbol_kind_type@symbol_kind@23@XZ",
+      "evidence": "reports/native-linkage-20261126/step-parser-link.txt",
+      "reason": "OCCT 8.0.1 inline step::parser::basic_symbol<step::parser::by_kind>::name needs parser internals absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "step::parser::context::token() const",
+      "unavailable_dependency": "?kind@by_kind@parser@step@@QEBA?AW4symbol_kind_type@symbol_kind@23@XZ",
+      "evidence": "reports/native-linkage-20261126/step-parser-link.txt",
+      "reason": "OCCT 8.0.1 inline step::parser::context::token needs parser internals absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "step::parser::syntax_error::syntax_error(const std::string &)",
+      "unavailable_dependency": "??1syntax_error@parser@step@@UEAA@XZ",
+      "evidence": "reports/native-linkage-20261126/step-parser-link.txt",
+      "reason": "OCCT 8.0.1 inline step::parser::syntax_error::syntax_error needs parser internals absent from installed DLL exports; upstream source patch is not applied"
+    },
+    {
+      "signature": "step::parser::syntax_error::syntax_error(const syntax_error &)",
+      "unavailable_dependency": "??1syntax_error@parser@step@@UEAA@XZ",
+      "evidence": "reports/native-linkage-20261126/step-parser-link.txt",
+      "reason": "OCCT 8.0.1 inline step::parser::syntax_error::syntax_error needs parser internals absent from installed DLL exports; upstream source patch is not applied"
+    }
+  ],
+  "linux-x64": []
+}

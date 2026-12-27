@@ -1,0 +1,35 @@
+{
+  "definition": "Curated member signatures including constructors; excludes generated destructors and diagnostic/probe adapters. Test mapping is behavioral, not instrumented branch coverage.",
+  "classes": {
+    "gp_Pnt": {
+      "header": "src/FoundationClasses/TKMath/gp/gp_Pnt.hxx",
+      "members": [
+        { "signature": "gp_Pnt()", "check": "point-default" },
+        { "signature": "gp_Pnt(double,double,double)", "check": "point-coordinates" },
+        { "signature": "X() const", "check": "point-coordinates" },
+        { "signature": "Y() const", "check": "point-coordinates" },
+        { "signature": "Z() const", "check": "point-coordinates" },
+        { "signature": "Coord(int) const", "check": "point-coordinates" },
+        { "signature": "SetCoord(int,double)", "check": "point-coordinates" },
+        { "signature": "Distance(const gp_Pnt&) const", "check": "point-distance" },
+        { "signature": "Translate(const gp_Vec&)", "check": "translation-copy-ownership" },
+        { "signature": "Translated(const gp_Vec&) const", "check": "translation-copy-ownership" },
+        { "signature": "Mirrored(const gp_Pnt&) const", "check": "point-mirror-toolkit-call" }
+      ]
+    },
+    "gp_Vec": {
+      "header": "src/FoundationClasses/TKMath/gp/gp_Vec.hxx",
+      "members": [
+        { "signature": "gp_Vec()", "check": "occt-domain-exception-recovery" },
+        { "signature": "gp_Vec(double,double,double)", "check": "vector-math" },
+        { "signature": "gp_Vec(const gp_Pnt&,const gp_Pnt&)", "check": "vector-from-points" },
+        { "signature": "X() const", "check": "vector-from-points" },
+        { "signature": "Y() const", "check": "vector-from-points" },
+        { "signature": "Z() const", "check": "vector-from-points" },
+        { "signature": "Magnitude() const", "check": "vector-math" },
+        { "signature": "Dot(const gp_Vec&) const", "check": "vector-math" },
+        { "signature": "Normalize()", "check": "vector-math" }
+      ]
+    }
+  }
+}

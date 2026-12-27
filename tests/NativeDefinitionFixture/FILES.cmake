@@ -1,0 +1,1 @@
+set(OCCT_NativeDefinitionFixture_FILES Fixture.hxx)

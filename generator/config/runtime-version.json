@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "declaration": {
+    "signature": "::OCCT_Version_String_Complete()",
+    "native_symbol": "OCCT_Version_String_Complete",
+    "kind": "FunctionDecl",
+    "result": "const char *",
+    "parameters": [],
+    "static": false,
+    "const": false,
+    "access": "public",
+    "deleted": false,
+    "template": false,
+    "variadic": false,
+    "ref_qualifier": null,
+    "linkage": "installed_native_export",
+    "definition_available": false
+  },
+  "sources": [
+    {
+      "header": "Standard_VersionInfo.hxx",
+      "file": "Standard_VersionInfo.hxx",
+      "sha256": "D80E63E5339C10D3503BF9257DD6B2D6AD5E293A65007F75F4B1BA38D7AE5812"
+    },
+    {
+      "header": "Standard_VersionInfo.hxx",
+      "file": "Standard_VersionInfo.cxx",
+      "sha256": "161E7D378E4488A77101AE1050D30C8D6DBBE597E7FF91C3586893D817F3744D"
+    }
+  ]
+}

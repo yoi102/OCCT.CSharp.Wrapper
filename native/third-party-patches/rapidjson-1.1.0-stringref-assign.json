@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "dependency": "rapidjson",
+  "version": "1.1.0",
+  "commit": "f54b0e47a08782a6131cc3d60f94d038fa6e0a51",
+  "rids": [
+    "linux-x64"
+  ],
+  "decision": "D176",
+  "reason": "RapidJSON 1.1.0 defines GenericStringRef::operator= with a body that assigns to its const members. Clang 19+ rejects that non-dependent error when OCCT TKDEGLTF compiles RWGltf_GltfJsonParser.hxx on linux-x64 (win-x64 compiles OCCT with MSVC, whose delayed template parsing never checks the body). Upstream later made the operator declared-only; this patch deletes it, which is the same contract: the implicit copy assignment is deleted anyway.",
+  "file": "include/rapidjson/document.h",
+  "source_sha256": "DA02371E1747E869C56FBE0A66D66630AEFBEFEE6D615740F2895342C924FC8C",
+  "result_sha256": "1618E0605382BF08C43A73B230757101DADF7439CC912565526113914F20EF9D",
+  "replace": "    GenericStringRef& operator=(const GenericStringRef& rhs) { s = rhs.s; length = rhs.length; }\n",
+  "with": "    //! Copy assignment not permitted - immutable type (both members are const).\n    GenericStringRef& operator=(const GenericStringRef& rhs) = delete;\n"
+}

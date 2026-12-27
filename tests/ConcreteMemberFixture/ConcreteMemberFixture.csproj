@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <PropertyGroup Condition="'$(UnsignedAbsEvidence)' == 'true'"><DefineConstants>$(DefineConstants);UNSIGNED_ABS_EVIDENCE</DefineConstants></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../ConcreteTemplateFixture/Managed/OCCT.Wrapper.Geometry.csproj" /></ItemGroup>
+</Project>

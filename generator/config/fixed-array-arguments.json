@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "scope": "Exact call-borrowed primitive C-array references reviewed against original OCCT 8.0.1 sources; no pointer inference",
+  "types": [
+    {
+      "type": "BRepMesh_DataStructureOfDelaun",
+      "module": "Mesh",
+      "header": "BRepMesh_DataStructureOfDelaun.hxx",
+      "sources": [
+        {
+          "file": "BRepMesh_DataStructureOfDelaun.hxx",
+          "sha256": "12094DB8117D2731FBA8EF85312F34AA75D004501576923AF6BE81B52481FD95"
+        },
+        {
+          "file": "BRepMesh_DataStructureOfDelaun.cxx",
+          "sha256": "825AE929E283DB9861649F8CD862ECCDAD9C540017C0CD9CA6A03283F7C374A2"
+        }
+      ],
+      "methods": [
+        {
+          "signature": "BRepMesh_DataStructureOfDelaun::ElementNodes(const BRepMesh_Triangle &,int (&)[3])",
+          "declaration": {
+            "name": "ElementNodes",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "theElement",
+                "type": "const BRepMesh_Triangle &",
+                "default": null
+              },
+              {
+                "name": "theNodes",
+                "type": "int (&)[3]",
+                "default": null
+              }
+            ],
+            "signature": "BRepMesh_DataStructureOfDelaun::ElementNodes(const BRepMesh_Triangle &,int (&)[3])",
+            "access": "public",
+            "static": false,
+            "const": false,
+            "abstract": false,
+            "deleted": false,
+            "variadic": false,
+            "explicit": false,
+            "template": false,
+            "friend_owner": null,
+            "native_symbol": "?ElementNodes@BRepMesh_DataStructureOfDelaun@@QEAAXAEBVBRepMesh_Triangle@@AEAY02H@Z",
+            "definition_available": false,
+            "virtual_method": false,
+            "linkage": "installed_native_export",
+            "linkage_symbol": "?ElementNodes@BRepMesh_DataStructureOfDelaun@@QEAAXAEBVBRepMesh_Triangle@@AEAY02H@Z",
+            "linkage_reason": null,
+            "native_toolkits": [
+              "TKMesh"
+            ],
+            "ref_qualifier": null,
+            "canonical_result": "void",
+            "field_name": null,
+            "field_owner": null,
+            "field_extents": [],
+            "template_specialization": null
+          }
+        }
+      ]
+    },
+    {
+      "type": "BRepMesh_GeomTool",
+      "module": "Mesh",
+      "header": "BRepMesh_GeomTool.hxx",
+      "sources": [
+        {
+          "file": "BRepMesh_GeomTool.hxx",
+          "sha256": "70AF6CA9B4DAF0A4E6043E9D2ED61DCE60C2E5513D5223493A2C0A0F5CE33406"
+        },
+        {
+          "file": "BRepMesh_GeomTool.cxx",
+          "sha256": "395506D752A59C9275016055A097612D5C36FBAEA70E773BB35DC73EB945EB6F"
+        }
+      ],
+      "methods": [
+        {
+          "signature": "BRepMesh_GeomTool::IntLinLin(const gp_XY &,const gp_XY &,const gp_XY &,const gp_XY &,gp_XY &,double (&)[2])",
+          "declaration": {
+            "name": "IntLinLin",
+            "kind": "CXXMethodDecl",
+            "result": "BRepMesh_GeomTool::IntFlag",
+            "parameters": [
+              {
+                "name": "theStartPnt1",
+                "type": "const gp_XY &",
+                "default": null
+              },
+              {
+                "name": "theEndPnt1",
+                "type": "const gp_XY &",
+                "default": null
+              },
+              {
+                "name": "theStartPnt2",
+                "type": "const gp_XY &",
+                "default": null
+              },
+              {
+                "name": "theEndPnt2",
+                "type": "const gp_XY &",
+                "default": null
+              },
+              {
+                "name": "theIntPnt",
+                "type": "gp_XY &",
+                "default": null
+              },
+              {
+                "name": "theParamOnSegment",
+                "type": "double (&)[2]",
+                "default": null
+              }
+            ],
+            "signature": "BRepMesh_GeomTool::IntLinLin(const gp_XY &,const gp_XY &,const gp_XY &,const gp_XY &,gp_XY &,double (&)[2])",
+            "access": "public",
+            "static": true,
+            "const": false,
+            "abstract": false,
+            "deleted": false,
+            "variadic": false,
+            "explicit": false,
+            "template": false,
+            "friend_owner": null,
+            "native_symbol": "?IntLinLin@BRepMesh_GeomTool@@SA?AW4IntFlag@1@AEBVgp_XY@@000AEAV3@AEAY01N@Z",
+            "definition_available": false,
+            "virtual_method": false,
+            "linkage": "installed_native_export",
+            "linkage_symbol": "?IntLinLin@BRepMesh_GeomTool@@SA?AW4IntFlag@1@AEBVgp_XY@@000AEAV3@AEAY01N@Z",
+            "linkage_reason": null,
+            "native_toolkits": [
+              "TKMesh"
+            ],
+            "ref_qualifier": null,
+            "canonical_result": "BRepMesh_GeomTool::IntFlag",
+            "field_name": null,
+            "field_owner": null,
+            "field_extents": [],
+            "template_specialization": null
+          }
+        }
+      ]
+    },
+    {
+      "type": "BRepMesh_MeshTool",
+      "module": "Mesh",
+      "header": "BRepMesh_MeshTool.hxx",
+      "sources": [
+        {
+          "file": "BRepMesh_MeshTool.hxx",
+          "sha256": "E5E2BD31D7CC3347BAB508A57421AA53D6C68434180351FE3C214EBF3449AE8B"
+        }
+      ],
+      "methods": [
+        {
+          "signature": "BRepMesh_MeshTool::AddTriangle(const int,const int,const int,int (&)[3])",
+          "declaration": {
+            "name": "AddTriangle",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "thePoint1",
+                "type": "const int",
+                "default": null
+              },
+              {
+                "name": "thePoint2",
+                "type": "const int",
+                "default": null
+              },
+              {
+                "name": "thePoint3",
+                "type": "const int",
+                "default": null
+              },
+              {
+                "name": "theEdges",
+                "type": "int (&)[3]",
+                "default": null
+              }
+            ],
+            "signature": "BRepMesh_MeshTool::AddTriangle(const int,const int,const int,int (&)[3])",
+            "access": "public",
+            "static": false,
+            "const": false,
+            "abstract": false,
+            "deleted": false,
+            "variadic": false,
+            "explicit": false,
+            "template": false,
+            "friend_owner": null,
+            "native_symbol": "?AddTriangle@BRepMesh_MeshTool@@QEAAXHHHAEAY02H@Z",
+            "definition_available": true,
+            "virtual_method": false,
+            "linkage": "visible_definition",
+            "linkage_symbol": null,
+            "linkage_reason": null,
+            "native_toolkits": [],
+            "ref_qualifier": null,
+            "canonical_result": "void",
+            "field_name": null,
+            "field_owner": null,
+            "field_extents": [],
+            "template_specialization": null
+          },
+          "nonnull_structure": true
+        }
+      ],
+      "structure_getter": {
+        "name": "GetStructure",
+        "kind": "CXXMethodDecl",
+        "result": "const opencascade::handle<BRepMesh_DataStructureOfDelaun> &",
+        "parameters": [],
+        "signature": "BRepMesh_MeshTool::GetStructure() const",
+        "access": "public",
+        "static": false,
+        "const": true,
+        "abstract": false,
+        "deleted": false,
+        "variadic": false,
+        "explicit": false,
+        "template": false,
+        "friend_owner": null,
+        "native_symbol": "?GetStructure@BRepMesh_MeshTool@@QEBAAEBV?$handle@VBRepMesh_DataStructureOfDelaun@@@opencascade@@XZ",
+        "definition_available": true,
+        "virtual_method": false,
+        "linkage": "visible_definition",
+        "linkage_symbol": null,
+        "linkage_reason": null,
+        "native_toolkits": [],
+        "ref_qualifier": null,
+        "canonical_result": "const opencascade::handle<BRepMesh_DataStructureOfDelaun> &",
+        "field_name": null,
+        "field_owner": null,
+        "field_extents": [],
+        "template_specialization": null
+      }
+    },
+    {
+      "type": "BRepMesh_Triangle",
+      "module": "Mesh",
+      "header": "BRepMesh_Triangle.hxx",
+      "sources": [
+        {
+          "file": "BRepMesh_Triangle.hxx",
+          "sha256": "23A529356853D422BCBEC52A9CE2AEDE9A2685B399DBBDE63D6D8A83FABE480A"
+        }
+      ],
+      "methods": [
+        {
+          "signature": "BRepMesh_Triangle::BRepMesh_Triangle(const int (&)[3],const bool (&)[3],const BRepMesh_DegreeOfFreedom)",
+          "declaration": {
+            "name": "BRepMesh_Triangle",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [
+              {
+                "name": "theEdges",
+                "type": "const int (&)[3]",
+                "default": null
+              },
+              {
+                "name": "theOrientations",
+                "type": "const bool (&)[3]",
+                "default": null
+              },
+              {
+                "name": "theMovability",
+                "type": "const BRepMesh_DegreeOfFreedom",
+                "default": null
+              }
+            ],
+            "signature": "BRepMesh_Triangle::BRepMesh_Triangle(const int (&)[3],const bool (&)[3],const BRepMesh_DegreeOfFreedom)",
+            "access": "public",
+            "static": false,
+            "const": false,
+            "abstract": false,
+            "deleted": false,
+            "variadic": false,
+            "explicit": false,
+            "template": false,
+            "friend_owner": null,
+            "native_symbol": "??0BRepMesh_Triangle@@QEAA@AEAY02$$CBHAEAY02$$CB_NW4BRepMesh_DegreeOfFreedom@@@Z",
+            "definition_available": true,
+            "virtual_method": false,
+            "linkage": "visible_definition",
+            "linkage_symbol": null,
+            "linkage_reason": null,
+            "native_toolkits": [],
+            "ref_qualifier": null,
+            "canonical_result": null,
+            "field_name": null,
+            "field_owner": null,
+            "field_extents": [],
+            "template_specialization": null
+          }
+        },
+        {
+          "signature": "BRepMesh_Triangle::Initialize(const int (&)[3],const bool (&)[3],const BRepMesh_DegreeOfFreedom)",
+          "declaration": {
+            "name": "Initialize",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "theEdges",
+                "type": "const int (&)[3]",
+                "default": null
+              },
+              {
+                "name": "theOrientations",
+                "type": "const bool (&)[3]",
+                "default": null
+              },
+              {
+                "name": "theMovability",
+                "type": "const BRepMesh_DegreeOfFreedom",
+                "default": null
+              }
+            ],
+            "signature": "BRepMesh_Triangle::Initialize(const int (&)[3],const bool (&)[3],const BRepMesh_DegreeOfFreedom)",
+            "access": "public",
+            "static": false,
+            "const": false,
+            "abstract": false,
+            "deleted": false,
+            "variadic": false,
+            "explicit": false,
+            "template": false,
+            "friend_owner": null,
+            "native_symbol": "?Initialize@BRepMesh_Triangle@@QEAAXAEAY02$$CBHAEAY02$$CB_NW4BRepMesh_DegreeOfFreedom@@@Z",
+            "definition_available": true,
+            "virtual_method": false,
+            "linkage": "visible_definition",
+            "linkage_symbol": null,
+            "linkage_reason": null,
+            "native_toolkits": [],
+            "ref_qualifier": null,
+            "canonical_result": "void",
+            "field_name": null,
+            "field_owner": null,
+            "field_extents": [],
+            "template_specialization": null
+          }
+        },
+        {
+          "signature": "BRepMesh_Triangle::Edges(int (&)[3],bool (&)[3]) const",
+          "declaration": {
+            "name": "Edges",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "theEdges",
+                "type": "int (&)[3]",
+                "default": null
+              },
+              {
+                "name": "theOrientations",
+                "type": "bool (&)[3]",
+                "default": null
+              }
+            ],
+            "signature": "BRepMesh_Triangle::Edges(int (&)[3],bool (&)[3]) const",
+            "access": "public",
+            "static": false,
+            "const": true,
+            "abstract": false,
+            "deleted": false,
+            "variadic": false,
+            "explicit": false,
+            "template": false,
+            "friend_owner": null,
+            "native_symbol": "?Edges@BRepMesh_Triangle@@QEBAXAEAY02HAEAY02_N@Z",
+            "definition_available": true,
+            "virtual_method": false,
+            "linkage": "visible_definition",
+            "linkage_symbol": null,
+            "linkage_reason": null,
+            "native_toolkits": [],
+            "ref_qualifier": null,
+            "canonical_result": "void",
+            "field_name": null,
+            "field_owner": null,
+            "field_extents": [],
+            "template_specialization": null
+          }
+        }
+      ]
+    }
+  ]
+}

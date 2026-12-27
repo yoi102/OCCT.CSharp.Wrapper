@@ -1,0 +1,2891 @@
+{
+  "schema_version": 1,
+  "scope": "Exact OCCT virtual/protected and retained-tool lifecycle sources; source qualification only",
+  "originals": [
+    {
+      "type": "ShapeUpgrade_SplitCurve",
+      "snapshot": {
+        "bases": [
+          "Standard_Transient"
+        ],
+        "storage_bases": [
+          "Standard_Transient"
+        ],
+        "storage_complete": true,
+        "fields": {
+          "mySplitValues": "opencascade::handle<NCollection_HSequence<double>>",
+          "myNbCurves": "int",
+          "myStatus": "int"
+        },
+        "methods": [
+          {
+            "signature": "ShapeUpgrade_SplitCurve::Build(const bool)",
+            "native_symbol": "?Build@ShapeUpgrade_SplitCurve@@UEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::Compute()",
+            "native_symbol": "?Compute@ShapeUpgrade_SplitCurve@@UEAAXXZ",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::DynamicType() const",
+            "native_symbol": "?DynamicType@ShapeUpgrade_SplitCurve@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::Init(const double,const double)",
+            "native_symbol": "?Init@ShapeUpgrade_SplitCurve@@QEAAXNN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "First",
+                "type": "const double",
+                "default": null
+              },
+              {
+                "name": "Last",
+                "type": "const double",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::Perform(const bool)",
+            "native_symbol": "?Perform@ShapeUpgrade_SplitCurve@@QEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": "<native-default>"
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::SetSplitValues(const opencascade::handle<NCollection_HSequence<double>> &)",
+            "native_symbol": "?SetSplitValues@ShapeUpgrade_SplitCurve@@QEAAXAEBV?$handle@V?$NCollection_HSequence@N@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "SplitValues",
+                "type": "const opencascade::handle<NCollection_HSequence<double>> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::ShapeUpgrade_SplitCurve()",
+            "native_symbol": "??0ShapeUpgrade_SplitCurve@@QEAA@XZ",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::SplitValues() const",
+            "native_symbol": "?SplitValues@ShapeUpgrade_SplitCurve@@QEBAAEBV?$handle@V?$NCollection_HSequence@N@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<NCollection_HSequence<double>> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::Status(const ShapeExtend_Status) const",
+            "native_symbol": "?Status@ShapeUpgrade_SplitCurve@@QEBA_NW4ShapeExtend_Status@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "status",
+                "type": "const ShapeExtend_Status",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::get_type_descriptor()",
+            "native_symbol": "?get_type_descriptor@ShapeUpgrade_SplitCurve@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve::get_type_name()",
+            "native_symbol": "?get_type_name@ShapeUpgrade_SplitCurve@@SAPEBDXZ",
+            "kind": "CXXMethodDecl",
+            "result": "const char *",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          }
+        ]
+      },
+      "sources": [
+        {
+          "file": "ShapeUpgrade_SplitCurve.hxx",
+          "sha256": "74FCAD802B62CEB925B07AF399AD7C105EEC0286A4D3565AE4049DAD02F24361"
+        },
+        {
+          "file": "ShapeUpgrade_SplitCurve.cxx",
+          "sha256": "5BC544D5C994ED5DD375D8371E6FAEF5E24F095AEA017438C50A7749E5AAB7F9"
+        }
+      ]
+    },
+    {
+      "type": "ShapeUpgrade_SplitCurve2d",
+      "snapshot": {
+        "bases": [
+          "ShapeUpgrade_SplitCurve"
+        ],
+        "storage_bases": [
+          "ShapeUpgrade_SplitCurve"
+        ],
+        "storage_complete": true,
+        "fields": {
+          "myCurve": "opencascade::handle<Geom2d_Curve>",
+          "myResultingCurves": "opencascade::handle<NCollection_HArray1<opencascade::handle<Geom2d_Curve>>>"
+        },
+        "methods": [
+          {
+            "signature": "ShapeUpgrade_SplitCurve2d::Build(const bool)",
+            "native_symbol": "?Build@ShapeUpgrade_SplitCurve2d@@UEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve2d::DynamicType() const",
+            "native_symbol": "?DynamicType@ShapeUpgrade_SplitCurve2d@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve2d::GetCurves() const",
+            "native_symbol": "?GetCurves@ShapeUpgrade_SplitCurve2d@@QEBAAEBV?$handle@V?$NCollection_HArray1@V?$handle@VGeom2d_Curve@@@opencascade@@@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<NCollection_HArray1<opencascade::handle<Geom2d_Curve>>> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve2d::Init(const opencascade::handle<Geom2d_Curve> &)",
+            "native_symbol": "?Init@ShapeUpgrade_SplitCurve2d@@QEAAXAEBV?$handle@VGeom2d_Curve@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "C",
+                "type": "const opencascade::handle<Geom2d_Curve> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve2d::Init(const opencascade::handle<Geom2d_Curve> &,const double,const double)",
+            "native_symbol": "?Init@ShapeUpgrade_SplitCurve2d@@QEAAXAEBV?$handle@VGeom2d_Curve@@@opencascade@@NN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "C",
+                "type": "const opencascade::handle<Geom2d_Curve> &",
+                "default": null
+              },
+              {
+                "name": "First",
+                "type": "const double",
+                "default": null
+              },
+              {
+                "name": "Last",
+                "type": "const double",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve2d::ShapeUpgrade_SplitCurve2d()",
+            "native_symbol": "??0ShapeUpgrade_SplitCurve2d@@QEAA@XZ",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve2d::get_type_descriptor()",
+            "native_symbol": "?get_type_descriptor@ShapeUpgrade_SplitCurve2d@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve2d::get_type_name()",
+            "native_symbol": "?get_type_name@ShapeUpgrade_SplitCurve2d@@SAPEBDXZ",
+            "kind": "CXXMethodDecl",
+            "result": "const char *",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          }
+        ]
+      },
+      "sources": [
+        {
+          "file": "ShapeUpgrade_SplitCurve2d.hxx",
+          "sha256": "3BA87B8D468F51115F255E9A01047885B03272F653EACBBE77417F17A7885F8C"
+        },
+        {
+          "file": "ShapeUpgrade_SplitCurve2d.cxx",
+          "sha256": "7F7D9109E14EBF67AD06FF961D80CD29FC1D3EBA62258BF2B3FE41881BD983B4"
+        }
+      ]
+    },
+    {
+      "type": "ShapeUpgrade_SplitCurve3d",
+      "snapshot": {
+        "bases": [
+          "ShapeUpgrade_SplitCurve"
+        ],
+        "storage_bases": [
+          "ShapeUpgrade_SplitCurve"
+        ],
+        "storage_complete": true,
+        "fields": {
+          "myCurve": "opencascade::handle<Geom_Curve>",
+          "myResultingCurves": "opencascade::handle<NCollection_HArray1<opencascade::handle<Geom_Curve>>>"
+        },
+        "methods": [
+          {
+            "signature": "ShapeUpgrade_SplitCurve3d::Build(const bool)",
+            "native_symbol": "?Build@ShapeUpgrade_SplitCurve3d@@UEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve3d::DynamicType() const",
+            "native_symbol": "?DynamicType@ShapeUpgrade_SplitCurve3d@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve3d::GetCurves() const",
+            "native_symbol": "?GetCurves@ShapeUpgrade_SplitCurve3d@@QEBAAEBV?$handle@V?$NCollection_HArray1@V?$handle@VGeom_Curve@@@opencascade@@@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<NCollection_HArray1<opencascade::handle<Geom_Curve>>> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve3d::Init(const opencascade::handle<Geom_Curve> &)",
+            "native_symbol": "?Init@ShapeUpgrade_SplitCurve3d@@QEAAXAEBV?$handle@VGeom_Curve@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "C",
+                "type": "const opencascade::handle<Geom_Curve> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve3d::Init(const opencascade::handle<Geom_Curve> &,const double,const double)",
+            "native_symbol": "?Init@ShapeUpgrade_SplitCurve3d@@QEAAXAEBV?$handle@VGeom_Curve@@@opencascade@@NN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "C",
+                "type": "const opencascade::handle<Geom_Curve> &",
+                "default": null
+              },
+              {
+                "name": "First",
+                "type": "const double",
+                "default": null
+              },
+              {
+                "name": "Last",
+                "type": "const double",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve3d::ShapeUpgrade_SplitCurve3d()",
+            "native_symbol": "??0ShapeUpgrade_SplitCurve3d@@QEAA@XZ",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve3d::get_type_descriptor()",
+            "native_symbol": "?get_type_descriptor@ShapeUpgrade_SplitCurve3d@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitCurve3d::get_type_name()",
+            "native_symbol": "?get_type_name@ShapeUpgrade_SplitCurve3d@@SAPEBDXZ",
+            "kind": "CXXMethodDecl",
+            "result": "const char *",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          }
+        ]
+      },
+      "sources": [
+        {
+          "file": "ShapeUpgrade_SplitCurve3d.hxx",
+          "sha256": "38FCB22F964AB82ACEEE65A03A2FE61702AED72B6A484E01E9C4A8CE9935A3C9"
+        },
+        {
+          "file": "ShapeUpgrade_SplitCurve3d.cxx",
+          "sha256": "3F7059F4B71F9FA311ECB9709D799AE29FEA9AD4B7B6171E672274B814775367"
+        }
+      ]
+    },
+    {
+      "type": "ShapeUpgrade_SplitSurface",
+      "snapshot": {
+        "bases": [
+          "Standard_Transient"
+        ],
+        "storage_bases": [
+          "Standard_Transient"
+        ],
+        "storage_complete": true,
+        "fields": {
+          "myUSplitValues": "opencascade::handle<NCollection_HSequence<double>>",
+          "myVSplitValues": "opencascade::handle<NCollection_HSequence<double>>",
+          "myNbResultingRow": "int",
+          "myNbResultingCol": "int",
+          "mySurface": "opencascade::handle<Geom_Surface>",
+          "myStatus": "int",
+          "myResSurfaces": "opencascade::handle<ShapeExtend_CompositeSurface>",
+          "myArea": "double",
+          "myUsize": "double",
+          "myVsize": "double"
+        },
+        "methods": [
+          {
+            "signature": "ShapeUpgrade_SplitSurface::Build(const bool)",
+            "native_symbol": "?Build@ShapeUpgrade_SplitSurface@@UEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::Compute(const bool)",
+            "native_symbol": "?Compute@ShapeUpgrade_SplitSurface@@UEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": "<native-default>"
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::DynamicType() const",
+            "native_symbol": "?DynamicType@ShapeUpgrade_SplitSurface@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::Init(const opencascade::handle<Geom_Surface> &)",
+            "native_symbol": "?Init@ShapeUpgrade_SplitSurface@@QEAAXAEBV?$handle@VGeom_Surface@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "S",
+                "type": "const opencascade::handle<Geom_Surface> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::Init(const opencascade::handle<Geom_Surface> &,const double,const double,const double,const double,const double)",
+            "native_symbol": "?Init@ShapeUpgrade_SplitSurface@@QEAAXAEBV?$handle@VGeom_Surface@@@opencascade@@NNNNN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "S",
+                "type": "const opencascade::handle<Geom_Surface> &",
+                "default": null
+              },
+              {
+                "name": "UFirst",
+                "type": "const double",
+                "default": null
+              },
+              {
+                "name": "ULast",
+                "type": "const double",
+                "default": null
+              },
+              {
+                "name": "VFirst",
+                "type": "const double",
+                "default": null
+              },
+              {
+                "name": "VLast",
+                "type": "const double",
+                "default": null
+              },
+              {
+                "name": "theArea",
+                "type": "const double",
+                "default": "<native-default>"
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::Perform(const bool)",
+            "native_symbol": "?Perform@ShapeUpgrade_SplitSurface@@QEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": "<native-default>"
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::ResSurfaces() const",
+            "native_symbol": "?ResSurfaces@ShapeUpgrade_SplitSurface@@QEBAAEBV?$handle@VShapeExtend_CompositeSurface@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<ShapeExtend_CompositeSurface> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::SetUSplitValues(const opencascade::handle<NCollection_HSequence<double>> &)",
+            "native_symbol": "?SetUSplitValues@ShapeUpgrade_SplitSurface@@QEAAXAEBV?$handle@V?$NCollection_HSequence@N@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "UValues",
+                "type": "const opencascade::handle<NCollection_HSequence<double>> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::SetVSplitValues(const opencascade::handle<NCollection_HSequence<double>> &)",
+            "native_symbol": "?SetVSplitValues@ShapeUpgrade_SplitSurface@@QEAAXAEBV?$handle@V?$NCollection_HSequence@N@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "VValues",
+                "type": "const opencascade::handle<NCollection_HSequence<double>> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::ShapeUpgrade_SplitSurface()",
+            "native_symbol": "??0ShapeUpgrade_SplitSurface@@QEAA@XZ",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::Status(const ShapeExtend_Status) const",
+            "native_symbol": "?Status@ShapeUpgrade_SplitSurface@@QEBA_NW4ShapeExtend_Status@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "status",
+                "type": "const ShapeExtend_Status",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::USplitValues() const",
+            "native_symbol": "?USplitValues@ShapeUpgrade_SplitSurface@@QEBAAEBV?$handle@V?$NCollection_HSequence@N@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<NCollection_HSequence<double>> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::VSplitValues() const",
+            "native_symbol": "?VSplitValues@ShapeUpgrade_SplitSurface@@QEBAAEBV?$handle@V?$NCollection_HSequence@N@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<NCollection_HSequence<double>> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::get_type_descriptor()",
+            "native_symbol": "?get_type_descriptor@ShapeUpgrade_SplitSurface@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_SplitSurface::get_type_name()",
+            "native_symbol": "?get_type_name@ShapeUpgrade_SplitSurface@@SAPEBDXZ",
+            "kind": "CXXMethodDecl",
+            "result": "const char *",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          }
+        ]
+      },
+      "sources": [
+        {
+          "file": "ShapeUpgrade_SplitSurface.hxx",
+          "sha256": "3B7357F9F9634A8D2D0BF7D448A4C75A1BAACC9271DB3F339C7DD63118396723"
+        },
+        {
+          "file": "ShapeUpgrade_SplitSurface.cxx",
+          "sha256": "20E6339A2C9C5C019A713B5CD6B513F27C701AD09F2753EB6F8CC4BD3B0088F4"
+        }
+      ]
+    },
+    {
+      "type": "ShapeUpgrade_EdgeDivide",
+      "snapshot": {
+        "bases": [
+          "ShapeUpgrade_Tool"
+        ],
+        "storage_bases": [
+          "ShapeUpgrade_Tool"
+        ],
+        "storage_complete": true,
+        "fields": {
+          "myFace": "TopoDS_Face",
+          "myHasCurve2d": "bool",
+          "myHasCurve3d": "bool",
+          "myKnots2d": "opencascade::handle<NCollection_HSequence<double>>",
+          "myKnots3d": "opencascade::handle<NCollection_HSequence<double>>",
+          "mySplitCurve3dTool": "opencascade::handle<ShapeUpgrade_SplitCurve3d>",
+          "mySplitCurve2dTool": "opencascade::handle<ShapeUpgrade_SplitCurve2d>"
+        },
+        "methods": [
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::Clear()",
+            "native_symbol": "?Clear@ShapeUpgrade_EdgeDivide@@QEAAXXZ",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::Compute(const TopoDS_Edge &)",
+            "native_symbol": "?Compute@ShapeUpgrade_EdgeDivide@@UEAA_NAEBVTopoDS_Edge@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "E",
+                "type": "const TopoDS_Edge &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::DynamicType() const",
+            "native_symbol": "?DynamicType@ShapeUpgrade_EdgeDivide@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::GetSplitCurve2dTool() const",
+            "native_symbol": "?GetSplitCurve2dTool@ShapeUpgrade_EdgeDivide@@UEBA?AV?$handle@VShapeUpgrade_SplitCurve2d@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_SplitCurve2d>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::GetSplitCurve3dTool() const",
+            "native_symbol": "?GetSplitCurve3dTool@ShapeUpgrade_EdgeDivide@@UEBA?AV?$handle@VShapeUpgrade_SplitCurve3d@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_SplitCurve3d>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::HasCurve2d() const",
+            "native_symbol": "?HasCurve2d@ShapeUpgrade_EdgeDivide@@QEBA_NXZ",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::HasCurve3d() const",
+            "native_symbol": "?HasCurve3d@ShapeUpgrade_EdgeDivide@@QEBA_NXZ",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::Knots2d() const",
+            "native_symbol": "?Knots2d@ShapeUpgrade_EdgeDivide@@QEBA?AV?$handle@V?$NCollection_HSequence@N@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<NCollection_HSequence<double>>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::Knots3d() const",
+            "native_symbol": "?Knots3d@ShapeUpgrade_EdgeDivide@@QEBA?AV?$handle@V?$NCollection_HSequence@N@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<NCollection_HSequence<double>>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::SetFace(const TopoDS_Face &)",
+            "native_symbol": "?SetFace@ShapeUpgrade_EdgeDivide@@QEAAXAEBVTopoDS_Face@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "F",
+                "type": "const TopoDS_Face &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::SetSplitCurve2dTool(const opencascade::handle<ShapeUpgrade_SplitCurve2d> &)",
+            "native_symbol": "?SetSplitCurve2dTool@ShapeUpgrade_EdgeDivide@@QEAAXAEBV?$handle@VShapeUpgrade_SplitCurve2d@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "splitCurve2dTool",
+                "type": "const opencascade::handle<ShapeUpgrade_SplitCurve2d> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::SetSplitCurve3dTool(const opencascade::handle<ShapeUpgrade_SplitCurve3d> &)",
+            "native_symbol": "?SetSplitCurve3dTool@ShapeUpgrade_EdgeDivide@@QEAAXAEBV?$handle@VShapeUpgrade_SplitCurve3d@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "splitCurve3dTool",
+                "type": "const opencascade::handle<ShapeUpgrade_SplitCurve3d> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::ShapeUpgrade_EdgeDivide()",
+            "native_symbol": "??0ShapeUpgrade_EdgeDivide@@QEAA@XZ",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::get_type_descriptor()",
+            "native_symbol": "?get_type_descriptor@ShapeUpgrade_EdgeDivide@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_EdgeDivide::get_type_name()",
+            "native_symbol": "?get_type_name@ShapeUpgrade_EdgeDivide@@SAPEBDXZ",
+            "kind": "CXXMethodDecl",
+            "result": "const char *",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          }
+        ]
+      },
+      "sources": [
+        {
+          "file": "ShapeUpgrade_EdgeDivide.hxx",
+          "sha256": "6958F9F8B57D5318C480596ACD8EDC7584319074AA5B27CC4C3CB1B65CC1E9FD"
+        },
+        {
+          "file": "ShapeUpgrade_EdgeDivide.cxx",
+          "sha256": "4FDEB3D77B7001D4C3E88CD0067DF9D41C807883C1CCD683D1A89BCDDFBEBF1C"
+        }
+      ]
+    },
+    {
+      "type": "ShapeUpgrade_WireDivide",
+      "snapshot": {
+        "bases": [
+          "ShapeUpgrade_Tool"
+        ],
+        "storage_bases": [
+          "ShapeUpgrade_Tool"
+        ],
+        "storage_complete": true,
+        "fields": {
+          "myFace": "TopoDS_Face",
+          "myWire": "TopoDS_Wire",
+          "myStatus": "int",
+          "myEdgeMode": "int",
+          "mySplitCurve3dTool": "opencascade::handle<ShapeUpgrade_SplitCurve3d>",
+          "mySplitCurve2dTool": "opencascade::handle<ShapeUpgrade_SplitCurve2d>",
+          "myEdgeDivide": "opencascade::handle<ShapeUpgrade_EdgeDivide>",
+          "myTransferParamTool": "opencascade::handle<ShapeAnalysis_TransferParameters>",
+          "myFixSmallCurveTool": "opencascade::handle<ShapeUpgrade_FixSmallCurves>"
+        },
+        "methods": [
+          {
+            "signature": "ShapeUpgrade_WireDivide::DynamicType() const",
+            "native_symbol": "?DynamicType@ShapeUpgrade_WireDivide@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::GetEdgeDivideTool() const",
+            "native_symbol": "?GetEdgeDivideTool@ShapeUpgrade_WireDivide@@UEBA?AV?$handle@VShapeUpgrade_EdgeDivide@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_EdgeDivide>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::GetFixSmallCurveTool() const",
+            "native_symbol": "?GetFixSmallCurveTool@ShapeUpgrade_WireDivide@@QEBA?AV?$handle@VShapeUpgrade_FixSmallCurves@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_FixSmallCurves>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::GetSplitCurve2dTool() const",
+            "native_symbol": "?GetSplitCurve2dTool@ShapeUpgrade_WireDivide@@MEBA?AV?$handle@VShapeUpgrade_SplitCurve2d@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_SplitCurve2d>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "protected",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::GetSplitCurve3dTool() const",
+            "native_symbol": "?GetSplitCurve3dTool@ShapeUpgrade_WireDivide@@MEBA?AV?$handle@VShapeUpgrade_SplitCurve3d@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_SplitCurve3d>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "protected",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::GetTransferParamTool()",
+            "native_symbol": "?GetTransferParamTool@ShapeUpgrade_WireDivide@@UEAA?AV?$handle@VShapeAnalysis_TransferParameters@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeAnalysis_TransferParameters>",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::Init(const TopoDS_Wire &,const TopoDS_Face &)",
+            "native_symbol": "?Init@ShapeUpgrade_WireDivide@@QEAAXAEBVTopoDS_Wire@@AEBVTopoDS_Face@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "W",
+                "type": "const TopoDS_Wire &",
+                "default": null
+              },
+              {
+                "name": "F",
+                "type": "const TopoDS_Face &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::Init(const TopoDS_Wire &,const opencascade::handle<Geom_Surface> &)",
+            "native_symbol": "?Init@ShapeUpgrade_WireDivide@@QEAAXAEBVTopoDS_Wire@@AEBV?$handle@VGeom_Surface@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "W",
+                "type": "const TopoDS_Wire &",
+                "default": null
+              },
+              {
+                "name": "S",
+                "type": "const opencascade::handle<Geom_Surface> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::Load(const TopoDS_Edge &)",
+            "native_symbol": "?Load@ShapeUpgrade_WireDivide@@QEAAXAEBVTopoDS_Edge@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "E",
+                "type": "const TopoDS_Edge &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::Load(const TopoDS_Wire &)",
+            "native_symbol": "?Load@ShapeUpgrade_WireDivide@@QEAAXAEBVTopoDS_Wire@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "W",
+                "type": "const TopoDS_Wire &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::Perform()",
+            "native_symbol": "?Perform@ShapeUpgrade_WireDivide@@UEAAXXZ",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetEdgeDivideTool(const opencascade::handle<ShapeUpgrade_EdgeDivide> &)",
+            "native_symbol": "?SetEdgeDivideTool@ShapeUpgrade_WireDivide@@QEAAXAEBV?$handle@VShapeUpgrade_EdgeDivide@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "edgeDivideTool",
+                "type": "const opencascade::handle<ShapeUpgrade_EdgeDivide> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetEdgeMode(const int)",
+            "native_symbol": "?SetEdgeMode@ShapeUpgrade_WireDivide@@QEAAXH@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "EdgeMode",
+                "type": "const int",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetFace(const TopoDS_Face &)",
+            "native_symbol": "?SetFace@ShapeUpgrade_WireDivide@@QEAAXAEBVTopoDS_Face@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "F",
+                "type": "const TopoDS_Face &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetFixSmallCurveTool(const opencascade::handle<ShapeUpgrade_FixSmallCurves> &)",
+            "native_symbol": "?SetFixSmallCurveTool@ShapeUpgrade_WireDivide@@QEAAXAEBV?$handle@VShapeUpgrade_FixSmallCurves@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "FixSmallCurvesTool",
+                "type": "const opencascade::handle<ShapeUpgrade_FixSmallCurves> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetSplitCurve2dTool(const opencascade::handle<ShapeUpgrade_SplitCurve2d> &)",
+            "native_symbol": "?SetSplitCurve2dTool@ShapeUpgrade_WireDivide@@QEAAXAEBV?$handle@VShapeUpgrade_SplitCurve2d@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "splitCurve2dTool",
+                "type": "const opencascade::handle<ShapeUpgrade_SplitCurve2d> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetSplitCurve3dTool(const opencascade::handle<ShapeUpgrade_SplitCurve3d> &)",
+            "native_symbol": "?SetSplitCurve3dTool@ShapeUpgrade_WireDivide@@QEAAXAEBV?$handle@VShapeUpgrade_SplitCurve3d@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "splitCurve3dTool",
+                "type": "const opencascade::handle<ShapeUpgrade_SplitCurve3d> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetSurface(const opencascade::handle<Geom_Surface> &)",
+            "native_symbol": "?SetSurface@ShapeUpgrade_WireDivide@@QEAAXAEBV?$handle@VGeom_Surface@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "S",
+                "type": "const opencascade::handle<Geom_Surface> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetSurface(const opencascade::handle<Geom_Surface> &,const TopLoc_Location &)",
+            "native_symbol": "?SetSurface@ShapeUpgrade_WireDivide@@QEAAXAEBV?$handle@VGeom_Surface@@@opencascade@@AEBVTopLoc_Location@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "S",
+                "type": "const opencascade::handle<Geom_Surface> &",
+                "default": null
+              },
+              {
+                "name": "L",
+                "type": "const TopLoc_Location &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::SetTransferParamTool(const opencascade::handle<ShapeAnalysis_TransferParameters> &)",
+            "native_symbol": "?SetTransferParamTool@ShapeUpgrade_WireDivide@@QEAAXAEBV?$handle@VShapeAnalysis_TransferParameters@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "TransferParam",
+                "type": "const opencascade::handle<ShapeAnalysis_TransferParameters> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::ShapeUpgrade_WireDivide()",
+            "native_symbol": "??0ShapeUpgrade_WireDivide@@QEAA@XZ",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::Status(const ShapeExtend_Status) const",
+            "native_symbol": "?Status@ShapeUpgrade_WireDivide@@QEBA_NW4ShapeExtend_Status@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "status",
+                "type": "const ShapeExtend_Status",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::Wire() const",
+            "native_symbol": "?Wire@ShapeUpgrade_WireDivide@@QEBAAEBVTopoDS_Wire@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const TopoDS_Wire &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::get_type_descriptor()",
+            "native_symbol": "?get_type_descriptor@ShapeUpgrade_WireDivide@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_WireDivide::get_type_name()",
+            "native_symbol": "?get_type_name@ShapeUpgrade_WireDivide@@SAPEBDXZ",
+            "kind": "CXXMethodDecl",
+            "result": "const char *",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          }
+        ]
+      },
+      "sources": [
+        {
+          "file": "ShapeUpgrade_WireDivide.hxx",
+          "sha256": "34B4127390E214E2F10B69607AF427144DA8A988B7FE7E5893E5AD241D6B3CDD"
+        },
+        {
+          "file": "ShapeUpgrade_WireDivide.cxx",
+          "sha256": "D8DA5A64DD562BE8E085F6E8133F047C6FE2AC46E952B70E4B5B796D05BDC5F1"
+        }
+      ]
+    },
+    {
+      "type": "ShapeUpgrade_FaceDivide",
+      "snapshot": {
+        "bases": [
+          "ShapeUpgrade_Tool"
+        ],
+        "storage_bases": [
+          "ShapeUpgrade_Tool"
+        ],
+        "storage_complete": true,
+        "fields": {
+          "myFace": "TopoDS_Face",
+          "myResult": "TopoDS_Shape",
+          "mySegmentMode": "bool",
+          "myStatus": "int",
+          "mySplitSurfaceTool": "opencascade::handle<ShapeUpgrade_SplitSurface>",
+          "myWireDivideTool": "opencascade::handle<ShapeUpgrade_WireDivide>"
+        },
+        "methods": [
+          {
+            "signature": "ShapeUpgrade_FaceDivide::DynamicType() const",
+            "native_symbol": "?DynamicType@ShapeUpgrade_FaceDivide@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::GetSplitSurfaceTool() const",
+            "native_symbol": "?GetSplitSurfaceTool@ShapeUpgrade_FaceDivide@@UEBA?AV?$handle@VShapeUpgrade_SplitSurface@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_SplitSurface>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::GetWireDivideTool() const",
+            "native_symbol": "?GetWireDivideTool@ShapeUpgrade_FaceDivide@@UEBA?AV?$handle@VShapeUpgrade_WireDivide@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_WireDivide>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::Init(const TopoDS_Face &)",
+            "native_symbol": "?Init@ShapeUpgrade_FaceDivide@@QEAAXAEBVTopoDS_Face@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "F",
+                "type": "const TopoDS_Face &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::Perform(const double)",
+            "native_symbol": "?Perform@ShapeUpgrade_FaceDivide@@UEAA_NN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "theArea",
+                "type": "const double",
+                "default": "<native-default>"
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::Result() const",
+            "native_symbol": "?Result@ShapeUpgrade_FaceDivide@@QEBA?AVTopoDS_Shape@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "TopoDS_Shape",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::SetSplitSurfaceTool(const opencascade::handle<ShapeUpgrade_SplitSurface> &)",
+            "native_symbol": "?SetSplitSurfaceTool@ShapeUpgrade_FaceDivide@@QEAAXAEBV?$handle@VShapeUpgrade_SplitSurface@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "splitSurfaceTool",
+                "type": "const opencascade::handle<ShapeUpgrade_SplitSurface> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::SetSurfaceSegmentMode(const bool)",
+            "native_symbol": "?SetSurfaceSegmentMode@ShapeUpgrade_FaceDivide@@QEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::SetWireDivideTool(const opencascade::handle<ShapeUpgrade_WireDivide> &)",
+            "native_symbol": "?SetWireDivideTool@ShapeUpgrade_FaceDivide@@QEAAXAEBV?$handle@VShapeUpgrade_WireDivide@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "wireDivideTool",
+                "type": "const opencascade::handle<ShapeUpgrade_WireDivide> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::ShapeUpgrade_FaceDivide()",
+            "native_symbol": "??0ShapeUpgrade_FaceDivide@@QEAA@XZ",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::ShapeUpgrade_FaceDivide(const TopoDS_Face &)",
+            "native_symbol": "??0ShapeUpgrade_FaceDivide@@QEAA@AEBVTopoDS_Face@@@Z",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [
+              {
+                "name": "F",
+                "type": "const TopoDS_Face &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::SplitCurves()",
+            "native_symbol": "?SplitCurves@ShapeUpgrade_FaceDivide@@UEAA_NXZ",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::SplitSurface(const double)",
+            "native_symbol": "?SplitSurface@ShapeUpgrade_FaceDivide@@UEAA_NN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "theArea",
+                "type": "const double",
+                "default": "<native-default>"
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::Status(const ShapeExtend_Status) const",
+            "native_symbol": "?Status@ShapeUpgrade_FaceDivide@@QEBA_NW4ShapeExtend_Status@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "status",
+                "type": "const ShapeExtend_Status",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::get_type_descriptor()",
+            "native_symbol": "?get_type_descriptor@ShapeUpgrade_FaceDivide@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "const opencascade::handle<Standard_Type> &",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_FaceDivide::get_type_name()",
+            "native_symbol": "?get_type_name@ShapeUpgrade_FaceDivide@@SAPEBDXZ",
+            "kind": "CXXMethodDecl",
+            "result": "const char *",
+            "parameters": [],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          }
+        ]
+      },
+      "sources": [
+        {
+          "file": "ShapeUpgrade_FaceDivide.hxx",
+          "sha256": "6A227E5BF88A89BE6DA4C47A3B403D97C50DC443406EF8EDC61CFB31B6DDFB19"
+        },
+        {
+          "file": "ShapeUpgrade_FaceDivide.cxx",
+          "sha256": "85FCCCE96C0D3AC253CA5B28812AAEC46C9A317F35B5058E3A6A12CB9B603060"
+        }
+      ]
+    },
+    {
+      "type": "ShapeUpgrade_ShapeDivide",
+      "snapshot": {
+        "bases": [],
+        "storage_bases": [],
+        "storage_complete": true,
+        "fields": {
+          "myContext": "opencascade::handle<ShapeBuild_ReShape>",
+          "myMsgReg": "opencascade::handle<ShapeExtend_BasicMsgRegistrator>",
+          "myShape": "TopoDS_Shape",
+          "myResult": "TopoDS_Shape",
+          "myPrecision": "double",
+          "myMinTol": "double",
+          "myMaxTol": "double",
+          "mySegmentMode": "bool",
+          "myStatus": "int",
+          "myEdgeMode": "int",
+          "mySplitFaceTool": "opencascade::handle<ShapeUpgrade_FaceDivide>"
+        },
+        "methods": [
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::GetContext() const",
+            "native_symbol": "?GetContext@ShapeUpgrade_ShapeDivide@@QEBA?AV?$handle@VShapeBuild_ReShape@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeBuild_ReShape>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::GetEdgeMsg() const",
+            "native_symbol": "?GetEdgeMsg@ShapeUpgrade_ShapeDivide@@MEBA?AVMessage_Msg@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "Message_Msg",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "protected",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::GetFaceMsg() const",
+            "native_symbol": "?GetFaceMsg@ShapeUpgrade_ShapeDivide@@MEBA?AVMessage_Msg@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "Message_Msg",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "protected",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::GetSplitFaceTool() const",
+            "native_symbol": "?GetSplitFaceTool@ShapeUpgrade_ShapeDivide@@MEBA?AV?$handle@VShapeUpgrade_FaceDivide@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeUpgrade_FaceDivide>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "protected",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::GetWireMsg() const",
+            "native_symbol": "?GetWireMsg@ShapeUpgrade_ShapeDivide@@MEBA?AVMessage_Msg@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "Message_Msg",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "protected",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::Init(const TopoDS_Shape &)",
+            "native_symbol": "?Init@ShapeUpgrade_ShapeDivide@@QEAAXAEBVTopoDS_Shape@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "S",
+                "type": "const TopoDS_Shape &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::MsgRegistrator() const",
+            "native_symbol": "?MsgRegistrator@ShapeUpgrade_ShapeDivide@@QEBA?AV?$handle@VShapeExtend_BasicMsgRegistrator@@@opencascade@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "opencascade::handle<ShapeExtend_BasicMsgRegistrator>",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::Perform(const bool)",
+            "native_symbol": "?Perform@ShapeUpgrade_ShapeDivide@@UEAA_N_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "newContext",
+                "type": "const bool",
+                "default": "<native-default>"
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::Result() const",
+            "native_symbol": "?Result@ShapeUpgrade_ShapeDivide@@QEBA?AVTopoDS_Shape@@XZ",
+            "kind": "CXXMethodDecl",
+            "result": "TopoDS_Shape",
+            "parameters": [],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SendMsg(const TopoDS_Shape &,const Message_Msg &,const Message_Gravity) const",
+            "native_symbol": "?SendMsg@ShapeUpgrade_ShapeDivide@@QEBAXAEBVTopoDS_Shape@@AEBVMessage_Msg@@W4Message_Gravity@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "shape",
+                "type": "const TopoDS_Shape &",
+                "default": null
+              },
+              {
+                "name": "message",
+                "type": "const Message_Msg &",
+                "default": null
+              },
+              {
+                "name": "gravity",
+                "type": "const Message_Gravity",
+                "default": "<native-default>"
+              }
+            ],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SetContext(const opencascade::handle<ShapeBuild_ReShape> &)",
+            "native_symbol": "?SetContext@ShapeUpgrade_ShapeDivide@@QEAAXAEBV?$handle@VShapeBuild_ReShape@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "context",
+                "type": "const opencascade::handle<ShapeBuild_ReShape> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SetEdgeMode(const int)",
+            "native_symbol": "?SetEdgeMode@ShapeUpgrade_ShapeDivide@@QEAAXH@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "aEdgeMode",
+                "type": "const int",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SetMaxTolerance(const double)",
+            "native_symbol": "?SetMaxTolerance@ShapeUpgrade_ShapeDivide@@QEAAXN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "maxtol",
+                "type": "const double",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SetMinTolerance(const double)",
+            "native_symbol": "?SetMinTolerance@ShapeUpgrade_ShapeDivide@@QEAAXN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "mintol",
+                "type": "const double",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SetMsgRegistrator(const opencascade::handle<ShapeExtend_BasicMsgRegistrator> &)",
+            "native_symbol": "?SetMsgRegistrator@ShapeUpgrade_ShapeDivide@@UEAAXAEBV?$handle@VShapeExtend_BasicMsgRegistrator@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "msgreg",
+                "type": "const opencascade::handle<ShapeExtend_BasicMsgRegistrator> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "virtual_dispatch",
+            "definition_available": false,
+            "virtual_method": true
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SetPrecision(const double)",
+            "native_symbol": "?SetPrecision@ShapeUpgrade_ShapeDivide@@QEAAXN@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Prec",
+                "type": "const double",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SetSplitFaceTool(const opencascade::handle<ShapeUpgrade_FaceDivide> &)",
+            "native_symbol": "?SetSplitFaceTool@ShapeUpgrade_ShapeDivide@@QEAAXAEBV?$handle@VShapeUpgrade_FaceDivide@@@opencascade@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "splitFaceTool",
+                "type": "const opencascade::handle<ShapeUpgrade_FaceDivide> &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::SetSurfaceSegmentMode(const bool)",
+            "native_symbol": "?SetSurfaceSegmentMode@ShapeUpgrade_ShapeDivide@@QEAAX_N@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "Segment",
+                "type": "const bool",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::ShapeUpgrade_ShapeDivide()",
+            "native_symbol": "??0ShapeUpgrade_ShapeDivide@@QEAA@XZ",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::ShapeUpgrade_ShapeDivide(const TopoDS_Shape &)",
+            "native_symbol": "??0ShapeUpgrade_ShapeDivide@@QEAA@AEBVTopoDS_Shape@@@Z",
+            "kind": "CXXConstructorDecl",
+            "result": "",
+            "parameters": [
+              {
+                "name": "S",
+                "type": "const TopoDS_Shape &",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::Status(const ShapeExtend_Status) const",
+            "native_symbol": "?Status@ShapeUpgrade_ShapeDivide@@QEBA_NW4ShapeExtend_Status@@@Z",
+            "kind": "CXXMethodDecl",
+            "result": "bool",
+            "parameters": [
+              {
+                "name": "status",
+                "type": "const ShapeExtend_Status",
+                "default": null
+              }
+            ],
+            "static": false,
+            "const": true,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::operator delete(void *)",
+            "native_symbol": "??3ShapeUpgrade_ShapeDivide@@SAXPEAX@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "theAddress",
+                "type": "void *",
+                "default": null
+              }
+            ],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::operator delete(void *,void *)",
+            "native_symbol": "??3ShapeUpgrade_ShapeDivide@@SAXPEAX0@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "argument0",
+                "type": "void *",
+                "default": null
+              },
+              {
+                "name": "argument1",
+                "type": "void *",
+                "default": null
+              }
+            ],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::operator delete[](void *)",
+            "native_symbol": "??_VShapeUpgrade_ShapeDivide@@SAXPEAX@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void",
+            "parameters": [
+              {
+                "name": "theAddress",
+                "type": "void *",
+                "default": null
+              }
+            ],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::operator new(unsigned long long)",
+            "native_symbol": "??2ShapeUpgrade_ShapeDivide@@SAPEAX_K@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void *",
+            "parameters": [
+              {
+                "name": "theSize",
+                "type": "unsigned long long",
+                "default": null
+              }
+            ],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::operator new(unsigned long long,void *)",
+            "native_symbol": "??2ShapeUpgrade_ShapeDivide@@SAPEAX_KPEAX@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void *",
+            "parameters": [
+              {
+                "name": "argument0",
+                "type": "unsigned long long",
+                "default": null
+              },
+              {
+                "name": "theAddress",
+                "type": "void *",
+                "default": null
+              }
+            ],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::operator new[](unsigned long long)",
+            "native_symbol": "??_UShapeUpgrade_ShapeDivide@@SAPEAX_K@Z",
+            "kind": "CXXMethodDecl",
+            "result": "void *",
+            "parameters": [
+              {
+                "name": "theSize",
+                "type": "unsigned long long",
+                "default": null
+              }
+            ],
+            "static": true,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "visible_definition",
+            "definition_available": true,
+            "virtual_method": false
+          },
+          {
+            "signature": "ShapeUpgrade_ShapeDivide::~ShapeUpgrade_ShapeDivide()",
+            "native_symbol": "??_DShapeUpgrade_ShapeDivide@@QEAAXXZ",
+            "kind": "CXXDestructorDecl",
+            "result": "",
+            "parameters": [],
+            "static": false,
+            "const": false,
+            "access": "public",
+            "deleted": false,
+            "template": false,
+            "variadic": false,
+            "ref_qualifier": null,
+            "linkage": "installed_native_export",
+            "definition_available": false,
+            "virtual_method": true
+          }
+        ]
+      },
+      "sources": [
+        {
+          "file": "ShapeUpgrade_ShapeDivide.hxx",
+          "sha256": "8DC8122A11611798097E50B2E9AA469762B8C3CEA020F564E75E6E91B2C2560C"
+        },
+        {
+          "file": "ShapeUpgrade_ShapeDivide.cxx",
+          "sha256": "472C38624DEF1EE2E68E9136FF864E74B8640F1E3741078973AFE028AC661267"
+        }
+      ]
+    }
+  ],
+  "family": [
+    {
+      "category": "Curve2d",
+      "type": "ShapeUpgrade_SplitCurve2d",
+      "geometry": "Geom2d_Curve",
+      "kind": 1
+    },
+    {
+      "category": "Curve3d",
+      "type": "ShapeUpgrade_SplitCurve3d",
+      "geometry": "Geom_Curve",
+      "kind": 2
+    },
+    {
+      "category": "Surface",
+      "type": "ShapeUpgrade_SplitSurface",
+      "geometry": "Geom_Surface",
+      "kind": 3
+    }
+  ]
+}

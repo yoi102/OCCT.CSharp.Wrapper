@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WrapperModule>Essentials</WrapperModule>
+    <PackageId>OCCT.Wrapper.Essentials</PackageId>
+    <Description>SWIG-generated OCCT Essentials bindings for .NET 10.</Description>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+  </PropertyGroup>
+  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+  <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">
+    <ProjectReference Include="../OCCT.Wrapper.Foundation/OCCT.Wrapper.Foundation.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Geometry/OCCT.Wrapper.Geometry.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Topology/OCCT.Wrapper.Topology.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Modeling/OCCT.Wrapper.Modeling.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Mesh/OCCT.Wrapper.Mesh.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Visualization/OCCT.Wrapper.Visualization.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.OCAF/OCCT.Wrapper.OCAF.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.DataExchange/OCCT.Wrapper.DataExchange.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.STEP/OCCT.Wrapper.STEP.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.XDE/OCCT.Wrapper.XDE.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Express/OCCT.Wrapper.Express.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.MeshVS/OCCT.Wrapper.MeshVS.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.TObj/OCCT.Wrapper.TObj.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.MeshExchange/OCCT.Wrapper.MeshExchange.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.IGES/OCCT.Wrapper.IGES.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.STL/OCCT.Wrapper.STL.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.VRML/OCCT.Wrapper.VRML.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.OBJ/OCCT.Wrapper.OBJ.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.PLY/OCCT.Wrapper.PLY.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Cascade/OCCT.Wrapper.Cascade.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.GLTF/OCCT.Wrapper.GLTF.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Rendering/OCCT.Wrapper.Rendering.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.D3DHost/OCCT.Wrapper.D3DHost.csproj" />
+
+  </ItemGroup>
+  <Import Project="../Module.targets" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+</Project>

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed scalar buffer pointer returns with original accessor and exact owner lifetime; unreviewed pointers remain pending",
+  "win-x64": [
+    {
+      "type": "gp_XYZ",
+      "module": "Foundation",
+      "header": "gp_XYZ.hxx",
+      "header_sha256": "257C13047EC024E4D44F906A75A8542DFF2A850697511D84E8BF7783B1FD6A9A",
+      "methods": [
+        {
+          "signature": "gp_XYZ::GetData() const",
+          "native_symbol": "?GetData@gp_XYZ@@QEBAPEBNXZ",
+          "element": "double",
+          "mode": "read_only",
+          "length": {
+            "fixed": 3
+          }
+        },
+        {
+          "signature": "gp_XYZ::ChangeData()",
+          "native_symbol": "?ChangeData@gp_XYZ@@QEAAPEANXZ",
+          "element": "double",
+          "mode": "mutable",
+          "length": {
+            "fixed": 3
+          }
+        }
+      ]
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "gp_XYZ",
+      "module": "Foundation",
+      "header": "gp_XYZ.hxx",
+      "header_sha256": "257C13047EC024E4D44F906A75A8542DFF2A850697511D84E8BF7783B1FD6A9A",
+      "methods": [
+        {
+          "signature": "gp_XYZ::GetData() const",
+          "native_symbol": "_ZNK6gp_XYZ7GetDataEv",
+          "element": "double",
+          "mode": "read_only",
+          "length": {
+            "fixed": 3
+          }
+        },
+        {
+          "signature": "gp_XYZ::ChangeData()",
+          "native_symbol": "_ZN6gp_XYZ10ChangeDataEv",
+          "element": "double",
+          "mode": "mutable",
+          "length": {
+            "fixed": 3
+          }
+        }
+      ]
+    }
+  ]
+}

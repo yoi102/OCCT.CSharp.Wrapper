@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="OCCT.Wrapper.Foundation.csproj" />
+    <Compile Include="$(ConcreteTemplateGeneratedRoot)/csharp/Geometry/*.cs" />
+  </ItemGroup>
+</Project>

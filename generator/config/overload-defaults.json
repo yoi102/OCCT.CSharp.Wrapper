@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "Measured literal defaults needed to disambiguate native overloads; no lexical expression guessing",
+  "win_x64": [
+    {
+      "type": "DDF_Browser",
+      "header": "DDF_Browser.hxx",
+      "header_sha256": "52ADFB0E1110DBC0ACC7F2EA1578F9E8FCDC0AF2680BCD9E880472602E990582",
+      "signature": "DDF_Browser::Information(const int) const",
+      "native_symbol": "?Information@DDF_Browser@@QEBA?AVTCollection_AsciiString@@H@Z",
+      "result": "TCollection_AsciiString",
+      "parameter_index": 0,
+      "parameter_type": "const int",
+      "literal_type": "int",
+      "kind": "IntegerLiteral"
+    }
+  ],
+  "linux_x64": [
+    {
+      "type": "DDF_Browser",
+      "header": "DDF_Browser.hxx",
+      "header_sha256": "52ADFB0E1110DBC0ACC7F2EA1578F9E8FCDC0AF2680BCD9E880472602E990582",
+      "signature": "DDF_Browser::Information(const int) const",
+      "native_symbol": "_ZNK11DDF_Browser11InformationEi",
+      "result": "TCollection_AsciiString",
+      "parameter_index": 0,
+      "parameter_type": "const int",
+      "literal_type": "int",
+      "kind": "IntegerLiteral"
+    }
+  ]
+}

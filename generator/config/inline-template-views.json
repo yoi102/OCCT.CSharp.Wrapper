@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed accessors of hash-locked independent inline scalar arrays, never a general raw pointer or reference rule",
+  "win-x64": [
+    {
+      "template": "NCollection_Vec2",
+      "module": "Foundation",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "field": "v",
+      "extent": 2,
+      "mutable_references": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "template": "NCollection_Vec3",
+      "module": "Foundation",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "field": "v",
+      "extent": 3,
+      "mutable_references": {
+        "x": 0,
+        "y": 1,
+        "z": 2,
+        "r": 0,
+        "g": 1,
+        "b": 2
+      }
+    },
+    {
+      "template": "NCollection_Vec4",
+      "module": "Foundation",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "field": "v",
+      "extent": 4,
+      "mutable_references": {
+        "x": 0,
+        "y": 1,
+        "z": 2,
+        "w": 3,
+        "r": 0,
+        "g": 1,
+        "b": 2,
+        "a": 3
+      }
+    }
+  ],
+  "linux-x64": [
+    {
+      "template": "NCollection_Vec2",
+      "module": "Foundation",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "field": "v",
+      "extent": 2,
+      "mutable_references": {
+        "x": 0,
+        "y": 1
+      }
+    },
+    {
+      "template": "NCollection_Vec3",
+      "module": "Foundation",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "field": "v",
+      "extent": 3,
+      "mutable_references": {
+        "x": 0,
+        "y": 1,
+        "z": 2,
+        "r": 0,
+        "g": 1,
+        "b": 2
+      }
+    },
+    {
+      "template": "NCollection_Vec4",
+      "module": "Foundation",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "field": "v",
+      "extent": 4,
+      "mutable_references": {
+        "x": 0,
+        "y": 1,
+        "z": 2,
+        "w": 3,
+        "r": 0,
+        "g": 1,
+        "b": 2,
+        "a": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+ "schema_version": 1,
+ "rules": [
+  {
+   "category": "manual_lifetime",
+   "type": ".*ReferenceOperations",
+   "reason": "IncrementRefCounter, DecrementRefCounter and Delete hand an object over to manual counting and need a proxy that holds its only native reference. OCCT (an owner, a registry, a parent) also holds every object of this class that the sweep got. The same generated code ran for the classes whose objects are free."
+  },
+  {
+   "category": "cpp_subclass_only",
+   "type": "ShapeExtend_ComplexCurve|IFSelect_SelectInList|StepSelect_ModelModifier|IntStart_SITopolTool|CDF_MetaDataDriverFactory|(IGESData|StepData)_FileRecognizer",
+   "reason": "Abstract, and no class of OCCT implements it: an object exists only when a C++ program derives one. C# cannot derive an OCCT class."
+  },
+  {
+   "category": "cpp_subclass_only",
+   "type": "IFSelect_SelectAnyList",
+   "reason": "Abstract, and no class of OCCT implements it: an object exists only when a C++ program derives one. Its only derived class in OCCT, IFSelect_SelectInList, is abstract too."
+  },
+  {
+   "category": "cpp_subclass_only",
+   "type": "VrmlData_TextureTransform",
+   "reason": "Abstract, and no class of OCCT implements it: an object exists only when a C++ program derives one. It leaves VrmlData_Node::Clone undefined; VrmlData_Appearance returns a null Handle unless the program set one."
+  },
+  {
+   "category": "cpp_subclass_only",
+   "type": "MeshVS_DataSource3D",
+   "reason": "Abstract, and no class of OCCT implements it: an object exists only when a C++ program derives one. The data sources of OCCT (MeshVS_DeformedDataSource, XSDRAWSTL_DataSource) derive from MeshVS_DataSource."
+  },
+  {
+   "category": "cpp_subclass_only",
+   "type": "RWStl_Reader|SelectMgr_SelectionImageFiller|BRepLib_PointCloudShape",
+   "reason": "Abstract; OCCT derives from it only inside one source file (RWStl.cxx, SelectMgr_ViewerSelector.cxx, the Draw commands), and no exported member returns such an object."
+  },
+  {
+   "category": "cpp_subclass_only",
+   "type": "BRepGraph_CacheMesh_Driver|MathRoot_MultipleGetValueFn|OpenGl_SetterInterface",
+   "reason": "Abstract, and no class of OCCT implements it: an object exists only when a C++ program derives one. The classes that implement it are templates or internal to one source file."
+  },
+  {
+   "category": "internal_object",
+   "type": "IVtkOCC_ViewerSelector|OpenGl_ShadowMap|IVtkDraw_HighlightAndSelectionPipeline|LDOM_XmlReader|BRepExtrema_OverlapTool|Storage_Bucket(OfPersistent|Iterator)|StdStorage_Bucket(OfPersistent|Iterator)|PCDM_DOMHeaderParser",
+   "reason": "The constructor is not exported from the toolkit, which makes its objects itself; no public member returns an object of it."
+  },
+  {
+   "category": "internal_object",
+   "type": "StepData_FreeFormEntity",
+   "reason": "The header declares the constructor, but no source file of OCCT defines it: nothing can make an object."
+  },
+  {
+   "category": "internal_object",
+   "type": "SelectMgr_TriangularFrustum|SelectMgr_Frustum_3_",
+   "reason": "The constructor is protected; SelectMgr_TriangularFrustumSet keeps its triangles in a private list. The frustums of a point and a box cover the base class."
+  },
+  {
+   "category": "internal_object",
+   "type": "ShapeAnalysis_BoxBndTreeSelector|BRepClass3d_BndBoxTreeSelector(Line|Point)",
+   "reason": "The class is declared in a header, but its virtual members are not exported: only its own toolkit can make one."
+  },
+  {
+   "category": "internal_object",
+   "type": "Draw_(Window|View)",
+   "reason": "The window objects of the Draw viewer stay inside Draw_Viewer; no public member returns an object of it. Draw_Display covers their drawing members."
+  },
+  {
+   "category": "internal_object",
+   "type": "IVtkDraw_Interactor|DDF_AttributeBrowser|Draw_Interpretor_CallBackData|BOPAlgo_ParallelAlgo",
+   "reason": "Draw and VTK keep it for themselves, or it needs C function pointers: no public member returns an object of it."
+  },
+  {
+   "category": "internal_object",
+   "type": "FilletPoint|MyDirectPolynomialRoots|(Periodic)?Interval",
+   "reason": "A class of one OCCT source file that its header shows, without exported definitions."
+  },
+  {
+   "category": "internal_object",
+   "type": "TDF_LabelNode|TDF_AttributeIterator",
+   "member": "LabelNode",
+   "reason": "The storage behind TDF_Label; the label hands out no node, and the form of TDF_AttributeIterator with a label ran."
+  },
+  {
+   "category": "internal_object",
+   "type": "step_(parser|scanner).*|BRepGraphInc_Reconstruct.*|NCollection_IncAllocator_IBlock|OCCTSTEPFunctions",
+   "reason": "Lives only while one call runs (the Bison parser of the STEP reader with its input stream, the block list of the allocator, the cache of the graph builder)."
+  },
+  {
+   "category": "internal_object",
+   "type": "NCollection_(BaseMap_Iterator|ListNode|SparseArrayBase(|_Iterator)|AliasedArray__)",
+   "reason": "The untyped base of NCollection containers: its constructor is protected or needs the raw address of an element, and the typed containers cover its members."
+  },
+  {
+   "category": "internal_object",
+   "type": "Standard_ErrorHandler",
+   "reason": "The stack frame of OCC_CATCH_SIGNALS: bound to a C++ scope and thread, so the wrapper offers no constructor (excluded-apis.json)."
+  },
+  {
+   "category": "internal_object",
+   "type": "CPnts_My(Gauss|Root)Function",
+   "reason": "Runs a C function pointer (CPnts_RealFunction) with the address of its data; CPnts_AbscissaPoint sets both internally."
+  },
+  {
+   "category": "internal_object",
+   "type": "TNaming_RefShape",
+   "member": "::(Label|NamedShape)\\(",
+   "reason": "Label and NamedShape follow the TNaming_Node pointer that only TNaming_Builder sets inside TNaming_UsedShapes."
+  },
+  {
+   "category": "internal_object",
+   "type": "AdvApp2Var_MathBase",
+   "reason": "Translated Fortran routines on caller arrays whose sizes and layout only the approximation code defines."
+  },
+  {
+   "category": "internal_object",
+   "type": "IntPatch_PrmPrmIntersection_T3Bits",
+   "reason": "Its ResetAnd/And walk a grid that only IntPatch_PrmPrmIntersection::Perform fills."
+  },
+  {
+   "category": "other_kind",
+   "type": "(Geom|Geom2d|GeomEval|Geom2dEval|Bisector|ShapeExtend|Adaptor2d|Adaptor3d|GeomAdaptor|Geom2dAdaptor)_.*",
+   "member": "::[UV]?Period\\(",
+   "reason": "Standard_NoSuchObject or Standard_DomainError by contract: no object of this class is periodic."
+  },
+  {
+   "category": "other_kind",
+   "type": "GeomAdaptor_SurfaceOf(LinearExtrusion|Revolution)",
+   "reason": "A member of GeomAdaptor_Surface for another kind of surface (B-spline, offset, the other sweep); throws for this class by contract."
+  },
+  {
+   "category": "other_kind",
+   "type": "Graphic3d_ArrayOf.*",
+   "reason": "A member of Graphic3d_ArrayOfPrimitives for another primitive type, or for an array with bounds or edges where this type has none; throws by contract."
+  },
+  {
+   "category": "other_kind",
+   "type": "V3d_.*Light|Graphic3d_CLight",
+   "reason": "A setter of Graphic3d_CLight for another type of light source; throws by contract."
+  },
+  {
+   "category": "other_kind",
+   "type": "Graphic3d_TransformPersScaledAbove",
+   "reason": "The corner and the offset belong to another persistence mode; throws by contract."
+  },
+  {
+   "category": "other_kind",
+   "type": "BlendFunc_(Ruled|CSCircular)|BRepBlend_.*|Blend_.*|GeomFill_.*",
+   "member": "::(Tangent\\w*|ConstantSection|Curves?2d\\w*|Resolution|Set)\\(",
+   "detail": "DomainError|NotDone|not implemented|no |NoSuchObject",
+   "reason": "Throws by contract for this blending or filling law, which has no such tangent, parameter, curve or constant section."
+  },
+  {
+   "category": "other_kind",
+   "type": "GeomPlate_Surface|Adaptor2d_OffsetCurve",
+   "member": "::(D3|DN|EvalD3|EvalDN)\\(",
+   "reason": "OCCT has no derivative of this order for this class and throws."
+  },
+  {
+   "category": "other_kind",
+   "type": "OpenGl_StructureShadow|Prs3d_PresentationShadow",
+   "member": "::(Graphic)?(Connect|Disconnect)\\(",
+   "reason": "A shadow presentation refuses connections by contract."
+  },
+  {
+   "category": "other_kind",
+   "type": "NativeHandle_math_(NotSquare|SingularMatrix)",
+   "reason": "This exception class has no reference-counted objects in OCCT 8.0.1; the wrapper says so."
+  },
+  {
+   "category": "other_kind",
+   "type": "BRepCheck_Solid",
+   "member": "::(ContextualShape|StatusOnShape)\\(",
+   "reason": "BRepCheck_Solid::InContext is empty, so a solid never gets a context to iterate."
+  },
+  {
+   "category": "occt_not_implemented",
+   "type": "Extrema_ExtEl(CS|SS)",
+   "reason": "Only calls Perform for a pair of curves or surfaces for which Perform throws Standard_NotImplemented, or asks the result of one."
+  },
+  {
+   "category": "occt_not_implemented",
+   "type": ".*_DocumentStorageDriver|PCDM_StorageDriver",
+   "member": "::Make\\(",
+   "reason": "PCDM_StorageDriver::Make throws, and no driver of OCCT overrides it."
+  },
+  {
+   "category": "internal_object",
+   "type": "BRepMesh_(EdgeDiscret|ModelHealer|FaceChecker)",
+   "member": "operator\\(\\)",
+   "reason": "The body that OSD_Parallel::For runs inside performInternal or Perform, which set and clear the model that it reads."
+  },
+  {
+   "category": "other_kind",
+   "type": "GeomFill_App(Surf|Sweep)",
+   "member": "::Curves?2d\\w*\\(",
+   "reason": "Throws by contract without 2D curves; the section generators that OCCT gives to this class have none."
+  },
+  {
+   "category": "other_kind",
+   "type": "BRepTopAdaptor_FClass2d",
+   "member": "::(Copy|operator=)\\(",
+   "reason": "Copying is refused: Copy and operator= always throw Standard_ConstructionError."
+  },
+  {
+   "category": "occt_defect",
+   "type": "Expr_SystemRelation",
+   "member": "::Remove\\(",
+   "reason": "Throws when the relation is present: the condition is inverted."
+  },
+  {
+   "category": "occt_defect",
+   "type": "TDocStd_Owner",
+   "member": "::BackupCopy\\(",
+   "reason": "NewEmpty returns a null Handle, which BackupCopy dereferences."
+  },
+  {
+   "category": "occt_defect",
+   "type": "Interface_ShareFlags",
+   "member": "Interface_ShareFlags\\(",
+   "reason": "The constructor with a model alone uses the GTool before it sets it."
+  },
+  {
+   "category": "occt_defect",
+   "type": "MoniTool_Stat",
+   "member": "::Percent\\(",
+   "reason": "Always throws with its default level 0."
+  },
+  {
+   "category": "occt_defect",
+   "type": "AIS_Plane",
+   "member": "AIS_Plane\\(",
+   "reason": "The constructors with a Geom_Axis2Placement use a component that they set later."
+  },
+  {
+   "category": "occt_defect",
+   "type": "Select3D_InteriorSensitivePointSet",
+   "member": "::Center\\(",
+   "reason": "Reads Coord(theAxis - 1), out of range for the first axis."
+  },
+  {
+   "category": "occt_defect",
+   "type": "GeomPlate_BuildPlateSurface",
+   "member": "::G[012]Error\\(",
+   "reason": "Allocates fewer values than its loop writes."
+  },
+  {
+   "category": "occt_defect",
+   "type": "GeomFill_GuideTrihedronPlan",
+   "member": "::GetInterval\\(",
+   "reason": "Redeclares the trimmed curve of its base class and dereferences its own, which stays null."
+  },
+  {
+   "category": "occt_defect",
+   "type": "IVtkTools_ShapePicker",
+   "member": "::Pick\\(",
+   "reason": "The polygon form casts double[][3] to double **."
+  },
+  {
+   "category": "internal_object",
+   "type": "Poly_CoherentTriPtr",
+   "member": "::Remove(List)?\\(",
+   "reason": "Frees the list node that it is given through the allocator of Poly_CoherentNode; a C# proxy owns a copy that does not come from there."
+  },
+  {
+   "category": "internal_object",
+   "type": "CDM_Document|TDocStd_Document",
+   "member": "::Update\\(const",
+   "reason": "Its last argument is the address of a context object of the application that modifies the referenced document."
+  },
+  {
+   "category": "occt_defect",
+   "type": "IGESData_ParamCursor",
+   "member": "::(SetOne|SetXYZ?)\\(",
+   "reason": "The constructor takes the whole item as the first term, so the first SetTerm already starts behind the item and throws."
+  },
+  {
+   "category": "occt_defect",
+   "type": "(GeomInt_WLApprox|BRepApprox_Approx)",
+   "member": "::Perform\\(",
+   "reason": "The forms without a range pass the default indices 0 and 0 on, and the line of intersection is numbered from 1."
+  },
+  {
+   "category": "occt_defect",
+   "type": "IGESGraph_ToolTextFontDef",
+   "member": "::OwnCopy\\(",
+   "reason": "Reads the origins of the characters from the new, still empty entity instead of the one to copy."
+  },
+  {
+   "category": "occt_defect",
+   "type": "(IFSelect|XSControl)_WorkSession",
+   "member": "::GiveListCombined\\(",
+   "reason": "Appends to a list that it never creates: every result with an entity uses a null Handle."
+  },
+  {
+   "category": "occt_defect",
+   "type": "IGESSelect_DispPer(Drawing|SingleView)",
+   "member": "::Packeted\\(",
+   "reason": "Asks Remainder, which gives its sorter no model as Packets does, and the sorter uses the null Handle."
+  },
+  {
+   "category": "occt_defect",
+   "type": "CDM_Reference",
+   "member": "::DumpJson\\(",
+   "reason": "The reference and its two documents dump each other, and the default depth -1 never reaches 0: the recursion ends the process."
+  },
+  {
+   "category": "occt_defect",
+   "type": "Transfer_ActorDispatch",
+   "member": "::Transfer(ring)?\\(",
+   "reason": "The default actor is the object itself, and its Transfer asks the process to transfer the entity again: the recursion ends the process."
+  },
+  {
+   "category": "occt_not_implemented",
+   "type": "IntAna_IntQuadQuad",
+   "member": "::Point\\(",
+   "reason": "The header promises it, but the code that counts isolated points is commented out: the count stays 0."
+  },
+  {
+   "category": "occt_not_implemented",
+   "type": "IntCurveSurface_Intersection|HLRBRep_TheQuadCurvExactInterCSurf|GeomAPI_IntCS|HLRBRep_Intersector",
+   "member": "::((CS)?Segment|Parameters)\\(",
+   "reason": "The header promises it, but no algorithm of OCCT appends a common segment of a curve and a surface: the list stays empty."
+  },
+  {
+   "category": "cpp_subclass_only",
+   "type": "BRepGraph_LayerParametric",
+   "reason": "Abstract, and no class of OCCT implements it: an object exists only when a C++ program derives one. The parametric layers of the graph are for programs written in C++."
+  },
+  {
+   "category": "internal_object",
+   "type": "BRepGraph_(CopyRemap|Cache|CacheDerivedState|CacheMesh|Layer|LayerDeferred|LayerHistory|LayerLock|LayerTopoSupplement)",
+   "member": "CopyRemap",
+   "reason": "Takes or is the table of renumbered nodes that BRepGraph_Copy builds while it copies a graph; its constructor needs that run."
+  },
+  {
+   "category": "device",
+   "type": "Aspect_DisplayConnection",
+   "member": "::GetAtom\\(",
+   "reason": "X11 atoms exist only on an X display; on Windows the map is empty."
+  },
+  {
+   "category": "device",
+   "type": "OpenGl_View|Graphic3d_CView|D3DHost_View|AIS_ViewController|ViewerTest_EventManager|Aspect_(OpenVR|XR)Session",
+   "member": "XR|Tracked|Haptic|ViewAxisInWorld",
+   "reason": "Needs a VR headset with an open session."
+  },
+  {
+   "category": "device",
+   "type": "AIS_ViewController|ViewerTest_EventManager|Aspect_WindowInputListener",
+   "member": "3dMouse",
+   "reason": "Reads the raw input report of a 3D mouse (WNT_HIDSpaceMouse), which only its Windows driver delivers."
+  },
+  {
+   "category": "never_returns",
+   "type": "OCCTDrawFunctions|Draw_Window",
+   "member": "::(Draw_Appli|Draw_Main|Draw_WinMain|Init_Appli|Run_Appli|SelectWait|SelectNoWait)\\(",
+   "reason": "The main loop of the Draw harness: it does not return, or it ends the process."
+  },
+  {
+   "category": "wrapper_gap",
+   "type": "Graphic3d_Structure|Prs3d_PresentationShadow|PrsMgr_Presentation",
+   "member": "::Network\\(",
+   "reason": "Fills a map of raw structure pointers, whose C# class cannot be made with elements that a Handle holds."
+  },
+  {
+   "category": "wrapper_gap",
+   "type": "HLRAlgo_PolyInternalData",
+   "member": "::UpdateLinks\\(",
+   "reason": "Takes the addresses of arrays that it replaces (NCollection_Array1 *&); the C# proxies of the arrays do not give out theirs."
+  },
+  {
+   "category": "internal_object",
+   "type": "AdvApp2Var_ApproxF2var",
+   "member": "::mma\\w+\\(",
+   "reason": "Translated Fortran routines on caller arrays whose sizes and layout only the approximation code defines."
+  },
+  {
+   "category": "internal_object",
+   "type": "Graphic3d_BvhCStructureSetTrsfPers",
+   "member": "::(Box|Center|Swap)\\(",
+   "reason": "The boxes that it reads exist only while BVH() builds the tree: it fills them, calls the builder and clears them."
+  },
+  {
+   "category": "internal_object",
+   "type": "RWGltf_GltfMaterialMap",
+   "member": "RWGltf_GltfOStreamWriter",
+   "reason": "Takes the JSON writer that RWGltf_CafWriter makes while it writes a file; the writer has no constructor in C# (it needs a rapidjson stream)."
+  },
+  {
+   "category": "internal_object",
+   "type": "Storage_Schema",
+   "member": "::(AddPersistent|PersistentToAdd)\\(",
+   "reason": "Works on the data that Write sets as current and clears at its end; only the callback of a persistent type runs in between."
+  },
+  {
+   "category": "manual_lifetime",
+   "type": "NCollection_UBTree_.*__TreeNode",
+   "member": "::delNode\\(",
+   "reason": "Deletes the node that it is given with all its children; a node that C# holds belongs to its proxy."
+  },
+  {
+   "category": "occt_defect",
+   "type": "Geom2dGcc_Circ2d2TanOnIter",
+   "member": "const Geom2dGcc_QCurve &,const gp_Pnt2d &",
+   "reason": "Gives the solver vectors of 3 elements for a function that says it has 4 variables: math_FunctionSetRoot throws Standard_DimensionError."
+  },
+  {
+   "category": "occt_defect",
+   "type": "Geom2dGcc_Circ2d2TanOnIter",
+   "member": "const GccEnt_QualifiedCirc &,const Geom2dGcc_QCurve &,const gp_Circ2d &",
+   "reason": "Geom2dGcc_FunctionTanCuCuOnCu takes the circle but notes the type of two curves, so it evaluates a curve that was never set."
+  },
+  {
+   "category": "occt_defect",
+   "type": "AdvApp2Var_Patch",
+   "member": "::Poles\\(",
+   "reason": "MakeApprox keeps the coefficients in its work array, which is twice as long as Convert_GridPolynomialToPoles demands."
+  },
+  {
+   "category": "occt_defect",
+   "type": "BiTgte_Blend",
+   "member": "::(SupportShape[12]|ContactType)\\(",
+   "reason": "Looks up a centre line in a map that holds the lines before they were cut, so it finds none."
+  },
+  {
+   "category": "occt_defect",
+   "type": "GeomPlate_BuildAveragePlane",
+   "member": "::Line\\(",
+   "reason": "The constructor throws whenever the points form a line, the only case with a line to return."
+  },
+  {
+   "category": "occt_defect",
+   "type": "HLRBRep_TheQuadCurvExactInterCSurf",
+   "member": "::Root\\(",
+   "reason": "Intersects over an infinite range of the line, which overflows: no root is found."
+  },
+  {
+   "category": "occt_defect",
+   "type": "TopOpeBRepBuild_Builder",
+   "member": "::GdumpSAMDOM\\(",
+   "reason": "Makes a TCollection_AsciiString from its default null pointer, which throws."
+  },
+  {
+   "category": "occt_defect",
+   "type": "TopOpeBRepBuild_Builder1",
+   "member": "::PerformPieceIn2D\\(",
+   "reason": "Reads a map that is filled only when the C++ global GLOBAL_USE_NEW_BUILDER is set, which no code of OCCT does."
+  },
+  {
+   "category": "occt_defect",
+   "type": "ChFiDS_Stripe",
+   "member": "::Reset\\(",
+   "reason": "Calls its spine without a test; the default constructor and the sweep leave the spine null."
+  },
+  {
+   "category": "occt_defect",
+   "type": "DE_ConfigurationNode",
+   "member": "::Load\\(const TCollection_AsciiString",
+   "reason": "Without an argument it opens a file with an empty name, for which OSD_File throws. The form with a path ran."
+  },
+  {
+   "category": "occt_defect",
+   "type": "DDF_Browser",
+   "member": "::OpenAttribute\\(",
+   "reason": "Its default index 0 is below the first index of the map. The form with an index ran."
+  },
+  {
+   "category": "occt_not_implemented",
+   "type": "Bisector_Bisec(CC|PC)",
+   "member": "::Reversed\\(",
+   "reason": "Copies the curve and calls Reverse, which throws Standard_NotImplemented for this class."
+  },
+  {
+   "category": "occt_not_implemented",
+   "type": "MAT2d_Tool2d",
+   "member": "::Dump\\(",
+   "reason": "Throws Standard_NotImplemented in a release build; the body exists only with OCCT_DEBUG."
+  },
+  {
+   "category": "occt_not_implemented",
+   "type": "GeomInt_IntSS",
+   "member": "::Boundary\\(",
+   "reason": "The header promises it, but the number of boundary curves is only ever set to 0."
+  },
+  {
+   "category": "occt_not_implemented",
+   "type": "IntPatch_ImpPrmIntersection",
+   "member": "::Point\\(",
+   "reason": "The header promises it, but the list of single points is never filled."
+  },
+  {
+   "category": "device",
+   "type": "Media_FormatContext",
+   "member": "::Stream\\(",
+   "reason": "OCCT was built without FFmpeg (no such package is in the locked inputs), where this member always throws."
+  },
+  {
+   "category": "never_returns",
+   "type": "XSDRAW",
+   "member": "::GetList\\(",
+   "reason": "Without a text it reads the console of the Draw harness, and calls itself for ever at the end of the input. The form with a text ran."
+  },
+  {
+   "category": "no_known_model",
+   "type": "BRepFilletAPI_MakeFillet|ChFi3d_Builder",
+   "member": "::BadShape\\(",
+   "reason": "Answers only after the filling surface failed at a corner of more than three edges. 27 pyramids with such a corner either got their fillet or failed earlier."
+  },
+  {
+   "category": "no_known_model",
+   "type": "OCCTModelingFunctions",
+   "member": "::ChFi3d_(EdgeFromV1|ExtrSpineCarac|FilDS|IndexOfSurfData|IsInFront|SearchFD)\\(",
+   "reason": "Needs a populated ChFiDS_Stripe with spine and surf-data; D193 added SetChangeSpine/SetChangeSetOfSurfData (tested in Full05Cases.cs), but the sweep does not yet construct a full fillet stripe for these Linux-only helpers."
+  },
+  {
+   "category": "wrapper_gap",
+   "type": "OCCTModelingFunctions",
+   "member": "::ChFi3d_EdgeState\\(",
+   "reason": "Reads three edges from a C++ array; D193 mapped the parameter to NativeAddress (tested in Full05Cases.cs) so C# cannot pass a single TopoDS_Edge out of bounds, while the sweep passes a zeroed block that throws."
+  },
+  {
+   "category": "no_known_model",
+   "type": "StdPersistent_(DataXtd_PatternStd|PPrsStd_AISPresentation(_1)?)",
+   "member": "::Import\\(",
+   "reason": "Uses stored persistent references; D193 added StdObjMgt_ReadData::CreatePersistentObject (tested in Full05Cases.cs), while StdStorage::Read imports whole objects and the sweep does not construct a pre-populated persistent graph."
+  },
+  {
+   "category": "internal_object",
+   "type": "Standard_Type",
+   "member": "::Register\\(",
+   "reason": "Takes a C++ std::type_info, of which a C# program has no address; DEFINE_STANDARD_RTTI calls it. The Windows form does not read it."
+  },
+  {
+   "category": "never_returns",
+   "type": "OCCTExpressFunctions",
+   "member": "::ExprIntrperror\\(",
+   "reason": "The function with which the parser of ExprIntrp reports a syntax error: it always throws."
+  },
+  {
+   "category": "wrapper_gap",
+   "type": "NCollection_TListIterator_constchar__",
+   "reason": "Needs a list of C strings, NCollection_List<const char*>, which has no C# form. Only VrmlData_WorldInfo::InfoIterator returns such an iterator, in C# as an opaque object (final review)."
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <PropertyGroup Condition="'$(UnsignedConversionsEvidence)' == 'true'"><DefineConstants>$(DefineConstants);UINT_PAIR_EVIDENCE</DefineConstants></PropertyGroup>
+  <PropertyGroup Condition="'$(AdditionalScalarEvidence)' == 'true'"><DefineConstants>$(DefineConstants);ADDITIONAL_SCALAR_EVIDENCE</DefineConstants></PropertyGroup>
+  <ItemGroup><ProjectReference Include="Managed/OCCT.Wrapper.Geometry.csproj" /></ItemGroup>
+</Project>

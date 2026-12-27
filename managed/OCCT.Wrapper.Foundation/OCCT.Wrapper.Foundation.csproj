@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WrapperModule>Foundation</WrapperModule>
+    <PackageId>OCCT.Wrapper.Foundation</PackageId>
+    <Description>SWIG-generated OCCT Foundation bindings for .NET 10.</Description>
+    <IsPackable Condition="'$(WrapperProfile)' != 'Bootstrap'">false</IsPackable>
+  </PropertyGroup>
+  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+  <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">
+
+    <InternalsVisibleTo Include="OCCT.Wrapper.All" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Cascade" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.D3DHost" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.DataExchange" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Draw" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Essentials" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Express" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.GLTF" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Geometry" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.IGES" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.IVtk" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Mesh" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.MeshExchange" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.MeshVS" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Modeling" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.OBJ" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.OCAF" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.PLY" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Rendering" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.STEP" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.STL" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.TObj" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Topology" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.VRML" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Visualization" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.XDE" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.InteropProbe" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WrapperProfile)' == 'Bootstrap'">
+    <Compile Include="../../generated/bootstrap/csharp/Foundation/*.cs" LinkBase="Generated" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.InteropProbe" />
+    <None Include="../../packages/README.md" Pack="true" PackagePath="/README.md" />
+    <None Include="../../artifacts/win-x64/$(Configuration)/native-build/bin/OCCT.Wrapper.Foundation.Native.dll" Pack="true" PackagePath="runtimes/win-x64/native" />
+    <None Include="../../artifacts/win-x64/$(Configuration)/occt-install/bin/TKernel.dll" Pack="true" PackagePath="runtimes/win-x64/native" />
+    <None Include="../../artifacts/win-x64/$(Configuration)/occt-install/bin/TKMath.dll" Pack="true" PackagePath="runtimes/win-x64/native" />
+    <None Include="../../packages/licenses/*" Pack="true" PackagePath="licenses" />
+  </ItemGroup>
+  <Import Project="../Module.targets" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+</Project>

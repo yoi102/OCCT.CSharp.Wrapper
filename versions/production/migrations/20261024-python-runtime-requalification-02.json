@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "qualified_for_native_input_reuse",
+  "recorded_at": "2026-10-24T13:37:25.522425+00:00",
+  "current_lock_sha256": "457D670969F19C55619C7E40E39F2801C3DF6FDF82ED2CE55863871F8388A581",
+  "current_fingerprint": "AD8EA2DEFBF55AABF42CA077FFFA231D9D6A7CA84B63C92DEBB9852111534226",
+  "qualification": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\native-input-requalification-20261024-01\\qualification.json",
+    "sha256": "51CEE4D93AD33AD40728DB5A49F29C3FAC361EE453985CF63666F78B1C57F199"
+  },
+  "kind": "python_runtime_replacement",
+  "previous_lock": "versions/production/history/win-x64-before-python-20261024.lock.json",
+  "previous_lock_sha256": "B98BBA7A54A43F31CB4B9282EE0F289D3052F8D7768BECA520F2EBDAAA0D0A61",
+  "previous_fingerprint": "89432AA65729B23B15FA6DAABA9AEBBDB3EA94D30CF7000E56A012A7074EF19C",
+  "supersedes_evidence_reference": "versions/production/migrations/20261024-python-runtime-requalification.json",
+  "rationale": "Same original explicit Python transition; new actual retained qualification after previous fixture/log paths disappeared. No native identity/source/build change."
+}

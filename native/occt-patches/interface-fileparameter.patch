@@ -1,0 +1,10 @@
+--- a/src/DataExchange/TKXSBase/Interface/Interface_FileParameter.cxx
++++ b/src/DataExchange/TKXSBase/Interface/Interface_FileParameter.cxx
+@@ -19,6 +19,7 @@
+ Interface_FileParameter::Interface_FileParameter()
+ {
+   thetype = Interface_ParamMisc;
++  theval  = nullptr;
+   thenum  = 0;
+ }
+ 

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "scope": "Exact pristine self-owned storage implementations only; no generic raw pointer, reference or Handle admission",
+  "win-x64": [
+    {
+      "type": "TCollection_AsciiString",
+      "module": "Foundation",
+      "header": "TCollection_AsciiString.hxx",
+      "header_sha256": "5CE11A239588C7BCDFE62652B4152EA0F283207909C125772ED737E833FE6E3C",
+      "source": "TCollection_AsciiString.cxx",
+      "source_sha256": "E31486AFFFB8C13E128FEE2F903646F47573309EA17392B9CCB21C5F3E3B003A",
+      "semantics": "independent_copy_owned_storage",
+      "fields": {
+        "myString": "char *",
+        "myLength": "int"
+      },
+      "copy_constructor": {
+        "signature": "TCollection_AsciiString::TCollection_AsciiString(const TCollection_AsciiString &)",
+        "native_symbol": "??0TCollection_AsciiString@@QEAA@AEBV0@@Z"
+      },
+      "destructor": {
+        "signature": "TCollection_AsciiString::~TCollection_AsciiString()",
+        "native_symbol": "??_DTCollection_AsciiString@@QEAAXXZ"
+      },
+      "reason": "Original copy allocates independent nonempty character storage; the destructor deallocates owned storage. Empty shared sentinel remains immutable."
+    },
+    {
+      "type": "TCollection_ExtendedString",
+      "module": "Foundation",
+      "header": "TCollection_ExtendedString.hxx",
+      "header_sha256": "5A483B0DAEB75B79E50CDB43CFE53FA7DA87A3F477779D3AAECE10E96D36ACDA",
+      "source": "TCollection_ExtendedString.cxx",
+      "source_sha256": "BDCBE42EDE4A95A5B1928AD37CC7388E9D5CE2FB84F32F78E24A62C7681FC22C",
+      "semantics": "independent_copy_owned_storage",
+      "fields": {
+        "myString": "char16_t *",
+        "myLength": "int"
+      },
+      "copy_constructor": {
+        "signature": "TCollection_ExtendedString::TCollection_ExtendedString(const TCollection_ExtendedString &)",
+        "native_symbol": "??0TCollection_ExtendedString@@QEAA@AEBV0@@Z"
+      },
+      "destructor": {
+        "signature": "TCollection_ExtendedString::~TCollection_ExtendedString()",
+        "native_symbol": "??_DTCollection_ExtendedString@@QEAAXXZ"
+      },
+      "reason": "Original copy allocates independent nonempty character storage; the destructor deallocates owned storage. Empty shared sentinel remains immutable."
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "TCollection_AsciiString",
+      "module": "Foundation",
+      "header": "TCollection_AsciiString.hxx",
+      "header_sha256": "5CE11A239588C7BCDFE62652B4152EA0F283207909C125772ED737E833FE6E3C",
+      "source": "TCollection_AsciiString.cxx",
+      "source_sha256": "E31486AFFFB8C13E128FEE2F903646F47573309EA17392B9CCB21C5F3E3B003A",
+      "semantics": "independent_copy_owned_storage",
+      "fields": {
+        "myString": "char *",
+        "myLength": "int"
+      },
+      "copy_constructor": {
+        "signature": "TCollection_AsciiString::TCollection_AsciiString(const TCollection_AsciiString &)",
+        "native_symbol": "_ZN23TCollection_AsciiStringC1ERKS_"
+      },
+      "destructor": {
+        "signature": "TCollection_AsciiString::~TCollection_AsciiString()",
+        "native_symbol": "_ZN23TCollection_AsciiStringD1Ev"
+      },
+      "reason": "Original copy allocates independent nonempty character storage; the destructor deallocates owned storage. Empty shared sentinel remains immutable."
+    },
+    {
+      "type": "TCollection_ExtendedString",
+      "module": "Foundation",
+      "header": "TCollection_ExtendedString.hxx",
+      "header_sha256": "5A483B0DAEB75B79E50CDB43CFE53FA7DA87A3F477779D3AAECE10E96D36ACDA",
+      "source": "TCollection_ExtendedString.cxx",
+      "source_sha256": "BDCBE42EDE4A95A5B1928AD37CC7388E9D5CE2FB84F32F78E24A62C7681FC22C",
+      "semantics": "independent_copy_owned_storage",
+      "fields": {
+        "myString": "char16_t *",
+        "myLength": "int"
+      },
+      "copy_constructor": {
+        "signature": "TCollection_ExtendedString::TCollection_ExtendedString(const TCollection_ExtendedString &)",
+        "native_symbol": "_ZN26TCollection_ExtendedStringC1ERKS_"
+      },
+      "destructor": {
+        "signature": "TCollection_ExtendedString::~TCollection_ExtendedString()",
+        "native_symbol": "_ZN26TCollection_ExtendedStringD1Ev"
+      },
+      "reason": "Original copy allocates independent nonempty character storage; the destructor deallocates owned storage. Empty shared sentinel remains immutable."
+    }
+  ]
+}

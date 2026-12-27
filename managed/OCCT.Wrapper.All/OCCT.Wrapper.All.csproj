@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WrapperModule>All</WrapperModule>
+    <PackageId>OCCT.Wrapper.All</PackageId>
+    <Description>SWIG-generated OCCT All bindings for .NET 10.</Description>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+  </PropertyGroup>
+  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+  <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">
+    <ProjectReference Include="../OCCT.Wrapper.Essentials/OCCT.Wrapper.Essentials.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.IVtk/OCCT.Wrapper.IVtk.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Draw/OCCT.Wrapper.Draw.csproj" />
+
+  </ItemGroup>
+  <Import Project="../Module.targets" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+</Project>

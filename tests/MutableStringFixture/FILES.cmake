@@ -1,0 +1,1 @@
+set(OCCT_MutableStringFixture_FILES Fixture.hxx)

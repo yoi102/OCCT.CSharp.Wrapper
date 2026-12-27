@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "qualified_dependency_inputs_only",
+  "recorded_at": "2026-10-25T07:19:03.069956+00:00",
+  "reason": "Frozen install/build receipt trees became unavailable. Fresh Tcl/Tk/FreeType source builds and exact original VTK recovery replace missing inputs. No historical receipts reconstructed.",
+  "tool_lock": {
+    "path": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\versions\\production\\win-x64.lock.json",
+    "sha256": "457D670969F19C55619C7E40E39F2801C3DF6FDF82ED2CE55863871F8388A581"
+  },
+  "rid": "win-x64",
+  "version": "8.0.1-preview.2",
+  "locks": [
+    {
+      "profile": "desktop",
+      "previous": {
+        "path": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\versions\\production\\history\\third-party-win-x64-before-rebuild-20261025.lock.json",
+        "sha256": "F215ED76404CE7164E10F51DF6572276ED8CC6A21C49473DD7BC79C49E5803BD"
+      },
+      "previous_current_path": {
+        "path": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\versions\\production\\third-party-win-x64.lock.json",
+        "sha256": "F215ED76404CE7164E10F51DF6572276ED8CC6A21C49473DD7BC79C49E5803BD"
+      },
+      "current": {
+        "path": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\versions\\production\\third-party-win-x64.lock.json",
+        "sha256": "F1D6DA4D602A886D9B4F7D00819A937D798E089A7C3409E5C8344DA8EB6FCD6D"
+      }
+    },
+    {
+      "profile": "gles",
+      "previous": {
+        "path": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\versions\\production\\history\\third-party-gles-win-x64-before-rebuild-20261025.lock.json",
+        "sha256": "F395049F0C021CD6A58B4003C60D1C56806E842629D05422EA619D17C80EB62A"
+      },
+      "previous_current_path": {
+        "path": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\versions\\production\\third-party-gles-win-x64.lock.json",
+        "sha256": "F395049F0C021CD6A58B4003C60D1C56806E842629D05422EA619D17C80EB62A"
+      },
+      "current": {
+        "path": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper\\versions\\production\\third-party-gles-win-x64.lock.json",
+        "sha256": "B34B6BFDA41A8EB52877D7542C492AA396BD41DAC0F11F949E0C716C140021F9"
+      }
+    }
+  ],
+  "dependency_runtime": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-qualification-20261025-02\\qualification.json",
+    "sha256": "74B2FB0B9934C655355E06F7B67AA6961F245B0FFEE845BF136F83D46B8079E8"
+  },
+  "strict_profile_inputs": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-profiles-20261025-01\\verification.json",
+    "sha256": "234BE97A2E3F60885C13AD193F45DA74A55EBC4D201A48FE61EB569BD444B082"
+  },
+  "loaded_native_hashes_checked": 41,
+  "deployed_native_assets": 57,
+  "full_production": "not_run_with_new_dependencies",
+  "sdk_ast_reuse": "not_authorized_by_this_receipt; fresh SDK and AST required"
+}

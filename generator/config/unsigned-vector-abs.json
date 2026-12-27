@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "scope": "Equivalent unsigned component absolute-value mappings; original ambiguous bodies and legal promoted-body warnings are independently retained",
+  "win-x64": [
+    {
+      "type": "NCollection_Vec2<unsigned int>",
+      "module": "Foundation",
+      "element": "unsigned int",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "extent": 2,
+      "field": "v",
+      "signature": "NCollection_Vec2<unsigned int>::cwiseAbs() const"
+    },
+    {
+      "type": "NCollection_Vec2<bool>",
+      "module": "Foundation",
+      "element": "bool",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "extent": 2,
+      "field": "v",
+      "signature": "NCollection_Vec2<bool>::cwiseAbs() const",
+      "body_line": 200
+    },
+    {
+      "type": "NCollection_Vec2<unsigned char>",
+      "module": "Foundation",
+      "element": "unsigned char",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "extent": 2,
+      "field": "v",
+      "signature": "NCollection_Vec2<unsigned char>::cwiseAbs() const",
+      "body_line": 200
+    },
+    {
+      "type": "NCollection_Vec2<unsigned long long>",
+      "module": "Foundation",
+      "element": "unsigned long long",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "extent": 2,
+      "field": "v",
+      "signature": "NCollection_Vec2<unsigned long long>::cwiseAbs() const"
+    },
+    {
+      "type": "NCollection_Vec3<bool>",
+      "module": "Foundation",
+      "element": "bool",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "extent": 3,
+      "field": "v",
+      "signature": "NCollection_Vec3<bool>::cwiseAbs() const",
+      "body_line": 294
+    },
+    {
+      "type": "NCollection_Vec3<unsigned char>",
+      "module": "Foundation",
+      "element": "unsigned char",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "extent": 3,
+      "field": "v",
+      "signature": "NCollection_Vec3<unsigned char>::cwiseAbs() const",
+      "body_line": 294
+    },
+    {
+      "type": "NCollection_Vec3<unsigned long long>",
+      "module": "Foundation",
+      "element": "unsigned long long",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "extent": 3,
+      "field": "v",
+      "signature": "NCollection_Vec3<unsigned long long>::cwiseAbs() const"
+    },
+    {
+      "type": "NCollection_Vec4<bool>",
+      "module": "Foundation",
+      "element": "bool",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "extent": 4,
+      "field": "v",
+      "signature": "NCollection_Vec4<bool>::cwiseAbs() const",
+      "body_line": 308
+    },
+    {
+      "type": "NCollection_Vec4<unsigned char>",
+      "module": "Foundation",
+      "element": "unsigned char",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "extent": 4,
+      "field": "v",
+      "signature": "NCollection_Vec4<unsigned char>::cwiseAbs() const",
+      "body_line": 308
+    },
+    {
+      "type": "NCollection_Vec4<unsigned long long>",
+      "module": "Foundation",
+      "element": "unsigned long long",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "extent": 4,
+      "field": "v",
+      "signature": "NCollection_Vec4<unsigned long long>::cwiseAbs() const"
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "NCollection_Vec2<unsigned int>",
+      "module": "Foundation",
+      "element": "unsigned int",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "extent": 2,
+      "field": "v",
+      "signature": "NCollection_Vec2<unsigned int>::cwiseAbs() const"
+    },
+    {
+      "type": "NCollection_Vec2<bool>",
+      "module": "Foundation",
+      "element": "bool",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "extent": 2,
+      "field": "v",
+      "signature": "NCollection_Vec2<bool>::cwiseAbs() const",
+      "body_line": 200
+    },
+    {
+      "type": "NCollection_Vec2<unsigned char>",
+      "module": "Foundation",
+      "element": "unsigned char",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "extent": 2,
+      "field": "v",
+      "signature": "NCollection_Vec2<unsigned char>::cwiseAbs() const",
+      "body_line": 200
+    },
+    {
+      "type": "NCollection_Vec2<unsigned long long>",
+      "module": "Foundation",
+      "element": "unsigned long long",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "extent": 2,
+      "field": "v",
+      "signature": "NCollection_Vec2<unsigned long long>::cwiseAbs() const"
+    },
+    {
+      "type": "NCollection_Vec3<bool>",
+      "module": "Foundation",
+      "element": "bool",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "extent": 3,
+      "field": "v",
+      "signature": "NCollection_Vec3<bool>::cwiseAbs() const",
+      "body_line": 294
+    },
+    {
+      "type": "NCollection_Vec3<unsigned char>",
+      "module": "Foundation",
+      "element": "unsigned char",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "extent": 3,
+      "field": "v",
+      "signature": "NCollection_Vec3<unsigned char>::cwiseAbs() const",
+      "body_line": 294
+    },
+    {
+      "type": "NCollection_Vec3<unsigned long long>",
+      "module": "Foundation",
+      "element": "unsigned long long",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "extent": 3,
+      "field": "v",
+      "signature": "NCollection_Vec3<unsigned long long>::cwiseAbs() const"
+    },
+    {
+      "type": "NCollection_Vec4<bool>",
+      "module": "Foundation",
+      "element": "bool",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "extent": 4,
+      "field": "v",
+      "signature": "NCollection_Vec4<bool>::cwiseAbs() const",
+      "body_line": 308
+    },
+    {
+      "type": "NCollection_Vec4<unsigned char>",
+      "module": "Foundation",
+      "element": "unsigned char",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "extent": 4,
+      "field": "v",
+      "signature": "NCollection_Vec4<unsigned char>::cwiseAbs() const",
+      "body_line": 308
+    },
+    {
+      "type": "NCollection_Vec4<unsigned long long>",
+      "module": "Foundation",
+      "element": "unsigned long long",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "extent": 4,
+      "field": "v",
+      "signature": "NCollection_Vec4<unsigned long long>::cwiseAbs() const"
+    }
+  ]
+}

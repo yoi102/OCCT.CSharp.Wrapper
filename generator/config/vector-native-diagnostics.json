@@ -1,0 +1,775 @@
+{
+  "schema_version": 1,
+  "scope": "Exact retained MSVC native warning review for explicitly selected scalar vector qualification; all warnings remain reported and runtime is independently required",
+  "win-x64": [
+    {
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "rules": [
+        {
+          "line": 218,
+          "code": "C4146",
+          "message": "unary minus operator applied to unsigned type, result still unsigned",
+          "selected_elements": [
+            "unsigned int",
+            "unsigned long long"
+          ],
+          "semantics": "unsigned unary minus modulo 2^element_bits"
+        },
+        {
+          "line": 348,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 348,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 349,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 349,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 350,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 350,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 351,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 351,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 338,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 338,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 339,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 339,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 340,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 340,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 341,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 341,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 260,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 261,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 262,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 263,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 242,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 243,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 244,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 245,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 224,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 225,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 226,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 227,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 218,
+          "code": "C4804",
+          "message": "'-': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 200,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 201,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 202,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 203,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        }
+      ]
+    },
+    {
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "rules": [
+        {
+          "line": 209,
+          "code": "C4146",
+          "message": "unary minus operator applied to unsigned type, result still unsigned",
+          "selected_elements": [
+            "unsigned int",
+            "unsigned long long"
+          ],
+          "semantics": "unsigned unary minus modulo 2^element_bits"
+        },
+        {
+          "line": 361,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 362,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 363,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 321,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 321,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 322,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 322,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 323,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 323,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 312,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 312,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 313,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 313,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 314,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 314,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 240,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 241,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 242,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 232,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 233,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 234,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 215,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 216,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 217,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 209,
+          "code": "C4804",
+          "message": "'-': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 192,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 193,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 194,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        }
+      ]
+    },
+    {
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "rules": [
+        {
+          "line": 153,
+          "code": "C4146",
+          "message": "unary minus operator applied to unsigned type, result still unsigned",
+          "selected_elements": [
+            "unsigned int",
+            "unsigned long long"
+          ],
+          "semantics": "unsigned unary minus modulo 2^element_bits"
+        },
+        {
+          "line": 248,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 241,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 227,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 227,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 228,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 228,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 219,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 219,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 220,
+          "code": "C4804",
+          "message": "'/=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 220,
+          "code": "C4804",
+          "message": "'/': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 173,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 174,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 158,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 159,
+          "code": "C4804",
+          "message": "'*=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 153,
+          "code": "C4804",
+          "message": "'-': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 140,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 141,
+          "code": "C4804",
+          "message": "'-=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 125,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        },
+        {
+          "line": 126,
+          "code": "C4804",
+          "message": "'+=': unsafe use of type 'bool' in operation",
+          "selected_elements": [
+            "bool"
+          ],
+          "semantics": "C++ integral promotion then conversion back to bool; tested only in defined nonzero-divisor domains"
+        }
+      ]
+    }
+  ],
+  "linux-x64": []
+}

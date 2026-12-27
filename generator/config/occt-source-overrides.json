@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "rid": "win-x64",
+  "scope": "Independent exact OCCT 8.0.1 source fixes; source originals unchanged, CMake compiles overlay units; binary/runtime pending",
+  "replacements": [
+    {
+      "id": "interface-fileparameter",
+      "target": "TKXSBase",
+      "source": "src/DataExchange/TKXSBase/Interface/Interface_FileParameter.cxx",
+      "source_sha256": "E9975142015803B6E76A207496DCC7438A4401BC23C178833643CE5A442CC7AA",
+      "result_sha256": "DDAF9B9B9282071E2B94C3D7BD72724C1BC8F05D0AF1C56086799B094AF5A586",
+      "payload": "native/occt-patches/interface-fileparameter.json",
+      "payload_sha256": "0B9855AFBD9360EC86C55955EF67B8184F97C482BBAA4CE2E1F500E8BD2000A9",
+      "patch": "native/occt-patches/interface-fileparameter.patch",
+      "patch_sha256": "A934EC59976FC57206F5060ADB9F636CB531B79A078616DC83395CF1909F0705",
+      "headers": [
+        {
+          "path": "src/DataExchange/TKXSBase/Interface/Interface_FileParameter.hxx",
+          "sha256": "807449DAE18FC7389F0E4E3260210634FEA2052DA325652E32E99BD7389F3648"
+        }
+      ]
+    },
+    {
+      "id": "interface-paramset",
+      "target": "TKXSBase",
+      "source": "src/DataExchange/TKXSBase/Interface/Interface_ParamSet.cxx",
+      "source_sha256": "14BFB1A17117D827AB364EBC4BB541564B108C934B5028CCEEBB64D8C9B0FE39",
+      "result_sha256": "B925F317C052970D2DFFCCED1697425465A654D44D372DF15CA292044C23DDA2",
+      "payload": "native/occt-patches/interface-paramset.json",
+      "payload_sha256": "0628625F32B4CF90A7431C7A904203F3408953195B5FCE4ED33B33B809534AAB",
+      "patch": "native/occt-patches/interface-paramset.patch",
+      "patch_sha256": "1285391116394A7A0FF61555742BCE7CBBD1A2293120BC31E063BFAD259EB3FC",
+      "headers": [
+        {
+          "path": "src/DataExchange/TKXSBase/Interface/Interface_ParamSet.hxx",
+          "sha256": "96702F2DEF532C30F5D14A7E636FAA732F4C647E7D0A43751EEA1D1B74BD42C8"
+        },
+        {
+          "path": "src/DataExchange/TKXSBase/Interface/Interface_FileParameter.hxx",
+          "sha256": "807449DAE18FC7389F0E4E3260210634FEA2052DA325652E32E99BD7389F3648"
+        },
+        {
+          "path": "src/DataExchange/TKXSBase/Interface/Interface_ParamList.hxx",
+          "sha256": "7595C0D4C34378064DE8FB72F65070A9EF7F1258C59D854E646D37FEA0A27E7E"
+        },
+        {
+          "path": "src/DataExchange/TKXSBase/Interface/Interface_FileParameter.cxx",
+          "sha256": "E9975142015803B6E76A207496DCC7438A4401BC23C178833643CE5A442CC7AA"
+        },
+        {
+          "path": "src/DataExchange/TKXSBase/Interface/Interface_ParamList.cxx",
+          "sha256": "245F001752F4195146E9FCD9A2543D88E15AD651E990380A1DAEE7A010C696C2"
+        },
+        {
+          "path": "src/FoundationClasses/TKernel/NCollection/NCollection_DynamicArray.hxx",
+          "sha256": "EB4715324C00B4DFC5A45AAE1ED813F04F8875D48951EF4E1D92A01ED6379FBE"
+        },
+        {
+          "path": "src/FoundationClasses/TKernel/Standard/Standard_Handle.hxx",
+          "sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F"
+        }
+      ]
+    }
+  ]
+}

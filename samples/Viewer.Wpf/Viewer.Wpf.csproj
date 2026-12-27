@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.25</WrapperVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OCCT.Wrapper.Modeling" Version="[$(WrapperVersion)]" />
+    <PackageReference Include="OCCT.Wrapper.DataExchange" Version="[$(WrapperVersion)]" />
+    <Compile Include="../Common/MeshSnapshot.cs" LinkBase="Common" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <WrapperRid Condition="'$(WrapperRid)' == ''">win-x64</WrapperRid>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.25</WrapperVersion>
+    <Version>$(WrapperVersion)</Version>
+    <WrapperGeneratedRoot Condition="'$(WrapperGeneratedRoot)' == ''">$(MSBuildThisFileDirectory)../generated/production</WrapperGeneratedRoot>
+    <WrapperNativeRoot>$(MSBuildThisFileDirectory)../artifacts/$(WrapperRid)/$(Configuration)/native-build</WrapperNativeRoot>
+    <WrapperOcctRoot>$(MSBuildThisFileDirectory)../artifacts/$(WrapperRid)/$(Configuration)/occt-install</WrapperOcctRoot>
+    <NuspecFile>$(MSBuildThisFileDirectory)../artifacts/packaging/$(WrapperRid)/$(Configuration)/$(WrapperModule).nuspec</NuspecFile>
+    <NuspecBasePath>$(MSBuildThisFileDirectory)..</NuspecBasePath>
+    <NoPackageAnalysis>false</NoPackageAnalysis>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <!-- Dependency-only packages (All, Essentials) set IncludeBuildOutput=false and have no generated sources. -->
+  <ItemGroup Condition="'$(IncludeBuildOutput)' != 'false'">
+    <Compile Include="$(WrapperGeneratedRoot)/csharp/$(WrapperModule)/*.cs" LinkBase="Generated" />
+  </ItemGroup>
+  <Import Project="$(WrapperGeneratedRoot)/managed/$(WrapperModule).props" Condition="Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')" />
+</Project>

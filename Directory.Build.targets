@@ -1,0 +1,11 @@
+<Project>
+  <!-- Explicit development opt-in only. Package consumers rely on NuGet RID assets. -->
+  <Target Name="CopyDevelopmentNativeAssets" AfterTargets="Build" Condition="'$(WrapperDevelopmentNative)' == 'true'">
+    <ItemGroup>
+      <_DevelopmentNative Include="$(MSBuildThisFileDirectory)artifacts/win-x64/$(Configuration)/native-build/bin/*.dll" />
+      <_DevelopmentNative Include="$(MSBuildThisFileDirectory)artifacts/win-x64/$(Configuration)/occt-install/bin/*.dll" />
+    </ItemGroup>
+    <Error Condition="'@(_DevelopmentNative)' == ''" Text="Build the native targets using build.ps1 first." />
+    <Copy SourceFiles="@(_DevelopmentNative)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

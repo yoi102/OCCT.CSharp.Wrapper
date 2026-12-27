@@ -1,0 +1,15 @@
+# Loaded by CMAKE_PROJECT_INCLUDE in an isolated test configure. Apply only
+# after the unchanged product target authoring has created both bridges.
+function(mutable_string_fault_targets)
+  set(fixture "${CMAKE_SOURCE_DIR}/tests/MutableStringFixture")
+  add_library(OCCT.MutableStringAllocator.Native SHARED "${fixture}/Allocator.cxx")
+  target_compile_definitions(OCCT.MutableStringAllocator.Native PRIVATE MUTABLE_ALLOCATOR_EXPORTS WIN32_LEAN_AND_MEAN= NOMINMAX)
+  if(MSVC)
+    target_compile_options(OCCT.MutableStringAllocator.Native PRIVATE /EHsc /W4)
+  endif()
+  foreach(module Foundation Draw)
+    target_sources(OCCT.Wrapper.${module}.Native PRIVATE "${fixture}/AllocatorOverride.cxx")
+    target_link_libraries(OCCT.Wrapper.${module}.Native PRIVATE OCCT.MutableStringAllocator.Native)
+  endforeach()
+endfunction()
+cmake_language(DEFER CALL mutable_string_fault_targets)

@@ -1,0 +1,1798 @@
+{
+  "schema_version": 1,
+  "scope": "Exact TDF label and attribute cursors; raw node constructors and raw pointer results remain pending",
+  "dependencies": [
+    {
+      "header": "TDF_Label.hxx",
+      "file": "TDF_Label.hxx",
+      "sha256": "B105ED5396F0BE48EC9A1BEAF55520C515A02F648DCEA2C329B99304FC4F8E24"
+    },
+    {
+      "header": "TDF_Label.hxx",
+      "file": "TDF_Label.cxx",
+      "sha256": "D1D3E8B0EBDE8F833E2E8337E4D302C4305B79201E0FFC13F600DA05103E5674"
+    },
+    {
+      "header": "TDF_LabelNode.hxx",
+      "file": "TDF_LabelNode.hxx",
+      "sha256": "D97A05615EC93BC8D0D1073871A3EF44688A3F79F7898D5C51B9EA561B6E0260"
+    },
+    {
+      "header": "TDF_LabelNode.hxx",
+      "file": "TDF_LabelNode.cxx",
+      "sha256": "E447D74B13A68AB873F56C42A0F2730A07078171E5B9FFD731534244C5D186B0"
+    },
+    {
+      "header": "TDF_Attribute.hxx",
+      "file": "TDF_Attribute.hxx",
+      "sha256": "B0C16E6E4C54DE9683127C29BDCF28A9EE79F85B0FAD8F8AEDE622A97421EC67"
+    },
+    {
+      "header": "TDF_Attribute.hxx",
+      "file": "TDF_Attribute.cxx",
+      "sha256": "2DDEA699080D990E75FD28DFC8CC69158DDC0A6603A7E6CC9F9F0E62009E6055"
+    },
+    {
+      "header": "TDF_Data.hxx",
+      "file": "TDF_Data.hxx",
+      "sha256": "FE3FB17046324B330A2EBD5F9B0F1D31179181AE066A91DA3014F8727DD7FA27"
+    },
+    {
+      "header": "TDF_Data.hxx",
+      "file": "TDF_Data.cxx",
+      "sha256": "972DE4A76340DD1012FB0D9604E23ACF59EF62DD8A740786305A3F1C3271D6AD"
+    }
+  ],
+  "win-x64": [
+    {
+      "type": "TDF_ChildIterator",
+      "header": "TDF_ChildIterator.hxx",
+      "module": "OCAF",
+      "header_sha256": "83C76619FCB64A13C0BF168538F7A043CAF0DD970D325FD7AFC45FA6568DD71C",
+      "sources": [
+        {
+          "file": "TDF_ChildIterator.hxx",
+          "sha256": "83C76619FCB64A13C0BF168538F7A043CAF0DD970D325FD7AFC45FA6568DD71C"
+        },
+        {
+          "file": "TDF_ChildIterator.cxx",
+          "sha256": "6D4C53CBAEA68C5FAFDF524CD523C893CB7EA7D53BAEF211D5119C00304F1369"
+        },
+        {
+          "file": "TDF_ChildIterator.lxx",
+          "sha256": "13360418AE6E4F3EFE9661B113F1E27099CA363785B9D9A775E2D4B7E22E7B0C"
+        }
+      ],
+      "fields": {
+        "myNode": "TDF_LabelNode *",
+        "myFirstLevel": "int"
+      },
+      "declarations": [
+        {
+          "signature": "TDF_ChildIterator::Initialize(const TDF_Label &,const bool)",
+          "native_symbol": "?Initialize@TDF_ChildIterator@@QEAAXAEBVTDF_Label@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "allLevels",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::More() const",
+          "native_symbol": "?More@TDF_ChildIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::Next()",
+          "native_symbol": "?Next@TDF_ChildIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::NextBrother()",
+          "native_symbol": "?NextBrother@TDF_ChildIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::TDF_ChildIterator()",
+          "native_symbol": "??0TDF_ChildIterator@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::TDF_ChildIterator(const TDF_Label &,const bool)",
+          "native_symbol": "??0TDF_ChildIterator@@QEAA@AEBVTDF_Label@@_N@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "allLevels",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::Value() const",
+          "native_symbol": "?Value@TDF_ChildIterator@@QEBA?BVTDF_Label@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TDF_Label",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator delete(void *)",
+          "native_symbol": "??3TDF_ChildIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator delete(void *,void *)",
+          "native_symbol": "??3TDF_ChildIterator@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator delete[](void *)",
+          "native_symbol": "??_VTDF_ChildIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator new(unsigned long long)",
+          "native_symbol": "??2TDF_ChildIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator new(unsigned long long,void *)",
+          "native_symbol": "??2TDF_ChildIterator@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator new[](unsigned long long)",
+          "native_symbol": "??_UTDF_ChildIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "TDF_ChildIterator::TDF_ChildIterator(const TDF_Label &,const bool)",
+          "native_symbol": "??0TDF_ChildIterator@@QEAA@AEBVTDF_Label@@_N@Z",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        },
+        {
+          "signature": "TDF_ChildIterator::Initialize(const TDF_Label &,const bool)",
+          "native_symbol": "?Initialize@TDF_ChildIterator@@QEAAXAEBVTDF_Label@@_N@Z",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        },
+        {
+          "signature": "TDF_ChildIterator::Next()",
+          "native_symbol": "?Next@TDF_ChildIterator@@QEAAXXZ",
+          "role": "document_cursor_checks",
+          "check": "current_child"
+        },
+        {
+          "signature": "TDF_ChildIterator::NextBrother()",
+          "native_symbol": "?NextBrother@TDF_ChildIterator@@QEAAXXZ",
+          "role": "document_cursor_checks",
+          "check": "current_child"
+        }
+      ]
+    },
+    {
+      "type": "TDF_ChildIDIterator",
+      "header": "TDF_ChildIDIterator.hxx",
+      "module": "OCAF",
+      "header_sha256": "D0CD5EA978DAC8B8DA4BCEBE79D99B2730A7169D92E53BC170D3B3FDA5942F8E",
+      "sources": [
+        {
+          "file": "TDF_ChildIDIterator.hxx",
+          "sha256": "D0CD5EA978DAC8B8DA4BCEBE79D99B2730A7169D92E53BC170D3B3FDA5942F8E"
+        },
+        {
+          "file": "TDF_ChildIDIterator.cxx",
+          "sha256": "912F0A94ABF37F754017FE1EE02368A6683DB084AEA896FB2450211FB7CCA707"
+        },
+        {
+          "file": "TDF_ChildIDIterator.lxx",
+          "sha256": "1AA90707762586F4E5BF4F6619063D1F34157F09A4F76BF5E5D0B22A1A543AF4"
+        }
+      ],
+      "fields": {
+        "myID": "Standard_GUID",
+        "myItr": "TDF_ChildIterator",
+        "myAtt": "opencascade::handle<TDF_Attribute>"
+      },
+      "declarations": [
+        {
+          "signature": "TDF_ChildIDIterator::Initialize(const TDF_Label &,const Standard_GUID &,const bool)",
+          "native_symbol": "?Initialize@TDF_ChildIDIterator@@QEAAXAEBVTDF_Label@@AEBVStandard_GUID@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "anID",
+              "type": "const Standard_GUID &",
+              "default": null
+            },
+            {
+              "name": "allLevels",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::More() const",
+          "native_symbol": "?More@TDF_ChildIDIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::Next()",
+          "native_symbol": "?Next@TDF_ChildIDIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::NextBrother()",
+          "native_symbol": "?NextBrother@TDF_ChildIDIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::TDF_ChildIDIterator()",
+          "native_symbol": "??0TDF_ChildIDIterator@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::TDF_ChildIDIterator(const TDF_Label &,const Standard_GUID &,const bool)",
+          "native_symbol": "??0TDF_ChildIDIterator@@QEAA@AEBVTDF_Label@@AEBVStandard_GUID@@_N@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "anID",
+              "type": "const Standard_GUID &",
+              "default": null
+            },
+            {
+              "name": "allLevels",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::Value() const",
+          "native_symbol": "?Value@TDF_ChildIDIterator@@QEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator delete(void *)",
+          "native_symbol": "??3TDF_ChildIDIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator delete(void *,void *)",
+          "native_symbol": "??3TDF_ChildIDIterator@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator delete[](void *)",
+          "native_symbol": "??_VTDF_ChildIDIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator new(unsigned long long)",
+          "native_symbol": "??2TDF_ChildIDIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator new(unsigned long long,void *)",
+          "native_symbol": "??2TDF_ChildIDIterator@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator new[](unsigned long long)",
+          "native_symbol": "??_UTDF_ChildIDIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "TDF_ChildIDIterator::TDF_ChildIDIterator(const TDF_Label &,const Standard_GUID &,const bool)",
+          "native_symbol": "??0TDF_ChildIDIterator@@QEAA@AEBVTDF_Label@@AEBVStandard_GUID@@_N@Z",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        },
+        {
+          "signature": "TDF_ChildIDIterator::Initialize(const TDF_Label &,const Standard_GUID &,const bool)",
+          "native_symbol": "?Initialize@TDF_ChildIDIterator@@QEAAXAEBVTDF_Label@@AEBVStandard_GUID@@_N@Z",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        }
+      ]
+    },
+    {
+      "type": "TDF_AttributeIterator",
+      "header": "TDF_AttributeIterator.hxx",
+      "module": "OCAF",
+      "header_sha256": "81C69F52B9B2F4245A12311787132D992E5BB913697847478819E981B326F692",
+      "sources": [
+        {
+          "file": "TDF_AttributeIterator.hxx",
+          "sha256": "81C69F52B9B2F4245A12311787132D992E5BB913697847478819E981B326F692"
+        },
+        {
+          "file": "TDF_AttributeIterator.cxx",
+          "sha256": "E66C276237BC0C35965DABFEB1A60BB531EA370515DFA058A734C1C569EB3D9C"
+        }
+      ],
+      "fields": {
+        "myValue": "TDF_Attribute *",
+        "myWithoutForgotten": "bool"
+      },
+      "declarations": [
+        {
+          "signature": "TDF_AttributeIterator::Initialize(const TDF_Label &,const bool)",
+          "native_symbol": "?Initialize@TDF_AttributeIterator@@QEAAXAEBVTDF_Label@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "withoutForgotten",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::More() const",
+          "native_symbol": "?More@TDF_AttributeIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_AttributeIterator::Next()",
+          "native_symbol": "?Next@TDF_AttributeIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::PtrValue() const",
+          "native_symbol": "?PtrValue@TDF_AttributeIterator@@QEBAPEBVTDF_Attribute@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TDF_Attribute *",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_AttributeIterator::TDF_AttributeIterator()",
+          "native_symbol": "??0TDF_AttributeIterator@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::TDF_AttributeIterator(TDF_LabelNode *const,const bool)",
+          "native_symbol": "??0TDF_AttributeIterator@@QEAA@QEAVTDF_LabelNode@@_N@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "aLabelNode",
+              "type": "TDF_LabelNode *",
+              "default": null
+            },
+            {
+              "name": "withoutForgotten",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::TDF_AttributeIterator(const TDF_Label &,const bool)",
+          "native_symbol": "??0TDF_AttributeIterator@@QEAA@AEBVTDF_Label@@_N@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "withoutForgotten",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::Value() const",
+          "native_symbol": "?Value@TDF_AttributeIterator@@QEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_AttributeIterator::goToNext(const opencascade::handle<TDF_Attribute> &)",
+          "native_symbol": "?goToNext@TDF_AttributeIterator@@AEAAXAEBV?$handle@VTDF_Attribute@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "anAttr",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        }
+      ],
+      "guards": [
+        {
+          "signature": "TDF_AttributeIterator::TDF_AttributeIterator(const TDF_Label &,const bool)",
+          "native_symbol": "??0TDF_AttributeIterator@@QEAA@AEBVTDF_Label@@_N@Z",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        },
+        {
+          "signature": "TDF_AttributeIterator::Initialize(const TDF_Label &,const bool)",
+          "native_symbol": "?Initialize@TDF_AttributeIterator@@QEAAXAEBVTDF_Label@@_N@Z",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        }
+      ]
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "TDF_ChildIterator",
+      "header": "TDF_ChildIterator.hxx",
+      "module": "OCAF",
+      "header_sha256": "83C76619FCB64A13C0BF168538F7A043CAF0DD970D325FD7AFC45FA6568DD71C",
+      "sources": [
+        {
+          "file": "TDF_ChildIterator.hxx",
+          "sha256": "83C76619FCB64A13C0BF168538F7A043CAF0DD970D325FD7AFC45FA6568DD71C"
+        },
+        {
+          "file": "TDF_ChildIterator.cxx",
+          "sha256": "6D4C53CBAEA68C5FAFDF524CD523C893CB7EA7D53BAEF211D5119C00304F1369"
+        },
+        {
+          "file": "TDF_ChildIterator.lxx",
+          "sha256": "13360418AE6E4F3EFE9661B113F1E27099CA363785B9D9A775E2D4B7E22E7B0C"
+        }
+      ],
+      "fields": {
+        "myNode": "TDF_LabelNode *",
+        "myFirstLevel": "int"
+      },
+      "declarations": [
+        {
+          "signature": "TDF_ChildIterator::Initialize(const TDF_Label &,const bool)",
+          "native_symbol": "_ZN17TDF_ChildIterator10InitializeERK9TDF_Labelb",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "allLevels",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::More() const",
+          "native_symbol": "_ZNK17TDF_ChildIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::Next()",
+          "native_symbol": "_ZN17TDF_ChildIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::NextBrother()",
+          "native_symbol": "_ZN17TDF_ChildIterator11NextBrotherEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::TDF_ChildIterator()",
+          "native_symbol": "_ZN17TDF_ChildIteratorC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::TDF_ChildIterator(const TDF_Label &,const bool)",
+          "native_symbol": "_ZN17TDF_ChildIteratorC1ERK9TDF_Labelb",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "allLevels",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIterator::Value() const",
+          "native_symbol": "_ZNK17TDF_ChildIterator5ValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TDF_Label",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator delete(void *)",
+          "native_symbol": "_ZN17TDF_ChildIteratordlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator delete(void *,void *)",
+          "native_symbol": "_ZN17TDF_ChildIteratordlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator delete[](void *)",
+          "native_symbol": "_ZN17TDF_ChildIteratordaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator new(unsigned long)",
+          "native_symbol": "_ZN17TDF_ChildIteratornwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN17TDF_ChildIteratornwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIterator::operator new[](unsigned long)",
+          "native_symbol": "_ZN17TDF_ChildIteratornaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "TDF_ChildIterator::TDF_ChildIterator(const TDF_Label &,const bool)",
+          "native_symbol": "_ZN17TDF_ChildIteratorC1ERK9TDF_Labelb",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        },
+        {
+          "signature": "TDF_ChildIterator::Initialize(const TDF_Label &,const bool)",
+          "native_symbol": "_ZN17TDF_ChildIterator10InitializeERK9TDF_Labelb",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        },
+        {
+          "signature": "TDF_ChildIterator::Next()",
+          "native_symbol": "_ZN17TDF_ChildIterator4NextEv",
+          "role": "document_cursor_checks",
+          "check": "current_child"
+        },
+        {
+          "signature": "TDF_ChildIterator::NextBrother()",
+          "native_symbol": "_ZN17TDF_ChildIterator11NextBrotherEv",
+          "role": "document_cursor_checks",
+          "check": "current_child"
+        }
+      ]
+    },
+    {
+      "type": "TDF_ChildIDIterator",
+      "header": "TDF_ChildIDIterator.hxx",
+      "module": "OCAF",
+      "header_sha256": "D0CD5EA978DAC8B8DA4BCEBE79D99B2730A7169D92E53BC170D3B3FDA5942F8E",
+      "sources": [
+        {
+          "file": "TDF_ChildIDIterator.hxx",
+          "sha256": "D0CD5EA978DAC8B8DA4BCEBE79D99B2730A7169D92E53BC170D3B3FDA5942F8E"
+        },
+        {
+          "file": "TDF_ChildIDIterator.cxx",
+          "sha256": "912F0A94ABF37F754017FE1EE02368A6683DB084AEA896FB2450211FB7CCA707"
+        },
+        {
+          "file": "TDF_ChildIDIterator.lxx",
+          "sha256": "1AA90707762586F4E5BF4F6619063D1F34157F09A4F76BF5E5D0B22A1A543AF4"
+        }
+      ],
+      "fields": {
+        "myID": "Standard_GUID",
+        "myItr": "TDF_ChildIterator",
+        "myAtt": "opencascade::handle<TDF_Attribute>"
+      },
+      "declarations": [
+        {
+          "signature": "TDF_ChildIDIterator::Initialize(const TDF_Label &,const Standard_GUID &,const bool)",
+          "native_symbol": "_ZN19TDF_ChildIDIterator10InitializeERK9TDF_LabelRK13Standard_GUIDb",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "anID",
+              "type": "const Standard_GUID &",
+              "default": null
+            },
+            {
+              "name": "allLevels",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::More() const",
+          "native_symbol": "_ZNK19TDF_ChildIDIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::Next()",
+          "native_symbol": "_ZN19TDF_ChildIDIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::NextBrother()",
+          "native_symbol": "_ZN19TDF_ChildIDIterator11NextBrotherEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::TDF_ChildIDIterator()",
+          "native_symbol": "_ZN19TDF_ChildIDIteratorC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::TDF_ChildIDIterator(const TDF_Label &,const Standard_GUID &,const bool)",
+          "native_symbol": "_ZN19TDF_ChildIDIteratorC1ERK9TDF_LabelRK13Standard_GUIDb",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "anID",
+              "type": "const Standard_GUID &",
+              "default": null
+            },
+            {
+              "name": "allLevels",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_ChildIDIterator::Value() const",
+          "native_symbol": "_ZNK19TDF_ChildIDIterator5ValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator delete(void *)",
+          "native_symbol": "_ZN19TDF_ChildIDIteratordlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator delete(void *,void *)",
+          "native_symbol": "_ZN19TDF_ChildIDIteratordlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator delete[](void *)",
+          "native_symbol": "_ZN19TDF_ChildIDIteratordaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator new(unsigned long)",
+          "native_symbol": "_ZN19TDF_ChildIDIteratornwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN19TDF_ChildIDIteratornwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_ChildIDIterator::operator new[](unsigned long)",
+          "native_symbol": "_ZN19TDF_ChildIDIteratornaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "TDF_ChildIDIterator::TDF_ChildIDIterator(const TDF_Label &,const Standard_GUID &,const bool)",
+          "native_symbol": "_ZN19TDF_ChildIDIteratorC1ERK9TDF_LabelRK13Standard_GUIDb",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        },
+        {
+          "signature": "TDF_ChildIDIterator::Initialize(const TDF_Label &,const Standard_GUID &,const bool)",
+          "native_symbol": "_ZN19TDF_ChildIDIterator10InitializeERK9TDF_LabelRK13Standard_GUIDb",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        }
+      ]
+    },
+    {
+      "type": "TDF_AttributeIterator",
+      "header": "TDF_AttributeIterator.hxx",
+      "module": "OCAF",
+      "header_sha256": "81C69F52B9B2F4245A12311787132D992E5BB913697847478819E981B326F692",
+      "sources": [
+        {
+          "file": "TDF_AttributeIterator.hxx",
+          "sha256": "81C69F52B9B2F4245A12311787132D992E5BB913697847478819E981B326F692"
+        },
+        {
+          "file": "TDF_AttributeIterator.cxx",
+          "sha256": "E66C276237BC0C35965DABFEB1A60BB531EA370515DFA058A734C1C569EB3D9C"
+        }
+      ],
+      "fields": {
+        "myValue": "TDF_Attribute *",
+        "myWithoutForgotten": "bool"
+      },
+      "declarations": [
+        {
+          "signature": "TDF_AttributeIterator::Initialize(const TDF_Label &,const bool)",
+          "native_symbol": "_ZN21TDF_AttributeIterator10InitializeERK9TDF_Labelb",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "withoutForgotten",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::More() const",
+          "native_symbol": "_ZNK21TDF_AttributeIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_AttributeIterator::Next()",
+          "native_symbol": "_ZN21TDF_AttributeIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::PtrValue() const",
+          "native_symbol": "_ZNK21TDF_AttributeIterator8PtrValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TDF_Attribute *",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_AttributeIterator::TDF_AttributeIterator()",
+          "native_symbol": "_ZN21TDF_AttributeIteratorC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::TDF_AttributeIterator(TDF_LabelNode *const,const bool)",
+          "native_symbol": "_ZN21TDF_AttributeIteratorC1EP13TDF_LabelNodeb",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "aLabelNode",
+              "type": "TDF_LabelNode *",
+              "default": null
+            },
+            {
+              "name": "withoutForgotten",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::TDF_AttributeIterator(const TDF_Label &,const bool)",
+          "native_symbol": "_ZN21TDF_AttributeIteratorC1ERK9TDF_Labelb",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "aLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "withoutForgotten",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TDF_AttributeIterator::Value() const",
+          "native_symbol": "_ZNK21TDF_AttributeIterator5ValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TDF_AttributeIterator::goToNext(const opencascade::handle<TDF_Attribute> &)",
+          "native_symbol": "_ZN21TDF_AttributeIterator8goToNextERKN11opencascade6handleI13TDF_AttributeEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "anAttr",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        }
+      ],
+      "guards": [
+        {
+          "signature": "TDF_AttributeIterator::TDF_AttributeIterator(const TDF_Label &,const bool)",
+          "native_symbol": "_ZN21TDF_AttributeIteratorC1ERK9TDF_Labelb",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        },
+        {
+          "signature": "TDF_AttributeIterator::Initialize(const TDF_Label &,const bool)",
+          "native_symbol": "_ZN21TDF_AttributeIterator10InitializeERK9TDF_Labelb",
+          "role": "document_cursor_checks",
+          "check": "nonnull_label"
+        }
+      ]
+    }
+  ]
+}

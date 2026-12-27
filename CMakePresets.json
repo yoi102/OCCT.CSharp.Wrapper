@@ -1,0 +1,16 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "win-x64-release",
+      "displayName": "Windows x64 Release native bridges",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/artifacts/win-x64/Release/native-build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/artifacts/win-x64/Release/occt-install"
+      }
+    }
+  ],
+  "buildPresets": [{ "name": "win-x64-release", "configurePreset": "win-x64-release", "jobs": 8 }]
+}

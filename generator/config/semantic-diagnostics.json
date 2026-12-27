@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "subject": "RWGltf_GltfJsonParser",
+      "rid": "win-x64",
+      "kind": "RapidJSON_MSVC_warning_ids_in_GCC_diagnostic_pragma_under_Clang",
+      "command_fingerprint": "E42F260714137E104C8B051F239951AD73D9FB7C5740821B743BDF9FBBCF7878",
+      "clang_sha256": "A930DF7CA8BFD27ACB5055C8E95557990D1ED5446C982F71E8C59E149A91DB52",
+      "source_sha256": "34113AFBA116F6419967BFCE5A94825E1C4EC7B00CCA21E36C6ACCF56D24E613",
+      "diagnostics_sha256": "B39316A63BF0CBFA3A3C1ACA6C09581727D476DE359902CCB9D5FDFDC84C4845",
+      "warning_messages": [
+        "unknown warning group '-W4244', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4702', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W6334', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4127', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4702', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4127', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4244', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4127', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4351', ignored [-Wunknown-warning-option]"
+      ],
+      "sources": [
+        {
+          "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-restore-20261029-01\\build-01\\install\\rapidjson\\include\\rapidjson\\document.h",
+          "sha256": "DA02371E1747E869C56FBE0A66D66630AEFBEFEE6D615740F2895342C924FC8C"
+        },
+        {
+          "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-restore-20261029-01\\build-01\\install\\rapidjson\\include\\rapidjson\\encodings.h",
+          "sha256": "4CC11051FCA0F274FE3A296987DE98D9D99174CD94AAF274652CAB4C1C6F586F"
+        },
+        {
+          "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-restore-20261029-01\\build-01\\install\\rapidjson\\include\\rapidjson\\internal\\meta.h",
+          "sha256": "24D25DC872A13B7DF5CB0B80C704EF1E06792CEAA6595A84BB63B3ECCE615E45"
+        },
+        {
+          "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-restore-20261029-01\\build-01\\install\\rapidjson\\include\\rapidjson\\istreamwrapper.h",
+          "sha256": "6B370F558C1768789CE64A9015703685F5BC785B6C68278041147FC9B2D6387F"
+        },
+        {
+          "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-restore-20261029-01\\build-01\\install\\rapidjson\\include\\rapidjson\\rapidjson.h",
+          "sha256": "F2A9AF92F880EC8ED2DDC0FF9AE6D6F15ADFA9137EAAC9658BFE39ECDEBC21F0"
+        },
+        {
+          "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-restore-20261029-01\\build-01\\install\\rapidjson\\include\\rapidjson\\reader.h",
+          "sha256": "7825CD236782B26C3DF953B30623218805B7C2FAA66FF1029321C9F0030C841D"
+        },
+        {
+          "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dependency-restore-20261029-01\\build-01\\install\\rapidjson\\include\\rapidjson\\writer.h",
+          "sha256": "07EA1608318A1FA220A2DD09A553E9E524485102ADD3829B6E3F550004F8A6A2"
+        }
+      ],
+      "reason": "All nine diagnostics report ignored diagnostic-control pragmas containing MSVC numeric warning IDs. They do not change AST/program semantics. Preserve exact warnings and reject any changed or additional diagnostic; no warning flag or source is suppressed."
+    },
+    {
+      "subject": "RWGltf_GltfJsonParser",
+      "rid": "win-x64",
+      "kind": "RapidJSON_MSVC_warning_ids_in_GCC_diagnostic_pragma_under_Clang",
+      "clang_sha256": "A930DF7CA8BFD27ACB5055C8E95557990D1ED5446C982F71E8C59E149A91DB52",
+      "source_sha256": "34113AFBA116F6419967BFCE5A94825E1C4EC7B00CCA21E36C6ACCF56D24E613",
+      "warning_messages": [
+        "unknown warning group '-W4244', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4702', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W6334', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4127', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4702', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4127', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4244', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4127', ignored [-Wunknown-warning-option]",
+        "unknown warning group '-W4351', ignored [-Wunknown-warning-option]"
+      ],
+      "command_template_fingerprint": "3AD06A20DFE0E34DDC721E381551A8BB7F1FA1725CBA974DC6215C1FE49C7C54",
+      "diagnostics_template_fingerprint": "43128D67B7A45CC6BBCEC65AB393E43713AD312EF894C29CCF32715BC3A16C5E",
+      "diagnostics_sha256": "observed_per_run",
+      "sources": [],
+      "template_sources": [
+        {
+          "path": "<dep:rapidjson>/include/rapidjson/document.h",
+          "sha256": "DA02371E1747E869C56FBE0A66D66630AEFBEFEE6D615740F2895342C924FC8C"
+        },
+        {
+          "path": "<dep:rapidjson>/include/rapidjson/encodings.h",
+          "sha256": "4CC11051FCA0F274FE3A296987DE98D9D99174CD94AAF274652CAB4C1C6F586F"
+        },
+        {
+          "path": "<dep:rapidjson>/include/rapidjson/internal/meta.h",
+          "sha256": "24D25DC872A13B7DF5CB0B80C704EF1E06792CEAA6595A84BB63B3ECCE615E45"
+        },
+        {
+          "path": "<dep:rapidjson>/include/rapidjson/istreamwrapper.h",
+          "sha256": "6B370F558C1768789CE64A9015703685F5BC785B6C68278041147FC9B2D6387F"
+        },
+        {
+          "path": "<dep:rapidjson>/include/rapidjson/rapidjson.h",
+          "sha256": "F2A9AF92F880EC8ED2DDC0FF9AE6D6F15ADFA9137EAAC9658BFE39ECDEBC21F0"
+        },
+        {
+          "path": "<dep:rapidjson>/include/rapidjson/reader.h",
+          "sha256": "7825CD236782B26C3DF953B30623218805B7C2FAA66FF1029321C9F0030C841D"
+        },
+        {
+          "path": "<dep:rapidjson>/include/rapidjson/writer.h",
+          "sha256": "07EA1608318A1FA220A2DD09A553E9E524485102ADD3829B6E3F550004F8A6A2"
+        }
+      ],
+      "observed_in": "G:/proCache/OCCT.CSharp.Wrapper/w52/workspace/artifacts/production/win-x64/p52/bindings/literal-cstrings/RWGltf_GltfJsonParser",
+      "reason": "All nine diagnostics report ignored diagnostic-control pragmas containing MSVC numeric warning IDs. They do not change AST/program semantics. Preserve exact warnings and reject any changed or additional diagnostic; no warning flag or source is suppressed. Template row (D167): identical nine warnings, clang and source hashes observed in a fresh production run; only location prefixes are placeholders."
+    }
+  ]
+}

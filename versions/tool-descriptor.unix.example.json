@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "template_select_actual_rid_and_abi_before_use",
+  "rid": "linux-x64",
+  "abi": {
+    "cpp_standard": 17,
+    "configuration": "Release",
+    "compiler_family": "REPLACE_WITH_GCC_OR_CLANG",
+    "distribution": "REPLACE_WITH_ACTUAL_LINUX_DISTRIBUTION_AND_VERSION",
+    "glibc_baseline": "REPLACE_WITH_MEASURED_GLIBC_VERSION",
+    "macos_deployment_target": null
+  },
+  "tools": {
+    "python": {"path": "/REPLACE/python3", "version_arguments": ["--version"]},
+    "clang": {"path": "/REPLACE/clang++", "version_arguments": ["--version"]},
+    "swig": {"path": "/REPLACE/swig", "version_arguments": ["-version"]},
+    "cmake": {"path": "/REPLACE/cmake", "version_arguments": ["--version"]},
+    "ninja": {"path": "/REPLACE/ninja", "version_arguments": ["--version"]},
+    "dotnet": {"path": "/REPLACE/dotnet", "version_arguments": ["--version"]},
+    "cc": {"path": "/REPLACE/cc", "version_arguments": ["--version"]},
+    "cxx": {"path": "/REPLACE/c++", "version_arguments": ["--version"]}
+  },
+  "swig_library": "/REPLACE/share/swig/4.5.1",
+  "sdk_roots": {
+    "toolchain": "/REPLACE/physical-toolchain-root",
+    "platform_sdk": "/REPLACE/physical-sdk-root"
+  },
+  "environment": {},
+  "path_directories": []
+}

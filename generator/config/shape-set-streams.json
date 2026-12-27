@@ -1,0 +1,3613 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed ordinary native ShapeSet stream call graph with closed virtual receivers and default undefined-geometry handler runtime qualification",
+  "records": {
+    "TopTools_ShapeSet": {
+      "bases": [],
+      "storage_bases": [],
+      "storage_complete": true,
+      "fields": {
+        "myShapes": "NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher>",
+        "myLocations": "TopTools_LocationSet",
+        "myFormatNb": "int"
+      },
+      "methods": [
+        {
+          "signature": "TopTools_ShapeSet::Add(const TopoDS_Shape &)",
+          "native_symbol": "?Add@TopTools_ShapeSet@@QEAAHAEBVTopoDS_Shape@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::AddGeometry(const TopoDS_Shape &)",
+          "native_symbol": "?AddGeometry@TopTools_ShapeSet@@UEAAXAEBVTopoDS_Shape@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::AddShapes(TopoDS_Shape &,const TopoDS_Shape &)",
+          "native_symbol": "?AddShapes@TopTools_ShapeSet@@UEAAXAEAVTopoDS_Shape@@AEBV2@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S1",
+              "type": "TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "S2",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::ChangeLocations()",
+          "native_symbol": "?ChangeLocations@TopTools_ShapeSet@@QEAAAEAVTopTools_LocationSet@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "TopTools_LocationSet &",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::Check(const TopAbs_ShapeEnum,TopoDS_Shape &)",
+          "native_symbol": "?Check@TopTools_ShapeSet@@UEAAXW4TopAbs_ShapeEnum@@AEAVTopoDS_Shape@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "T",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "S",
+              "type": "TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::Clear()",
+          "native_symbol": "?Clear@TopTools_ShapeSet@@UEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::Dump(Standard_OStream &) const",
+          "native_symbol": "?Dump@TopTools_ShapeSet@@UEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::Dump(const TopoDS_Shape &,Standard_OStream &) const",
+          "native_symbol": "?Dump@TopTools_ShapeSet@@QEBAXAEBVTopoDS_Shape@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::DumpExtent(Standard_OStream &) const",
+          "native_symbol": "?DumpExtent@TopTools_ShapeSet@@QEBAAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEAV23@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "std::ostream &",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::DumpExtent(TCollection_AsciiString &) const",
+          "native_symbol": "?DumpExtent@TopTools_ShapeSet@@QEBAXAEAVTCollection_AsciiString@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "TCollection_AsciiString &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::DumpGeometry(Standard_OStream &) const",
+          "native_symbol": "?DumpGeometry@TopTools_ShapeSet@@UEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::DumpGeometry(const TopoDS_Shape &,Standard_OStream &) const",
+          "native_symbol": "?DumpGeometry@TopTools_ShapeSet@@UEBAXAEBVTopoDS_Shape@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::FormatNb() const",
+          "native_symbol": "?FormatNb@TopTools_ShapeSet@@QEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::Index(const TopoDS_Shape &) const",
+          "native_symbol": "?Index@TopTools_ShapeSet@@QEBAHAEBVTopoDS_Shape@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::Locations() const",
+          "native_symbol": "?Locations@TopTools_ShapeSet@@QEBAAEBVTopTools_LocationSet@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopTools_LocationSet &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::NbShapes() const",
+          "native_symbol": "?NbShapes@TopTools_ShapeSet@@QEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::Read(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?Read@TopTools_ShapeSet@@UEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::Read(TopoDS_Shape &,Standard_IStream &) const",
+          "native_symbol": "?Read@TopTools_ShapeSet@@QEBAXAEAVTopoDS_Shape@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::Read(TopoDS_Shape &,Standard_IStream &,const int) const",
+          "native_symbol": "?Read@TopTools_ShapeSet@@AEBAXAEAVTopoDS_Shape@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "NbShapes",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::ReadGeometry(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?ReadGeometry@TopTools_ShapeSet@@UEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::ReadGeometry(const TopAbs_ShapeEnum,Standard_IStream &,TopoDS_Shape &)",
+          "native_symbol": "?ReadGeometry@TopTools_ShapeSet@@UEAAXW4TopAbs_ShapeEnum@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEAVTopoDS_Shape@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "T",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "S",
+              "type": "TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::SetFormatNb(const int)",
+          "native_symbol": "?SetFormatNb@TopTools_ShapeSet@@QEAAXH@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theFormatNb",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::Shape(const int) const",
+          "native_symbol": "?Shape@TopTools_ShapeSet@@QEBAAEBVTopoDS_Shape@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [
+            {
+              "name": "I",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::TopTools_ShapeSet()",
+          "native_symbol": "??0TopTools_ShapeSet@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::Write(Standard_OStream &,const Message_ProgressRange &)",
+          "native_symbol": "?Write@TopTools_ShapeSet@@UEAAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::Write(const TopoDS_Shape &,Standard_OStream &) const",
+          "native_symbol": "?Write@TopTools_ShapeSet@@QEBAXAEBVTopoDS_Shape@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::WriteGeometry(Standard_OStream &,const Message_ProgressRange &)",
+          "native_symbol": "?WriteGeometry@TopTools_ShapeSet@@UEAAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::WriteGeometry(const TopoDS_Shape &,Standard_OStream &) const",
+          "native_symbol": "?WriteGeometry@TopTools_ShapeSet@@UEBAXAEBVTopoDS_Shape@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "TopTools_ShapeSet::operator delete(void *)",
+          "native_symbol": "??3TopTools_ShapeSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::operator delete(void *,void *)",
+          "native_symbol": "??3TopTools_ShapeSet@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::operator delete[](void *)",
+          "native_symbol": "??_VTopTools_ShapeSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::operator new(unsigned long long)",
+          "native_symbol": "??2TopTools_ShapeSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::operator new(unsigned long long,void *)",
+          "native_symbol": "??2TopTools_ShapeSet@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::operator new[](unsigned long long)",
+          "native_symbol": "??_UTopTools_ShapeSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_ShapeSet::~TopTools_ShapeSet()",
+          "native_symbol": "??_DTopTools_ShapeSet@@QEAAXXZ",
+          "kind": "CXXDestructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BRepTools_ShapeSet": {
+      "bases": [
+        "TopTools_ShapeSet"
+      ],
+      "storage_bases": [
+        "TopTools_ShapeSet"
+      ],
+      "storage_complete": true,
+      "fields": {
+        "myBuilder": "BRep_Builder",
+        "mySurfaces": "GeomTools_SurfaceSet",
+        "myCurves": "GeomTools_CurveSet",
+        "myCurves2d": "GeomTools_Curve2dSet",
+        "myPolygons2D": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>>",
+        "myPolygons3D": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>>",
+        "myTriangulations": "NCollection_IndexedDataMap<opencascade::handle<Poly_Triangulation>, bool>",
+        "myNodes": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>>",
+        "myWithTriangles": "bool",
+        "myWithNormals": "bool"
+      },
+      "methods": [
+        {
+          "signature": "BRepTools_ShapeSet::AddGeometry(const TopoDS_Shape &)",
+          "native_symbol": "?AddGeometry@BRepTools_ShapeSet@@UEAAXAEBVTopoDS_Shape@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::AddShapes(TopoDS_Shape &,const TopoDS_Shape &)",
+          "native_symbol": "?AddShapes@BRepTools_ShapeSet@@UEAAXAEAVTopoDS_Shape@@AEBV2@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S1",
+              "type": "TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "S2",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::BRepTools_ShapeSet(const BRep_Builder &,const bool,const bool)",
+          "native_symbol": "??0BRepTools_ShapeSet@@QEAA@AEBVBRep_Builder@@_N1@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theBuilder",
+              "type": "const BRep_Builder &",
+              "default": null
+            },
+            {
+              "name": "theWithTriangles",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theWithNormals",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::BRepTools_ShapeSet(const bool,const bool)",
+          "native_symbol": "??0BRepTools_ShapeSet@@QEAA@_N0@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theWithTriangles",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theWithNormals",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::Check(const TopAbs_ShapeEnum,TopoDS_Shape &)",
+          "native_symbol": "?Check@BRepTools_ShapeSet@@UEAAXW4TopAbs_ShapeEnum@@AEAVTopoDS_Shape@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "T",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "S",
+              "type": "TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::Clear()",
+          "native_symbol": "?Clear@BRepTools_ShapeSet@@UEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::DumpGeometry(Standard_OStream &) const",
+          "native_symbol": "?DumpGeometry@BRepTools_ShapeSet@@UEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::DumpGeometry(const TopoDS_Shape &,Standard_OStream &) const",
+          "native_symbol": "?DumpGeometry@BRepTools_ShapeSet@@UEBAXAEBVTopoDS_Shape@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::DumpPolygon3D(Standard_OStream &) const",
+          "native_symbol": "?DumpPolygon3D@BRepTools_ShapeSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::DumpPolygonOnTriangulation(Standard_OStream &) const",
+          "native_symbol": "?DumpPolygonOnTriangulation@BRepTools_ShapeSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::DumpTriangulation(Standard_OStream &) const",
+          "native_symbol": "?DumpTriangulation@BRepTools_ShapeSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::IsWithNormals() const",
+          "native_symbol": "?IsWithNormals@BRepTools_ShapeSet@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::IsWithTriangles() const",
+          "native_symbol": "?IsWithTriangles@BRepTools_ShapeSet@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::ReadGeometry(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?ReadGeometry@BRepTools_ShapeSet@@UEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::ReadGeometry(const TopAbs_ShapeEnum,Standard_IStream &,TopoDS_Shape &)",
+          "native_symbol": "?ReadGeometry@BRepTools_ShapeSet@@UEAAXW4TopAbs_ShapeEnum@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEAVTopoDS_Shape@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "T",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "S",
+              "type": "TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::ReadPolygon3D(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?ReadPolygon3D@BRepTools_ShapeSet@@QEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::ReadPolygonOnTriangulation(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?ReadPolygonOnTriangulation@BRepTools_ShapeSet@@QEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::ReadTriangulation(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?ReadTriangulation@BRepTools_ShapeSet@@QEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::SetWithNormals(const bool)",
+          "native_symbol": "?SetWithNormals@BRepTools_ShapeSet@@QEAAX_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theWithNormals",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::SetWithTriangles(const bool)",
+          "native_symbol": "?SetWithTriangles@BRepTools_ShapeSet@@QEAAX_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theWithTriangles",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::WriteGeometry(Standard_OStream &,const Message_ProgressRange &)",
+          "native_symbol": "?WriteGeometry@BRepTools_ShapeSet@@UEAAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::WriteGeometry(const TopoDS_Shape &,Standard_OStream &) const",
+          "native_symbol": "?WriteGeometry@BRepTools_ShapeSet@@UEBAXAEBVTopoDS_Shape@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepTools_ShapeSet::WritePolygon3D(Standard_OStream &,const bool,const Message_ProgressRange &) const",
+          "native_symbol": "?WritePolygon3D@BRepTools_ShapeSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_NAEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "Compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::WritePolygonOnTriangulation(Standard_OStream &,const bool,const Message_ProgressRange &) const",
+          "native_symbol": "?WritePolygonOnTriangulation@BRepTools_ShapeSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_NAEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "Compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::WriteTriangulation(Standard_OStream &,const bool,const Message_ProgressRange &) const",
+          "native_symbol": "?WriteTriangulation@BRepTools_ShapeSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_NAEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "Compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::operator delete(void *)",
+          "native_symbol": "??3BRepTools_ShapeSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::operator delete(void *,void *)",
+          "native_symbol": "??3BRepTools_ShapeSet@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::operator delete[](void *)",
+          "native_symbol": "??_VBRepTools_ShapeSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::operator new(unsigned long long)",
+          "native_symbol": "??2BRepTools_ShapeSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::operator new(unsigned long long,void *)",
+          "native_symbol": "??2BRepTools_ShapeSet@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::operator new[](unsigned long long)",
+          "native_symbol": "??_UBRepTools_ShapeSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepTools_ShapeSet::~BRepTools_ShapeSet()",
+          "native_symbol": "??_DBRepTools_ShapeSet@@QEAAXXZ",
+          "kind": "CXXDestructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "TopTools_LocationSet": {
+      "bases": [],
+      "storage_bases": [],
+      "storage_complete": true,
+      "fields": {
+        "myMap": "NCollection_IndexedMap<TopLoc_Location>"
+      },
+      "methods": [
+        {
+          "signature": "TopTools_LocationSet::Add(const TopLoc_Location &)",
+          "native_symbol": "?Add@TopTools_LocationSet@@QEAAHAEBVTopLoc_Location@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "L",
+              "type": "const TopLoc_Location &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Clear()",
+          "native_symbol": "?Clear@TopTools_LocationSet@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Dump(Standard_OStream &) const",
+          "native_symbol": "?Dump@TopTools_LocationSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Index(const TopLoc_Location &) const",
+          "native_symbol": "?Index@TopTools_LocationSet@@QEBAHAEBVTopLoc_Location@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "L",
+              "type": "const TopLoc_Location &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Location(const int) const",
+          "native_symbol": "?Location@TopTools_LocationSet@@QEBAAEBVTopLoc_Location@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "const TopLoc_Location &",
+          "parameters": [
+            {
+              "name": "I",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Read(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?Read@TopTools_LocationSet@@QEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::TopTools_LocationSet()",
+          "native_symbol": "??0TopTools_LocationSet@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Write(Standard_OStream &,const Message_ProgressRange &) const",
+          "native_symbol": "?Write@TopTools_LocationSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::operator delete(void *)",
+          "native_symbol": "??3TopTools_LocationSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::operator delete(void *,void *)",
+          "native_symbol": "??3TopTools_LocationSet@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::operator delete[](void *)",
+          "native_symbol": "??_VTopTools_LocationSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::operator new(unsigned long long)",
+          "native_symbol": "??2TopTools_LocationSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::operator new(unsigned long long,void *)",
+          "native_symbol": "??2TopTools_LocationSet@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "TopTools_LocationSet::operator new[](unsigned long long)",
+          "native_symbol": "??_UTopTools_LocationSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    },
+    "GeomTools_CurveSet": {
+      "bases": [],
+      "storage_bases": [],
+      "storage_complete": true,
+      "fields": {
+        "myMap": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>>"
+      },
+      "methods": [
+        {
+          "signature": "GeomTools_CurveSet::Add(const opencascade::handle<Geom_Curve> &)",
+          "native_symbol": "?Add@GeomTools_CurveSet@@QEAAHAEBV?$handle@VGeom_Curve@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "C",
+              "type": "const opencascade::handle<Geom_Curve> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::Clear()",
+          "native_symbol": "?Clear@GeomTools_CurveSet@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::Curve(const int) const",
+          "native_symbol": "?Curve@GeomTools_CurveSet@@QEBA?AV?$handle@VGeom_Curve@@@opencascade@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Curve>",
+          "parameters": [
+            {
+              "name": "I",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::Dump(Standard_OStream &) const",
+          "native_symbol": "?Dump@GeomTools_CurveSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::GeomTools_CurveSet()",
+          "native_symbol": "??0GeomTools_CurveSet@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::Index(const opencascade::handle<Geom_Curve> &) const",
+          "native_symbol": "?Index@GeomTools_CurveSet@@QEBAHAEBV?$handle@VGeom_Curve@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "C",
+              "type": "const opencascade::handle<Geom_Curve> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::PrintCurve(const opencascade::handle<Geom_Curve> &,Standard_OStream &,const bool)",
+          "native_symbol": "?PrintCurve@GeomTools_CurveSet@@SAXAEBV?$handle@VGeom_Curve@@@opencascade@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "C",
+              "type": "const opencascade::handle<Geom_Curve> &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::Read(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?Read@GeomTools_CurveSet@@QEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::ReadCurve(Standard_IStream &)",
+          "native_symbol": "?ReadCurve@GeomTools_CurveSet@@SA?AV?$handle@VGeom_Curve@@@opencascade@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Curve>",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::Write(Standard_OStream &,const Message_ProgressRange &) const",
+          "native_symbol": "?Write@GeomTools_CurveSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::operator delete(void *)",
+          "native_symbol": "??3GeomTools_CurveSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::operator delete(void *,void *)",
+          "native_symbol": "??3GeomTools_CurveSet@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::operator delete[](void *)",
+          "native_symbol": "??_VGeomTools_CurveSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::operator new(unsigned long long)",
+          "native_symbol": "??2GeomTools_CurveSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::operator new(unsigned long long,void *)",
+          "native_symbol": "??2GeomTools_CurveSet@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_CurveSet::operator new[](unsigned long long)",
+          "native_symbol": "??_UGeomTools_CurveSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    },
+    "GeomTools_Curve2dSet": {
+      "bases": [],
+      "storage_bases": [],
+      "storage_complete": true,
+      "fields": {
+        "myMap": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>>"
+      },
+      "methods": [
+        {
+          "signature": "GeomTools_Curve2dSet::Add(const opencascade::handle<Geom2d_Curve> &)",
+          "native_symbol": "?Add@GeomTools_Curve2dSet@@QEAAHAEBV?$handle@VGeom2d_Curve@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "C",
+              "type": "const opencascade::handle<Geom2d_Curve> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::Clear()",
+          "native_symbol": "?Clear@GeomTools_Curve2dSet@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::Curve2d(const int) const",
+          "native_symbol": "?Curve2d@GeomTools_Curve2dSet@@QEBA?AV?$handle@VGeom2d_Curve@@@opencascade@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom2d_Curve>",
+          "parameters": [
+            {
+              "name": "I",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::Dump(Standard_OStream &) const",
+          "native_symbol": "?Dump@GeomTools_Curve2dSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::GeomTools_Curve2dSet()",
+          "native_symbol": "??0GeomTools_Curve2dSet@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::Index(const opencascade::handle<Geom2d_Curve> &) const",
+          "native_symbol": "?Index@GeomTools_Curve2dSet@@QEBAHAEBV?$handle@VGeom2d_Curve@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "C",
+              "type": "const opencascade::handle<Geom2d_Curve> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::PrintCurve2d(const opencascade::handle<Geom2d_Curve> &,Standard_OStream &,const bool)",
+          "native_symbol": "?PrintCurve2d@GeomTools_Curve2dSet@@SAXAEBV?$handle@VGeom2d_Curve@@@opencascade@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "C",
+              "type": "const opencascade::handle<Geom2d_Curve> &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::Read(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?Read@GeomTools_Curve2dSet@@QEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::ReadCurve2d(Standard_IStream &)",
+          "native_symbol": "?ReadCurve2d@GeomTools_Curve2dSet@@SA?AV?$handle@VGeom2d_Curve@@@opencascade@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom2d_Curve>",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::Write(Standard_OStream &,const Message_ProgressRange &) const",
+          "native_symbol": "?Write@GeomTools_Curve2dSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::operator delete(void *)",
+          "native_symbol": "??3GeomTools_Curve2dSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::operator delete(void *,void *)",
+          "native_symbol": "??3GeomTools_Curve2dSet@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::operator delete[](void *)",
+          "native_symbol": "??_VGeomTools_Curve2dSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::operator new(unsigned long long)",
+          "native_symbol": "??2GeomTools_Curve2dSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::operator new(unsigned long long,void *)",
+          "native_symbol": "??2GeomTools_Curve2dSet@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_Curve2dSet::operator new[](unsigned long long)",
+          "native_symbol": "??_UGeomTools_Curve2dSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    },
+    "GeomTools_SurfaceSet": {
+      "bases": [],
+      "storage_bases": [],
+      "storage_complete": true,
+      "fields": {
+        "myMap": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>>"
+      },
+      "methods": [
+        {
+          "signature": "GeomTools_SurfaceSet::Add(const opencascade::handle<Geom_Surface> &)",
+          "native_symbol": "?Add@GeomTools_SurfaceSet@@QEAAHAEBV?$handle@VGeom_Surface@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const opencascade::handle<Geom_Surface> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::Clear()",
+          "native_symbol": "?Clear@GeomTools_SurfaceSet@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::Dump(Standard_OStream &) const",
+          "native_symbol": "?Dump@GeomTools_SurfaceSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::GeomTools_SurfaceSet()",
+          "native_symbol": "??0GeomTools_SurfaceSet@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::Index(const opencascade::handle<Geom_Surface> &) const",
+          "native_symbol": "?Index@GeomTools_SurfaceSet@@QEBAHAEBV?$handle@VGeom_Surface@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const opencascade::handle<Geom_Surface> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::PrintSurface(const opencascade::handle<Geom_Surface> &,Standard_OStream &,const bool)",
+          "native_symbol": "?PrintSurface@GeomTools_SurfaceSet@@SAXAEBV?$handle@VGeom_Surface@@@opencascade@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const opencascade::handle<Geom_Surface> &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::Read(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?Read@GeomTools_SurfaceSet@@QEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::ReadSurface(Standard_IStream &)",
+          "native_symbol": "?ReadSurface@GeomTools_SurfaceSet@@SA?AV?$handle@VGeom_Surface@@@opencascade@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Surface>",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::Surface(const int) const",
+          "native_symbol": "?Surface@GeomTools_SurfaceSet@@QEBA?AV?$handle@VGeom_Surface@@@opencascade@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Surface>",
+          "parameters": [
+            {
+              "name": "I",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::Write(Standard_OStream &,const Message_ProgressRange &) const",
+          "native_symbol": "?Write@GeomTools_SurfaceSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::operator delete(void *)",
+          "native_symbol": "??3GeomTools_SurfaceSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::operator delete(void *,void *)",
+          "native_symbol": "??3GeomTools_SurfaceSet@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::operator delete[](void *)",
+          "native_symbol": "??_VGeomTools_SurfaceSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::operator new(unsigned long long)",
+          "native_symbol": "??2GeomTools_SurfaceSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::operator new(unsigned long long,void *)",
+          "native_symbol": "??2GeomTools_SurfaceSet@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_SurfaceSet::operator new[](unsigned long long)",
+          "native_symbol": "??_UGeomTools_SurfaceSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    },
+    "GeomTools_UndefinedTypeHandler": {
+      "bases": [
+        "Standard_Transient"
+      ],
+      "storage_bases": [
+        "Standard_Transient"
+      ],
+      "storage_complete": true,
+      "fields": {},
+      "methods": [
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::DynamicType() const",
+          "native_symbol": "?DynamicType@GeomTools_UndefinedTypeHandler@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::GeomTools_UndefinedTypeHandler()",
+          "native_symbol": "??0GeomTools_UndefinedTypeHandler@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::PrintCurve(const opencascade::handle<Geom_Curve> &,Standard_OStream &,const bool) const",
+          "native_symbol": "?PrintCurve@GeomTools_UndefinedTypeHandler@@UEBAXAEBV?$handle@VGeom_Curve@@@opencascade@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "C",
+              "type": "const opencascade::handle<Geom_Curve> &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::PrintCurve2d(const opencascade::handle<Geom2d_Curve> &,Standard_OStream &,const bool) const",
+          "native_symbol": "?PrintCurve2d@GeomTools_UndefinedTypeHandler@@UEBAXAEBV?$handle@VGeom2d_Curve@@@opencascade@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "C",
+              "type": "const opencascade::handle<Geom2d_Curve> &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::PrintSurface(const opencascade::handle<Geom_Surface> &,Standard_OStream &,const bool) const",
+          "native_symbol": "?PrintSurface@GeomTools_UndefinedTypeHandler@@UEBAXAEBV?$handle@VGeom_Surface@@@opencascade@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const opencascade::handle<Geom_Surface> &",
+              "default": null
+            },
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "compact",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::ReadCurve(const int,Standard_IStream &,opencascade::handle<Geom_Curve> &) const",
+          "native_symbol": "?ReadCurve@GeomTools_UndefinedTypeHandler@@UEBAAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@HAEAV23@AEAV?$handle@VGeom_Curve@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "std::istream &",
+          "parameters": [
+            {
+              "name": "ctype",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "C",
+              "type": "opencascade::handle<Geom_Curve> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::ReadCurve2d(const int,Standard_IStream &,opencascade::handle<Geom2d_Curve> &) const",
+          "native_symbol": "?ReadCurve2d@GeomTools_UndefinedTypeHandler@@UEBAAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@HAEAV23@AEAV?$handle@VGeom2d_Curve@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "std::istream &",
+          "parameters": [
+            {
+              "name": "ctype",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "C",
+              "type": "opencascade::handle<Geom2d_Curve> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::ReadSurface(const int,Standard_IStream &,opencascade::handle<Geom_Surface> &) const",
+          "native_symbol": "?ReadSurface@GeomTools_UndefinedTypeHandler@@UEBAAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@HAEAV23@AEAV?$handle@VGeom_Surface@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "std::istream &",
+          "parameters": [
+            {
+              "name": "ctype",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "S",
+              "type": "opencascade::handle<Geom_Surface> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@GeomTools_UndefinedTypeHandler@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "GeomTools_UndefinedTypeHandler::get_type_name()",
+          "native_symbol": "?get_type_name@GeomTools_UndefinedTypeHandler@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    }
+  },
+  "methods": [
+    {
+      "signature": "TopTools_ShapeSet::Read(Standard_IStream &,const Message_ProgressRange &)",
+      "native_symbol": "?Read@TopTools_ShapeSet@@UEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+      "stream_parameter": 0,
+      "reads_graph": true
+    },
+    {
+      "signature": "TopTools_ShapeSet::Read(TopoDS_Shape &,Standard_IStream &) const",
+      "native_symbol": "?Read@TopTools_ShapeSet@@QEBAXAEAVTopoDS_Shape@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@@Z",
+      "stream_parameter": 1,
+      "reads_graph": false
+    }
+  ],
+  "sources": [
+    {
+      "header": "TopTools_ShapeSet.hxx",
+      "file": "TopTools_ShapeSet.hxx",
+      "sha256": "12D2B675E54FDEC409B72D93AB8C606359554177EF454DD372C6279CA5413CFD"
+    },
+    {
+      "header": "TopTools_ShapeSet.hxx",
+      "file": "TopTools_ShapeSet.cxx",
+      "sha256": "277236083AA2A97998299984BF33B2E448F69C65591C63B8136D75382DC3536C"
+    },
+    {
+      "header": "BRepTools_ShapeSet.hxx",
+      "file": "BRepTools_ShapeSet.hxx",
+      "sha256": "85AF7F9BB2DF4E46C25803B02C9B7A20FCB1C7A82965F7AF4C7B7B4E1E92AA3E"
+    },
+    {
+      "header": "BRepTools_ShapeSet.hxx",
+      "file": "BRepTools_ShapeSet.cxx",
+      "sha256": "87BA025D9776F8FD1540F28B63B16149AE2C8E7775AC5B84D334431FCEAEB596"
+    },
+    {
+      "header": "TopTools_LocationSet.hxx",
+      "file": "TopTools_LocationSet.hxx",
+      "sha256": "356D4F32B8E2729399EB96B191247D38FBD770C2490D8E721212C50CAD7BE186"
+    },
+    {
+      "header": "TopTools_LocationSet.hxx",
+      "file": "TopTools_LocationSet.cxx",
+      "sha256": "6D12FD646727337CB8F183244FD4327319C2C162B83157AAEB316A82F7B4EE2F"
+    },
+    {
+      "header": "GeomTools_CurveSet.hxx",
+      "file": "GeomTools_CurveSet.hxx",
+      "sha256": "54C4F97782D594A056856F75B72728C36269BB1279C4E2004B51A7A19D8FC422"
+    },
+    {
+      "header": "GeomTools_CurveSet.hxx",
+      "file": "GeomTools_CurveSet.cxx",
+      "sha256": "41042D138A49661B97A490C7EB6DCCDAE4758B2FAC90C91E28E62A39D9BCE8F0"
+    },
+    {
+      "header": "GeomTools_Curve2dSet.hxx",
+      "file": "GeomTools_Curve2dSet.hxx",
+      "sha256": "B166913164CDAED1FB363109D64196E7946F5AA2F0A0991B0A78F82026F461F3"
+    },
+    {
+      "header": "GeomTools_Curve2dSet.hxx",
+      "file": "GeomTools_Curve2dSet.cxx",
+      "sha256": "E1E9C3080D17260D3C24DD437819D391E704A569C16ADD0A13EB69F715FF1CBC"
+    },
+    {
+      "header": "GeomTools_SurfaceSet.hxx",
+      "file": "GeomTools_SurfaceSet.hxx",
+      "sha256": "01EB243B35D72F62F7CF0EEF2730ACB7078865378B4C35377A28BD3C510B25D3"
+    },
+    {
+      "header": "GeomTools_SurfaceSet.hxx",
+      "file": "GeomTools_SurfaceSet.cxx",
+      "sha256": "E27B939CC3FC9F8B211CD7675220CE89AC2857660EA71F46B16ABE16DEFC0D31"
+    },
+    {
+      "header": "GeomTools_UndefinedTypeHandler.hxx",
+      "file": "GeomTools_UndefinedTypeHandler.hxx",
+      "sha256": "3A9BA331C8CA1B691EE07EA44387FD8CD7A57014458162ABFBC3964BAA5EBBB0"
+    },
+    {
+      "header": "GeomTools_UndefinedTypeHandler.hxx",
+      "file": "GeomTools_UndefinedTypeHandler.cxx",
+      "sha256": "2DCA4C1E508FA67DFB3BD2909B69AD733C24E1BD1693F6FFB3522EC43AE332A2"
+    },
+    {
+      "header": "GeomTools.hxx",
+      "file": "GeomTools.hxx",
+      "sha256": "562E6CF21A025134C739A73089EDBA1CE0EF258D1696067F35D4FED5A3A8E75E"
+    },
+    {
+      "header": "GeomTools.hxx",
+      "file": "GeomTools.cxx",
+      "sha256": "25868CBE575D3DE7E34EFE18EF2976CE4B74DDA62BF1E9485789737A8B0A3F8C"
+    }
+  ]
+}

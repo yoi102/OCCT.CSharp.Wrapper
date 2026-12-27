@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <WrapperDevelopmentNative>true</WrapperDevelopmentNative>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../InteropProbe/OCCT.Wrapper.InteropProbe.csproj" />
+    <Compile Include="../Shared/FoundationChecks.cs" Link="FoundationChecks.cs" />
+  </ItemGroup>
+</Project>

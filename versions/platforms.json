@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "framework": "net10.0",
+  "configuration": "Release",
+  "cross_compilation": "not_enabled",
+  "consumer_source_entries": {
+    "win": "tools/Test-ProductionConsumers.ps1",
+    "linux": "tools/Test-ProductionConsumers.py",
+    "osx": "tools/Test-ProductionConsumers.py"
+  },
+  "loaded_module_collector_source": "tests/Production.Consumer/LoadedNativeModules.cs",
+  "profiles": [
+    {
+      "rid": "win-x64",
+      "priority": "initial",
+      "binary": "PE",
+      "data_model": "LLP64",
+      "tool_lock": "versions/production/win-x64.lock.json",
+      "production_validation": "passed_local_only",
+      "evidence": "reports/runs/20261024-package-validation-01/run.json",
+      "clean_system": "not_run",
+      "ci": "not_run"
+    },
+    {
+      "rid": "linux-x64",
+      "priority": "local_validated",
+      "binary": "ELF64",
+      "data_model": "LP64",
+      "tool_lock": "versions/production/linux-x64.lock.json",
+      "production_validation": "passed_local_only",
+      "third_party_lock": "versions/production/third-party-linux-x64.lock.json",
+      "config": "generator/config/production-linux-x64.json",
+      "build_host": "WSL2 OCCT-Ubuntu-24.04",
+      "glibc_baseline": "2.39",
+      "clean_system": "not_run",
+      "ci": "not_run",
+      "decision": "D176",
+      "evidence": "/opt/occtwrap/work/lp16 (pack), /opt/occtwrap/work/lc16-03 (consumer matrix) in WSL2 OCCT-Ubuntu-24.04"
+    },
+    {
+      "rid": "linux-arm64",
+      "priority": "future",
+      "binary": "ELF64",
+      "data_model": "LP64",
+      "tool_lock": null,
+      "production_validation": "not_run"
+    },
+    {
+      "rid": "osx-x64",
+      "priority": "future",
+      "binary": "Mach-O64-thin",
+      "data_model": "LP64",
+      "tool_lock": null,
+      "production_validation": "not_run"
+    },
+    {
+      "rid": "osx-arm64",
+      "priority": "future",
+      "binary": "Mach-O64-thin",
+      "data_model": "LP64",
+      "tool_lock": null,
+      "production_validation": "not_run"
+    }
+  ],
+  "support_claim": "Initial win-x64 production generation/build/package/local consumer checks passed for 8.0.1-preview.1; clean system and CI not run. Other RIDs remain future targets without runtime validation."
+}

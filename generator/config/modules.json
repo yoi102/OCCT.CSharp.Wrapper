@@ -1,0 +1,16 @@
+{
+  "modules": [
+    {
+      "name": "Foundation", "namespace": "OCCT", "production": true,
+      "interface": "generator/interfaces/Foundation.i",
+      "managed_project": "managed/OCCT.Wrapper.Foundation/OCCT.Wrapper.Foundation.csproj",
+      "bridge": "OCCT.Wrapper.Foundation.Native", "depends_on": []
+    },
+    {
+      "name": "InteropProbe", "namespace": "OCCT", "production": false,
+      "interface": "tests/InteropProbe/Probe.i",
+      "managed_project": "tests/InteropProbe/OCCT.Wrapper.InteropProbe.csproj",
+      "bridge": "OCCT.Wrapper.InteropProbe.Native", "depends_on": ["Foundation"]
+    }
+  ]
+}

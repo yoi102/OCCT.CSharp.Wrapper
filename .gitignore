@@ -1,0 +1,14 @@
+external/
+artifacts/
+generated/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+__pycache__/
+*.pyc
+*.pyo
+reports/
+versions/production/history/
+# Keep local reports and historical toolchain lock backups out of Git; preserve locally on disk.

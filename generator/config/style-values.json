@@ -1,0 +1,2420 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed presentation values and independent document/material dependencies; generated inputs only",
+  "dependencies": [
+    {
+      "header": "XCAFDoc_VisMaterial.hxx",
+      "file": "XCAFDoc_VisMaterial.hxx",
+      "sha256": "30D191925C55A53E9D317770325D3662CA8653C1689C995FAAE4AE8BDB0C9D31"
+    },
+    {
+      "header": "XCAFDoc_VisMaterial.hxx",
+      "file": "XCAFDoc_VisMaterial.cxx",
+      "sha256": "C0BC29F8E1895150DBAC51BBC3E41D51C71AFF094F9ADCDC41D8C98C49608F33"
+    },
+    {
+      "header": "TDF_Attribute.hxx",
+      "file": "TDF_Attribute.hxx",
+      "sha256": "B0C16E6E4C54DE9683127C29BDCF28A9EE79F85B0FAD8F8AEDE622A97421EC67"
+    },
+    {
+      "header": "TDF_Attribute.hxx",
+      "file": "TDF_Attribute.cxx",
+      "sha256": "2DDEA699080D990E75FD28DFC8CC69158DDC0A6603A7E6CC9F9F0E62009E6055"
+    },
+    {
+      "header": "TDF_Attribute.hxx",
+      "file": "TDF_Attribute.lxx",
+      "sha256": "5044C5CFCF0FBEE8A1FF5C77137BEC00B5B9356AEB526BA7A0CCB41B9A46AE3A"
+    },
+    {
+      "header": "TDF_ChildIterator.hxx",
+      "file": "TDF_ChildIterator.hxx",
+      "sha256": "83C76619FCB64A13C0BF168538F7A043CAF0DD970D325FD7AFC45FA6568DD71C"
+    },
+    {
+      "header": "TDF_ChildIterator.hxx",
+      "file": "TDF_ChildIterator.cxx",
+      "sha256": "6D4C53CBAEA68C5FAFDF524CD523C893CB7EA7D53BAEF211D5119C00304F1369"
+    },
+    {
+      "header": "TDF_ChildIterator.hxx",
+      "file": "TDF_ChildIterator.lxx",
+      "sha256": "13360418AE6E4F3EFE9661B113F1E27099CA363785B9D9A775E2D4B7E22E7B0C"
+    },
+    {
+      "header": "NCollection_Sequence.hxx",
+      "file": "NCollection_Sequence.hxx",
+      "sha256": "E6279CF3251D6A21138C4151DC77E8292AB3B51926670DB00C476473C86BC892"
+    },
+    {
+      "header": "NCollection_BaseSequence.hxx",
+      "file": "NCollection_BaseSequence.hxx",
+      "sha256": "777CCB060D99C899A52048F4BB6B7C84B60047CD448DA881410B201C7EA3EEDD"
+    },
+    {
+      "header": "NCollection_BaseSequence.hxx",
+      "file": "NCollection_BaseSequence.cxx",
+      "sha256": "769A70EC5025817A3021535EB88803DA5F0A15D25EBC49058F3DDE6DC0C53C01"
+    },
+    {
+      "header": "NCollection_DynamicArray.hxx",
+      "file": "NCollection_DynamicArray.hxx",
+      "sha256": "EB4715324C00B4DFC5A45AAE1ED813F04F8875D48951EF4E1D92A01ED6379FBE"
+    }
+  ],
+  "win-x64": [
+    {
+      "type": "XCAFPrs_Style",
+      "header": "XCAFPrs_Style.hxx",
+      "module": "XDE",
+      "header_sha256": "3ABB285138F08D187DC3009E44FB023A7B9E58DC62E5039A46784DBAD6574803",
+      "sources": [
+        {
+          "file": "XCAFPrs_Style.hxx",
+          "sha256": "3ABB285138F08D187DC3009E44FB023A7B9E58DC62E5039A46784DBAD6574803"
+        },
+        {
+          "file": "XCAFPrs_Style.cxx",
+          "sha256": "E9D75AD3393E6383B61D0149E77D6FA5E591A5916916013248B42FF37541C531"
+        }
+      ],
+      "dependencies": [
+        "XCAFDoc_VisMaterial.hxx",
+        "TDF_Attribute.hxx"
+      ],
+      "fields": {
+        "myMaterial": "opencascade::handle<XCAFDoc_VisMaterial>",
+        "myColorSurf": "Quantity_ColorRGBA",
+        "myColorCurv": "Quantity_Color",
+        "myHasColorSurf": "bool",
+        "myHasColorCurv": "bool",
+        "myIsVisible": "bool"
+      },
+      "declarations": [
+        {
+          "signature": "XCAFPrs_Style::BaseColorTexture() const",
+          "native_symbol": "?BaseColorTexture@XCAFPrs_Style@@QEBAAEBV?$handle@VImage_Texture@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Image_Texture> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::DumpJson(Standard_OStream &,int) const",
+          "native_symbol": "?DumpJson@XCAFPrs_Style@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theOStream",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theDepth",
+              "type": "int",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::GetColorCurv() const",
+          "native_symbol": "?GetColorCurv@XCAFPrs_Style@@QEBAAEBVQuantity_Color@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_Color &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::GetColorSurf() const",
+          "native_symbol": "?GetColorSurf@XCAFPrs_Style@@QEBAAEBVQuantity_Color@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_Color &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::GetColorSurfRGBA() const",
+          "native_symbol": "?GetColorSurfRGBA@XCAFPrs_Style@@QEBAAEBVQuantity_ColorRGBA@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_ColorRGBA &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsEmpty() const",
+          "native_symbol": "?IsEmpty@XCAFPrs_Style@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsEqual(const XCAFPrs_Style &) const",
+          "native_symbol": "?IsEqual@XCAFPrs_Style@@QEBA_NAEBV1@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const XCAFPrs_Style &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsSetColorCurv() const",
+          "native_symbol": "?IsSetColorCurv@XCAFPrs_Style@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsSetColorSurf() const",
+          "native_symbol": "?IsSetColorSurf@XCAFPrs_Style@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsVisible() const",
+          "native_symbol": "?IsVisible@XCAFPrs_Style@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::Material() const",
+          "native_symbol": "?Material@XCAFPrs_Style@@QEBAAEBV?$handle@VXCAFDoc_VisMaterial@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<XCAFDoc_VisMaterial> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::SetColorCurv(const Quantity_Color &)",
+          "native_symbol": "?SetColorCurv@XCAFPrs_Style@@QEAAXAEBVQuantity_Color@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "col",
+              "type": "const Quantity_Color &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::SetColorSurf(const Quantity_Color &)",
+          "native_symbol": "?SetColorSurf@XCAFPrs_Style@@QEAAXAEBVQuantity_Color@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theColor",
+              "type": "const Quantity_Color &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::SetColorSurf(const Quantity_ColorRGBA &)",
+          "native_symbol": "?SetColorSurf@XCAFPrs_Style@@QEAAXAEBVQuantity_ColorRGBA@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theColor",
+              "type": "const Quantity_ColorRGBA &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::SetMaterial(const opencascade::handle<XCAFDoc_VisMaterial> &)",
+          "native_symbol": "?SetMaterial@XCAFPrs_Style@@QEAAXAEBV?$handle@VXCAFDoc_VisMaterial@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theMaterial",
+              "type": "const opencascade::handle<XCAFDoc_VisMaterial> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::SetVisibility(const bool)",
+          "native_symbol": "?SetVisibility@XCAFPrs_Style@@QEAAX_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theVisibility",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::UnSetColorCurv()",
+          "native_symbol": "?UnSetColorCurv@XCAFPrs_Style@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::UnSetColorSurf()",
+          "native_symbol": "?UnSetColorSurf@XCAFPrs_Style@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::XCAFPrs_Style()",
+          "native_symbol": "??0XCAFPrs_Style@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::operator delete(void *)",
+          "native_symbol": "??3XCAFPrs_Style@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator delete(void *,void *)",
+          "native_symbol": "??3XCAFPrs_Style@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator delete[](void *)",
+          "native_symbol": "??_VXCAFPrs_Style@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator new(unsigned long long)",
+          "native_symbol": "??2XCAFPrs_Style@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator new(unsigned long long,void *)",
+          "native_symbol": "??2XCAFPrs_Style@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator new[](unsigned long long)",
+          "native_symbol": "??_UXCAFPrs_Style@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator==(const XCAFPrs_Style &) const",
+          "native_symbol": "??8XCAFPrs_Style@@QEBA_NAEBV0@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const XCAFPrs_Style &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "owner_fields": [],
+      "attribute_fields": [
+        "myMaterial"
+      ],
+      "owner_headers": [],
+      "copy_factory": null
+    },
+    {
+      "type": "XCAFPrs_DocumentNode",
+      "header": "XCAFPrs_DocumentNode.hxx",
+      "module": "XDE",
+      "header_sha256": "5B994B8836011F2ABC272DA299501CF3C6C92CAD0A633C8C4FC36C87F469B9C4",
+      "sources": [
+        {
+          "file": "XCAFPrs_DocumentNode.hxx",
+          "sha256": "5B994B8836011F2ABC272DA299501CF3C6C92CAD0A633C8C4FC36C87F469B9C4"
+        }
+      ],
+      "dependencies": [
+        "XCAFDoc_VisMaterial.hxx",
+        "TDF_Attribute.hxx",
+        "TDF_ChildIterator.hxx"
+      ],
+      "fields": {
+        "Id": "TCollection_AsciiString",
+        "Label": "TDF_Label",
+        "RefLabel": "TDF_Label",
+        "Style": "XCAFPrs_Style",
+        "Location": "TopLoc_Location",
+        "LocalTrsf": "TopLoc_Location",
+        "ChildIter": "TDF_ChildIterator",
+        "IsAssembly": "bool"
+      },
+      "declarations": [
+        {
+          "signature": "XCAFPrs_DocumentNode::XCAFPrs_DocumentNode()",
+          "native_symbol": "??0XCAFPrs_DocumentNode@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentNode::operator==(const XCAFPrs_DocumentNode &) const",
+          "native_symbol": "??8XCAFPrs_DocumentNode@@QEBA_NAEBU0@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const XCAFPrs_DocumentNode &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "owner_fields": [
+        "Label",
+        "RefLabel",
+        "Style",
+        "ChildIter"
+      ],
+      "attribute_fields": [],
+      "owner_headers": [
+        "XCAFPrs_Style.hxx"
+      ],
+      "copy_factory": null
+    },
+    {
+      "type": "XCAFPrs_DocumentExplorer",
+      "header": "XCAFPrs_DocumentExplorer.hxx",
+      "module": "XDE",
+      "header_sha256": "C4F2CEF973488ACA602FBACCD5AA2BE7FD81FAF04446C516ED1B98507F947199",
+      "sources": [
+        {
+          "file": "XCAFPrs_DocumentExplorer.hxx",
+          "sha256": "C4F2CEF973488ACA602FBACCD5AA2BE7FD81FAF04446C516ED1B98507F947199"
+        },
+        {
+          "file": "XCAFPrs_DocumentExplorer.cxx",
+          "sha256": "00DF23EE12E18B3F5E0F17781D030EE7CA3976DB9325171D90EA19E4C3B2A78C"
+        }
+      ],
+      "dependencies": [
+        "XCAFDoc_VisMaterial.hxx",
+        "TDF_Attribute.hxx",
+        "TDF_ChildIterator.hxx",
+        "NCollection_Sequence.hxx",
+        "NCollection_BaseSequence.hxx",
+        "NCollection_DynamicArray.hxx"
+      ],
+      "fields": {
+        "myColorTool": "opencascade::handle<XCAFDoc_ColorTool>",
+        "myVisMatTool": "opencascade::handle<XCAFDoc_VisMaterialTool>",
+        "myRoots": "NCollection_Sequence<TDF_Label>",
+        "myRootIter": "NCollection_Sequence<TDF_Label>::Iterator",
+        "myNodeStack": "NCollection_DynamicArray<XCAFPrs_DocumentNode>",
+        "myTop": "int",
+        "myHasMore": "bool",
+        "myDefStyle": "XCAFPrs_Style",
+        "myCurrent": "XCAFPrs_DocumentNode",
+        "myFlags": "int"
+      },
+      "declarations": [
+        {
+          "signature": "XCAFPrs_DocumentExplorer::ChangeCurrent()",
+          "native_symbol": "?ChangeCurrent@XCAFPrs_DocumentExplorer@@QEAAAEAUXCAFPrs_DocumentNode@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "XCAFPrs_DocumentNode &",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::ColorTool() const",
+          "native_symbol": "?ColorTool@XCAFPrs_DocumentExplorer@@QEBAAEBV?$handle@VXCAFDoc_ColorTool@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<XCAFDoc_ColorTool> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Current() const",
+          "native_symbol": "?Current@XCAFPrs_DocumentExplorer@@QEBAAEBUXCAFPrs_DocumentNode@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const XCAFPrs_DocumentNode &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Current(int) const",
+          "native_symbol": "?Current@XCAFPrs_DocumentExplorer@@QEBAAEBUXCAFPrs_DocumentNode@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "const XCAFPrs_DocumentNode &",
+          "parameters": [
+            {
+              "name": "theDepth",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::CurrentDepth() const",
+          "native_symbol": "?CurrentDepth@XCAFPrs_DocumentExplorer@@QEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::DefineChildId(const TDF_Label &,const TCollection_AsciiString &)",
+          "native_symbol": "?DefineChildId@XCAFPrs_DocumentExplorer@@SA?AVTCollection_AsciiString@@AEBVTDF_Label@@AEBV2@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "TCollection_AsciiString",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theParentId",
+              "type": "const TCollection_AsciiString &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::FindLabelFromPathId(const opencascade::handle<TDocStd_Document> &,const TCollection_AsciiString &,TopLoc_Location &)",
+          "native_symbol": "?FindLabelFromPathId@XCAFPrs_DocumentExplorer@@SA?AVTDF_Label@@AEBV?$handle@VTDocStd_Document@@@opencascade@@AEBVTCollection_AsciiString@@AEAVTopLoc_Location@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "TDF_Label",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theId",
+              "type": "const TCollection_AsciiString &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "TopLoc_Location &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::FindLabelFromPathId(const opencascade::handle<TDocStd_Document> &,const TCollection_AsciiString &,TopLoc_Location &,TopLoc_Location &)",
+          "native_symbol": "?FindLabelFromPathId@XCAFPrs_DocumentExplorer@@SA?AVTDF_Label@@AEBV?$handle@VTDocStd_Document@@@opencascade@@AEBVTCollection_AsciiString@@AEAVTopLoc_Location@@2@Z",
+          "kind": "CXXMethodDecl",
+          "result": "TDF_Label",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theId",
+              "type": "const TCollection_AsciiString &",
+              "default": null
+            },
+            {
+              "name": "theParentLocation",
+              "type": "TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "TopLoc_Location &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::FindShapeFromPathId(const opencascade::handle<TDocStd_Document> &,const TCollection_AsciiString &)",
+          "native_symbol": "?FindShapeFromPathId@XCAFPrs_DocumentExplorer@@SA?AVTopoDS_Shape@@AEBV?$handle@VTDocStd_Document@@@opencascade@@AEBVTCollection_AsciiString@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "TopoDS_Shape",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theId",
+              "type": "const TCollection_AsciiString &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Init(const opencascade::handle<TDocStd_Document> &,const NCollection_Sequence<TDF_Label> &,const int,const XCAFPrs_Style &)",
+          "native_symbol": "?Init@XCAFPrs_DocumentExplorer@@QEAAXAEBV?$handle@VTDocStd_Document@@@opencascade@@AEBV?$NCollection_Sequence@VTDF_Label@@@@HAEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theRoots",
+              "type": "const NCollection_Sequence<TDF_Label> &",
+              "default": null
+            },
+            {
+              "name": "theFlags",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theDefStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Init(const opencascade::handle<TDocStd_Document> &,const TDF_Label &,const int,const XCAFPrs_Style &)",
+          "native_symbol": "?Init@XCAFPrs_DocumentExplorer@@QEAAXAEBV?$handle@VTDocStd_Document@@@opencascade@@AEBVTDF_Label@@HAEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theRoot",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theFlags",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theDefStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::More() const",
+          "native_symbol": "?More@XCAFPrs_DocumentExplorer@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Next()",
+          "native_symbol": "?Next@XCAFPrs_DocumentExplorer@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::VisMaterialTool() const",
+          "native_symbol": "?VisMaterialTool@XCAFPrs_DocumentExplorer@@QEBAAEBV?$handle@VXCAFDoc_VisMaterialTool@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<XCAFDoc_VisMaterialTool> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::XCAFPrs_DocumentExplorer()",
+          "native_symbol": "??0XCAFPrs_DocumentExplorer@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::XCAFPrs_DocumentExplorer(const opencascade::handle<TDocStd_Document> &,const NCollection_Sequence<TDF_Label> &,const int,const XCAFPrs_Style &)",
+          "native_symbol": "??0XCAFPrs_DocumentExplorer@@QEAA@AEBV?$handle@VTDocStd_Document@@@opencascade@@AEBV?$NCollection_Sequence@VTDF_Label@@@@HAEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theRoots",
+              "type": "const NCollection_Sequence<TDF_Label> &",
+              "default": null
+            },
+            {
+              "name": "theFlags",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theDefStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::XCAFPrs_DocumentExplorer(const opencascade::handle<TDocStd_Document> &,const int,const XCAFPrs_Style &)",
+          "native_symbol": "??0XCAFPrs_DocumentExplorer@@QEAA@AEBV?$handle@VTDocStd_Document@@@opencascade@@HAEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theFlags",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theDefStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::initCurrent(bool)",
+          "native_symbol": "?initCurrent@XCAFPrs_DocumentExplorer@@IEAAX_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theIsAssembly",
+              "type": "bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::initRoot()",
+          "native_symbol": "?initRoot@XCAFPrs_DocumentExplorer@@IEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        }
+      ],
+      "owner_fields": [
+        "myRoots",
+        "myNodeStack",
+        "myDefStyle",
+        "myCurrent"
+      ],
+      "attribute_fields": [
+        "myColorTool",
+        "myVisMatTool"
+      ],
+      "owner_headers": [
+        "XCAFPrs_DocumentNode.hxx",
+        "XCAFDoc_ColorTool.hxx",
+        "XCAFDoc_VisMaterialTool.hxx"
+      ],
+      "copy_factory": "OCCTBinding::PresentationStorage::CopyDocumentExplorer"
+    },
+    {
+      "type": "RWMesh_NodeAttributes",
+      "header": "RWMesh_NodeAttributes.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "7DF31CA180294DD6C6D530738B41C767DC6DB888E9465E57BEBFC015673BA24E",
+      "sources": [
+        {
+          "file": "RWMesh_NodeAttributes.hxx",
+          "sha256": "7DF31CA180294DD6C6D530738B41C767DC6DB888E9465E57BEBFC015673BA24E"
+        }
+      ],
+      "dependencies": [
+        "XCAFDoc_VisMaterial.hxx",
+        "TDF_Attribute.hxx"
+      ],
+      "fields": {
+        "Name": "TCollection_AsciiString",
+        "RawName": "TCollection_AsciiString",
+        "NamedData": "opencascade::handle<TDataStd_NamedData>",
+        "Style": "XCAFPrs_Style"
+      },
+      "declarations": [],
+      "owner_fields": [
+        "Style"
+      ],
+      "attribute_fields": [
+        "NamedData"
+      ],
+      "owner_headers": [
+        "XCAFPrs_Style.hxx",
+        "TDataStd_NamedData.hxx"
+      ],
+      "copy_factory": null
+    }
+  ],
+  "source_review": {
+    "material": "actual stored XCAFDoc_VisMaterial attribute pinned with shared identity and independently retained Data",
+    "node": "Label/RefLabel/Style plus actual ChildIter.Value label; no cursor advance during owner refresh",
+    "explorer": "root sequence and node stack own copied values; root cursor rebound by actual iterator identity in synthetic copy helper",
+    "root_cursor": "parallel bounded traversal of source and copied root sequences, validate actual cursor membership before publication",
+    "node_attributes": "actual NamedData attribute and nested Style retained independently",
+    "transient_consumers": "existing Handle registry conservatively retains tracked argument owners; original call forms are preserved"
+  },
+  "linux-x64": [
+    {
+      "type": "XCAFPrs_Style",
+      "header": "XCAFPrs_Style.hxx",
+      "module": "XDE",
+      "header_sha256": "3ABB285138F08D187DC3009E44FB023A7B9E58DC62E5039A46784DBAD6574803",
+      "sources": [
+        {
+          "file": "XCAFPrs_Style.hxx",
+          "sha256": "3ABB285138F08D187DC3009E44FB023A7B9E58DC62E5039A46784DBAD6574803"
+        },
+        {
+          "file": "XCAFPrs_Style.cxx",
+          "sha256": "E9D75AD3393E6383B61D0149E77D6FA5E591A5916916013248B42FF37541C531"
+        }
+      ],
+      "dependencies": [
+        "XCAFDoc_VisMaterial.hxx",
+        "TDF_Attribute.hxx"
+      ],
+      "fields": {
+        "myMaterial": "opencascade::handle<XCAFDoc_VisMaterial>",
+        "myColorSurf": "Quantity_ColorRGBA",
+        "myColorCurv": "Quantity_Color",
+        "myHasColorSurf": "bool",
+        "myHasColorCurv": "bool",
+        "myIsVisible": "bool"
+      },
+      "declarations": [
+        {
+          "signature": "XCAFPrs_Style::BaseColorTexture() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style16BaseColorTextureEv",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Image_Texture> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::DumpJson(Standard_OStream &,int) const",
+          "native_symbol": "_ZNK13XCAFPrs_Style8DumpJsonERSoi",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theOStream",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theDepth",
+              "type": "int",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::GetColorCurv() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style12GetColorCurvEv",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_Color &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::GetColorSurf() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style12GetColorSurfEv",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_Color &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::GetColorSurfRGBA() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style16GetColorSurfRGBAEv",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_ColorRGBA &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsEmpty() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style7IsEmptyEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsEqual(const XCAFPrs_Style &) const",
+          "native_symbol": "_ZNK13XCAFPrs_Style7IsEqualERKS_",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const XCAFPrs_Style &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsSetColorCurv() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style14IsSetColorCurvEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsSetColorSurf() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style14IsSetColorSurfEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::IsVisible() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style9IsVisibleEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::Material() const",
+          "native_symbol": "_ZNK13XCAFPrs_Style8MaterialEv",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<XCAFDoc_VisMaterial> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::SetColorCurv(const Quantity_Color &)",
+          "native_symbol": "_ZN13XCAFPrs_Style12SetColorCurvERK14Quantity_Color",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "col",
+              "type": "const Quantity_Color &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::SetColorSurf(const Quantity_Color &)",
+          "native_symbol": "_ZN13XCAFPrs_Style12SetColorSurfERK14Quantity_Color",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theColor",
+              "type": "const Quantity_Color &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::SetColorSurf(const Quantity_ColorRGBA &)",
+          "native_symbol": "_ZN13XCAFPrs_Style12SetColorSurfERK18Quantity_ColorRGBA",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theColor",
+              "type": "const Quantity_ColorRGBA &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::SetMaterial(const opencascade::handle<XCAFDoc_VisMaterial> &)",
+          "native_symbol": "_ZN13XCAFPrs_Style11SetMaterialERKN11opencascade6handleI19XCAFDoc_VisMaterialEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theMaterial",
+              "type": "const opencascade::handle<XCAFDoc_VisMaterial> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::SetVisibility(const bool)",
+          "native_symbol": "_ZN13XCAFPrs_Style13SetVisibilityEb",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theVisibility",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::UnSetColorCurv()",
+          "native_symbol": "_ZN13XCAFPrs_Style14UnSetColorCurvEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::UnSetColorSurf()",
+          "native_symbol": "_ZN13XCAFPrs_Style14UnSetColorSurfEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::XCAFPrs_Style()",
+          "native_symbol": "_ZN13XCAFPrs_StyleC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_Style::operator delete(void *)",
+          "native_symbol": "_ZN13XCAFPrs_StyledlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator delete(void *,void *)",
+          "native_symbol": "_ZN13XCAFPrs_StyledlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator delete[](void *)",
+          "native_symbol": "_ZN13XCAFPrs_StyledaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator new(unsigned long)",
+          "native_symbol": "_ZN13XCAFPrs_StylenwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN13XCAFPrs_StylenwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator new[](unsigned long)",
+          "native_symbol": "_ZN13XCAFPrs_StylenaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_Style::operator==(const XCAFPrs_Style &) const",
+          "native_symbol": "_ZNK13XCAFPrs_StyleeqERKS_",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const XCAFPrs_Style &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "owner_fields": [],
+      "attribute_fields": [
+        "myMaterial"
+      ],
+      "owner_headers": [],
+      "copy_factory": null
+    },
+    {
+      "type": "XCAFPrs_DocumentNode",
+      "header": "XCAFPrs_DocumentNode.hxx",
+      "module": "XDE",
+      "header_sha256": "5B994B8836011F2ABC272DA299501CF3C6C92CAD0A633C8C4FC36C87F469B9C4",
+      "sources": [
+        {
+          "file": "XCAFPrs_DocumentNode.hxx",
+          "sha256": "5B994B8836011F2ABC272DA299501CF3C6C92CAD0A633C8C4FC36C87F469B9C4"
+        }
+      ],
+      "dependencies": [
+        "XCAFDoc_VisMaterial.hxx",
+        "TDF_Attribute.hxx",
+        "TDF_ChildIterator.hxx"
+      ],
+      "fields": {
+        "Id": "TCollection_AsciiString",
+        "Label": "TDF_Label",
+        "RefLabel": "TDF_Label",
+        "Style": "XCAFPrs_Style",
+        "Location": "TopLoc_Location",
+        "LocalTrsf": "TopLoc_Location",
+        "ChildIter": "TDF_ChildIterator",
+        "IsAssembly": "bool"
+      },
+      "declarations": [
+        {
+          "signature": "XCAFPrs_DocumentNode::XCAFPrs_DocumentNode()",
+          "native_symbol": "_ZN20XCAFPrs_DocumentNodeC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentNode::operator==(const XCAFPrs_DocumentNode &) const",
+          "native_symbol": "_ZNK20XCAFPrs_DocumentNodeeqERKS_",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const XCAFPrs_DocumentNode &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "owner_fields": [
+        "Label",
+        "RefLabel",
+        "Style",
+        "ChildIter"
+      ],
+      "attribute_fields": [],
+      "owner_headers": [
+        "XCAFPrs_Style.hxx"
+      ],
+      "copy_factory": null
+    },
+    {
+      "type": "XCAFPrs_DocumentExplorer",
+      "header": "XCAFPrs_DocumentExplorer.hxx",
+      "module": "XDE",
+      "header_sha256": "C4F2CEF973488ACA602FBACCD5AA2BE7FD81FAF04446C516ED1B98507F947199",
+      "sources": [
+        {
+          "file": "XCAFPrs_DocumentExplorer.hxx",
+          "sha256": "C4F2CEF973488ACA602FBACCD5AA2BE7FD81FAF04446C516ED1B98507F947199"
+        },
+        {
+          "file": "XCAFPrs_DocumentExplorer.cxx",
+          "sha256": "00DF23EE12E18B3F5E0F17781D030EE7CA3976DB9325171D90EA19E4C3B2A78C"
+        }
+      ],
+      "dependencies": [
+        "XCAFDoc_VisMaterial.hxx",
+        "TDF_Attribute.hxx",
+        "TDF_ChildIterator.hxx",
+        "NCollection_Sequence.hxx",
+        "NCollection_BaseSequence.hxx",
+        "NCollection_DynamicArray.hxx"
+      ],
+      "fields": {
+        "myColorTool": "opencascade::handle<XCAFDoc_ColorTool>",
+        "myVisMatTool": "opencascade::handle<XCAFDoc_VisMaterialTool>",
+        "myRoots": "NCollection_Sequence<TDF_Label>",
+        "myRootIter": "NCollection_Sequence<TDF_Label>::Iterator",
+        "myNodeStack": "NCollection_DynamicArray<XCAFPrs_DocumentNode>",
+        "myTop": "int",
+        "myHasMore": "bool",
+        "myDefStyle": "XCAFPrs_Style",
+        "myCurrent": "XCAFPrs_DocumentNode",
+        "myFlags": "int"
+      },
+      "declarations": [
+        {
+          "signature": "XCAFPrs_DocumentExplorer::ChangeCurrent()",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer13ChangeCurrentEv",
+          "kind": "CXXMethodDecl",
+          "result": "XCAFPrs_DocumentNode &",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::ColorTool() const",
+          "native_symbol": "_ZNK24XCAFPrs_DocumentExplorer9ColorToolEv",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<XCAFDoc_ColorTool> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Current() const",
+          "native_symbol": "_ZNK24XCAFPrs_DocumentExplorer7CurrentEv",
+          "kind": "CXXMethodDecl",
+          "result": "const XCAFPrs_DocumentNode &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Current(int) const",
+          "native_symbol": "_ZNK24XCAFPrs_DocumentExplorer7CurrentEi",
+          "kind": "CXXMethodDecl",
+          "result": "const XCAFPrs_DocumentNode &",
+          "parameters": [
+            {
+              "name": "theDepth",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::CurrentDepth() const",
+          "native_symbol": "_ZNK24XCAFPrs_DocumentExplorer12CurrentDepthEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::DefineChildId(const TDF_Label &,const TCollection_AsciiString &)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer13DefineChildIdERK9TDF_LabelRK23TCollection_AsciiString",
+          "kind": "CXXMethodDecl",
+          "result": "TCollection_AsciiString",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theParentId",
+              "type": "const TCollection_AsciiString &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::FindLabelFromPathId(const opencascade::handle<TDocStd_Document> &,const TCollection_AsciiString &,TopLoc_Location &)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer19FindLabelFromPathIdERKN11opencascade6handleI16TDocStd_DocumentEERK23TCollection_AsciiStringR15TopLoc_Location",
+          "kind": "CXXMethodDecl",
+          "result": "TDF_Label",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theId",
+              "type": "const TCollection_AsciiString &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "TopLoc_Location &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::FindLabelFromPathId(const opencascade::handle<TDocStd_Document> &,const TCollection_AsciiString &,TopLoc_Location &,TopLoc_Location &)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer19FindLabelFromPathIdERKN11opencascade6handleI16TDocStd_DocumentEERK23TCollection_AsciiStringR15TopLoc_LocationSA_",
+          "kind": "CXXMethodDecl",
+          "result": "TDF_Label",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theId",
+              "type": "const TCollection_AsciiString &",
+              "default": null
+            },
+            {
+              "name": "theParentLocation",
+              "type": "TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "TopLoc_Location &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::FindShapeFromPathId(const opencascade::handle<TDocStd_Document> &,const TCollection_AsciiString &)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer19FindShapeFromPathIdERKN11opencascade6handleI16TDocStd_DocumentEERK23TCollection_AsciiString",
+          "kind": "CXXMethodDecl",
+          "result": "TopoDS_Shape",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theId",
+              "type": "const TCollection_AsciiString &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Init(const opencascade::handle<TDocStd_Document> &,const NCollection_Sequence<TDF_Label> &,const int,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer4InitERKN11opencascade6handleI16TDocStd_DocumentEERK20NCollection_SequenceI9TDF_LabelEiRK13XCAFPrs_Style",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theRoots",
+              "type": "const NCollection_Sequence<TDF_Label> &",
+              "default": null
+            },
+            {
+              "name": "theFlags",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theDefStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Init(const opencascade::handle<TDocStd_Document> &,const TDF_Label &,const int,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer4InitERKN11opencascade6handleI16TDocStd_DocumentEERK9TDF_LabeliRK13XCAFPrs_Style",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theRoot",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theFlags",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theDefStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::More() const",
+          "native_symbol": "_ZNK24XCAFPrs_DocumentExplorer4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::Next()",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::VisMaterialTool() const",
+          "native_symbol": "_ZNK24XCAFPrs_DocumentExplorer15VisMaterialToolEv",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<XCAFDoc_VisMaterialTool> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::XCAFPrs_DocumentExplorer()",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorerC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::XCAFPrs_DocumentExplorer(const opencascade::handle<TDocStd_Document> &,const NCollection_Sequence<TDF_Label> &,const int,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorerC1ERKN11opencascade6handleI16TDocStd_DocumentEERK20NCollection_SequenceI9TDF_LabelEiRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theRoots",
+              "type": "const NCollection_Sequence<TDF_Label> &",
+              "default": null
+            },
+            {
+              "name": "theFlags",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theDefStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::XCAFPrs_DocumentExplorer(const opencascade::handle<TDocStd_Document> &,const int,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorerC1ERKN11opencascade6handleI16TDocStd_DocumentEEiRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theDocument",
+              "type": "const opencascade::handle<TDocStd_Document> &",
+              "default": null
+            },
+            {
+              "name": "theFlags",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theDefStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::initCurrent(bool)",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer11initCurrentEb",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theIsAssembly",
+              "type": "bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "XCAFPrs_DocumentExplorer::initRoot()",
+          "native_symbol": "_ZN24XCAFPrs_DocumentExplorer8initRootEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        }
+      ],
+      "owner_fields": [
+        "myRoots",
+        "myNodeStack",
+        "myDefStyle",
+        "myCurrent"
+      ],
+      "attribute_fields": [
+        "myColorTool",
+        "myVisMatTool"
+      ],
+      "owner_headers": [
+        "XCAFPrs_DocumentNode.hxx",
+        "XCAFDoc_ColorTool.hxx",
+        "XCAFDoc_VisMaterialTool.hxx"
+      ],
+      "copy_factory": "OCCTBinding::PresentationStorage::CopyDocumentExplorer"
+    },
+    {
+      "type": "RWMesh_NodeAttributes",
+      "header": "RWMesh_NodeAttributes.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "7DF31CA180294DD6C6D530738B41C767DC6DB888E9465E57BEBFC015673BA24E",
+      "sources": [
+        {
+          "file": "RWMesh_NodeAttributes.hxx",
+          "sha256": "7DF31CA180294DD6C6D530738B41C767DC6DB888E9465E57BEBFC015673BA24E"
+        }
+      ],
+      "dependencies": [
+        "XCAFDoc_VisMaterial.hxx",
+        "TDF_Attribute.hxx"
+      ],
+      "fields": {
+        "Name": "TCollection_AsciiString",
+        "RawName": "TCollection_AsciiString",
+        "NamedData": "opencascade::handle<TDataStd_NamedData>",
+        "Style": "XCAFPrs_Style"
+      },
+      "declarations": [],
+      "owner_fields": [
+        "Style"
+      ],
+      "attribute_fields": [
+        "NamedData"
+      ],
+      "owner_headers": [
+        "XCAFPrs_Style.hxx",
+        "TDataStd_NamedData.hxx"
+      ],
+      "copy_factory": null
+    }
+  ]
+}

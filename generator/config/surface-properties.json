@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "alias": {
+    "name": "GeomLProp_SLProps",
+    "type": "GeomLProp_SLPropsBase<opencascade::handle<Geom_Surface>>",
+    "header": "GeomLProp_SLProps.hxx",
+    "module": "Geometry",
+    "nested": false,
+    "declarations": [
+      {
+        "header": "GeomLProp_SLProps.hxx",
+        "module": "Geometry"
+      }
+    ]
+  },
+  "primary": {
+    "bases": [],
+    "template": true,
+    "methods": [
+      {
+        "signature": "GeomLProp_SLPropsBase::operator new(unsigned long long)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void *",
+        "parameters": [
+          {
+            "name": "theSize",
+            "type": "unsigned long long",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::operator delete(void *)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theAddress",
+            "type": "void *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::operator new[](unsigned long long)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void *",
+        "parameters": [
+          {
+            "name": "theSize",
+            "type": "unsigned long long",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::operator delete[](void *)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theAddress",
+            "type": "void *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::operator new(unsigned long long,void *)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void *",
+        "parameters": [
+          {
+            "name": "argument0",
+            "type": "unsigned long long",
+            "default": null
+          },
+          {
+            "name": "theAddress",
+            "type": "void *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::operator delete(void *,void *)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "argument0",
+            "type": "void *",
+            "default": null
+          },
+          {
+            "name": "argument1",
+            "type": "void *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::GeomLProp_SLPropsBase<SurfaceType, Access>(const SurfaceType &,const double,const double,const int,const double)",
+        "native_symbol": null,
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "S",
+            "type": "const SurfaceType &",
+            "default": null
+          },
+          {
+            "name": "U",
+            "type": "const double",
+            "default": null
+          },
+          {
+            "name": "V",
+            "type": "const double",
+            "default": null
+          },
+          {
+            "name": "N",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "Resolution",
+            "type": "const double",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::GeomLProp_SLPropsBase<SurfaceType, Access>(const SurfaceType &,const int,const double)",
+        "native_symbol": null,
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "S",
+            "type": "const SurfaceType &",
+            "default": null
+          },
+          {
+            "name": "N",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "Resolution",
+            "type": "const double",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::GeomLProp_SLPropsBase<SurfaceType, Access>(const int,const double)",
+        "native_symbol": null,
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "N",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "Resolution",
+            "type": "const double",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::SetSurface(const SurfaceType &)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "S",
+            "type": "const SurfaceType &",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::SetParameters(const double,const double)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "U",
+            "type": "const double",
+            "default": null
+          },
+          {
+            "name": "V",
+            "type": "const double",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::Value() const",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "const gp_Pnt &",
+        "parameters": [],
+        "static": false,
+        "const": true,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::D1U()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "const gp_Vec &",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::D1V()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "const gp_Vec &",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::D2U()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "const gp_Vec &",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::D2V()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "const gp_Vec &",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::DUV()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "const gp_Vec &",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::IsTangentUDefined()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "bool",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::TangentU(gp_Dir &)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "D",
+            "type": "gp_Dir &",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::IsTangentVDefined()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "bool",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::TangentV(gp_Dir &)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "D",
+            "type": "gp_Dir &",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::IsNormalDefined()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "bool",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::Normal()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "const gp_Dir &",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::IsCurvatureDefined()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "bool",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::IsUmbilic()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "bool",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::MaxCurvature()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "double",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::MinCurvature()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "double",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::CurvatureDirections(gp_Dir &,gp_Dir &)",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "MaxD",
+            "type": "gp_Dir &",
+            "default": null
+          },
+          {
+            "name": "MinD",
+            "type": "gp_Dir &",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::MeanCurvature()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "double",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      },
+      {
+        "signature": "GeomLProp_SLPropsBase::GaussianCurvature()",
+        "native_symbol": null,
+        "kind": "CXXMethodDecl",
+        "result": "double",
+        "parameters": [],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "missing_native_definition",
+        "definition_available": false
+      }
+    ],
+    "fields": {
+      "mySurf": "SurfaceType",
+      "myU": "double",
+      "myV": "double",
+      "myDerOrder": "int",
+      "myCN": "int",
+      "myLinTol": "double",
+      "myPnt": "gp_Pnt",
+      "myD1u": "gp_Vec",
+      "myD1v": "gp_Vec",
+      "myD2u": "gp_Vec",
+      "myD2v": "gp_Vec",
+      "myDuv": "gp_Vec",
+      "myNormal": "gp_Dir",
+      "myMinCurv": "double",
+      "myMaxCurv": "double",
+      "myDirMinCurv": "gp_Dir",
+      "myDirMaxCurv": "gp_Dir",
+      "myMeanCurv": "double",
+      "myGausCurv": "double",
+      "mySignificantFirstDerivativeOrderU": "int",
+      "mySignificantFirstDerivativeOrderV": "int",
+      "myUTangentStatus": "LProp_Status",
+      "myVTangentStatus": "LProp_Status",
+      "myNormalStatus": "LProp_Status",
+      "myCurvatureStatus": "LProp_Status"
+    }
+  },
+  "sources": [
+    {
+      "header": "GeomLProp_SLProps.hxx",
+      "file": "GeomLProp_SLProps.hxx",
+      "sha256": "7F8BC49EF2E6DDF50DB343ECCFC0172BFFE9D2AAD4F7AD12D60A8EF2A0505F3C"
+    },
+    {
+      "header": "GeomLProp_SurfaceUtils.hxx",
+      "file": "GeomLProp_SurfaceUtils.hxx",
+      "sha256": "85B440A2AAF431028EBB10B4DB8CD6B17CD931B17B8431889D4C38DC98A03C95"
+    },
+    {
+      "header": "Geom_Surface.hxx",
+      "file": "Geom_Surface.hxx",
+      "sha256": "C9CDF46839D73189D65C6545E3DE4977549722E3D4E0EC4C8C0CCC01E3EFEEAA"
+    },
+    {
+      "header": "Standard_Handle.hxx",
+      "file": "Standard_Handle.hxx",
+      "sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F"
+    },
+    {
+      "header": "LProp_NotDefined.hxx",
+      "file": "LProp_NotDefined.hxx",
+      "sha256": "14719D4F100FA191F0594A98B43D339A7B8E717BCD5506B2D83FCFDEE3D49F46"
+    },
+    {
+      "header": "LProp_Status.hxx",
+      "file": "LProp_Status.hxx",
+      "sha256": "B2396D2ABBCF89D426750505DF2796D3CC8596D2DD06AB3B76730722E96C059B"
+    },
+    {
+      "header": "CSLib.hxx",
+      "file": "CSLib.hxx",
+      "sha256": "8FB3CCFA106D8FC74C468AD387274CEB6B494D222AA98B973058D7B044384A5D"
+    }
+  ],
+  "revisions": [
+    {
+      "date": "2026-11-19",
+      "change": "static=true for the six class allocation operators",
+      "reason": "Class-scope operator new/delete are implicitly static (C++ [class.free]); the AST reader records them so since the allocator-operation category. Snapshot predated that reader rule. No other declaration, storage or source hash changed (verified against p55 index)."
+    }
+  ]
+}

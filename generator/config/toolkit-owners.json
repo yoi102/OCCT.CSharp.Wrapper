@@ -1,0 +1,12 @@
+{
+  "rid": "win-x64",
+  "owners": { "TKernel.dll": "Foundation", "TKMath.dll": "Foundation" },
+  "source_metadata": [
+    "src/FoundationClasses/TKernel/PACKAGES.cmake",
+    "src/FoundationClasses/TKernel/EXTERNLIB.cmake",
+    "src/FoundationClasses/TKMath/PACKAGES.cmake",
+    "src/FoundationClasses/TKMath/EXTERNLIB.cmake"
+  ],
+  "resources": [],
+  "note": "gp subset needs no OCCT resource initialization. Actual install and PE closure are checked by Collect-Reports.ps1."
+}

@@ -1,0 +1,10 @@
+{
+  "full_occt_indexed": false,
+  "scope": "Selected gp declarations only. Everything else remains unscanned, not silently counted as supported.",
+  "families_deferred": [
+    { "family": "Handle and Standard_Transient", "phase": "P2", "reason": "Requires reference-count ownership and inheritance strategy." },
+    { "family": "TopoDS", "phase": "P2", "reason": "Requires shared TShape and borrowed value lifetime validation." },
+    { "family": "STEP and modeling", "phase": "P3", "reason": "Outside the initial Foundation gate." }
+  ],
+  "diagnostic_adapters_not_occt_coverage": ["OcctVersionHex", "ThrowNativeFailure", "ProbeTranslated", "ProbeDistance"]
+}

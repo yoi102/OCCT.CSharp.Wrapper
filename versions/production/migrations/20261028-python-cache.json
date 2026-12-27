@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "python_runtime_replacement",
+  "status": "qualified_for_native_input_reuse",
+  "recorded_at": "2026-10-28T05:25:34.451Z",
+  "previous_lock": "versions/production/history/win-x64-before-python-cache-20261028.lock.json",
+  "previous_lock_sha256": "CA359DB077D110A693386DCA0EAD7F66781DFC0F31ADA1B9061F180F6AD4E8E3",
+  "current_lock_sha256": "07F0116AB47208891C86B825742260C2C9D7EB8D0FE0526A5DC5A512C3FDA911",
+  "previous_fingerprint": "A4D6BB2CEE57190FA4BEE863C1BA1F263C7C477E6CC390F71CA88547555312A5",
+  "current_fingerprint": "AE854405898ED5A1280F8D879F31F92F7749D1FE3D31AC7CD302BDD346AA4197",
+  "qualification": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\python-cache-migration-20261028-01\\qualification.json",
+    "sha256": "426B62D9BA53F12554A0D235EE3D590130AC7F27B9130676E937512AEB0C123F"
+  },
+  "rationale": "Only nine additive Python .pyc files after prior inventory. No executable, Python source, native compiler/SDK/ABI/environment or OCCT source changed. Preserve strict complete inventory; old wrapper outputs never reusable.",
+  "first_failure": "reports/full-coverage/20261028-python-cache-01/p43-result.json",
+  "cleanup_blocked": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\python-cache-restore-20261028-01\\cleanup-blocked.json",
+    "sha256": "B370D9E609EA500C1EB7F6EB195A6BD5A5BDBA642D1CB0EB395720D053FAA57C"
+  }
+}

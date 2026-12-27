@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "rid": "linux-x64",
+  "semantics": "retained_allocator_with_exclusive_handle_transfer_except_immutable_globals",
+  "types": [
+    {
+      "type": "NCollection_BaseAllocator",
+      "shared_handles_allowed": true,
+      "sources": [
+        {
+          "file": "NCollection_BaseAllocator.hxx",
+          "sha256": "DFE168FC91F72B4E20391D015ACA19DA751D505F79795E4AF3D0174CC71D321E"
+        },
+        {
+          "file": "NCollection_BaseAllocator.cxx",
+          "sha256": "413466CEAC2F98B21660FAF91262EE723BC1C8D936C3AD40D643CD9FC6985DB7"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "type": "NCollection_HeapAllocator",
+      "shared_handles_allowed": true,
+      "sources": [
+        {
+          "file": "NCollection_HeapAllocator.hxx",
+          "sha256": "5A478D96D94CB53A89B1EA737A2CE1B8A0C392F2C57060EFDFEB87E7D6466F5B"
+        },
+        {
+          "file": "NCollection_HeapAllocator.cxx",
+          "sha256": "A0F935473C16DAA130571F9D3F4A7C1E2A6D879862F1CA9EEFF2DB352D1DC796"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "type": "NCollection_IncAllocator",
+      "shared_handles_allowed": false,
+      "sources": [
+        {
+          "file": "NCollection_IncAllocator.hxx",
+          "sha256": "4FA6B2F70B28A1DFC9C4AA8E4B9A0120B60EB453220C36A390692C6432B7AB63"
+        },
+        {
+          "file": "NCollection_IncAllocator.cxx",
+          "sha256": "39CB787042F5ACE9CB1656D8F0B27484AEEF01997BACB6B77B318B56B01E663D"
+        }
+      ],
+      "fields": []
+    },
+    {
+      "type": "NCollection_AccAllocator",
+      "shared_handles_allowed": false,
+      "sources": [
+        {
+          "file": "NCollection_AccAllocator.hxx",
+          "sha256": "5FE1B00032B8B1493A18D1A8C778410F929CB25A010757C15028D02FA490C585"
+        },
+        {
+          "file": "NCollection_AccAllocator.cxx",
+          "sha256": "8D3B3D580EF2CFA4A2A53F11DC5B9B66AE3771EDC7CD5F95126BE6AB525A9A55"
+        }
+      ],
+      "fields": [
+        {
+          "name": "myBlockSize",
+          "type": "NCollection_AccAllocator::AlignedSize"
+        }
+      ]
+    },
+    {
+      "type": "NCollection_AlignedAllocator",
+      "shared_handles_allowed": false,
+      "sources": [
+        {
+          "file": "NCollection_AlignedAllocator.hxx",
+          "sha256": "B028931214FE30FC9F2B88FA2CA84EE06A98822732DB47ACA53FC0B4C769D693"
+        },
+        {
+          "file": "NCollection_AlignedAllocator.cxx",
+          "sha256": "54F4F5104EE34B8CB41D43908D969C3CD91E6EC9AA48BD06BEED3682D334767B"
+        }
+      ],
+      "fields": [
+        {
+          "name": "myAlignment",
+          "type": "unsigned long"
+        }
+      ]
+    },
+    {
+      "type": "NCollection_WinHeapAllocator",
+      "shared_handles_allowed": false,
+      "sources": [
+        {
+          "file": "NCollection_WinHeapAllocator.hxx",
+          "sha256": "90E4AFA5D099E524781874917012A3B8BC19576A4E785F67D2FECDC4686C8318"
+        },
+        {
+          "file": "NCollection_WinHeapAllocator.cxx",
+          "sha256": "8D167F90BCA91E078165B7CA51494F28301CA6FFD50E9FE08ECF96A7CFE34EFF"
+        }
+      ],
+      "fields": []
+    }
+  ]
+}

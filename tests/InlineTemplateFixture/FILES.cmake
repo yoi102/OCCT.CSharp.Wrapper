@@ -1,0 +1,1 @@
+set(OCCT_InlineTemplateFixture_FILES Fixture.hxx)

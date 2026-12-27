@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WrapperModule>XDE</WrapperModule>
+    <PackageId>OCCT.Wrapper.XDE</PackageId>
+    <Description>SWIG-generated OCCT XDE bindings for .NET 10.</Description>
+    <IsPackable Condition="'$(WrapperProfile)' != 'Bootstrap'">false</IsPackable>
+  </PropertyGroup>
+  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+  <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">
+    <ProjectReference Include="../OCCT.Wrapper.STEP/OCCT.Wrapper.STEP.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.DataExchange/OCCT.Wrapper.DataExchange.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.OCAF/OCCT.Wrapper.OCAF.csproj" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.All" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Cascade" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Draw" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Essentials" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.GLTF" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.IGES" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.MeshExchange" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.OBJ" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.PLY" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.STL" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.VRML" />
+  </ItemGroup>
+  <Import Project="../Module.targets" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+</Project>

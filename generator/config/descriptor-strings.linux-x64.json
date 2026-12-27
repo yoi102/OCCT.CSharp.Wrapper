@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "declaration": {
+    "signature": "Standard_Type::Name() const",
+    "native_symbol": "_ZNK13Standard_Type4NameEv",
+    "kind": "CXXMethodDecl",
+    "result": "const char *",
+    "parameters": [],
+    "static": false,
+    "const": true,
+    "access": "public",
+    "deleted": false,
+    "template": false,
+    "variadic": false,
+    "ref_qualifier": null,
+    "linkage": "visible_definition",
+    "definition_available": true
+  },
+  "storage_fields": {
+    "mySystemName": "const char *",
+    "myName": "const char *",
+    "mySize": "unsigned long",
+    "myParent": "opencascade::handle<Standard_Type>"
+  },
+  "sources": [
+    {
+      "header": "Standard_Type.hxx",
+      "file": "Standard_Type.hxx",
+      "sha256": "9D486666C6F05674AEC2B3180EBA8147E2C7C6396E5FEA9DCF82D4D85AC94674"
+    },
+    {
+      "header": "Standard_Type.hxx",
+      "file": "Standard_Type.cxx",
+      "sha256": "D7111B5EAF398FE61420B3EC90193F6A1B32575CDD7533397CC9ED1198CF9394"
+    }
+  ]
+}

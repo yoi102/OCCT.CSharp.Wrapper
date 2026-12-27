@@ -1,0 +1,208 @@
+"""Prepare per-package nuspecs from actual built files. No implicit global native bundle.
+
+A package groups whole modules (see packages.package_layout); every module
+keeps its own assembly, bridge, native owner set and deployment manifest."""
+from __future__ import annotations
+
+from pathlib import Path
+from xml.sax.saxutils import escape
+import json
+
+from .model import confined, meta_packages, read_json, sha256, write_json
+from .binary import dependency_closure, inspect
+from .versioning import validate_version
+from .occt_features import verify_dependency_files
+from .packages import package_layout
+
+
+def third_party_assets(dependencies: list[dict], assets: dict, owners: dict, rid: str) -> dict:
+    licenses = {owner: [] for owner in assets}
+    for dependency in dependencies:
+        root = verify_dependency_files(dependency)
+        for item in dependency['native_assets']:
+            path = confined(root, item['path'])
+            owner = item['owner']
+            names = {name.casefold() if rid.startswith('win-') else name for name in owners}
+            key = path.name.casefold() if rid.startswith('win-') else path.name
+            if key in names:
+                raise ValueError('Duplicate third-party/OCCT native asset: ' + path.name)
+            if owner not in assets:
+                raise ValueError('Unknown third-party owner: ' + owner)
+            owners[path.name] = owner
+            assets[owner].append({'source': str(path), 'package_path': f'runtimes/{rid}/native/{path.name}',
+                                  'sha256': sha256(path), 'kind': 'third_party'})
+        for owner in dependency['license_owners']:
+            if owner not in licenses:
+                raise ValueError('Unknown third-party license owner: ' + owner)
+            for relative in dependency['licenses']:
+                path = confined(root, relative)
+                licenses[owner].append({'source': str(path),
+                                        'package_path': 'licenses/' + dependency['id'] + '/' + relative,
+                                        'sha256': sha256(path)})
+    return licenses
+
+
+def native_name(toolkit: str, rid: str) -> str:
+    return toolkit + ".dll" if rid.startswith("win-") else "lib" + toolkit + (".dylib" if rid.startswith("osx-") else ".so")
+
+
+def toolkit_asset(install: Path, toolkit: str, kind: str, rid: str) -> tuple[Path, str]:
+    if kind == 'executable':
+        if rid == 'win-x64':
+            return install / 'bin' / (toolkit + '.exe'), 'executable'
+        if rid == 'linux-x64':
+            return install / 'bin' / toolkit, 'executable'
+        raise ValueError('Executable packaging is implemented for win-x64 and linux-x64 only; validate other RIDs independently.')
+    if kind != 'library':
+        raise ValueError('Unknown upstream target kind: ' + kind)
+    return install / ('bin' if rid.startswith('win-') else 'lib') / native_name(toolkit, rid), 'toolkit'
+
+
+def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_root: Path, rid: str, configuration: str, output: Path) -> dict:
+    install = workspace / config["install_root"]
+    version = validate_version(config, read_json(workspace / config["source_lock"]))
+    owners: dict[str, str] = {}
+    assets: dict[str, list[dict]] = {module["name"]: [] for module in config["modules"]}
+    for toolkit, owner in sorted(discovery["toolkit_owners"].items()):
+        path, asset_kind = toolkit_asset(install, toolkit, discovery.get('toolkit_kinds', {}).get(toolkit, 'library'), rid)
+        if not path.is_file():
+            raise FileNotFoundError(f"Required native toolkit is not installed: {path}")
+        paths = [path]
+        if rid.startswith("linux-") and asset_kind == 'toolkit':
+            # Dependents record the SONAME; Draw plugins load the unversioned
+            # name. The fully versioned file is neither, so it is not shipped.
+            soname = inspect(path)['soname']
+            if soname is None or '/' in soname or not soname.startswith(path.name):
+                raise ValueError('Linux toolkit requires a local SONAME: ' + path.name)
+            if soname != path.name:
+                versioned = path.parent / soname
+                if not versioned.is_file():
+                    raise FileNotFoundError('SONAME file is not installed: ' + str(versioned))
+                paths.append(versioned)
+        elif rid.startswith("osx-"):
+            paths += sorted(path.parent.glob(path.stem + ".*" + path.suffix))
+        for binary in paths:
+            if binary.name in owners:
+                raise ValueError("Duplicate native asset: " + binary.name)
+            owners[binary.name] = owner
+            assets[owner].append({"source": str(binary), "package_path": f"runtimes/{rid}/native/{binary.name}", "sha256": sha256(binary), "kind": asset_kind})
+    for module in plan["modules"]:
+        name = module["name"]
+        path = native_root / "bin" / native_name(f"OCCT.Wrapper.{name}.Native", rid)
+        if not path.is_file():
+            raise FileNotFoundError("Bridge is not built: " + str(path))
+        if path.name in owners:
+            raise ValueError("Duplicate native bridge: " + path.name)
+        owners[path.name] = name
+        assets[name].append({"source": str(path), "package_path": f"runtimes/{rid}/native/{path.name}", "sha256": sha256(path), "kind": "bridge"})
+    licenses = third_party_assets(config.get('occt_feature_inputs', {}).get('dependencies', []), assets, owners, rid)
+    # Metadata is not enough: inspect actual PE imports (including delay imports),
+    # ELF NEEDED/RPATH, and Mach-O load commands before preparing any package.
+    closure = dependency_closure(assets, plan["modules"], rid)
+    write_json(output / "native-dependencies.json", closure)
+    resources: dict[str, list[dict]] = {module["name"]: [] for module in config["modules"]}
+    resource_paths: dict[str, str] = {}
+    for item in config["resources"]:
+        owner = item.get("shared_owner", item["owner"])
+        directory = install / item["source"]
+        if not directory.is_dir():
+            raise FileNotFoundError("Required OCCT resource directory is missing: " + str(directory))
+        resources[owner].append({"path": "occt/" + item["target"], "environment": item["environment"]})
+        for path in sorted(directory.rglob("*")):
+            if not path.is_file():
+                continue
+            target = "contentFiles/any/net10.0/occt/" + item["target"] + "/" + path.relative_to(directory).as_posix()
+            if target in resource_paths:
+                if resource_paths[target] != owner:
+                    raise ValueError("Resource has multiple owners: " + target)
+                continue
+            resource_paths[target] = owner
+            assets[owner].append({"source": str(path), "package_path": target, "sha256": sha256(path), "kind": "resource"})
+    modules = {m["name"]: m for m in plan["modules"]}
+    meta = meta_packages(config)
+    modules.update(meta)
+    layout = package_layout(config, plan)
+    manifests, packages = [], []
+    output.mkdir(parents=True, exist_ok=True)
+    # One deployment manifest per module, as before: the runtime and the
+    # per-module ownership checks do not depend on how modules are packaged.
+    module_files: dict[str, list[dict]] = {}
+    for name, module in modules.items():
+        files = list(assets[name])
+        if name not in meta:
+            managed_root = workspace / config.get("managed_root", "managed")
+            assembly = managed_root / f"OCCT.Wrapper.{name}" / "bin" / configuration / "net10.0" / f"OCCT.Wrapper.{name}.dll"
+            if not assembly.is_file():
+                raise FileNotFoundError("Managed module is not built: " + str(assembly))
+            files.append({"source": str(assembly), "package_path": f"lib/net10.0/{assembly.name}", "sha256": sha256(assembly), "kind": "managed"})
+        deployed = []
+        for item in files:
+            runtime_path = item["package_path"].removeprefix("contentFiles/any/net10.0/") if item["kind"] == "resource" else Path(item["source"]).name
+            deployed.append({"runtime_path": runtime_path, "sha256": item["sha256"], "kind": item["kind"]})
+        manifest = {"schema_version": 1, "module": name, "version": version, "rid": rid, "configuration": configuration, "abi_fingerprint": plan["abi_fingerprint"], "files": deployed, "resources": resources[name], "depends_on": module["depends_on"], "runtime_verification": "not_run"}
+        manifest_path = output / f"{name}.manifest.json"
+        write_json(manifest_path, manifest)
+        files.append({"source": str(manifest_path), "package_path": f"contentFiles/any/net10.0/occt/manifests/{name}.json"})
+        module_files[name] = files
+        manifests.append({"module": name, "manifest": str(manifest_path), "package": next(p for p, row in layout.items() if name in row["modules"])})
+    for name, package in layout.items():
+        files = [item for member in package["modules"] for item in module_files[member]]
+        target_path = output / f"OCCT.Wrapper.{name}.targets"
+        target_path.write_text(_targets(), encoding="utf-8", newline="\n")
+        files.append({"source": str(target_path), "package_path": f"buildTransitive/OCCT.Wrapper.{name}.targets"})
+        dependencies = "".join(f'<dependency id="OCCT.Wrapper.{dependency}" version="[{version}]" />' for dependency in package["depends_on"])
+        root_license = workspace / "LICENSE"
+        bundled_mit = workspace / "packages" / "licenses" / "LICENSE_MIT.txt"
+        if root_license.is_file() and bundled_mit.is_file() and sha256(root_license) != sha256(bundled_mit):
+            raise ValueError("Bundled packages/licenses/LICENSE_MIT.txt differs from repository root LICENSE.")
+        for path in sorted((workspace / "packages" / "licenses").glob("*")):
+            if path.is_file():
+                files.append({"source": str(path), "package_path": "licenses/" + path.name})
+        third_party = {}
+        for member in package["modules"]:
+            for item in licenses[member]:
+                if third_party.setdefault(item["package_path"], item)["sha256"] != item["sha256"]:
+                    raise ValueError("Third-party notice differs between modules of one package: " + item["package_path"])
+        files.extend(third_party.values())
+        files.append({"source": str(workspace / "packages" / "README.md"), "package_path": "README.md"})
+        paths = [item["package_path"].casefold() for item in files]
+        if len(paths) != len(set(paths)):
+            raise ValueError("Package would contain duplicate entries: " + name)
+        members = "" if package["modules"] == [name] else " (" + ", ".join(package["modules"]) + ")"
+        summary = escape(package["description"] or f"SWIG-generated OCCT {name}{members}")
+        xml_files = "\n".join(f'    <file src="{escape(item["source"], {chr(34): "&quot;"})}" target="{item["package_path"]}" />' for item in files)
+        nuspec = f"""<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>OCCT.Wrapper.{name}</id><version>{version}</version><authors>OCCT.CSharp.Wrapper contributors</authors>
+    <description>{summary}, .NET 10, {rid}. MIT-licensed wrapper bundling OCCT (LGPL-2.1 with OCCT exception); validation is recorded separately.</description>
+    <license type="file">licenses/LICENSE_MIT.txt</license>
+    <readme>README.md</readme><requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <dependencies><group targetFramework="net10.0">{dependencies}</group></dependencies>
+    <contentFiles><files include="any/net10.0/occt/**/*" buildAction="None" copyToOutput="false" flatten="false" /></contentFiles>
+  </metadata>
+  <files>
+{xml_files}
+  </files>
+</package>
+"""
+        (output / f"{name}.nuspec").write_text(nuspec, encoding="utf-8", newline="\n")
+        # The package is packed through the project of the module it is named after.
+        packages.append({"package": name, "modules": package["modules"], "depends_on": package["depends_on"],
+                         "project": f"managed/OCCT.Wrapper.{name}/OCCT.Wrapper.{name}.csproj", "nuspec": str(output / f"{name}.nuspec")})
+    report = {"status": "prepared_not_consumption_verified", "native_owners": owners, "resource_owners": resource_paths, "packages": packages, "modules": manifests, "native_dependencies": str(output / "native-dependencies.json"), "public_release": "not_authorized", "wrapper_license": "MIT"}
+    write_json(output / "packaging-plan.json", report)
+    return report
+
+
+def _targets() -> str:
+    return """<Project>
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)../contentFiles/any/net10.0/occt/**/*">
+      <Link>occt/%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
+"""

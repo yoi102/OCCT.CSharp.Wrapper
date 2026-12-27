@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "python_runtime_replacement",
+  "status": "qualified_for_native_input_reuse",
+  "recorded_at": "2026-10-24T08:50:27.848506+00:00",
+  "previous_lock": "versions/production/history/win-x64-before-python-20261024.lock.json",
+  "previous_lock_sha256": "B98BBA7A54A43F31CB4B9282EE0F289D3052F8D7768BECA520F2EBDAAA0D0A61",
+  "current_lock_sha256": "A31E8865D1B5D35F5DAEDCEE29D525F6713C89AF8AF57B971C80264AA15C50FB",
+  "previous_fingerprint": "89432AA65729B23B15FA6DAABA9AEBBDB3EA94D30CF7000E56A012A7074EF19C",
+  "current_fingerprint": "AD8EA2DEFBF55AABF42CA077FFFA231D9D6A7CA84B63C92DEBB9852111534226",
+  "qualification": {
+    "path": "G:\\proCache\\ocwtools01\\migration-02\\qualification.json",
+    "sha256": "7A71F16F493717C6E02D5AB3CBF2573877D6791E6098723E2E9CB67F40A537D5"
+  },
+  "supersedes_evidence_reference": "versions/production/migrations/20261024-python-runtime.json",
+  "preserved_prior_current_lock": "versions/production/history/win-x64-before-requalification-20261024.lock.json",
+  "rationale": "Same explicit Python-only identity transition, requalified against fresh retained execution. Native compilers/SDK/ABI/environment/source identities remain exactly equal; this does not authorize rebuilding history or bypassing any full current gate."
+}

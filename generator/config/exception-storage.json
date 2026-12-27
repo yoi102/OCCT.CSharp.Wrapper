@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "rid": "win-x64",
+  "scope": "Actual shared non-atomic message counter family; guard lifetime includes native argument/result temporary destruction",
+  "storage_fields": {
+    "Standard_Failure": {
+      "myMessage": "Standard_Failure::StringRef *",
+      "myStackTrace": "Standard_Failure::StringRef *"
+    },
+    "Standard_OutOfMemory": {
+      "myBuffer": "char[1024]"
+    }
+  },
+  "sources": [
+    {
+      "file": "Standard_Failure.hxx",
+      "sha256": "4ECF579B7F80CFC908C41C84F1862D4361B7AB01F74CD858689D319EB7B639D5"
+    },
+    {
+      "file": "Standard_Failure.cxx",
+      "sha256": "B9E8A22017F38FC43A7588460C1472E0E38E3962951CF84C1424CD302F0954D9"
+    }
+  ],
+  "swig_runtime": {
+    "file": "swig.swg",
+    "sha256": "00FE8686D545C36F6D5D35569450A481926ED5E2877A72913A7D40DB5BEFCB3F"
+  }
+}

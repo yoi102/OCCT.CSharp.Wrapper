@@ -1,0 +1,33 @@
+{
+  "checked_date": "2026-10-22",
+  "timezone": "Asia/Tokyo",
+  "purpose": "Documentation baseline only; build compatibility not tested",
+  "occt": {
+    "version": "8.0.1",
+    "latest_api": "https://api.github.com/repos/Open-Cascade-SAS/OCCT/releases/latest",
+    "tag": "V8.0.1",
+    "published_at": "2026-07-30T14:47:30Z",
+    "release_url": "https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V8.0.1",
+    "ref_url": "https://api.github.com/repos/Open-Cascade-SAS/OCCT/git/refs/tags/V8.0.1",
+    "commit": "b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+    "source_archive": "https://github.com/Open-Cascade-SAS/OCCT/archive/b8f597c677811d1f9f4d8a97f5ae2825c0353a42.tar.gz",
+    "archive_sha256": null,
+    "archive_downloaded": false,
+    "modules_url": "https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/V8.0.1/adm/MODULES"
+  },
+  "swig": {
+    "version": "4.5.1",
+    "download_page": "https://www.swig.org/download.html",
+    "tag": "v4.5.1",
+    "tag_object_sha": "41bd518180a539188a60061eb40e501734d86e04",
+    "commit": "88649f559942c29a228fa783dd01581e217bcb20",
+    "archive_sha256": null,
+    "archive_downloaded": false
+  },
+  "target": {
+    "framework": "net10.0",
+    "initial_rid": "win-x64",
+    "other_rids": "planned, not validated",
+    "sdk_version": "P0 must detect and lock an installed .NET 10 SDK"
+  }
+}

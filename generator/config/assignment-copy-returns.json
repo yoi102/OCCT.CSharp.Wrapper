@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "families": [
+    {
+      "base": "IntRes2d_Intersection",
+      "module": "Modeling",
+      "header": "IntRes2d_Intersection.hxx",
+      "storage_fields": {
+        "lpnt": "NCollection_Sequence<IntRes2d_IntersectionPoint>",
+        "lseg": "NCollection_Sequence<IntRes2d_IntersectionSegment>",
+        "done": "bool",
+        "reverse": "bool"
+      },
+      "copy_constructor": "IntRes2d_Intersection::IntRes2d_Intersection(const IntRes2d_Intersection &)",
+      "copy_assignment": "IntRes2d_Intersection::operator=(const IntRes2d_Intersection &)",
+      "access": "protected",
+      "sources": [
+        {
+          "header": "IntRes2d_Intersection.hxx",
+          "file": "IntRes2d_Intersection.hxx",
+          "sha256": "6BBC6071B9F24928C1023442851E8FB46E15783A9D128D566BCB740AFD07A9E2"
+        },
+        {
+          "header": "IntRes2d_Intersection.hxx",
+          "file": "IntRes2d_Intersection.lxx",
+          "sha256": "CA709157A7C2BC888F81ED4AAA8D5616306DA07BA8E16ADFF3E26A340F5D4410"
+        }
+      ],
+      "derived": [
+        "BRepClass_Intersector",
+        "Bisector_Inter",
+        "Geom2dHatch_Intersector",
+        "Geom2dInt_GInter",
+        "Geom2dInt_IntConicCurveOfGInter",
+        "Geom2dInt_TheIntConicCurveOfGInter",
+        "Geom2dInt_TheIntPCurvePCurveOfGInter",
+        "Geom2dInt_TheIntersectorOfTheIntConicCurveOfGInter",
+        "HLRBRep_CInter",
+        "HLRBRep_IntConicCurveOfCInter",
+        "HLRBRep_TheIntConicCurveOfCInter",
+        "HLRBRep_TheIntPCurvePCurveOfCInter",
+        "HLRBRep_TheIntersectorOfTheIntConicCurveOfCInter",
+        "IntCurve_IntConicConic",
+        "IntCurve_IntImpConicParConic"
+      ],
+      "reason": "IntRes2d_Intersection.lxx defines the copy constructor as done = reverse = false plus a copy of the point and segment sequences, while IntRes2d_Intersection.hxx defaults the copy assignment. Derived algorithms declare no copy operation of their own, so their implicit copy constructors reset IsDone() and their implicit copy assignments keep it. A copy constructed from a borrowed result (Geom2dAPI_InterCurveCurve::Intersector) is never done; default construction plus assignment reproduces the original result state independently (W6)."
+    }
+  ]
+}

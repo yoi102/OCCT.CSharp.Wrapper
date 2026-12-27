@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="OCCT.Wrapper.Foundation"><HintPath>$(IvtkArtifactsRoot)/OCCT.Wrapper.Foundation/bin/Release/net10.0/OCCT.Wrapper.Foundation.dll</HintPath></Reference>
+    <Reference Include="OCCT.Wrapper.Geometry"><HintPath>$(IvtkArtifactsRoot)/OCCT.Wrapper.Geometry/bin/Release/net10.0/OCCT.Wrapper.Geometry.dll</HintPath></Reference>
+    <Reference Include="OCCT.Wrapper.Topology"><HintPath>$(IvtkArtifactsRoot)/OCCT.Wrapper.Topology/bin/Release/net10.0/OCCT.Wrapper.Topology.dll</HintPath></Reference>
+    <Reference Include="OCCT.Wrapper.Modeling"><HintPath>$(IvtkArtifactsRoot)/OCCT.Wrapper.Modeling/bin/Release/net10.0/OCCT.Wrapper.Modeling.dll</HintPath></Reference>
+    <Reference Include="OCCT.Wrapper.Mesh"><HintPath>$(IvtkArtifactsRoot)/OCCT.Wrapper.Mesh/bin/Release/net10.0/OCCT.Wrapper.Mesh.dll</HintPath></Reference>
+    <Reference Include="OCCT.Wrapper.Visualization"><HintPath>$(IvtkArtifactsRoot)/OCCT.Wrapper.Visualization/bin/Release/net10.0/OCCT.Wrapper.Visualization.dll</HintPath></Reference>
+    <Reference Include="OCCT.Wrapper.IVtk"><HintPath>$(IvtkArtifactsRoot)/OCCT.Wrapper.IVtk/bin/Release/net10.0/OCCT.Wrapper.IVtk.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

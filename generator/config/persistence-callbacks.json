@@ -1,0 +1,4943 @@
+{
+  "schema_version": 1,
+  "drivers": [
+    {
+      "type": "BinDrivers_DocumentRetrievalDriver",
+      "owner": "OCAF",
+      "kind": 1000,
+      "document": true,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinDrivers_DocumentStorageDriver",
+      "owner": "OCAF",
+      "kind": 1001,
+      "document": true,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinMDataStd_ByteArrayDriver",
+      "owner": "OCAF",
+      "kind": 1002,
+      "document": false,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinMDataStd_ExtStringArrayDriver",
+      "owner": "OCAF",
+      "kind": 1003,
+      "document": false,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinMDataStd_IntegerArrayDriver",
+      "owner": "OCAF",
+      "kind": 1004,
+      "document": false,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinMDataStd_NamedDataDriver",
+      "owner": "OCAF",
+      "kind": 1005,
+      "document": false,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinMDataStd_RealArrayDriver",
+      "owner": "OCAF",
+      "kind": 1006,
+      "document": false,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinMDataStd_ReferenceArrayDriver",
+      "owner": "OCAF",
+      "kind": 1007,
+      "document": false,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinMDataStd_ReferenceListDriver",
+      "owner": "OCAF",
+      "kind": 1008,
+      "document": false,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinXCAFDrivers_DocumentRetrievalDriver",
+      "owner": "XDE",
+      "kind": 1009,
+      "document": true,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "BinXCAFDrivers_DocumentStorageDriver",
+      "owner": "XDE",
+      "kind": 1010,
+      "document": true,
+      "xml": false,
+      "copyright": false
+    },
+    {
+      "type": "XmlDrivers_DocumentRetrievalDriver",
+      "owner": "OCAF",
+      "kind": 1011,
+      "document": true,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlDrivers_DocumentStorageDriver",
+      "owner": "OCAF",
+      "kind": 1012,
+      "document": true,
+      "xml": true,
+      "copyright": true
+    },
+    {
+      "type": "XmlMDataStd_ByteArrayDriver",
+      "owner": "OCAF",
+      "kind": 1013,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMDataStd_ExtStringArrayDriver",
+      "owner": "OCAF",
+      "kind": 1014,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMDataStd_IntegerArrayDriver",
+      "owner": "OCAF",
+      "kind": 1015,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMDataStd_NamedDataDriver",
+      "owner": "OCAF",
+      "kind": 1016,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMDataStd_RealArrayDriver",
+      "owner": "OCAF",
+      "kind": 1017,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMDataStd_ReferenceArrayDriver",
+      "owner": "OCAF",
+      "kind": 1018,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMDataStd_ReferenceListDriver",
+      "owner": "OCAF",
+      "kind": 1019,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMXCAFDoc_ColorDriver",
+      "owner": "XDE",
+      "kind": 1020,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMXCAFDoc_NoteBinDataDriver",
+      "owner": "XDE",
+      "kind": 1021,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlMXCAFDoc_NoteCommentDriver",
+      "owner": "XDE",
+      "kind": 1022,
+      "document": false,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlXCAFDrivers_DocumentRetrievalDriver",
+      "owner": "XDE",
+      "kind": 1023,
+      "document": true,
+      "xml": true,
+      "copyright": false
+    },
+    {
+      "type": "XmlXCAFDrivers_DocumentStorageDriver",
+      "owner": "XDE",
+      "kind": 1024,
+      "document": true,
+      "xml": true,
+      "copyright": true
+    }
+  ],
+  "records": {
+    "BinMDataStd_NamedDataDriver": {
+      "bases": [
+        "BinMDF_ADriver"
+      ],
+      "storage_bases": [
+        "BinMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinMDataStd_NamedDataDriver::BinMDataStd_NamedDataDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0BinMDataStd_NamedDataDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_NamedDataDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@BinMDataStd_NamedDataDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_NamedDataDriver::Paste(const BinObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,BinObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@BinMDataStd_NamedDataDriver@@UEBA_NAEBVBinObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "BinObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_NamedDataDriver::Paste(const opencascade::handle<TDF_Attribute> &,BinObjMgt_Persistent &,NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &) const",
+          "native_symbol": "?Paste@BinMDataStd_NamedDataDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_Persistent@@AEAV?$NCollection_IndexedMap@V?$handle@VStandard_Transient@@@opencascade@@U?$NCollection_DefaultHasher@V?$handle@VStandard_Transient@@@opencascade@@@@@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_NamedDataDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinMDataStd_NamedDataDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_NamedDataDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinMDataStd_NamedDataDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_NamedDataDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinMDataStd_NamedDataDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinMDataStd_IntegerArrayDriver": {
+      "bases": [
+        "BinMDF_ADriver"
+      ],
+      "storage_bases": [
+        "BinMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinMDataStd_IntegerArrayDriver::BinMDataStd_IntegerArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0BinMDataStd_IntegerArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_IntegerArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@BinMDataStd_IntegerArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_IntegerArrayDriver::Paste(const BinObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,BinObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@BinMDataStd_IntegerArrayDriver@@UEBA_NAEBVBinObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "BinObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_IntegerArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,BinObjMgt_Persistent &,NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &) const",
+          "native_symbol": "?Paste@BinMDataStd_IntegerArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_Persistent@@AEAV?$NCollection_IndexedMap@V?$handle@VStandard_Transient@@@opencascade@@U?$NCollection_DefaultHasher@V?$handle@VStandard_Transient@@@opencascade@@@@@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_IntegerArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinMDataStd_IntegerArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_IntegerArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinMDataStd_IntegerArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_IntegerArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinMDataStd_IntegerArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinMDataStd_RealArrayDriver": {
+      "bases": [
+        "BinMDF_ADriver"
+      ],
+      "storage_bases": [
+        "BinMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinMDataStd_RealArrayDriver::BinMDataStd_RealArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0BinMDataStd_RealArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_RealArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@BinMDataStd_RealArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_RealArrayDriver::Paste(const BinObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,BinObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@BinMDataStd_RealArrayDriver@@UEBA_NAEBVBinObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "BinObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_RealArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,BinObjMgt_Persistent &,NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &) const",
+          "native_symbol": "?Paste@BinMDataStd_RealArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_Persistent@@AEAV?$NCollection_IndexedMap@V?$handle@VStandard_Transient@@@opencascade@@U?$NCollection_DefaultHasher@V?$handle@VStandard_Transient@@@opencascade@@@@@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_RealArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinMDataStd_RealArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_RealArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinMDataStd_RealArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_RealArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinMDataStd_RealArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinMDataStd_ExtStringArrayDriver": {
+      "bases": [
+        "BinMDF_ADriver"
+      ],
+      "storage_bases": [
+        "BinMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinMDataStd_ExtStringArrayDriver::BinMDataStd_ExtStringArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0BinMDataStd_ExtStringArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ExtStringArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@BinMDataStd_ExtStringArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ExtStringArrayDriver::Paste(const BinObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,BinObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@BinMDataStd_ExtStringArrayDriver@@UEBA_NAEBVBinObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "BinObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ExtStringArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,BinObjMgt_Persistent &,NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &) const",
+          "native_symbol": "?Paste@BinMDataStd_ExtStringArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_Persistent@@AEAV?$NCollection_IndexedMap@V?$handle@VStandard_Transient@@@opencascade@@U?$NCollection_DefaultHasher@V?$handle@VStandard_Transient@@@opencascade@@@@@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ExtStringArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinMDataStd_ExtStringArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ExtStringArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinMDataStd_ExtStringArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ExtStringArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinMDataStd_ExtStringArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinMDataStd_ByteArrayDriver": {
+      "bases": [
+        "BinMDF_ADriver"
+      ],
+      "storage_bases": [
+        "BinMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinMDataStd_ByteArrayDriver::BinMDataStd_ByteArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0BinMDataStd_ByteArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ByteArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@BinMDataStd_ByteArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ByteArrayDriver::Paste(const BinObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,BinObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@BinMDataStd_ByteArrayDriver@@UEBA_NAEBVBinObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "BinObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ByteArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,BinObjMgt_Persistent &,NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &) const",
+          "native_symbol": "?Paste@BinMDataStd_ByteArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_Persistent@@AEAV?$NCollection_IndexedMap@V?$handle@VStandard_Transient@@@opencascade@@U?$NCollection_DefaultHasher@V?$handle@VStandard_Transient@@@opencascade@@@@@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ByteArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinMDataStd_ByteArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ByteArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinMDataStd_ByteArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ByteArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinMDataStd_ByteArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinMDataStd_ReferenceArrayDriver": {
+      "bases": [
+        "BinMDF_ADriver"
+      ],
+      "storage_bases": [
+        "BinMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinMDataStd_ReferenceArrayDriver::BinMDataStd_ReferenceArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0BinMDataStd_ReferenceArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ReferenceArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@BinMDataStd_ReferenceArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ReferenceArrayDriver::Paste(const BinObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,BinObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@BinMDataStd_ReferenceArrayDriver@@UEBA_NAEBVBinObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "BinObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ReferenceArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,BinObjMgt_Persistent &,NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &) const",
+          "native_symbol": "?Paste@BinMDataStd_ReferenceArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_Persistent@@AEAV?$NCollection_IndexedMap@V?$handle@VStandard_Transient@@@opencascade@@U?$NCollection_DefaultHasher@V?$handle@VStandard_Transient@@@opencascade@@@@@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ReferenceArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinMDataStd_ReferenceArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ReferenceArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinMDataStd_ReferenceArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ReferenceArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinMDataStd_ReferenceArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinMDataStd_ReferenceListDriver": {
+      "bases": [
+        "BinMDF_ADriver"
+      ],
+      "storage_bases": [
+        "BinMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinMDataStd_ReferenceListDriver::BinMDataStd_ReferenceListDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0BinMDataStd_ReferenceListDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ReferenceListDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@BinMDataStd_ReferenceListDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ReferenceListDriver::Paste(const BinObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,BinObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@BinMDataStd_ReferenceListDriver@@UEBA_NAEBVBinObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "BinObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ReferenceListDriver::Paste(const opencascade::handle<TDF_Attribute> &,BinObjMgt_Persistent &,NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &) const",
+          "native_symbol": "?Paste@BinMDataStd_ReferenceListDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVBinObjMgt_Persistent@@AEAV?$NCollection_IndexedMap@V?$handle@VStandard_Transient@@@opencascade@@U?$NCollection_DefaultHasher@V?$handle@VStandard_Transient@@@opencascade@@@@@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "BinObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "NCollection_IndexedMap<opencascade::handle<Standard_Transient>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinMDataStd_ReferenceListDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinMDataStd_ReferenceListDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ReferenceListDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinMDataStd_ReferenceListDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinMDataStd_ReferenceListDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinMDataStd_ReferenceListDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMDataStd_NamedDataDriver": {
+      "bases": [
+        "XmlMDF_ADriver"
+      ],
+      "storage_bases": [
+        "XmlMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMDataStd_NamedDataDriver::XmlMDataStd_NamedDataDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMDataStd_NamedDataDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_NamedDataDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMDataStd_NamedDataDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_NamedDataDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_NamedDataDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_NamedDataDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_NamedDataDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_NamedDataDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMDataStd_NamedDataDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_NamedDataDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMDataStd_NamedDataDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_NamedDataDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMDataStd_NamedDataDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMDataStd_IntegerArrayDriver": {
+      "bases": [
+        "XmlMDF_ADriver"
+      ],
+      "storage_bases": [
+        "XmlMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMDataStd_IntegerArrayDriver::XmlMDataStd_IntegerArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMDataStd_IntegerArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_IntegerArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMDataStd_IntegerArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_IntegerArrayDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_IntegerArrayDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_IntegerArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_IntegerArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_IntegerArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMDataStd_IntegerArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_IntegerArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMDataStd_IntegerArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_IntegerArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMDataStd_IntegerArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMDataStd_RealArrayDriver": {
+      "bases": [
+        "XmlMDF_ADriver"
+      ],
+      "storage_bases": [
+        "XmlMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMDataStd_RealArrayDriver::XmlMDataStd_RealArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMDataStd_RealArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_RealArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMDataStd_RealArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_RealArrayDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_RealArrayDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_RealArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_RealArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_RealArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMDataStd_RealArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_RealArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMDataStd_RealArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_RealArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMDataStd_RealArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMDataStd_ExtStringArrayDriver": {
+      "bases": [
+        "XmlMDF_ADriver"
+      ],
+      "storage_bases": [
+        "XmlMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMDataStd_ExtStringArrayDriver::XmlMDataStd_ExtStringArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMDataStd_ExtStringArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ExtStringArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMDataStd_ExtStringArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ExtStringArrayDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_ExtStringArrayDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ExtStringArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_ExtStringArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ExtStringArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMDataStd_ExtStringArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ExtStringArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMDataStd_ExtStringArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ExtStringArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMDataStd_ExtStringArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMDataStd_ByteArrayDriver": {
+      "bases": [
+        "XmlMDF_ADriver"
+      ],
+      "storage_bases": [
+        "XmlMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMDataStd_ByteArrayDriver::XmlMDataStd_ByteArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMDataStd_ByteArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ByteArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMDataStd_ByteArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ByteArrayDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_ByteArrayDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ByteArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_ByteArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ByteArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMDataStd_ByteArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ByteArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMDataStd_ByteArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ByteArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMDataStd_ByteArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMDataStd_ReferenceArrayDriver": {
+      "bases": [
+        "XmlMDF_ADriver"
+      ],
+      "storage_bases": [
+        "XmlMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMDataStd_ReferenceArrayDriver::XmlMDataStd_ReferenceArrayDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMDataStd_ReferenceArrayDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceArrayDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMDataStd_ReferenceArrayDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceArrayDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_ReferenceArrayDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceArrayDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_ReferenceArrayDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceArrayDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMDataStd_ReferenceArrayDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceArrayDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMDataStd_ReferenceArrayDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceArrayDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMDataStd_ReferenceArrayDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMDataStd_ReferenceListDriver": {
+      "bases": [
+        "XmlMDF_ADriver"
+      ],
+      "storage_bases": [
+        "XmlMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMDataStd_ReferenceListDriver::XmlMDataStd_ReferenceListDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMDataStd_ReferenceListDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceListDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMDataStd_ReferenceListDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceListDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_ReferenceListDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceListDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMDataStd_ReferenceListDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceListDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMDataStd_ReferenceListDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceListDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMDataStd_ReferenceListDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMDataStd_ReferenceListDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMDataStd_ReferenceListDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMXCAFDoc_NoteCommentDriver": {
+      "bases": [
+        "XmlMXCAFDoc_NoteDriver"
+      ],
+      "storage_bases": [
+        "XmlMXCAFDoc_NoteDriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMXCAFDoc_NoteCommentDriver::XmlMXCAFDoc_NoteCommentDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMXCAFDoc_NoteCommentDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteCommentDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMXCAFDoc_NoteCommentDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteCommentDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMXCAFDoc_NoteCommentDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "theSource",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "theTarget",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "theRelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteCommentDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMXCAFDoc_NoteCommentDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theSource",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "theTarget",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "theRelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteCommentDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMXCAFDoc_NoteCommentDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteCommentDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMXCAFDoc_NoteCommentDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteCommentDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMXCAFDoc_NoteCommentDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteCommentDriver::XmlMXCAFDoc_NoteCommentDriver(const opencascade::handle<Message_Messenger> &,const char *)",
+          "native_symbol": "??0XmlMXCAFDoc_NoteCommentDriver@@IEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@PEBD@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            },
+            {
+              "name": "theName",
+              "type": "const char *",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false,
+          "virtual_method": false
+        }
+      ]
+    },
+    "XmlMXCAFDoc_NoteBinDataDriver": {
+      "bases": [
+        "XmlMXCAFDoc_NoteDriver"
+      ],
+      "storage_bases": [
+        "XmlMXCAFDoc_NoteDriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMXCAFDoc_NoteBinDataDriver::XmlMXCAFDoc_NoteBinDataDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMXCAFDoc_NoteBinDataDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteBinDataDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMXCAFDoc_NoteBinDataDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteBinDataDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMXCAFDoc_NoteBinDataDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "theSource",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "theTarget",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "theRelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteBinDataDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMXCAFDoc_NoteBinDataDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theSource",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "theTarget",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "theRelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteBinDataDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMXCAFDoc_NoteBinDataDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteBinDataDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMXCAFDoc_NoteBinDataDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_NoteBinDataDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMXCAFDoc_NoteBinDataDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlMXCAFDoc_ColorDriver": {
+      "bases": [
+        "XmlMDF_ADriver"
+      ],
+      "storage_bases": [
+        "XmlMDF_ADriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlMXCAFDoc_ColorDriver::XmlMXCAFDoc_ColorDriver(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "??0XmlMXCAFDoc_ColorDriver@@QEAA@AEBV?$handle@VMessage_Messenger@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_ColorDriver::NewEmpty() const",
+          "native_symbol": "?NewEmpty@XmlMXCAFDoc_ColorDriver@@UEBA?AV?$handle@VTDF_Attribute@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<TDF_Attribute>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_ColorDriver::Paste(const XmlObjMgt_Persistent &,const opencascade::handle<TDF_Attribute> &,XmlObjMgt_RRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMXCAFDoc_ColorDriver@@UEBA_NAEBVXmlObjMgt_Persistent@@AEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_RRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_RRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_ColorDriver::Paste(const opencascade::handle<TDF_Attribute> &,XmlObjMgt_Persistent &,XmlObjMgt_SRelocationTable &) const",
+          "native_symbol": "?Paste@XmlMXCAFDoc_ColorDriver@@UEBAXAEBV?$handle@VTDF_Attribute@@@opencascade@@AEAVXmlObjMgt_Persistent@@AEAVXmlObjMgt_SRelocationTable@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Source",
+              "type": "const opencascade::handle<TDF_Attribute> &",
+              "default": null
+            },
+            {
+              "name": "Target",
+              "type": "XmlObjMgt_Persistent &",
+              "default": null
+            },
+            {
+              "name": "RelocTable",
+              "type": "XmlObjMgt_SRelocationTable &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlMXCAFDoc_ColorDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlMXCAFDoc_ColorDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_ColorDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlMXCAFDoc_ColorDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlMXCAFDoc_ColorDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlMXCAFDoc_ColorDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinDrivers_DocumentStorageDriver": {
+      "bases": [
+        "BinLDrivers_DocumentStorageDriver"
+      ],
+      "storage_bases": [
+        "BinLDrivers_DocumentStorageDriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::BinDrivers_DocumentStorageDriver()",
+          "native_symbol": "??0BinDrivers_DocumentStorageDriver@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::AttributeDrivers(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "?AttributeDrivers@BinDrivers_DocumentStorageDriver@@UEAA?AV?$handle@VBinMDF_ADriverTable@@@opencascade@@AEBV?$handle@VMessage_Messenger@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<BinMDF_ADriverTable>",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::WriteShapeSection(BinLDrivers_DocumentSection &,Standard_OStream &,const TDocStd_FormatVersion,const Message_ProgressRange &)",
+          "native_symbol": "?WriteShapeSection@BinDrivers_DocumentStorageDriver@@UEAAXAEAVBinLDrivers_DocumentSection@@AEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@W4TDocStd_FormatVersion@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theDocSection",
+              "type": "BinLDrivers_DocumentSection &",
+              "default": null
+            },
+            {
+              "name": "theOS",
+              "type": "Standard_OStream &",
+              "default": null
+            },
+            {
+              "name": "theDocVer",
+              "type": "const TDocStd_FormatVersion",
+              "default": null
+            },
+            {
+              "name": "theRange",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::IsWithTriangles() const",
+          "native_symbol": "?IsWithTriangles@BinDrivers_DocumentStorageDriver@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::IsWithNormals() const",
+          "native_symbol": "?IsWithNormals@BinDrivers_DocumentStorageDriver@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::SetWithTriangles(const opencascade::handle<Message_Messenger> &,const bool)",
+          "native_symbol": "?SetWithTriangles@BinDrivers_DocumentStorageDriver@@QEAAXAEBV?$handle@VMessage_Messenger@@@opencascade@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            },
+            {
+              "name": "theWithTriangulation",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::SetWithNormals(const opencascade::handle<Message_Messenger> &,const bool)",
+          "native_symbol": "?SetWithNormals@BinDrivers_DocumentStorageDriver@@QEAAXAEBV?$handle@VMessage_Messenger@@@opencascade@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            },
+            {
+              "name": "theWithTriangulation",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::EnableQuickPartWriting(const opencascade::handle<Message_Messenger> &,const bool)",
+          "native_symbol": "?EnableQuickPartWriting@BinDrivers_DocumentStorageDriver@@UEAAXAEBV?$handle@VMessage_Messenger@@@opencascade@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            },
+            {
+              "name": "theValue",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::Clear()",
+          "native_symbol": "?Clear@BinDrivers_DocumentStorageDriver@@UEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinDrivers_DocumentStorageDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinDrivers_DocumentStorageDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentStorageDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinDrivers_DocumentStorageDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinDrivers_DocumentRetrievalDriver": {
+      "bases": [
+        "BinLDrivers_DocumentRetrievalDriver"
+      ],
+      "storage_bases": [
+        "BinLDrivers_DocumentRetrievalDriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::BinDrivers_DocumentRetrievalDriver()",
+          "native_symbol": "??0BinDrivers_DocumentRetrievalDriver@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::AttributeDrivers(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "?AttributeDrivers@BinDrivers_DocumentRetrievalDriver@@UEAA?AV?$handle@VBinMDF_ADriverTable@@@opencascade@@AEBV?$handle@VMessage_Messenger@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<BinMDF_ADriverTable>",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::ReadShapeSection(BinLDrivers_DocumentSection &,Standard_IStream &,const bool,const Message_ProgressRange &)",
+          "native_symbol": "?ReadShapeSection@BinDrivers_DocumentRetrievalDriver@@UEAAXAEAVBinLDrivers_DocumentSection@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@_NAEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theSection",
+              "type": "BinLDrivers_DocumentSection &",
+              "default": null
+            },
+            {
+              "name": "theIS",
+              "type": "Standard_IStream &",
+              "default": null
+            },
+            {
+              "name": "isMess",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theRange",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::CheckShapeSection(const Storage_Position &,Standard_IStream &)",
+          "native_symbol": "?CheckShapeSection@BinDrivers_DocumentRetrievalDriver@@UEAAXAEBJAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "thePos",
+              "type": "const Storage_Position &",
+              "default": null
+            },
+            {
+              "name": "theIS",
+              "type": "Standard_IStream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::Clear()",
+          "native_symbol": "?Clear@BinDrivers_DocumentRetrievalDriver@@UEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::EnableQuickPartReading(const opencascade::handle<Message_Messenger> &,bool)",
+          "native_symbol": "?EnableQuickPartReading@BinDrivers_DocumentRetrievalDriver@@UEAAXAEBV?$handle@VMessage_Messenger@@@opencascade@@_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theMessageDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            },
+            {
+              "name": "theValue",
+              "type": "bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinDrivers_DocumentRetrievalDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinDrivers_DocumentRetrievalDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinDrivers_DocumentRetrievalDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinDrivers_DocumentRetrievalDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlDrivers_DocumentStorageDriver": {
+      "bases": [
+        "XmlLDrivers_DocumentStorageDriver"
+      ],
+      "storage_bases": [
+        "XmlLDrivers_DocumentStorageDriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlDrivers_DocumentStorageDriver::XmlDrivers_DocumentStorageDriver(const TCollection_ExtendedString &)",
+          "native_symbol": "??0XmlDrivers_DocumentStorageDriver@@QEAA@AEBVTCollection_ExtendedString@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theCopyright",
+              "type": "const TCollection_ExtendedString &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlDrivers_DocumentStorageDriver::AttributeDrivers(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "?AttributeDrivers@XmlDrivers_DocumentStorageDriver@@UEAA?AV?$handle@VXmlMDF_ADriverTable@@@opencascade@@AEBV?$handle@VMessage_Messenger@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<XmlMDF_ADriverTable>",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlDrivers_DocumentStorageDriver::WriteShapeSection(XmlObjMgt_Element &,const TDocStd_FormatVersion,const Message_ProgressRange &)",
+          "native_symbol": "?WriteShapeSection@XmlDrivers_DocumentStorageDriver@@UEAA_NAEAVLDOM_Element@@W4TDocStd_FormatVersion@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "thePDoc",
+              "type": "XmlObjMgt_Element &",
+              "default": null
+            },
+            {
+              "name": "theStorageFormatVersion",
+              "type": "const TDocStd_FormatVersion",
+              "default": null
+            },
+            {
+              "name": "theRange",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlDrivers_DocumentStorageDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlDrivers_DocumentStorageDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlDrivers_DocumentStorageDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlDrivers_DocumentStorageDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlDrivers_DocumentStorageDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlDrivers_DocumentStorageDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlDrivers_DocumentRetrievalDriver": {
+      "bases": [
+        "XmlLDrivers_DocumentRetrievalDriver"
+      ],
+      "storage_bases": [
+        "XmlLDrivers_DocumentRetrievalDriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlDrivers_DocumentRetrievalDriver::XmlDrivers_DocumentRetrievalDriver()",
+          "native_symbol": "??0XmlDrivers_DocumentRetrievalDriver@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlDrivers_DocumentRetrievalDriver::AttributeDrivers(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "?AttributeDrivers@XmlDrivers_DocumentRetrievalDriver@@UEAA?AV?$handle@VXmlMDF_ADriverTable@@@opencascade@@AEBV?$handle@VMessage_Messenger@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<XmlMDF_ADriverTable>",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlDrivers_DocumentRetrievalDriver::ReadShapeSection(const XmlObjMgt_Element &,const opencascade::handle<Message_Messenger> &,const Message_ProgressRange &)",
+          "native_symbol": "?ReadShapeSection@XmlDrivers_DocumentRetrievalDriver@@UEAA?AV?$handle@VXmlMDF_ADriver@@@opencascade@@AEBVLDOM_Element@@AEBV?$handle@VMessage_Messenger@@@3@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<XmlMDF_ADriver>",
+          "parameters": [
+            {
+              "name": "thePDoc",
+              "type": "const XmlObjMgt_Element &",
+              "default": null
+            },
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            },
+            {
+              "name": "theRange",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlDrivers_DocumentRetrievalDriver::ShapeSetCleaning(const opencascade::handle<XmlMDF_ADriver> &)",
+          "native_symbol": "?ShapeSetCleaning@XmlDrivers_DocumentRetrievalDriver@@UEAAXAEBV?$handle@VXmlMDF_ADriver@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theDriver",
+              "type": "const opencascade::handle<XmlMDF_ADriver> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlDrivers_DocumentRetrievalDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlDrivers_DocumentRetrievalDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlDrivers_DocumentRetrievalDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlDrivers_DocumentRetrievalDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlDrivers_DocumentRetrievalDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlDrivers_DocumentRetrievalDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinXCAFDrivers_DocumentStorageDriver": {
+      "bases": [
+        "BinDrivers_DocumentStorageDriver"
+      ],
+      "storage_bases": [
+        "BinDrivers_DocumentStorageDriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinXCAFDrivers_DocumentStorageDriver::BinXCAFDrivers_DocumentStorageDriver()",
+          "native_symbol": "??0BinXCAFDrivers_DocumentStorageDriver@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinXCAFDrivers_DocumentStorageDriver::AttributeDrivers(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "?AttributeDrivers@BinXCAFDrivers_DocumentStorageDriver@@UEAA?AV?$handle@VBinMDF_ADriverTable@@@opencascade@@AEBV?$handle@VMessage_Messenger@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<BinMDF_ADriverTable>",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinXCAFDrivers_DocumentStorageDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinXCAFDrivers_DocumentStorageDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinXCAFDrivers_DocumentStorageDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinXCAFDrivers_DocumentStorageDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinXCAFDrivers_DocumentStorageDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinXCAFDrivers_DocumentStorageDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinXCAFDrivers_DocumentRetrievalDriver": {
+      "bases": [
+        "BinDrivers_DocumentRetrievalDriver"
+      ],
+      "storage_bases": [
+        "BinDrivers_DocumentRetrievalDriver"
+      ],
+      "methods": [
+        {
+          "signature": "BinXCAFDrivers_DocumentRetrievalDriver::BinXCAFDrivers_DocumentRetrievalDriver()",
+          "native_symbol": "??0BinXCAFDrivers_DocumentRetrievalDriver@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinXCAFDrivers_DocumentRetrievalDriver::AttributeDrivers(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "?AttributeDrivers@BinXCAFDrivers_DocumentRetrievalDriver@@UEAA?AV?$handle@VBinMDF_ADriverTable@@@opencascade@@AEBV?$handle@VMessage_Messenger@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<BinMDF_ADriverTable>",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BinXCAFDrivers_DocumentRetrievalDriver::get_type_name()",
+          "native_symbol": "?get_type_name@BinXCAFDrivers_DocumentRetrievalDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinXCAFDrivers_DocumentRetrievalDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@BinXCAFDrivers_DocumentRetrievalDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinXCAFDrivers_DocumentRetrievalDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@BinXCAFDrivers_DocumentRetrievalDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlXCAFDrivers_DocumentStorageDriver": {
+      "bases": [
+        "XmlDrivers_DocumentStorageDriver"
+      ],
+      "storage_bases": [
+        "XmlDrivers_DocumentStorageDriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlXCAFDrivers_DocumentStorageDriver::XmlXCAFDrivers_DocumentStorageDriver(const TCollection_ExtendedString &)",
+          "native_symbol": "??0XmlXCAFDrivers_DocumentStorageDriver@@QEAA@AEBVTCollection_ExtendedString@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theCopyright",
+              "type": "const TCollection_ExtendedString &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlXCAFDrivers_DocumentStorageDriver::AttributeDrivers(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "?AttributeDrivers@XmlXCAFDrivers_DocumentStorageDriver@@UEAA?AV?$handle@VXmlMDF_ADriverTable@@@opencascade@@AEBV?$handle@VMessage_Messenger@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<XmlMDF_ADriverTable>",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlXCAFDrivers_DocumentStorageDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlXCAFDrivers_DocumentStorageDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlXCAFDrivers_DocumentStorageDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlXCAFDrivers_DocumentStorageDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlXCAFDrivers_DocumentStorageDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlXCAFDrivers_DocumentStorageDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "XmlXCAFDrivers_DocumentRetrievalDriver": {
+      "bases": [
+        "XmlDrivers_DocumentRetrievalDriver"
+      ],
+      "storage_bases": [
+        "XmlDrivers_DocumentRetrievalDriver"
+      ],
+      "methods": [
+        {
+          "signature": "XmlXCAFDrivers_DocumentRetrievalDriver::XmlXCAFDrivers_DocumentRetrievalDriver()",
+          "native_symbol": "??0XmlXCAFDrivers_DocumentRetrievalDriver@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlXCAFDrivers_DocumentRetrievalDriver::AttributeDrivers(const opencascade::handle<Message_Messenger> &)",
+          "native_symbol": "?AttributeDrivers@XmlXCAFDrivers_DocumentRetrievalDriver@@UEAA?AV?$handle@VXmlMDF_ADriverTable@@@opencascade@@AEBV?$handle@VMessage_Messenger@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<XmlMDF_ADriverTable>",
+          "parameters": [
+            {
+              "name": "theMsgDriver",
+              "type": "const opencascade::handle<Message_Messenger> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "XmlXCAFDrivers_DocumentRetrievalDriver::get_type_name()",
+          "native_symbol": "?get_type_name@XmlXCAFDrivers_DocumentRetrievalDriver@@SAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlXCAFDrivers_DocumentRetrievalDriver::get_type_descriptor()",
+          "native_symbol": "?get_type_descriptor@XmlXCAFDrivers_DocumentRetrievalDriver@@SAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlXCAFDrivers_DocumentRetrievalDriver::DynamicType() const",
+          "native_symbol": "?DynamicType@XmlXCAFDrivers_DocumentRetrievalDriver@@UEBAAEBV?$handle@VStandard_Type@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Standard_Type> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        }
+      ]
+    },
+    "BinObjMgt_RRelocationTable": {
+      "bases": [
+        "NCollection_DataMap<int, opencascade::handle<Standard_Transient>>"
+      ],
+      "storage_bases": [
+        "NCollection_DataMap<int, opencascade::handle<Standard_Transient>>"
+      ],
+      "methods": [
+        {
+          "signature": "BinObjMgt_RRelocationTable::GetHeaderData() const",
+          "native_symbol": "?GetHeaderData@BinObjMgt_RRelocationTable@@QEBAAEBV?$handle@VStorage_HeaderData@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Storage_HeaderData> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinObjMgt_RRelocationTable::SetHeaderData(const opencascade::handle<Storage_HeaderData> &)",
+          "native_symbol": "?SetHeaderData@BinObjMgt_RRelocationTable@@QEAAXAEBV?$handle@VStorage_HeaderData@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theHeaderData",
+              "type": "const opencascade::handle<Storage_HeaderData> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BinObjMgt_RRelocationTable::Clear(const bool)",
+          "native_symbol": "?Clear@BinObjMgt_RRelocationTable@@QEAAX_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "doReleaseMemory",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        }
+      ]
+    },
+    "XmlObjMgt_RRelocationTable": {
+      "bases": [
+        "NCollection_DataMap<int, opencascade::handle<Standard_Transient>>"
+      ],
+      "storage_bases": [
+        "NCollection_DataMap<int, opencascade::handle<Standard_Transient>>"
+      ],
+      "methods": [
+        {
+          "signature": "XmlObjMgt_RRelocationTable::GetHeaderData() const",
+          "native_symbol": "?GetHeaderData@XmlObjMgt_RRelocationTable@@QEBAAEBV?$handle@VStorage_HeaderData@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Storage_HeaderData> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlObjMgt_RRelocationTable::SetHeaderData(const opencascade::handle<Storage_HeaderData> &)",
+          "native_symbol": "?SetHeaderData@XmlObjMgt_RRelocationTable@@QEAAXAEBV?$handle@VStorage_HeaderData@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theHeaderData",
+              "type": "const opencascade::handle<Storage_HeaderData> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlObjMgt_RRelocationTable::Clear(const bool)",
+          "native_symbol": "?Clear@XmlObjMgt_RRelocationTable@@QEAAX_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "doReleaseMemory",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        }
+      ]
+    },
+    "XmlObjMgt_SRelocationTable": {
+      "bases": [
+        "NCollection_IndexedMap<opencascade::handle<Standard_Transient>>"
+      ],
+      "storage_bases": [
+        "NCollection_IndexedMap<opencascade::handle<Standard_Transient>>"
+      ],
+      "methods": [
+        {
+          "signature": "XmlObjMgt_SRelocationTable::GetHeaderData() const",
+          "native_symbol": "?GetHeaderData@XmlObjMgt_SRelocationTable@@QEBAAEBV?$handle@VStorage_HeaderData@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Storage_HeaderData> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlObjMgt_SRelocationTable::SetHeaderData(const opencascade::handle<Storage_HeaderData> &)",
+          "native_symbol": "?SetHeaderData@XmlObjMgt_SRelocationTable@@QEAAXAEBV?$handle@VStorage_HeaderData@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theHeaderData",
+              "type": "const opencascade::handle<Storage_HeaderData> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "XmlObjMgt_SRelocationTable::Clear(const bool)",
+          "native_symbol": "?Clear@XmlObjMgt_SRelocationTable@@QEAAX_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "doReleaseMemory",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "header": "BinMDataStd_NamedDataDriver.hxx",
+      "file": "BinMDataStd_NamedDataDriver.hxx",
+      "sha256": "62E5EBB45F66EB34309EDDD36ED12DFD7A4AF9F92D7EF9CA3A2B830ECE5D8B99"
+    },
+    {
+      "header": "BinMDataStd_NamedDataDriver.hxx",
+      "file": "BinMDataStd_NamedDataDriver.cxx",
+      "sha256": "EDA095CB1F83A68A42692CBE77B9EFEDC8E665A8D980A11AB43EEB48E24BD30A"
+    },
+    {
+      "header": "BinMDataStd_IntegerArrayDriver.hxx",
+      "file": "BinMDataStd_IntegerArrayDriver.hxx",
+      "sha256": "7391FEF04EF15FE72DBD70A7CFD5F0A48B4CBE5089FE82B1D2ADA79E2F8AEAA6"
+    },
+    {
+      "header": "BinMDataStd_IntegerArrayDriver.hxx",
+      "file": "BinMDataStd_IntegerArrayDriver.cxx",
+      "sha256": "57297167271B2FB5EDA6B034D289270871A0ADB12E4FFC34F15EBD29DAAF2B63"
+    },
+    {
+      "header": "BinMDataStd_RealArrayDriver.hxx",
+      "file": "BinMDataStd_RealArrayDriver.hxx",
+      "sha256": "5EBFF63997FB8AB6FD0BC306B505BA096B8114B98D1E75AB238EECA6543E892B"
+    },
+    {
+      "header": "BinMDataStd_RealArrayDriver.hxx",
+      "file": "BinMDataStd_RealArrayDriver.cxx",
+      "sha256": "99E69A79BE850E18C1DEB8961F5E36B3B3837B94BADD82C10D8C1732C531061B"
+    },
+    {
+      "header": "BinMDataStd_ExtStringArrayDriver.hxx",
+      "file": "BinMDataStd_ExtStringArrayDriver.hxx",
+      "sha256": "4A2CE9D7FA2F3CCB20C5AD2F364C3CECADF53D7F6605C3CDA587453A05E8D4E2"
+    },
+    {
+      "header": "BinMDataStd_ExtStringArrayDriver.hxx",
+      "file": "BinMDataStd_ExtStringArrayDriver.cxx",
+      "sha256": "2D9A4C64852A92C1FE13245FB9DE8F879DE15383594605BC97B57E6A432D346F"
+    },
+    {
+      "header": "BinMDataStd_ByteArrayDriver.hxx",
+      "file": "BinMDataStd_ByteArrayDriver.hxx",
+      "sha256": "8DD2CD15F5EB0BF8A1F25AC3E7BB83D041B10BD2783AF13C2B40501685C71E07"
+    },
+    {
+      "header": "BinMDataStd_ByteArrayDriver.hxx",
+      "file": "BinMDataStd_ByteArrayDriver.cxx",
+      "sha256": "444B249F3DF1D09C34DF849578C6324A84E7476242FCE4F6A1F768F0F0DFF8E0"
+    },
+    {
+      "header": "BinMDataStd_ReferenceArrayDriver.hxx",
+      "file": "BinMDataStd_ReferenceArrayDriver.hxx",
+      "sha256": "140C4622D771CA76428E31F025DB49EBCB626EE2E7ED2B2758D698C6834B8A24"
+    },
+    {
+      "header": "BinMDataStd_ReferenceArrayDriver.hxx",
+      "file": "BinMDataStd_ReferenceArrayDriver.cxx",
+      "sha256": "0FE8C0B1A7E2BA042DE4792F96F1F27B59AC1AE35178B000411F8C8CC7172F55"
+    },
+    {
+      "header": "BinMDataStd_ReferenceListDriver.hxx",
+      "file": "BinMDataStd_ReferenceListDriver.hxx",
+      "sha256": "05835A5809575C5D7ACACE373A9AE073E8BB1A22948F0CD37DF47998F2BFB732"
+    },
+    {
+      "header": "BinMDataStd_ReferenceListDriver.hxx",
+      "file": "BinMDataStd_ReferenceListDriver.cxx",
+      "sha256": "2B189F2EB1A59496881754A1E8604FC77E275F5573BE49F5DE6CD9494ED60067"
+    },
+    {
+      "header": "XmlMDataStd_NamedDataDriver.hxx",
+      "file": "XmlMDataStd_NamedDataDriver.hxx",
+      "sha256": "9EA74027DE18C5A888CB8D3CC0570D293AFF2A7509EDED558F6B09C6E7BABC4C"
+    },
+    {
+      "header": "XmlMDataStd_NamedDataDriver.hxx",
+      "file": "XmlMDataStd_NamedDataDriver.cxx",
+      "sha256": "B9479AF13A0BEEFAFB25994FDEF9DBDD6A791B967691796C5D4A71DE625C5B6E"
+    },
+    {
+      "header": "XmlMDataStd_IntegerArrayDriver.hxx",
+      "file": "XmlMDataStd_IntegerArrayDriver.hxx",
+      "sha256": "22E8F7E343697CF58352E61C6633D170261F577B67E4BB6ED30B2A74DFFA5516"
+    },
+    {
+      "header": "XmlMDataStd_IntegerArrayDriver.hxx",
+      "file": "XmlMDataStd_IntegerArrayDriver.cxx",
+      "sha256": "CD719E5C1D2DD889284F53C1202CD8786DFA6411FFD542972B5B3588143E8AFB"
+    },
+    {
+      "header": "XmlMDataStd_RealArrayDriver.hxx",
+      "file": "XmlMDataStd_RealArrayDriver.hxx",
+      "sha256": "53493D700355C121EB913DE800109FDC72E25C98E29E0E23881D55BF3CA480EB"
+    },
+    {
+      "header": "XmlMDataStd_RealArrayDriver.hxx",
+      "file": "XmlMDataStd_RealArrayDriver.cxx",
+      "sha256": "5CA54A9163208D2B3846DA0B12715F9236F241F9DD288B0A92B24E21E5D66A19"
+    },
+    {
+      "header": "XmlMDataStd_ExtStringArrayDriver.hxx",
+      "file": "XmlMDataStd_ExtStringArrayDriver.hxx",
+      "sha256": "23383D9FD8B27C8D2565B5F3E3F7F1BF1BCEF0CE24A0327AC53DE718E9C0D5BB"
+    },
+    {
+      "header": "XmlMDataStd_ExtStringArrayDriver.hxx",
+      "file": "XmlMDataStd_ExtStringArrayDriver.cxx",
+      "sha256": "5D3B2AD0E778B6D7A61654B15DDB1EFC58133B6CD5949EC4A9FC457E5F609675"
+    },
+    {
+      "header": "XmlMDataStd_ByteArrayDriver.hxx",
+      "file": "XmlMDataStd_ByteArrayDriver.hxx",
+      "sha256": "65486D9E41F42A46E0545CA13E1A85F970CF72807E9EAA4F90CA2AC884D32992"
+    },
+    {
+      "header": "XmlMDataStd_ByteArrayDriver.hxx",
+      "file": "XmlMDataStd_ByteArrayDriver.cxx",
+      "sha256": "E9B7E0BFCE4EFCE4AEC5C84D01A20F946D0201A7CC3ADBEA4F4A5A17ED47D36A"
+    },
+    {
+      "header": "XmlMDataStd_ReferenceArrayDriver.hxx",
+      "file": "XmlMDataStd_ReferenceArrayDriver.hxx",
+      "sha256": "B1B6BC069FFC33D362AD8A84FF83EF08C5307DF31FE6EC8D228BAD7C441F4114"
+    },
+    {
+      "header": "XmlMDataStd_ReferenceArrayDriver.hxx",
+      "file": "XmlMDataStd_ReferenceArrayDriver.cxx",
+      "sha256": "EA03AC67FFD06B28C2B63C0ADBA889BB92B6B195DEC33F7EF1D41841EB6E8D8E"
+    },
+    {
+      "header": "XmlMDataStd_ReferenceListDriver.hxx",
+      "file": "XmlMDataStd_ReferenceListDriver.hxx",
+      "sha256": "88C01D0CE023EED5E40698504662353C18ACE84453D0C59695D2EA3BE1DDF515"
+    },
+    {
+      "header": "XmlMDataStd_ReferenceListDriver.hxx",
+      "file": "XmlMDataStd_ReferenceListDriver.cxx",
+      "sha256": "29B4262054F5287BBB5E065AA4D5E9C1583E86CFFCEAE747E88E47F9571666B3"
+    },
+    {
+      "header": "XmlMXCAFDoc_NoteCommentDriver.hxx",
+      "file": "XmlMXCAFDoc_NoteCommentDriver.hxx",
+      "sha256": "C3DCA728A3BB10823C5326B3A7B07F505781C9B52BEF8AA5A9092C66F2A91972"
+    },
+    {
+      "header": "XmlMXCAFDoc_NoteCommentDriver.hxx",
+      "file": "XmlMXCAFDoc_NoteCommentDriver.cxx",
+      "sha256": "BF825C7DF9664476C9269C5B0A6C088C8CCB01F42DBBBEFC1A02FFB8199B31CC"
+    },
+    {
+      "header": "XmlMXCAFDoc_NoteBinDataDriver.hxx",
+      "file": "XmlMXCAFDoc_NoteBinDataDriver.hxx",
+      "sha256": "15BE28E29E83DB157FD12BDDD43D5A14128242C168BEFBD91F16CDD5712ADE3F"
+    },
+    {
+      "header": "XmlMXCAFDoc_NoteBinDataDriver.hxx",
+      "file": "XmlMXCAFDoc_NoteBinDataDriver.cxx",
+      "sha256": "2EA5464101891DB57987D4865085EAAE62A1A0CD9418ADB909879C7D473A8A59"
+    },
+    {
+      "header": "XmlMXCAFDoc_ColorDriver.hxx",
+      "file": "XmlMXCAFDoc_ColorDriver.hxx",
+      "sha256": "D71A65D0D4AA81C65D83174A4F4F19362825EE9360190AA4D2F067F91153FD28"
+    },
+    {
+      "header": "XmlMXCAFDoc_ColorDriver.hxx",
+      "file": "XmlMXCAFDoc_ColorDriver.cxx",
+      "sha256": "8ECD2293FE9C68B35C5C283C1523BC77DB3B789983EBF56EBA20CF64E044BAC7"
+    },
+    {
+      "header": "BinDrivers_DocumentStorageDriver.hxx",
+      "file": "BinDrivers_DocumentStorageDriver.hxx",
+      "sha256": "CAD7AECD41F50DB340FBE2BB25816C5905DC4B94B83C1E6D0B405330124A5911"
+    },
+    {
+      "header": "BinDrivers_DocumentStorageDriver.hxx",
+      "file": "BinDrivers_DocumentStorageDriver.cxx",
+      "sha256": "D563229B297C499D5C4835571F9DBF2A12574A4C16C810702077D9E47E230506"
+    },
+    {
+      "header": "BinDrivers_DocumentRetrievalDriver.hxx",
+      "file": "BinDrivers_DocumentRetrievalDriver.hxx",
+      "sha256": "A8EC1CCBA81B948290AD5BBB0DE0E5605149E352DE060093751B2D85A8F7DCB1"
+    },
+    {
+      "header": "BinDrivers_DocumentRetrievalDriver.hxx",
+      "file": "BinDrivers_DocumentRetrievalDriver.cxx",
+      "sha256": "5F92719BF99D3EB433A60428321E298C4E256E5DB408711217DABBF197A5930D"
+    },
+    {
+      "header": "XmlDrivers_DocumentStorageDriver.hxx",
+      "file": "XmlDrivers_DocumentStorageDriver.hxx",
+      "sha256": "DA00F28B6A673FCB29FEF49BEEC2C2DDAEDFB0EE488D7FC331CC5EDCBC9F40C7"
+    },
+    {
+      "header": "XmlDrivers_DocumentStorageDriver.hxx",
+      "file": "XmlDrivers_DocumentStorageDriver.cxx",
+      "sha256": "B536F822C5C8BD35B3E96C2F2E72AA180AF2F566E08A0216E21F35316ED8B059"
+    },
+    {
+      "header": "XmlDrivers_DocumentRetrievalDriver.hxx",
+      "file": "XmlDrivers_DocumentRetrievalDriver.hxx",
+      "sha256": "3795FBBD72CDCC34871D0F85B9C248320E702573C9F7F537B32EF6184B8EF4D8"
+    },
+    {
+      "header": "XmlDrivers_DocumentRetrievalDriver.hxx",
+      "file": "XmlDrivers_DocumentRetrievalDriver.cxx",
+      "sha256": "DE9357281CE683766613CBAF4D41AEF36384F86F81D669FEF658048BB8473039"
+    },
+    {
+      "header": "BinXCAFDrivers_DocumentStorageDriver.hxx",
+      "file": "BinXCAFDrivers_DocumentStorageDriver.hxx",
+      "sha256": "00B1AEB9731B3554A395105FF746767580FE42CC76A2B5415DD0C7C963446B12"
+    },
+    {
+      "header": "BinXCAFDrivers_DocumentStorageDriver.hxx",
+      "file": "BinXCAFDrivers_DocumentStorageDriver.cxx",
+      "sha256": "098245B716A752056AE12FB3DD94C0BAD8AFAFC4C1CE5A6214B86BE4C191F32E"
+    },
+    {
+      "header": "BinXCAFDrivers_DocumentRetrievalDriver.hxx",
+      "file": "BinXCAFDrivers_DocumentRetrievalDriver.hxx",
+      "sha256": "80356F09551540FC6F14DA8343552355F0C813C4104F9D6DA57878A2243AB418"
+    },
+    {
+      "header": "BinXCAFDrivers_DocumentRetrievalDriver.hxx",
+      "file": "BinXCAFDrivers_DocumentRetrievalDriver.cxx",
+      "sha256": "BAEC8A391F6A20B7EE349600580A5C33E132A937F7C44CD1E85D667BD69665AD"
+    },
+    {
+      "header": "XmlXCAFDrivers_DocumentStorageDriver.hxx",
+      "file": "XmlXCAFDrivers_DocumentStorageDriver.hxx",
+      "sha256": "7428E1CEFD2245DD3822211ADFDDE1F2BF5321C5F8BC9AC6CF6472C4F7C597FA"
+    },
+    {
+      "header": "XmlXCAFDrivers_DocumentStorageDriver.hxx",
+      "file": "XmlXCAFDrivers_DocumentStorageDriver.cxx",
+      "sha256": "76726D5DCBC434E9B868C7725A1860C4D98946B40264127CA597BE11249CCF22"
+    },
+    {
+      "header": "XmlXCAFDrivers_DocumentRetrievalDriver.hxx",
+      "file": "XmlXCAFDrivers_DocumentRetrievalDriver.hxx",
+      "sha256": "F982D986E2ADC8FE21647505F5E089836E4352B445F7B67F82D2344A45DF2290"
+    },
+    {
+      "header": "XmlXCAFDrivers_DocumentRetrievalDriver.hxx",
+      "file": "XmlXCAFDrivers_DocumentRetrievalDriver.cxx",
+      "sha256": "DD244E680128076FB4C73C4D0ED9C88F683C43C9A38E6236D8B2C70C2D426C50"
+    },
+    {
+      "header": "BinObjMgt_Persistent.hxx",
+      "file": "BinObjMgt_Persistent.hxx",
+      "sha256": "911EDC3868BD1F475E40F62D238CDBD3C15C72C642B182D78D50F41915BDEA33"
+    },
+    {
+      "header": "BinObjMgt_Persistent.hxx",
+      "file": "BinObjMgt_Persistent.cxx",
+      "sha256": "D9B343F281BA4153456CAB6EE1D199900248C0CC152E1BFA204DE841E78C8795"
+    },
+    {
+      "header": "BinObjMgt_Persistent.hxx",
+      "file": "BinObjMgt_Persistent.lxx",
+      "sha256": "46C5F103C8382C91FE8E68E2A9D9118C3FC8E37996955E793BB8F7A6BC275447"
+    },
+    {
+      "header": "BinObjMgt_RRelocationTable.hxx",
+      "file": "BinObjMgt_RRelocationTable.hxx",
+      "sha256": "FEEFC135F170CE7AF0F1A95124DA6E68A543A29FF93C24B4BE64BA13789F21E6"
+    },
+    {
+      "header": "BinObjMgt_RRelocationTable.hxx",
+      "file": "BinObjMgt_RRelocationTable.cxx",
+      "sha256": "6CC95D0FBF3E7E8FA29ECC9C8B5D2A2B3230C45D73F2143DCF26A6EC6A191241"
+    },
+    {
+      "header": "XmlObjMgt_Persistent.hxx",
+      "file": "XmlObjMgt_Persistent.hxx",
+      "sha256": "BAAA6A04AF94C5E525E0C73250016639FAA5F344A2A29BE9E150DC8BB8C0A855"
+    },
+    {
+      "header": "XmlObjMgt_Persistent.hxx",
+      "file": "XmlObjMgt_Persistent.cxx",
+      "sha256": "0C8520FF70A702D4E3F25FCC803E251204EF5FAD5487969CC28F9C642FC76A30"
+    },
+    {
+      "header": "XmlObjMgt_Persistent.hxx",
+      "file": "XmlObjMgt_Persistent.lxx",
+      "sha256": "0803E64701B95F1F88D7B70ABE94B77CA1F0FF75FA69A9220B349C076E44748D"
+    },
+    {
+      "header": "XmlObjMgt_RRelocationTable.hxx",
+      "file": "XmlObjMgt_RRelocationTable.hxx",
+      "sha256": "6B0E724563838BFD458AB7853ABD0B3B41C05B7A2E95425976F4D666E305108E"
+    },
+    {
+      "header": "XmlObjMgt_RRelocationTable.hxx",
+      "file": "XmlObjMgt_RRelocationTable.cxx",
+      "sha256": "434E8ED2515AF399DDD01E37782FB1ECAC5C09A0B8E73FFE554903ABBC7057DD"
+    },
+    {
+      "header": "XmlObjMgt_SRelocationTable.hxx",
+      "file": "XmlObjMgt_SRelocationTable.hxx",
+      "sha256": "E38F9B18102E24D40BFD6EC5FDD56CD2E1C617D80A99B55B15500607C0A3BF97"
+    },
+    {
+      "header": "XmlObjMgt_SRelocationTable.hxx",
+      "file": "XmlObjMgt_SRelocationTable.cxx",
+      "sha256": "90A73CAAEEB73286A27033AE0AF51B916EDB948B95CA4A5BEA6372A0A6683499"
+    },
+    {
+      "header": "BinMDF_ADriver.hxx",
+      "file": "BinMDF_ADriver.hxx",
+      "sha256": "535CAD00BE51408B3C7CBB3E23D73AA0C682CA6AE81DF81FB9756C9FAB033E46"
+    },
+    {
+      "header": "BinMDF_ADriver.hxx",
+      "file": "BinMDF_ADriver.cxx",
+      "sha256": "588C4D7DD03024C33EA5CCD2ED57846FF0D1B3A6C3ADB5C0B01577E450D9719B"
+    },
+    {
+      "header": "BinMDF_ADriver.hxx",
+      "file": "BinMDF_ADriver.lxx",
+      "sha256": "18C97F1B6CF764633839330432BB6ACD99A0BB3B2AC5C7BB66ACF7F48DAFAF49"
+    },
+    {
+      "header": "XmlMDF_ADriver.hxx",
+      "file": "XmlMDF_ADriver.hxx",
+      "sha256": "0F1CD7E8093C89086D5BDE8F08C38048F36FF0F96457AA0DEB40486B738C153A"
+    },
+    {
+      "header": "XmlMDF_ADriver.hxx",
+      "file": "XmlMDF_ADriver.cxx",
+      "sha256": "7376FD84AD2C5470E022A29101E6B5305525D5974F4DD491576412EF608C1A80"
+    },
+    {
+      "header": "BinMDF_ADriverTable.hxx",
+      "file": "BinMDF_ADriverTable.hxx",
+      "sha256": "37B400C635EF78814CD94FFBBCCDF50901F6B4FBA530C57BA1F4275E6F2200C1"
+    },
+    {
+      "header": "BinMDF_ADriverTable.hxx",
+      "file": "BinMDF_ADriverTable.cxx",
+      "sha256": "81852D660208405D91174CC1661F59FB11E9E48167F518F19A908A986C3FAA39"
+    },
+    {
+      "header": "BinMDF_ADriverTable.hxx",
+      "file": "BinMDF_ADriverTable.lxx",
+      "sha256": "E7FD9D4B18128AA38A0C0E75C78D15E7A66FAEE1A1369BD874EBB2CF47008377"
+    },
+    {
+      "header": "XmlMDF_ADriverTable.hxx",
+      "file": "XmlMDF_ADriverTable.hxx",
+      "sha256": "B277ECEEA345817038140C1635A39EF10B3453248F2EC6785846DAC8B9465203"
+    },
+    {
+      "header": "XmlMDF_ADriverTable.hxx",
+      "file": "XmlMDF_ADriverTable.cxx",
+      "sha256": "B9C5AA029C596AC456435A619CF044E3C64F3E0103FA3A32B81A1B2B9A2A60F0"
+    },
+    {
+      "header": "LDOM_Node.hxx",
+      "file": "LDOM_Node.hxx",
+      "sha256": "F0E96E09478F5DF203B39BBEB7FE30CB8F75028DAC3E617FF1DAE46D59A8C6C7"
+    },
+    {
+      "header": "LDOM_Node.hxx",
+      "file": "LDOM_Node.cxx",
+      "sha256": "82D90C431A4F2731551D7DFF211FC2E21E3E256BCA8CAB844C7A5B91F2015B69"
+    },
+    {
+      "header": "LDOM_Element.hxx",
+      "file": "LDOM_Element.hxx",
+      "sha256": "C47159873D52E136BC316D2C16A397CCFF944E3CBF76DC3CC066C0D62B31D0CE"
+    },
+    {
+      "header": "LDOM_Element.hxx",
+      "file": "LDOM_Element.cxx",
+      "sha256": "57B347F39CF8FB3BCBC78FCB21B778C313F3D0E0C7570B873E278FD119369CAA"
+    },
+    {
+      "header": "LDOM_Document.hxx",
+      "file": "LDOM_Document.hxx",
+      "sha256": "2C3CCB8025A5A2FAD78F45B3CC0B6D4FB22A497ED31A85E2CED3E5AA78EF6BCE"
+    },
+    {
+      "header": "LDOM_Document.hxx",
+      "file": "LDOM_Document.cxx",
+      "sha256": "643117721156A581BB6F8D4521445D73DD20EAE8BB35AF0CC5C185AE39F2D28B"
+    },
+    {
+      "header": "LDOMString.hxx",
+      "file": "LDOMString.hxx",
+      "sha256": "AD526C9CF16FE352254C3A5744D1146C0B3A6C12E65316F34E75140082D52BE9"
+    },
+    {
+      "header": "LDOMString.hxx",
+      "file": "LDOMString.cxx",
+      "sha256": "C46D564B65F15B9059861C4140CF859ACA378A66A8FE0870273979170B1CEC75"
+    },
+    {
+      "header": "LDOMBasicString.hxx",
+      "file": "LDOMBasicString.hxx",
+      "sha256": "BCFEEA024933D9611E08D3AD55C1015AC254465B1B9A06626A5955E84BF41F1A"
+    },
+    {
+      "header": "LDOMBasicString.hxx",
+      "file": "LDOMBasicString.cxx",
+      "sha256": "07986B729EA218CDA432BB39C4ED621A2079C81B225BE8FF58610EC143A3F10C"
+    },
+    {
+      "header": "XmlObjMgt.hxx",
+      "file": "XmlObjMgt.hxx",
+      "sha256": "5B1819035B024B2C47FA005183F6A4B8996C0E6BE38F5A93BD59EABE41160293"
+    },
+    {
+      "header": "XmlObjMgt.hxx",
+      "file": "XmlObjMgt.cxx",
+      "sha256": "AA3DAB14D1C732F3EA15B01F4F4F83D961FC2BE10DEBA771B989F51AB1D65040"
+    },
+    {
+      "header": "TDF_Attribute.hxx",
+      "file": "TDF_Attribute.hxx",
+      "sha256": "B0C16E6E4C54DE9683127C29BDCF28A9EE79F85B0FAD8F8AEDE622A97421EC67"
+    },
+    {
+      "header": "TDF_Attribute.hxx",
+      "file": "TDF_Attribute.cxx",
+      "sha256": "2DDEA699080D990E75FD28DFC8CC69158DDC0A6603A7E6CC9F9F0E62009E6055"
+    },
+    {
+      "header": "TDF_Attribute.hxx",
+      "file": "TDF_Attribute.lxx",
+      "sha256": "5044C5CFCF0FBEE8A1FF5C77137BEC00B5B9356AEB526BA7A0CCB41B9A46AE3A"
+    },
+    {
+      "header": "Storage_HeaderData.hxx",
+      "file": "Storage_HeaderData.hxx",
+      "sha256": "BD702E3FA9A75913045A013BBD324834187CFB64E2C84C159758DC8819E8C635"
+    },
+    {
+      "header": "Storage_HeaderData.hxx",
+      "file": "Storage_HeaderData.cxx",
+      "sha256": "BB585D30E1ED9EAF284C3D903715199656404400667FF39286AA98F66E247BDD"
+    },
+    {
+      "header": "NCollection_DataMap.hxx",
+      "file": "NCollection_DataMap.hxx",
+      "sha256": "5224F18E42B517ADB5C93F38C98FDC404EBF75388DA43AE68BABE96DB390E24F"
+    },
+    {
+      "header": "NCollection_IndexedMap.hxx",
+      "file": "NCollection_IndexedMap.hxx",
+      "sha256": "4EA642521417DCDE1DB81FAD1F23FE9EA7BE3676A289376FA0633DFCC65E41F6"
+    }
+  ]
+}

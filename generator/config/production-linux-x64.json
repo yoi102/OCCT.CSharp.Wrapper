@@ -1,0 +1,922 @@
+{
+  "schema_version": 1,
+  "source_lock": "versions/toolchain.lock.json",
+  "namespace": "OCCT",
+  "wrapper_version": "8.0.1-preview.25",
+  "coverage_target": "all_upstream_modules_and_public_api",
+  "raw_allocation_storage": true,
+  "allocator_raw_storage": true,
+  "allocator_pointer_apis": true,
+  "transient_handle_bridges": true,
+  "immutable_cstring_returns": true,
+  "owned_cstring_returns": true,
+  "retained_cstring_inputs": true,
+  "owned_iterator_values": true,
+  "document_cursor_values": true,
+  "topology_cursor_values": true,
+  "manual_transient_lifetime": true,
+  "standard_exception_support": true,
+  "exception_cstring_returns": true,
+  "preserve_native_overloads": true,
+  "scalar_reference_setters": true,
+  "value_reference_setters": true,
+  "handle_reference_setters": true,
+  "mutable_reference_views": true,
+  "reviewed_member_templates": true,
+  "explicit_template_instances": [
+    {"type": "BVH_Transform<float, 4>", "header": "BVH_Properties.hxx"},
+    {"type": "BVH_Transform<double, 4>", "header": "BVH_Properties.hxx"}
+  ],
+  "object_array_pointers": {
+    "::ChFi3d_EdgeState": ["E"],
+    "BRepGraph_LayerDeferred::RegisterDeferredRepresentations": ["theRepresentations"],
+    "BRepGraph_LayerDeferred::RegisterDeferredRepresentationsDirect": ["theRepresentations"]
+  },
+  "feature_form_state_snapshots": true,
+  "call_borrowed_transient_parameters": true,
+  "auto_call_borrowed_transients": true,
+  "auto_cstring_return_snapshots": true,
+  "auto_value_pointer_parameters": true,
+  "auto_stream_arguments": true,
+  "auto_utf16_strings": true,
+  "auto_rvalue_copies": true,
+  "auto_adopted_pointer_copies": true,
+  "auto_rvalue_constructors": true,
+  "auto_external_bases": true,
+  "auto_global_lifetimes": true,
+  "destructor_aliases": {"BRepClass3d_SolidClassifier::Destroy()": "ModelingAlgorithms/TKTopAlgo/BRepClass3d/BRepClass3d_SolidClassifier.hxx", "BRepClass3d_SolidExplorer::Destroy()": "ModelingAlgorithms/TKTopAlgo/BRepClass3d/BRepClass3d_SolidExplorer.cxx", "BRepTopAdaptor_FClass2d::Destroy()": "ModelingAlgorithms/TKTopAlgo/BRepTopAdaptor/BRepTopAdaptor_FClass2d.hxx", "BRepTopAdaptor_Tool::Destroy()": "ModelingAlgorithms/TKTopAlgo/BRepTopAdaptor/BRepTopAdaptor_Tool.hxx", "BRepTopAdaptor_TopolTool::Destroy()": "ModelingAlgorithms/TKTopAlgo/BRepTopAdaptor/BRepTopAdaptor_TopolTool.hxx", "BinObjMgt_Persistent::Destroy()": "ApplicationFramework/TKBinL/BinObjMgt/BinObjMgt_Persistent.hxx", "FSD_BinaryFile::Destroy()": "FoundationClasses/TKernel/FSD/FSD_BinaryFile.hxx", "FSD_CmpFile::Destroy()": "FoundationClasses/TKernel/FSD/FSD_CmpFile.hxx", "FSD_File::Destroy()": "FoundationClasses/TKernel/FSD/FSD_File.hxx", "HLRBRep_Data::Destroy()": "ModelingAlgorithms/TKHLR/HLRBRep/HLRBRep_Data.hxx", "HLRBRep_EdgeBuilder::Destroy()": "ModelingAlgorithms/TKHLR/HLRBRep/HLRBRep_EdgeBuilder.hxx", "HLRBRep_Intersector::Destroy()": "ModelingAlgorithms/TKHLR/HLRBRep/HLRBRep_Intersector.hxx", "HLRBRep_ThePolyhedronOfInterCSurf::Destroy()": "ModelingAlgorithms/TKHLR/HLRBRep/HLRBRep_ThePolyhedronOfInterCSurf.hxx", "IFSelect_SessionFile::Destroy()": "DataExchange/TKXSBase/IFSelect/IFSelect_SessionFile.hxx", "IntCurveSurface_ThePolyhedronOfHInter::Destroy()": "ModelingAlgorithms/TKGeomAlgo/IntCurveSurface/IntCurveSurface_ThePolyhedronOfHInter.hxx", "IntPatch_Polyhedron::Destroy()": "ModelingAlgorithms/TKGeomAlgo/IntPatch/IntPatch_Polyhedron.hxx", "IntPolyh_SectionLine::Destroy()": "ModelingAlgorithms/TKGeomAlgo/IntPolyh/IntPolyh_SectionLine.hxx", "Interface_CheckIterator::Destroy()": "DataExchange/TKXSBase/Interface/Interface_CheckIterator.hxx", "Interface_EntityIterator::Destroy()": "DataExchange/TKXSBase/Interface/Interface_EntityIterator.cxx", "Interface_FileParameter::Destroy()": "DataExchange/TKXSBase/Interface/Interface_FileParameter.hxx", "Interface_FileReaderData::Destroy()": "DataExchange/TKXSBase/Interface/Interface_FileReaderData.hxx", "Interface_InterfaceModel::Destroy()": "DataExchange/TKXSBase/Interface/Interface_InterfaceModel.hxx", "Interface_MSG::Destroy()": "DataExchange/TKXSBase/Interface/Interface_MSG.hxx", "Interface_ParamSet::Destroy()": "DataExchange/TKXSBase/Interface/Interface_ParamSet.hxx", "LocOpe_CSIntersector::Destroy()": "ModelingAlgorithms/TKFeat/LocOpe/LocOpe_CSIntersector.hxx", "OSD_DirectoryIterator::Destroy()": "FoundationClasses/TKernel/OSD/OSD_DirectoryIterator.hxx", "OSD_FileIterator::Destroy()": "FoundationClasses/TKernel/OSD/OSD_FileIterator.hxx", "OSD_SharedLibrary::Destroy()": "FoundationClasses/TKernel/OSD/OSD_SharedLibrary.hxx", "SelectMgr_Selection::Destroy()": "Visualization/TKV3d/SelectMgr/SelectMgr_Selection.cxx", "Standard_ErrorHandler::Destroy()": "FoundationClasses/TKernel/Standard/Standard_ErrorHandler.hxx", "TDF_Data::Destroy()": "ApplicationFramework/TKLCAF/TDF/TDF_Data.hxx", "TNaming_UsedShapes::Destroy()": "ApplicationFramework/TKCAF/TNaming/TNaming_UsedShapes.hxx"},
+  "scope_bound_types": {"Standard_ErrorHandler": "the constructor pushes this object on a thread_local handler stack and the destructor unlinks it (Standard_ErrorHandler.cxx); a proxy released out of order or on the finalizer thread leaves a dangling stack top, and a copy is never pushed but unlinks every handler above it"},
+  "defective_members": {"XBRepMesh_Factory::XBRepMesh_Factory()": "the constructor passes this to RegisterFactory through a temporary Handle; with a factory of the same name already registered (TKXMesh registers one at load) the temporary releases the last reference and deletes the new object inside its own constructor"},
+  "typed_void_pointers": {
+    "DrawFairCurve_Batten::DrawFairCurve_Batten(void *const)": {"TheBatten": "FairCurve_Batten"},
+    "DrawFairCurve_MinimalVariation::DrawFairCurve_MinimalVariation(void *const)": {"TheMVC": "FairCurve_MinimalVariation"},
+    "BRepApprox_TheMultiLineOfApprox": {"PtrSvSurfaces": "ApproxInt_SvSurfaces"},
+    "GeomInt_TheMultiLineOfWLApprox": {"PtrSvSurfaces": "ApproxInt_SvSurfaces"},
+    "Extrema_GCurveLocator<void *, HLRBRep_CurveTool, Extrema_POnCurv2d, gp_Pnt2d>": {"theC": "HLRBRep_Curve"},
+    "Extrema_GFuncExtPC<void *, HLRBRep_CurveTool, Extrema_POnCurv2d, gp_Pnt2d, gp_Vec2d, NCollection_Sequence<Extrema_POnCurv2d>>": {"theC": "HLRBRep_Curve"},
+    "Extrema_GenLocateExtPC<void *, HLRBRep_CurveTool, Extrema_POnCurv2d, gp_Pnt2d, Extrema_GFuncExtPC<void *, HLRBRep_CurveTool, Extrema_POnCurv2d, gp_Pnt2d, gp_Vec2d, NCollection_Sequence<Extrema_POnCurv2d>>>": {"theC": "HLRBRep_Curve"},
+    "GeomLProp_SLPropsBase<void *, LProp_SurfaceUtils::ToolAccess<HLRBRep_SLPropsATool>>": {"S": "HLRBRep_Surface"},
+    "HLRBRep_CInter": {"C": "HLRBRep_Curve", "C1": "HLRBRep_Curve", "C2": "HLRBRep_Curve"},
+    "HLRBRep_CurveTool": {"C": "HLRBRep_Curve"},
+    "HLRBRep_EdgeFaceTool": {"E": "HLRBRep_Curve", "F": "HLRBRep_Surface"},
+    "HLRBRep_ExactIntersectionPointOfTheIntPCurvePCurveOfCInter": {"C1": "HLRBRep_Curve", "C2": "HLRBRep_Curve"},
+    "HLRBRep_IntConicCurveOfCInter": {"PCurve": "HLRBRep_Curve"},
+    "HLRBRep_MyImpParToolOfTheIntersectorOfTheIntConicCurveOfCInter": {"PC": "HLRBRep_Curve"},
+    "HLRBRep_SLPropsATool": {"A": "HLRBRep_Surface"},
+    "HLRBRep_TheDistBetweenPCurvesOfTheIntPCurvePCurveOfCInter": {"curve1": "HLRBRep_Curve", "curve2": "HLRBRep_Curve"},
+    "HLRBRep_TheIntConicCurveOfCInter": {"PCurve": "HLRBRep_Curve"},
+    "HLRBRep_TheIntPCurvePCurveOfCInter": {"Curve1": "HLRBRep_Curve", "Curve2": "HLRBRep_Curve"},
+    "HLRBRep_TheIntersectorOfTheIntConicCurveOfCInter": {"PCurve": "HLRBRep_Curve", "TheParCurev": "HLRBRep_Curve", "ParCurve": "HLRBRep_Curve", "TheParCurve": "HLRBRep_Curve"},
+    "HLRBRep_ThePolygon2dOfTheIntPCurvePCurveOfCInter": {"Curve": "HLRBRep_Curve"},
+    "HLRBRep_TheProjPCurOfCInter": {"C": "HLRBRep_Curve"}
+  },
+  "single_object_types": ["HLRAlgo_Projector", "TopOpeBRepBuild_GTopo", "OpenGl_StateCounter", "BRepGraphInc::*Def", "BRepGraphInc::*Ref"],
+  "binary_stream_captures": ["Bin*::Write*", "BinObjMgt_Position::StoreSize", "PCDM_Writer::Write", "PCDM_StorageDriver::Write", "RWGltf_GltfMaterialMap::AddGlbImages"],
+  "process_terminating_destructors": {"Draw_Interpretor": "~Draw_Interpretor calls Tcl_Exit(0), which ends the process"},
+  "auto_opaque_values": true,
+  "base_replacements": {
+    "StdObjMgt_Attribute<.*>::(Static|SingleInt|SingleRef|Simple<.*>)": "StdObjMgt_Persistent",
+    "StdLPersistent_Value::(integer|string)<.*>": "StdObjMgt_Persistent",
+    "StdLPersistent_HString::instance<.*>": "StdObjMgt_Persistent"
+  },
+  "auto_opaque_references": true,
+  "auto_retained_parent_values": true,
+  "auto_canonical_spellings": true,
+  "auto_instance_member_classes": true,
+  "auto_text_arguments": true,
+  "auto_borrowed_references": true,
+  "auto_handle_bases": true,
+  "auto_shared_containers": true,
+  "auto_pointer_free_iterators": true,
+  "auto_nested_handle_storage": true,
+  "auto_borrowed_views": true,
+  "auto_string_views": true,
+  "auto_container_bases": true,
+  "auto_pinned_member_returns": true,
+  "auto_alias_template_instances": true,
+  "auto_used_template_instances": true,
+  "auto_function_address_fields": true,
+  "auto_raw_pointers": true,
+  "auto_retained_arguments": true,
+  "auto_nested_container_storage": true,
+  "auto_inline_outer_views": true,
+  "auto_container_base_instances": true,
+  "auto_instance_member_types": true,
+  "auto_dereference_operators": true,
+  "auto_base_views": true,
+  "owning_surface_properties": true,
+  "exact_native_type_queries": true,
+  "native_occt_version": true,
+  "step_memory_streams": true,
+  "persistence_driver_callbacks": true,
+  "descriptor_owned_cstring_returns": true,
+  "omit_default_scalar_pointers": true,
+  "scoped_virtual_callbacks": true,
+  "evaluator_callbacks": true,
+  "kept_references": "generator/config/kept-references.json",
+  "fixed_array_arguments": true,
+  "manual_handle_header_sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F",
+  "framework": "net10.0",
+  "rid": "linux-x64",
+  "source_root": "external/OCCT-b8f597c677811d1f9f4d8a97f5ae2825c0353a42",
+  "install_root": "artifacts/linux-x64/Release/occt-install",
+  "compile_commands": "artifacts/linux-x64/Release/occt-build/compile_commands.json",
+  "occt_build": {
+    "modules": {
+      "FoundationClasses": true,
+      "ModelingData": true,
+      "ModelingAlgorithms": true,
+      "Visualization": true,
+      "ApplicationFramework": true,
+      "DataExchange": true,
+      "Draw": true
+    },
+    "features": {
+      "USE_TK": true,
+      "USE_FREETYPE": true,
+      "USE_FREEIMAGE": false,
+      "USE_FFMPEG": false,
+      "USE_OPENVR": false,
+      "USE_RAPIDJSON": true,
+      "USE_DRACO": false,
+      "USE_TBB": false,
+      "USE_EIGEN": false,
+      "USE_XLIB": true,
+      "USE_D3D": false,
+      "USE_OPENGL": true,
+      "USE_GLES2": false,
+      "USE_VTK": true
+    },
+    "third_party_lock": "versions/production/third-party-linux-x64.lock.json"
+  },
+  "header_suffix": ".hxx",
+  "header_prerequisites": {
+    "Standard_ReadBuffer.hxx": [
+      "Standard_CString.hxx"
+    ],
+    "math_NotSquare.hxx": [
+      "Standard_Handle.hxx"
+    ],
+    "math_SingularMatrix.hxx": [
+      "Standard_Handle.hxx"
+    ],
+    "IntPatch_PolyhedronTool.hxx": [
+      "IntPatch_Polyhedron.hxx"
+    ],
+    "BRepGProp_Gauss.hxx": [
+      "BRepGProp_Face.hxx",
+      "BRepGProp_Domain.hxx"
+    ],
+    "XCAFDoc_AssemblyGraph.hxx": [
+      "TDF_Label.hxx"
+    ],
+    "ShapeFix_Solid.hxx": [
+      "Message_ProgressRange.hxx"
+    ],
+    "BRepLib_CheckCurveOnSurface.hxx": [
+      "TopoDS_Edge.hxx",
+      "TopoDS_Face.hxx"
+    ],
+    "BRepFill_TrimShellCorner.hxx": [
+      "gp_Pln.hxx"
+    ],
+    "ProjLib_PrjFunc.hxx": [
+      "Adaptor3d_Curve.hxx",
+      "Adaptor3d_Surface.hxx"
+    ],
+    "Graphic3d_WorldViewProjState.hxx": [
+      "Standard_Dump.hxx"
+    ],
+    "XCAFDoc_AssemblyIterator.hxx": [
+      "TDF_Label.hxx"
+    ],
+    "IntWalk_PWalking.hxx": [
+      "IntSurf_LineOn2S.hxx"
+    ],
+    "StdStorage.hxx": [
+      "Standard_Handle.hxx"
+    ],
+    "StepToTopoDS_Builder.hxx": [
+      "StepData_Factors.hxx"
+    ],
+    "StepToTopoDS_PointPair.hxx": [
+      "StepGeom_CartesianPoint.hxx"
+    ],
+    "MathLin_EigenSearch.hxx": [
+      "MathLin_Jacobi.hxx"
+    ],
+    "XSControl_Functions.hxx": [
+      "Standard.hxx"
+    ],
+    "IVtkDraw.hxx": [
+      "NCollection_Vec2.hxx",
+      "Standard_Handle.hxx"
+    ],
+    "OpenGl_GLESExtensions.hxx": [
+      "OpenGl_GlNative.hxx"
+    ],
+    "OpenGl_ShaderProgram.hxx": [
+      "OpenGl_AspectsProgram.hxx"
+    ],
+    "OpenGl_TextureSetPairIterator.hxx": [
+      "OpenGl_Texture.hxx"
+    ],
+    "NCollection_PackedMapAlgo.hxx": [
+      "NCollection_PackedMap.hxx"
+    ],
+    "VrmlData_Group.hxx": [
+      "TopoDS_Shape.hxx"
+    ]
+  },
+  "package_prerequisites": {
+    "BRepBlend": [
+      "Adaptor2d_Curve2d.hxx"
+    ],
+    "StepToTopoDS": [
+      "StepData_Factors.hxx"
+    ],
+    "TopoDSToStep": [
+      "StepData_Factors.hxx"
+    ],
+    "ChFiKPart": [
+      "ChFiDS_ChamfMode.hxx",
+      "ChFiKPart_ComputeData.hxx"
+    ],
+    "IGESAppli": [
+      "Standard_OStream.hxx"
+    ],
+    "IGESBasic": [
+      "Standard_OStream.hxx"
+    ],
+    "IGESDimen": [
+      "Standard_OStream.hxx"
+    ],
+    "IGESGeom": [
+      "Standard_OStream.hxx"
+    ],
+    "IGESSolid": [
+      "Standard_OStream.hxx"
+    ],
+    "IGESGraph": [
+      "Standard_OStream.hxx"
+    ],
+    "ExtremaPC": [
+      "Standard_TypeDef.hxx"
+    ],
+    "MathInteg": [
+      "Standard_TypeDef.hxx"
+    ],
+    "MathLin": [
+      "Standard_TypeDef.hxx"
+    ],
+    "MathOpt": [
+      "Standard_TypeDef.hxx"
+    ],
+    "MathRoot": [
+      "Standard_TypeDef.hxx"
+    ],
+    "MathSys": [
+      "Standard_TypeDef.hxx"
+    ],
+    "MathUtils": [
+      "Standard_TypeDef.hxx"
+    ]
+  },
+  "required_index_types": [
+    "Standard_Transient",
+    "gp_Pnt",
+    "Geom_Curve",
+    "TopoDS_Shape",
+    "BRepPrimAPI_MakeBox",
+    "Poly_Triangulation",
+    "TDocStd_Document",
+    "TDocStd_Application",
+    "STEPControl_Reader",
+    "XCAFDoc_ShapeTool",
+    "TCollection_AsciiString",
+    "TCollection_ExtendedString",
+    "NCollection_Vec2<int>",
+    "NCollection_Vec2<double>",
+    "NCollection_Vec2<float>",
+    "NCollection_Vec3<float>",
+    "NCollection_Vec3<int>",
+    "NCollection_Vec3<double>",
+    "NCollection_Vec4<int>",
+    "NCollection_Vec4<float>",
+    "NCollection_Vec4<double>",
+    "NCollection_Vec2<short>",
+    "NCollection_Vec2<unsigned int>",
+    "NCollection_Vec2<bool>",
+    "NCollection_Vec2<unsigned char>",
+    "NCollection_Vec2<unsigned long long>",
+    "NCollection_Vec3<bool>",
+    "NCollection_Vec3<unsigned char>",
+    "NCollection_Vec3<unsigned long long>",
+    "NCollection_Vec4<bool>",
+    "NCollection_Vec4<unsigned char>",
+    "NCollection_Vec4<unsigned long long>"
+  ],
+  "required_surface": "generator/config/required-surface.json",
+  "modules": [
+    {
+      "name": "Foundation",
+      "nuget_package": "Modeling",
+      "toolkits": [
+        "TKernel",
+        "TKMath"
+      ],
+      "depends_on": []
+    },
+    {
+      "name": "Geometry",
+      "nuget_package": "Modeling",
+      "toolkits": [
+        "TKG2d",
+        "TKG3d",
+        "TKGeomBase"
+      ],
+      "depends_on": [
+        "Foundation"
+      ]
+    },
+    {
+      "name": "Topology",
+      "nuget_package": "Modeling",
+      "toolkits": [
+        "TKBRep"
+      ],
+      "depends_on": [
+        "Foundation",
+        "Geometry"
+      ]
+    },
+    {
+      "name": "Modeling",
+      "toolkits": [
+        "TKGeomAlgo",
+        "TKTopAlgo",
+        "TKPrim",
+        "TKBO",
+        "TKBool",
+        "TKFillet",
+        "TKOffset",
+        "TKFeat",
+        "TKShHealing",
+        "TKHLR",
+        "TKHelix"
+      ],
+      "depends_on": [
+        "Topology",
+        "Geometry"
+      ]
+    },
+    {
+      "name": "Mesh",
+      "nuget_package": "Modeling",
+      "toolkits": [
+        "TKMesh",
+        "TKXMesh"
+      ],
+      "depends_on": [
+        "Modeling",
+        "Topology"
+      ]
+    },
+    {
+      "name": "Visualization",
+      "toolkits": [
+        "TKService",
+        "TKV3d"
+      ],
+      "depends_on": [
+        "Mesh",
+        "Modeling"
+      ]
+    },
+    {
+      "name": "OCAF",
+      "toolkits": [
+        "TKCDF",
+        "TKLCAF",
+        "TKCAF",
+        "TKVCAF",
+        "TKBinL",
+        "TKXmlL",
+        "TKBin",
+        "TKXml",
+        "TKStdL",
+        "TKStd"
+      ],
+      "depends_on": [
+        "Visualization",
+        "Modeling",
+        "Topology"
+      ]
+    },
+    {
+      "name": "DataExchange",
+      "toolkits": [
+        "TKDE",
+        "TKXSBase",
+        "TKXCAF",
+        "TKBinXCAF",
+        "TKXmlXCAF"
+      ],
+      "depends_on": [
+        "OCAF",
+        "Visualization",
+        "Modeling"
+      ]
+    },
+    {
+      "name": "STEP",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKDESTEP"
+      ],
+      "depends_on": [
+        "DataExchange",
+        "Topology"
+      ]
+    },
+    {
+      "name": "XDE",
+      "nuget_package": "DataExchange",
+      "toolkits": [],
+      "packages": [
+        "XCAFApp",
+        "XCAFDoc",
+        "XCAFPrs",
+        "STEPCAFControl"
+      ],
+      "depends_on": [
+        "STEP",
+        "DataExchange",
+        "OCAF"
+      ]
+    },
+    {
+      "name": "Express",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKExpress"
+      ],
+      "depends_on": [
+        "Foundation"
+      ]
+    },
+    {
+      "name": "MeshVS",
+      "nuget_package": "Visualization",
+      "toolkits": [
+        "TKMeshVS"
+      ],
+      "depends_on": [
+        "Visualization"
+      ]
+    },
+    {
+      "name": "TObj",
+      "nuget_package": "OCAF",
+      "toolkits": [
+        "TKTObj",
+        "TKBinTObj",
+        "TKXmlTObj"
+      ],
+      "depends_on": [
+        "OCAF"
+      ]
+    },
+    {
+      "name": "MeshExchange",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKRWMesh"
+      ],
+      "depends_on": [
+        "XDE"
+      ]
+    },
+    {
+      "name": "IGES",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKDEIGES"
+      ],
+      "depends_on": [
+        "XDE"
+      ]
+    },
+    {
+      "name": "STL",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKDESTL"
+      ],
+      "depends_on": [
+        "XDE"
+      ]
+    },
+    {
+      "name": "VRML",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKDEVRML"
+      ],
+      "depends_on": [
+        "MeshExchange"
+      ]
+    },
+    {
+      "name": "OBJ",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKDEOBJ"
+      ],
+      "depends_on": [
+        "MeshExchange"
+      ]
+    },
+    {
+      "name": "PLY",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKDEPLY"
+      ],
+      "depends_on": [
+        "MeshExchange"
+      ]
+    },
+    {
+      "name": "Cascade",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKDECascade"
+      ],
+      "depends_on": [
+        "XDE",
+        "TObj"
+      ]
+    },
+    {
+      "name": "GLTF",
+      "nuget_package": "DataExchange",
+      "toolkits": [
+        "TKDEGLTF"
+      ],
+      "depends_on": [
+        "MeshExchange"
+      ]
+    },
+    {
+      "name": "Rendering",
+      "toolkits": [
+        "TKOpenGl"
+      ],
+      "depends_on": [
+        "Visualization"
+      ]
+    },
+    {
+      "name": "IVtk",
+      "toolkits": [
+        "TKIVtk"
+      ],
+      "depends_on": [
+        "Visualization"
+      ]
+    },
+    {
+      "name": "Draw",
+      "toolkits": [
+        "DRAWEXE",
+        "TKDCAF",
+        "TKDraw",
+        "TKIVtkDraw",
+        "TKOpenGlTest",
+        "TKQADraw",
+        "TKTObjDRAW",
+        "TKTopTest",
+        "TKViewerTest",
+        "TKXDEDRAW",
+        "TKXSDRAW",
+        "TKXSDRAWDE",
+        "TKXSDRAWGLTF",
+        "TKXSDRAWIGES",
+        "TKXSDRAWOBJ",
+        "TKXSDRAWPLY",
+        "TKXSDRAWSTEP",
+        "TKXSDRAWSTL",
+        "TKXSDRAWVRML"
+      ],
+      "depends_on": [
+        "Rendering",
+        "IVtk",
+        "Cascade",
+        "IGES",
+        "STL",
+        "VRML",
+        "OBJ",
+        "PLY",
+        "GLTF",
+        "MeshVS",
+        "Express"
+      ]
+    },
+    {
+      "name": "Essentials",
+      "toolkits": [],
+      "meta_package": true,
+      "description": "Dependency-only OCCT wrapper set for applications: modeling, meshing, OCAF/XDE, data exchange, visualization and rendering, without the Draw test harness and VTK integration",
+      "depends_on": [
+        "Foundation",
+        "Geometry",
+        "Topology",
+        "Modeling",
+        "Mesh",
+        "Visualization",
+        "OCAF",
+        "DataExchange",
+        "STEP",
+        "XDE",
+        "Express",
+        "MeshVS",
+        "TObj",
+        "MeshExchange",
+        "IGES",
+        "STL",
+        "VRML",
+        "OBJ",
+        "PLY",
+        "Cascade",
+        "GLTF",
+        "Rendering"
+      ]
+    },
+    {
+      "name": "All",
+      "toolkits": [],
+      "meta_package": true,
+      "description": "Dependency-only set of every OCCT wrapper module: Essentials plus the Draw test harness and VTK integration",
+      "depends_on": [
+        "Essentials",
+        "IVtk",
+        "Draw"
+      ]
+    }
+  ],
+  "package_owner_overrides": {
+    "XCAFApp": "XDE",
+    "XCAFDoc": "XDE",
+    "XCAFPrs": "XDE",
+    "STEPCAFControl": "XDE"
+  },
+  "type_owner_overrides": {
+    "STEPConstruct_RenderingProperties": "XDE",
+    "STEPConstruct_Styles": "XDE"
+  },
+  "type_toolkit_owner_overrides": {
+    "TKXCAF": "XDE",
+    "TKBinXCAF": "XDE",
+    "TKXmlXCAF": "XDE"
+  },
+  "native_dependency_policy": "derive from frozen toolkit metadata; reject unowned toolkit dependencies and product cycles",
+  "type_policy": {
+    "transient_root": "Standard_Transient",
+    "transient_representation": "owning occ::handle<T> proxy; no owning raw transient proxy",
+    "borrowed_value_returns": "generate independent value copy",
+    "raw_pointer_returns": "exclude unless explicitly approved",
+    "directors": false,
+    "function_pointer_parameters": "exclude",
+    "unknown_templates": "exclude with signature and reason"
+  },
+  "exclude_headers": [
+    "*_Private.hxx",
+    "*_p.hxx",
+    "Standard_MMgr*.hxx",
+    "Standard_Macro.hxx",
+    "Standard_Atomic.hxx"
+  ],
+  "exclude_types": [
+    "Standard_MMgrRoot",
+    "Standard_MMgrOpt",
+    "Standard_MMgrRaw",
+    "Standard_MMgrTBBalloc",
+    "Standard_Thread"
+  ],
+  "approved_templates": [
+    "occ::handle",
+    "opencascade::handle"
+  ],
+  "container_families": [
+    "NCollection_Array1",
+    "NCollection_Array2",
+    "NCollection_Sequence",
+    "NCollection_List",
+    "NCollection_HArray1",
+    "NCollection_HArray2",
+    "NCollection_HSequence",
+    "NCollection_Map",
+    "NCollection_DataMap",
+    "NCollection_IndexedMap",
+    "NCollection_IndexedDataMap",
+    "std::optional",
+    "std::pair",
+    "std::array",
+    "std::complex",
+    "std::bitset"
+  ],
+  "default_hash_key_types": [
+    "TCollection_AsciiString",
+    "TCollection_ExtendedString",
+    "TDF_Label",
+    "TopoDS_Shape",
+    "BOPDS_Pair",
+    "BOPDS_Pave",
+    "BOPTools_Set",
+    "BRepGraph_ItemId",
+    "BRepGraph_ItemUID",
+    "BRepGraph_NodeId",
+    "BRepGraph_RefId",
+    "BRepGraph_RefUID",
+    "BRepGraph_UID",
+    "BRepGraph_UsagePath",
+    "BRepGraph_VersionStamp",
+    "BRepGraph_RepId",
+    "TopoDS_Compound",
+    "TopoDS_CompSolid",
+    "TopoDS_Edge",
+    "TopoDS_Face",
+    "TopoDS_Shell",
+    "TopoDS_Solid",
+    "TopoDS_Vertex",
+    "TopoDS_Wire",
+    "XCAFPrs_Style",
+    "XCAFPrs_DocumentNode",
+    "XCAFDoc_AssemblyItemId",
+    "gp_Pnt",
+    "Quantity_Color",
+    "Quantity_ColorRGBA",
+    "Standard_GUID",
+    "IntTools_CurveRangeSample",
+    "IntPolyh_Couple",
+    "BRepMesh_Edge",
+    "BRepMesh_OrientedEdge",
+    "BRepMesh_Triangle",
+    "BRepMesh_Vertex",
+    "MAT2d_BiInt",
+    "MeshVS_TwoColors",
+    "MeshVS_TwoNodes",
+    "StepToTopoDS_PointPair",
+    "Poly_MakeLoops::Link"
+  ],
+  "container_hashers": {
+    "TopTools_ShapeMapHasher": [
+      "TopoDS_Shape"
+    ]
+  },
+  "null_receiver_guards": {
+    "TopoDS_Shape": [
+      "ShapeType",
+      "Free",
+      "Locked",
+      "Modified",
+      "Checked",
+      "Orientable",
+      "Closed",
+      "Infinite",
+      "Convex"
+    ]
+  },
+  "retained_value_owners": {
+    "TDF_Label": {
+      "policy": "OCCTBinding::OcafOwnerPolicy",
+      "owner": "TDF_Data",
+      "storage": "native_binding_registry"
+    }
+  },
+  "resources": [
+    {
+      "owner": "DataExchange",
+      "source": "share/opencascade/resources/XSMessage",
+      "target": "resources/XSMessage",
+      "environment": "CSF_XSMessage"
+    },
+    {
+      "owner": "DataExchange",
+      "source": "share/opencascade/resources/SHMessage",
+      "target": "resources/SHMessage",
+      "environment": "CSF_SHMessage"
+    },
+    {
+      "owner": "DataExchange",
+      "source": "share/opencascade/resources/XSTEPResource",
+      "target": "resources/XSTEPResource",
+      "environment": "CSF_STEPDefaults"
+    },
+    {
+      "owner": "OCAF",
+      "source": "share/opencascade/resources/StdResource",
+      "target": "resources/StdResource",
+      "environment": "CSF_StandardDefaults"
+    },
+    {
+      "owner": "OCAF",
+      "source": "share/opencascade/resources/StdResource",
+      "target": "resources/StdResource",
+      "environment": "CSF_PluginDefaults",
+      "shared_with_previous": true
+    },
+    {
+      "owner": "XDE",
+      "source": "share/opencascade/resources/StdResource",
+      "target": "resources/StdResource",
+      "environment": "CSF_XCAFDefaults",
+      "shared_owner": "OCAF"
+    },
+    {
+      "owner": "Visualization",
+      "source": "share/opencascade/resources/Shaders",
+      "target": "resources/Shaders",
+      "environment": "CSF_ShadersDirectory"
+    }
+  ],
+  "header_feature_requirements": {
+    "OpenGl_GLESExtensions.hxx": {
+      "USE_GLES2": true
+    }
+  },
+  "header_platform_requirements": {
+    "Cocoa_LocalPool.hxx": [
+      "win",
+      "osx"
+    ],
+    "Cocoa_Window.hxx": [
+      "win",
+      "osx"
+    ],
+    "OSD_WNT.hxx": [
+      "win"
+    ],
+    "WNT_Dword.hxx": [
+      "win"
+    ]
+  },
+  "require_buffer_contracts": true,
+  "require_argument_contracts": true,
+  "require_inline_template_storage": true,
+  "enable_inline_template_views": true,
+  "enable_concrete_template_conversions": true,
+  "concrete_template_types": [
+    "NCollection_Vec2<int>",
+    "NCollection_Vec2<float>",
+    "NCollection_Vec2<double>",
+    "NCollection_Vec3<int>",
+    "NCollection_Vec3<float>",
+    "NCollection_Vec3<double>",
+    "NCollection_Vec4<int>",
+    "NCollection_Vec4<float>",
+    "NCollection_Vec4<double>",
+    "NCollection_Vec2<short>",
+    "NCollection_Vec2<unsigned int>",
+    "NCollection_Vec2<bool>",
+    "NCollection_Vec2<unsigned char>",
+    "NCollection_Vec2<unsigned long long>",
+    "NCollection_Vec3<bool>",
+    "NCollection_Vec3<unsigned char>",
+    "NCollection_Vec3<unsigned long long>",
+    "NCollection_Vec4<bool>",
+    "NCollection_Vec4<unsigned char>",
+    "NCollection_Vec4<unsigned long long>",
+    "math_VectorBase<double>",
+    "math_VectorBase<int>"
+  ],
+  "concrete_template_member_types": [
+    "NCollection_Vec2<unsigned int>",
+    "NCollection_Vec2<bool>",
+    "NCollection_Vec2<unsigned char>",
+    "NCollection_Vec2<unsigned long long>",
+    "NCollection_Vec3<bool>",
+    "NCollection_Vec3<unsigned char>",
+    "NCollection_Vec3<unsigned long long>",
+    "NCollection_Vec4<bool>",
+    "NCollection_Vec4<unsigned char>",
+    "NCollection_Vec4<unsigned long long>"
+  ],
+  "enable_unsigned_vector_abs": true,
+  "instance_literal_cstring_returns": true,
+  "canonical_container_aliases": true,
+  "occt_source_overrides": "generator/config/occt-source-overrides-linux-x64.json",
+  "literal_cstring_returns": true,
+  "semantic_diagnostic_reviews": "generator/config/semantic-diagnostics-linux-x64.json",
+  "stream_alias_captures": true,
+  "native_memory_streams": true,
+  "bounded_stream_captures": true,
+  "shape_set_memory_streams": true,
+  "stream_standard_calls": true,
+  "stream_callee_library": "versions/production/linux-x64.libclang.lock.json",
+  "assignment_copy_returns": true,
+  "reviewed_native_inputs": true,
+  "mesh_iterator_values": true,
+  "stream_standard_include": "/opt/occtwrap/sysroot/ubuntu-24.04-x86_64/usr/include/c++/13"
+}

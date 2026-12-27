@@ -1,0 +1,2167 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "type": "GCPnts_AbscissaPoint",
+      "module": "Geometry",
+      "header": "GCPnts_AbscissaPoint.hxx",
+      "lifetime": "synchronous_scalar_return_no_reference_escape",
+      "parameter_types": {
+        "const Adaptor3d_Curve &": "Adaptor3d_Curve",
+        "const Adaptor2d_Curve2d &": "Adaptor2d_Curve2d"
+      },
+      "inheritance": {
+        "Standard_Transient": [],
+        "Adaptor3d_Curve": [
+          "Standard_Transient"
+        ],
+        "Adaptor2d_Curve2d": [
+          "Standard_Transient"
+        ],
+        "GeomAdaptor_TransformedCurve": [
+          "Adaptor3d_Curve"
+        ],
+        "BRepAdaptor_Curve": [
+          "GeomAdaptor_TransformedCurve"
+        ]
+      },
+      "methods": [
+        {
+          "signature": "GCPnts_AbscissaPoint::Length(const Adaptor3d_Curve &)",
+          "native_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK15Adaptor3d_Curve",
+          "kind": "CXXMethodDecl",
+          "result": "double",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK15Adaptor3d_Curve",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_AbscissaPoint::Length(const Adaptor2d_Curve2d &)",
+          "native_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK17Adaptor2d_Curve2d",
+          "kind": "CXXMethodDecl",
+          "result": "double",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK17Adaptor2d_Curve2d",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_AbscissaPoint::Length(const Adaptor3d_Curve &,const double)",
+          "native_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK15Adaptor3d_Curved",
+          "kind": "CXXMethodDecl",
+          "result": "double",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theTol",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK15Adaptor3d_Curved",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_AbscissaPoint::Length(const Adaptor2d_Curve2d &,const double)",
+          "native_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK17Adaptor2d_Curve2dd",
+          "kind": "CXXMethodDecl",
+          "result": "double",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theTol",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK17Adaptor2d_Curve2dd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_AbscissaPoint::Length(const Adaptor3d_Curve &,const double,const double)",
+          "native_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK15Adaptor3d_Curvedd",
+          "kind": "CXXMethodDecl",
+          "result": "double",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK15Adaptor3d_Curvedd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_AbscissaPoint::Length(const Adaptor2d_Curve2d &,const double,const double)",
+          "native_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK17Adaptor2d_Curve2ddd",
+          "kind": "CXXMethodDecl",
+          "result": "double",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK17Adaptor2d_Curve2ddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_AbscissaPoint::Length(const Adaptor3d_Curve &,const double,const double,const double)",
+          "native_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK15Adaptor3d_Curveddd",
+          "kind": "CXXMethodDecl",
+          "result": "double",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theTol",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK15Adaptor3d_Curveddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_AbscissaPoint::Length(const Adaptor2d_Curve2d &,const double,const double,const double)",
+          "native_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK17Adaptor2d_Curve2dddd",
+          "kind": "CXXMethodDecl",
+          "result": "double",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theTol",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN20GCPnts_AbscissaPoint6LengthERK17Adaptor2d_Curve2dddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "header": "GCPnts_AbscissaPoint.hxx",
+          "file": "GCPnts_AbscissaPoint.hxx",
+          "sha256": "6AF8A4F16FDADC96D25C91118FA1ED4979A65EFCD5F4B4FF8DCBC7D0388C83FE"
+        },
+        {
+          "header": "GCPnts_AbscissaPoint.hxx",
+          "file": "GCPnts_AbscissaPoint.cxx",
+          "sha256": "ED2BC3D7955120309A80840B128C561F70E3527DD2C1B84CAF5014EA1F0D3ABE"
+        },
+        {
+          "header": "GCPnts_AbscissaPoint.hxx",
+          "file": "GCPnts_TCurveTypes.hxx",
+          "sha256": "B5BD0F7497AC45906364B9DDEB17B269E26B5EDC1ACA16F18746883663415B8B"
+        },
+        {
+          "header": "GCPnts_AbscissaPoint.hxx",
+          "file": "GCPnts_AbscissaType.hxx",
+          "sha256": "95885E3D1BCE5435D04F620577BAC2D03F2AD2994FE54FC06D4B3833D47786E2"
+        },
+        {
+          "header": "CPnts_AbscissaPoint.hxx",
+          "file": "CPnts_AbscissaPoint.hxx",
+          "sha256": "1149FB28A8422D437B21477BB53BEC2C7EAAB4949CF05219C1567FC28C6F3006"
+        },
+        {
+          "header": "CPnts_AbscissaPoint.hxx",
+          "file": "CPnts_AbscissaPoint.cxx",
+          "sha256": "7E757F504D5E0DDFFA257150189020024DD9599B9BFBF2328198B9FBBC8BF0DF"
+        },
+        {
+          "header": "CPnts_MyGaussFunction.hxx",
+          "file": "CPnts_MyGaussFunction.hxx",
+          "sha256": "A987D0659606309FC4DE3AAFEF59B9974BEECB5793412BD2F92307C66DA1D840"
+        },
+        {
+          "header": "CPnts_MyGaussFunction.hxx",
+          "file": "CPnts_MyGaussFunction.cxx",
+          "sha256": "20A1F3D839BCCA5D835B83A3111DCE594EDDBCB1AD5F91FBC736474087119D14"
+        },
+        {
+          "header": "CPnts_MyGaussFunction.hxx",
+          "file": "CPnts_MyGaussFunction.lxx",
+          "sha256": "F0029F9E39BA08B726F80BA66D06A37000D7906F88B24E7DAD1340C00BD546D4"
+        },
+        {
+          "header": "CPnts_MyGaussFunction.hxx",
+          "file": "CPnts_RealFunction.hxx",
+          "sha256": "799049AB54D875C274964624B40989266C3F828BE65B349B88F3AE43DDD0B8D6"
+        },
+        {
+          "header": "math_GaussSingleIntegration.hxx",
+          "file": "math_GaussSingleIntegration.hxx",
+          "sha256": "A7A10F1891B3C85CC58EDBA4FF2ACB55224311A86B5AE989D617A1147B150147"
+        },
+        {
+          "header": "math_GaussSingleIntegration.hxx",
+          "file": "math_GaussSingleIntegration.cxx",
+          "sha256": "C9EA24486CA5502811EBB9D1820A2304B1206B4D3F2C036730B47249E6734B7E"
+        },
+        {
+          "header": "math_GaussSingleIntegration.hxx",
+          "file": "math_GaussSingleIntegration.lxx",
+          "sha256": "F08F9713150ACA628FEE73C3E5C8ED9F316CA9672A5C21D89E8B715562F5994B"
+        },
+        {
+          "header": "Adaptor3d_Curve.hxx",
+          "file": "Adaptor3d_Curve.hxx",
+          "sha256": "7A11A653E835BC4E2232B71519E72182F4DBD7694B0AC383565C9695EB3AC079"
+        },
+        {
+          "header": "Adaptor2d_Curve2d.hxx",
+          "file": "Adaptor2d_Curve2d.hxx",
+          "sha256": "F0F5DE19C50EAC6CC1B54218C4C6F4ED61C208E81421642B60633FFF59F426F7"
+        },
+        {
+          "header": "BRepAdaptor_Curve.hxx",
+          "file": "BRepAdaptor_Curve.hxx",
+          "sha256": "6252F25DEC42C1B04615CEE34C12770DF48E6D243B73780E5A605DCACE02A79B"
+        },
+        {
+          "header": "GeomAdaptor_TransformedCurve.hxx",
+          "file": "GeomAdaptor_TransformedCurve.hxx",
+          "sha256": "344FDCEA4310A51094503CE6D0A292342D3DC469FB96E177B1872C21C881B84C"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Handle.hxx",
+          "sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.hxx",
+          "sha256": "4C334B9C4F991527169E09D02B3063FBCBF1606EADD81D967AF869C1D10067D7"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.cxx",
+          "sha256": "E25CE7D0780869F13A0C909D4D281BD6EC36813E7BB214F4B4B0BA6A8DA132A0"
+        }
+      ],
+      "source_proof": [
+        "GCPnts Length forwards full bounds/tolerance or calls synchronous length<TheCurve>; analytic/composite/CPnts branches return double.",
+        "CPnts static Length constructs local CPnts_MyGaussFunction with the original adaptor address and a local synchronous math_GaussSingleIntegration.",
+        "CPnts f3d/f2d invoke the original adaptor virtual D1. The local function object owns the temporary address and dies before Length returns.",
+        "math_GaussSingleIntegration stores only scalar Val/Done; Perform invokes F.Value synchronously.",
+        "The wrapper copies only an owning Handle, dereferences the same dynamic adaptor as a const reference, and returns the original double."
+      ]
+    },
+    {
+      "type": "Geom_BezierCurve",
+      "module": "Geometry",
+      "header": "Geom_BezierCurve.hxx",
+      "lifetime": "copy_constructor_owned_result_no_source_reference_escape",
+      "parameter_types": {
+        "const Geom_BezierCurve &": "Geom_BezierCurve"
+      },
+      "inheritance": {
+        "Geom_BezierCurve": [
+          "Geom_BoundedCurve"
+        ],
+        "Geom_BoundedCurve": [
+          "Geom_Curve"
+        ],
+        "Geom_Curve": [
+          "Geom_Geometry"
+        ],
+        "Geom_Geometry": [
+          "Standard_Transient"
+        ],
+        "Standard_Transient": []
+      },
+      "methods": [
+        {
+          "signature": "Geom_BezierCurve::Geom_BezierCurve(const Geom_BezierCurve &)",
+          "native_symbol": "_ZN16Geom_BezierCurveC1ERKS_",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const Geom_BezierCurve &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN16Geom_BezierCurveC1ERKS_",
+          "native_toolkits": [
+            "TKG3d"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "header": "Geom_BezierCurve.hxx",
+          "file": "Geom_BezierCurve.hxx",
+          "sha256": "8C78FD383044E71FBDAB4089E087B4174EBD016DC47ED90F31546F82F2C0B330"
+        },
+        {
+          "header": "Geom_BezierCurve.hxx",
+          "file": "Geom_BezierCurve.cxx",
+          "sha256": "4E57081DB0E392D91AF9D57B2C8D2909E7647DE916A5A904A268ACBDA6B577E3"
+        },
+        {
+          "header": "Geom_BSplineCurve.hxx",
+          "file": "Geom_BSplineCurve.hxx",
+          "sha256": "6070421A76816696D9C116DC0B184E6A4AFE9C63C77240B709EC0D2A690409B8"
+        },
+        {
+          "header": "Geom_BSplineCurve.hxx",
+          "file": "Geom_BSplineCurve.cxx",
+          "sha256": "1C0DE7612992D171766A5D5378A2ED807855340776DD7B689C69DE347A80641A"
+        },
+        {
+          "header": "Geom_BoundedCurve.hxx",
+          "file": "Geom_BoundedCurve.hxx",
+          "sha256": "E8D7DBEDF4D2BA72306BB5AF3E8D0A5C40981F780F2F2CBAFA4808ECBA286FBE"
+        },
+        {
+          "header": "Geom_Curve.hxx",
+          "file": "Geom_Curve.hxx",
+          "sha256": "CE5664C892DFA7D5A76479A451B83FDD3A05A4D189672A1317AF8DF6A4F82E66"
+        },
+        {
+          "header": "Geom_Geometry.hxx",
+          "file": "Geom_Geometry.hxx",
+          "sha256": "8BBF9EB15AF19152DEBDDB49473D09AE525EDB73300A7D3C1D53771FBFE14177"
+        },
+        {
+          "header": "GeomEval_RepCurveDesc.hxx",
+          "file": "GeomEval_RepCurveDesc.hxx",
+          "sha256": "7F423EBAF39B3E5046B492FCFA52D266C54EB834861C681BDFE9FB114DCDDA6F"
+        },
+        {
+          "header": "GeomEval_RepCurveDesc.hxx",
+          "file": "GeomEval_RepUtils.pxx",
+          "sha256": "EAAD44B44F0B5A0AD492A7A644E3B630F655B93229D15467E6B9D6559CB15042"
+        },
+        {
+          "header": "NCollection_Array1.hxx",
+          "file": "NCollection_Array1.hxx",
+          "sha256": "02D5E15B2C98AF308827DB54741EAF68FFE3BCEC5BA9B918672629F884ED5635"
+        },
+        {
+          "header": "BSplCLib.hxx",
+          "file": "BSplCLib.hxx",
+          "sha256": "83D3D7612CF92513DB5CB85A74C24726B6CD87331A773A88A4933A3FF013FFE6"
+        },
+        {
+          "header": "BSplCLib.hxx",
+          "file": "BSplCLib.cxx",
+          "sha256": "C1223C2EBF93202DEB3AB124C293B43E30C5029747C4DA7C36C2BDF5067D9A21"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Handle.hxx",
+          "sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.hxx",
+          "sha256": "4C334B9C4F991527169E09D02B3063FBCBF1606EADD81D967AF869C1D10067D7"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.cxx",
+          "sha256": "E25CE7D0780869F13A0C909D4D281BD6EC36813E7BB214F4B4B0BA6A8DA132A0"
+        },
+        {
+          "header": "Geom_BezierSurface.hxx",
+          "file": "Geom_BezierSurface.hxx",
+          "sha256": "F2F8352DA27BBFDB7B5C86A1852FD19A119FCB3DC6662C2BE0E7B04DE73FA8C2"
+        },
+        {
+          "header": "Geom_BezierSurface.hxx",
+          "file": "Geom_BezierSurface.cxx",
+          "sha256": "31313464CAA8FF9080924D862861B72BD39225BE0A96EA1A56C9FACD60C4E864"
+        },
+        {
+          "header": "Geom_BSplineSurface.hxx",
+          "file": "Geom_BSplineSurface.hxx",
+          "sha256": "D84A88D95AB7FB1581BA54447E428C19C78E1AF2DEB8DC451DEAB2E79335A079"
+        },
+        {
+          "header": "Geom_BSplineSurface.hxx",
+          "file": "Geom_BSplineSurface.cxx",
+          "sha256": "20ABCEAA2F4175D2933FBA082FBEE593FCDB2E3F3E3EA681A31289239039EAD9"
+        },
+        {
+          "header": "Geom_BoundedSurface.hxx",
+          "file": "Geom_BoundedSurface.hxx",
+          "sha256": "92BEDED835E14F18379FB10F0431DA733F67FF25F36CE6F39473255D11E74E86"
+        },
+        {
+          "header": "Geom_Surface.hxx",
+          "file": "Geom_Surface.hxx",
+          "sha256": "C9CDF46839D73189D65C6545E3DE4977549722E3D4E0EC4C8C0CCC01E3EFEEAA"
+        },
+        {
+          "header": "GeomEval_RepSurfaceDesc.hxx",
+          "file": "GeomEval_RepSurfaceDesc.hxx",
+          "sha256": "C6E16B01DF06BD9B3DF359FCAA021628C05B6AC3E001E57418185894F072008D"
+        },
+        {
+          "header": "NCollection_Array2.hxx",
+          "file": "NCollection_Array2.hxx",
+          "sha256": "6125611A2BFBCCB0A1FD5EE3E30389454D3F65140A9BA803456A69E6AE665DE9"
+        },
+        {
+          "header": "BSplSLib.hxx",
+          "file": "BSplSLib.hxx",
+          "sha256": "6688F99FFFA4BC8F2DC34681B83AF11BB98ADDF6F2FAA782E8B1A1CA913FDF03"
+        },
+        {
+          "header": "BSplSLib.hxx",
+          "file": "BSplSLib.cxx",
+          "sha256": "17B044646E81F607FF4BCEEFCCE46C3C866D967CFBFD4ACA4312274A3B561616"
+        }
+      ],
+      "source_proof": [
+        "The wrapper invokes the original exported public C++ copy constructor once on a pinned const native object reference.",
+        "Original constructors copy native poles, rational weights or UnitWeights, scalar flags and BSpline knot/multiplicity/degree/periodic/smooth state.",
+        "Original constructors clone myEvalRep through GeomEval_RepUtils::CloneCurveDesc and set myMaxDerivInvOk to false; preserve these native cache/representation semantics.",
+        "NCollection_Array1 copy constructor allocates/copies its elements; UnitWeights retains the original shared unit-weight optimization.",
+        "CloneCurveDesc synchronously calls the representation object virtual Copy internally and creates a new native descriptor, following the original constructor implementation.",
+        "Only the native source parameter reference is call-borrowed; the new OCCT Handle owns the newly constructed curve and its original retained fields."
+      ]
+    },
+    {
+      "type": "Geom_BSplineCurve",
+      "module": "Geometry",
+      "header": "Geom_BSplineCurve.hxx",
+      "lifetime": "copy_constructor_owned_result_no_source_reference_escape",
+      "parameter_types": {
+        "const Geom_BSplineCurve &": "Geom_BSplineCurve"
+      },
+      "inheritance": {
+        "Geom_BSplineCurve": [
+          "Geom_BoundedCurve"
+        ],
+        "Geom_BoundedCurve": [
+          "Geom_Curve"
+        ],
+        "Geom_Curve": [
+          "Geom_Geometry"
+        ],
+        "Geom_Geometry": [
+          "Standard_Transient"
+        ],
+        "Standard_Transient": []
+      },
+      "methods": [
+        {
+          "signature": "Geom_BSplineCurve::Geom_BSplineCurve(const Geom_BSplineCurve &)",
+          "native_symbol": "_ZN17Geom_BSplineCurveC1ERKS_",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const Geom_BSplineCurve &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN17Geom_BSplineCurveC1ERKS_",
+          "native_toolkits": [
+            "TKG3d"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "header": "Geom_BezierCurve.hxx",
+          "file": "Geom_BezierCurve.hxx",
+          "sha256": "8C78FD383044E71FBDAB4089E087B4174EBD016DC47ED90F31546F82F2C0B330"
+        },
+        {
+          "header": "Geom_BezierCurve.hxx",
+          "file": "Geom_BezierCurve.cxx",
+          "sha256": "4E57081DB0E392D91AF9D57B2C8D2909E7647DE916A5A904A268ACBDA6B577E3"
+        },
+        {
+          "header": "Geom_BSplineCurve.hxx",
+          "file": "Geom_BSplineCurve.hxx",
+          "sha256": "6070421A76816696D9C116DC0B184E6A4AFE9C63C77240B709EC0D2A690409B8"
+        },
+        {
+          "header": "Geom_BSplineCurve.hxx",
+          "file": "Geom_BSplineCurve.cxx",
+          "sha256": "1C0DE7612992D171766A5D5378A2ED807855340776DD7B689C69DE347A80641A"
+        },
+        {
+          "header": "Geom_BoundedCurve.hxx",
+          "file": "Geom_BoundedCurve.hxx",
+          "sha256": "E8D7DBEDF4D2BA72306BB5AF3E8D0A5C40981F780F2F2CBAFA4808ECBA286FBE"
+        },
+        {
+          "header": "Geom_Curve.hxx",
+          "file": "Geom_Curve.hxx",
+          "sha256": "CE5664C892DFA7D5A76479A451B83FDD3A05A4D189672A1317AF8DF6A4F82E66"
+        },
+        {
+          "header": "Geom_Geometry.hxx",
+          "file": "Geom_Geometry.hxx",
+          "sha256": "8BBF9EB15AF19152DEBDDB49473D09AE525EDB73300A7D3C1D53771FBFE14177"
+        },
+        {
+          "header": "GeomEval_RepCurveDesc.hxx",
+          "file": "GeomEval_RepCurveDesc.hxx",
+          "sha256": "7F423EBAF39B3E5046B492FCFA52D266C54EB834861C681BDFE9FB114DCDDA6F"
+        },
+        {
+          "header": "GeomEval_RepCurveDesc.hxx",
+          "file": "GeomEval_RepUtils.pxx",
+          "sha256": "EAAD44B44F0B5A0AD492A7A644E3B630F655B93229D15467E6B9D6559CB15042"
+        },
+        {
+          "header": "NCollection_Array1.hxx",
+          "file": "NCollection_Array1.hxx",
+          "sha256": "02D5E15B2C98AF308827DB54741EAF68FFE3BCEC5BA9B918672629F884ED5635"
+        },
+        {
+          "header": "BSplCLib.hxx",
+          "file": "BSplCLib.hxx",
+          "sha256": "83D3D7612CF92513DB5CB85A74C24726B6CD87331A773A88A4933A3FF013FFE6"
+        },
+        {
+          "header": "BSplCLib.hxx",
+          "file": "BSplCLib.cxx",
+          "sha256": "C1223C2EBF93202DEB3AB124C293B43E30C5029747C4DA7C36C2BDF5067D9A21"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Handle.hxx",
+          "sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.hxx",
+          "sha256": "4C334B9C4F991527169E09D02B3063FBCBF1606EADD81D967AF869C1D10067D7"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.cxx",
+          "sha256": "E25CE7D0780869F13A0C909D4D281BD6EC36813E7BB214F4B4B0BA6A8DA132A0"
+        },
+        {
+          "header": "Geom_BezierSurface.hxx",
+          "file": "Geom_BezierSurface.hxx",
+          "sha256": "F2F8352DA27BBFDB7B5C86A1852FD19A119FCB3DC6662C2BE0E7B04DE73FA8C2"
+        },
+        {
+          "header": "Geom_BezierSurface.hxx",
+          "file": "Geom_BezierSurface.cxx",
+          "sha256": "31313464CAA8FF9080924D862861B72BD39225BE0A96EA1A56C9FACD60C4E864"
+        },
+        {
+          "header": "Geom_BSplineSurface.hxx",
+          "file": "Geom_BSplineSurface.hxx",
+          "sha256": "D84A88D95AB7FB1581BA54447E428C19C78E1AF2DEB8DC451DEAB2E79335A079"
+        },
+        {
+          "header": "Geom_BSplineSurface.hxx",
+          "file": "Geom_BSplineSurface.cxx",
+          "sha256": "20ABCEAA2F4175D2933FBA082FBEE593FCDB2E3F3E3EA681A31289239039EAD9"
+        },
+        {
+          "header": "Geom_BoundedSurface.hxx",
+          "file": "Geom_BoundedSurface.hxx",
+          "sha256": "92BEDED835E14F18379FB10F0431DA733F67FF25F36CE6F39473255D11E74E86"
+        },
+        {
+          "header": "Geom_Surface.hxx",
+          "file": "Geom_Surface.hxx",
+          "sha256": "C9CDF46839D73189D65C6545E3DE4977549722E3D4E0EC4C8C0CCC01E3EFEEAA"
+        },
+        {
+          "header": "GeomEval_RepSurfaceDesc.hxx",
+          "file": "GeomEval_RepSurfaceDesc.hxx",
+          "sha256": "C6E16B01DF06BD9B3DF359FCAA021628C05B6AC3E001E57418185894F072008D"
+        },
+        {
+          "header": "NCollection_Array2.hxx",
+          "file": "NCollection_Array2.hxx",
+          "sha256": "6125611A2BFBCCB0A1FD5EE3E30389454D3F65140A9BA803456A69E6AE665DE9"
+        },
+        {
+          "header": "BSplSLib.hxx",
+          "file": "BSplSLib.hxx",
+          "sha256": "6688F99FFFA4BC8F2DC34681B83AF11BB98ADDF6F2FAA782E8B1A1CA913FDF03"
+        },
+        {
+          "header": "BSplSLib.hxx",
+          "file": "BSplSLib.cxx",
+          "sha256": "17B044646E81F607FF4BCEEFCCE46C3C866D967CFBFD4ACA4312274A3B561616"
+        }
+      ],
+      "source_proof": [
+        "The wrapper invokes the original exported public C++ copy constructor once on a pinned const native object reference.",
+        "Original constructors copy native poles, rational weights or UnitWeights, scalar flags and BSpline knot/multiplicity/degree/periodic/smooth state.",
+        "Original constructors clone myEvalRep through GeomEval_RepUtils::CloneCurveDesc and set myMaxDerivInvOk to false; preserve these native cache/representation semantics.",
+        "NCollection_Array1 copy constructor allocates/copies its elements; UnitWeights retains the original shared unit-weight optimization.",
+        "CloneCurveDesc synchronously calls the representation object virtual Copy internally and creates a new native descriptor, following the original constructor implementation.",
+        "Only the native source parameter reference is call-borrowed; the new OCCT Handle owns the newly constructed curve and its original retained fields."
+      ]
+    },
+    {
+      "type": "Geom_BezierSurface",
+      "module": "Geometry",
+      "header": "Geom_BezierSurface.hxx",
+      "lifetime": "copy_constructor_owned_result_no_source_reference_escape",
+      "parameter_types": {
+        "const Geom_BezierSurface &": "Geom_BezierSurface"
+      },
+      "inheritance": {
+        "Geom_BezierSurface": [
+          "Geom_BoundedSurface"
+        ],
+        "Geom_BoundedSurface": [
+          "Geom_Surface"
+        ],
+        "Geom_Surface": [
+          "Geom_Geometry"
+        ],
+        "Geom_Geometry": [
+          "Standard_Transient"
+        ],
+        "Standard_Transient": []
+      },
+      "methods": [
+        {
+          "signature": "Geom_BezierSurface::Geom_BezierSurface(const Geom_BezierSurface &)",
+          "native_symbol": "_ZN18Geom_BezierSurfaceC1ERKS_",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const Geom_BezierSurface &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN18Geom_BezierSurfaceC1ERKS_",
+          "native_toolkits": [
+            "TKG3d"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "header": "Geom_BezierCurve.hxx",
+          "file": "Geom_BezierCurve.hxx",
+          "sha256": "8C78FD383044E71FBDAB4089E087B4174EBD016DC47ED90F31546F82F2C0B330"
+        },
+        {
+          "header": "Geom_BezierCurve.hxx",
+          "file": "Geom_BezierCurve.cxx",
+          "sha256": "4E57081DB0E392D91AF9D57B2C8D2909E7647DE916A5A904A268ACBDA6B577E3"
+        },
+        {
+          "header": "Geom_BSplineCurve.hxx",
+          "file": "Geom_BSplineCurve.hxx",
+          "sha256": "6070421A76816696D9C116DC0B184E6A4AFE9C63C77240B709EC0D2A690409B8"
+        },
+        {
+          "header": "Geom_BSplineCurve.hxx",
+          "file": "Geom_BSplineCurve.cxx",
+          "sha256": "1C0DE7612992D171766A5D5378A2ED807855340776DD7B689C69DE347A80641A"
+        },
+        {
+          "header": "Geom_BoundedCurve.hxx",
+          "file": "Geom_BoundedCurve.hxx",
+          "sha256": "E8D7DBEDF4D2BA72306BB5AF3E8D0A5C40981F780F2F2CBAFA4808ECBA286FBE"
+        },
+        {
+          "header": "Geom_Curve.hxx",
+          "file": "Geom_Curve.hxx",
+          "sha256": "CE5664C892DFA7D5A76479A451B83FDD3A05A4D189672A1317AF8DF6A4F82E66"
+        },
+        {
+          "header": "Geom_Geometry.hxx",
+          "file": "Geom_Geometry.hxx",
+          "sha256": "8BBF9EB15AF19152DEBDDB49473D09AE525EDB73300A7D3C1D53771FBFE14177"
+        },
+        {
+          "header": "GeomEval_RepCurveDesc.hxx",
+          "file": "GeomEval_RepCurveDesc.hxx",
+          "sha256": "7F423EBAF39B3E5046B492FCFA52D266C54EB834861C681BDFE9FB114DCDDA6F"
+        },
+        {
+          "header": "GeomEval_RepCurveDesc.hxx",
+          "file": "GeomEval_RepUtils.pxx",
+          "sha256": "EAAD44B44F0B5A0AD492A7A644E3B630F655B93229D15467E6B9D6559CB15042"
+        },
+        {
+          "header": "NCollection_Array1.hxx",
+          "file": "NCollection_Array1.hxx",
+          "sha256": "02D5E15B2C98AF308827DB54741EAF68FFE3BCEC5BA9B918672629F884ED5635"
+        },
+        {
+          "header": "BSplCLib.hxx",
+          "file": "BSplCLib.hxx",
+          "sha256": "83D3D7612CF92513DB5CB85A74C24726B6CD87331A773A88A4933A3FF013FFE6"
+        },
+        {
+          "header": "BSplCLib.hxx",
+          "file": "BSplCLib.cxx",
+          "sha256": "C1223C2EBF93202DEB3AB124C293B43E30C5029747C4DA7C36C2BDF5067D9A21"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Handle.hxx",
+          "sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.hxx",
+          "sha256": "4C334B9C4F991527169E09D02B3063FBCBF1606EADD81D967AF869C1D10067D7"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.cxx",
+          "sha256": "E25CE7D0780869F13A0C909D4D281BD6EC36813E7BB214F4B4B0BA6A8DA132A0"
+        },
+        {
+          "header": "Geom_BezierSurface.hxx",
+          "file": "Geom_BezierSurface.hxx",
+          "sha256": "F2F8352DA27BBFDB7B5C86A1852FD19A119FCB3DC6662C2BE0E7B04DE73FA8C2"
+        },
+        {
+          "header": "Geom_BezierSurface.hxx",
+          "file": "Geom_BezierSurface.cxx",
+          "sha256": "31313464CAA8FF9080924D862861B72BD39225BE0A96EA1A56C9FACD60C4E864"
+        },
+        {
+          "header": "Geom_BSplineSurface.hxx",
+          "file": "Geom_BSplineSurface.hxx",
+          "sha256": "D84A88D95AB7FB1581BA54447E428C19C78E1AF2DEB8DC451DEAB2E79335A079"
+        },
+        {
+          "header": "Geom_BSplineSurface.hxx",
+          "file": "Geom_BSplineSurface.cxx",
+          "sha256": "20ABCEAA2F4175D2933FBA082FBEE593FCDB2E3F3E3EA681A31289239039EAD9"
+        },
+        {
+          "header": "Geom_BoundedSurface.hxx",
+          "file": "Geom_BoundedSurface.hxx",
+          "sha256": "92BEDED835E14F18379FB10F0431DA733F67FF25F36CE6F39473255D11E74E86"
+        },
+        {
+          "header": "Geom_Surface.hxx",
+          "file": "Geom_Surface.hxx",
+          "sha256": "C9CDF46839D73189D65C6545E3DE4977549722E3D4E0EC4C8C0CCC01E3EFEEAA"
+        },
+        {
+          "header": "GeomEval_RepSurfaceDesc.hxx",
+          "file": "GeomEval_RepSurfaceDesc.hxx",
+          "sha256": "C6E16B01DF06BD9B3DF359FCAA021628C05B6AC3E001E57418185894F072008D"
+        },
+        {
+          "header": "NCollection_Array2.hxx",
+          "file": "NCollection_Array2.hxx",
+          "sha256": "6125611A2BFBCCB0A1FD5EE3E30389454D3F65140A9BA803456A69E6AE665DE9"
+        },
+        {
+          "header": "BSplSLib.hxx",
+          "file": "BSplSLib.hxx",
+          "sha256": "6688F99FFFA4BC8F2DC34681B83AF11BB98ADDF6F2FAA782E8B1A1CA913FDF03"
+        },
+        {
+          "header": "BSplSLib.hxx",
+          "file": "BSplSLib.cxx",
+          "sha256": "17B044646E81F607FF4BCEEFCCE46C3C866D967CFBFD4ACA4312274A3B561616"
+        }
+      ],
+      "source_proof": [
+        "The wrapper invokes the original exported public C++ copy constructor once on a pinned const native surface reference.",
+        "Original constructors copy poles, rational weights or BSplSLib::UnitWeights, U/V scalar flags and BSpline knots/flat knots/multiplicities/degrees/periodicity/knot distributions/continuity.",
+        "Original constructors clone myEvalRep with CloneSurfaceDesc, retain native derivative-bound fields and set myMaxDerivInvOk to false.",
+        "CloneSurfaceDesc synchronously uses the representation object virtual Copy internally, preserving the original implementation.",
+        "Only the source parameter reference is call-borrowed; the new native Handle owns the new surface and its original retained fields."
+      ]
+    },
+    {
+      "type": "Geom_BSplineSurface",
+      "module": "Geometry",
+      "header": "Geom_BSplineSurface.hxx",
+      "lifetime": "copy_constructor_owned_result_no_source_reference_escape",
+      "parameter_types": {
+        "const Geom_BSplineSurface &": "Geom_BSplineSurface"
+      },
+      "inheritance": {
+        "Geom_BSplineSurface": [
+          "Geom_BoundedSurface"
+        ],
+        "Geom_BoundedSurface": [
+          "Geom_Surface"
+        ],
+        "Geom_Surface": [
+          "Geom_Geometry"
+        ],
+        "Geom_Geometry": [
+          "Standard_Transient"
+        ],
+        "Standard_Transient": []
+      },
+      "methods": [
+        {
+          "signature": "Geom_BSplineSurface::Geom_BSplineSurface(const Geom_BSplineSurface &)",
+          "native_symbol": "_ZN19Geom_BSplineSurfaceC1ERKS_",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theOther",
+              "type": "const Geom_BSplineSurface &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN19Geom_BSplineSurfaceC1ERKS_",
+          "native_toolkits": [
+            "TKG3d"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "header": "Geom_BezierCurve.hxx",
+          "file": "Geom_BezierCurve.hxx",
+          "sha256": "8C78FD383044E71FBDAB4089E087B4174EBD016DC47ED90F31546F82F2C0B330"
+        },
+        {
+          "header": "Geom_BezierCurve.hxx",
+          "file": "Geom_BezierCurve.cxx",
+          "sha256": "4E57081DB0E392D91AF9D57B2C8D2909E7647DE916A5A904A268ACBDA6B577E3"
+        },
+        {
+          "header": "Geom_BSplineCurve.hxx",
+          "file": "Geom_BSplineCurve.hxx",
+          "sha256": "6070421A76816696D9C116DC0B184E6A4AFE9C63C77240B709EC0D2A690409B8"
+        },
+        {
+          "header": "Geom_BSplineCurve.hxx",
+          "file": "Geom_BSplineCurve.cxx",
+          "sha256": "1C0DE7612992D171766A5D5378A2ED807855340776DD7B689C69DE347A80641A"
+        },
+        {
+          "header": "Geom_BoundedCurve.hxx",
+          "file": "Geom_BoundedCurve.hxx",
+          "sha256": "E8D7DBEDF4D2BA72306BB5AF3E8D0A5C40981F780F2F2CBAFA4808ECBA286FBE"
+        },
+        {
+          "header": "Geom_Curve.hxx",
+          "file": "Geom_Curve.hxx",
+          "sha256": "CE5664C892DFA7D5A76479A451B83FDD3A05A4D189672A1317AF8DF6A4F82E66"
+        },
+        {
+          "header": "Geom_Geometry.hxx",
+          "file": "Geom_Geometry.hxx",
+          "sha256": "8BBF9EB15AF19152DEBDDB49473D09AE525EDB73300A7D3C1D53771FBFE14177"
+        },
+        {
+          "header": "GeomEval_RepCurveDesc.hxx",
+          "file": "GeomEval_RepCurveDesc.hxx",
+          "sha256": "7F423EBAF39B3E5046B492FCFA52D266C54EB834861C681BDFE9FB114DCDDA6F"
+        },
+        {
+          "header": "GeomEval_RepCurveDesc.hxx",
+          "file": "GeomEval_RepUtils.pxx",
+          "sha256": "EAAD44B44F0B5A0AD492A7A644E3B630F655B93229D15467E6B9D6559CB15042"
+        },
+        {
+          "header": "NCollection_Array1.hxx",
+          "file": "NCollection_Array1.hxx",
+          "sha256": "02D5E15B2C98AF308827DB54741EAF68FFE3BCEC5BA9B918672629F884ED5635"
+        },
+        {
+          "header": "BSplCLib.hxx",
+          "file": "BSplCLib.hxx",
+          "sha256": "83D3D7612CF92513DB5CB85A74C24726B6CD87331A773A88A4933A3FF013FFE6"
+        },
+        {
+          "header": "BSplCLib.hxx",
+          "file": "BSplCLib.cxx",
+          "sha256": "C1223C2EBF93202DEB3AB124C293B43E30C5029747C4DA7C36C2BDF5067D9A21"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Handle.hxx",
+          "sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.hxx",
+          "sha256": "4C334B9C4F991527169E09D02B3063FBCBF1606EADD81D967AF869C1D10067D7"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.cxx",
+          "sha256": "E25CE7D0780869F13A0C909D4D281BD6EC36813E7BB214F4B4B0BA6A8DA132A0"
+        },
+        {
+          "header": "Geom_BezierSurface.hxx",
+          "file": "Geom_BezierSurface.hxx",
+          "sha256": "F2F8352DA27BBFDB7B5C86A1852FD19A119FCB3DC6662C2BE0E7B04DE73FA8C2"
+        },
+        {
+          "header": "Geom_BezierSurface.hxx",
+          "file": "Geom_BezierSurface.cxx",
+          "sha256": "31313464CAA8FF9080924D862861B72BD39225BE0A96EA1A56C9FACD60C4E864"
+        },
+        {
+          "header": "Geom_BSplineSurface.hxx",
+          "file": "Geom_BSplineSurface.hxx",
+          "sha256": "D84A88D95AB7FB1581BA54447E428C19C78E1AF2DEB8DC451DEAB2E79335A079"
+        },
+        {
+          "header": "Geom_BSplineSurface.hxx",
+          "file": "Geom_BSplineSurface.cxx",
+          "sha256": "20ABCEAA2F4175D2933FBA082FBEE593FCDB2E3F3E3EA681A31289239039EAD9"
+        },
+        {
+          "header": "Geom_BoundedSurface.hxx",
+          "file": "Geom_BoundedSurface.hxx",
+          "sha256": "92BEDED835E14F18379FB10F0431DA733F67FF25F36CE6F39473255D11E74E86"
+        },
+        {
+          "header": "Geom_Surface.hxx",
+          "file": "Geom_Surface.hxx",
+          "sha256": "C9CDF46839D73189D65C6545E3DE4977549722E3D4E0EC4C8C0CCC01E3EFEEAA"
+        },
+        {
+          "header": "GeomEval_RepSurfaceDesc.hxx",
+          "file": "GeomEval_RepSurfaceDesc.hxx",
+          "sha256": "C6E16B01DF06BD9B3DF359FCAA021628C05B6AC3E001E57418185894F072008D"
+        },
+        {
+          "header": "NCollection_Array2.hxx",
+          "file": "NCollection_Array2.hxx",
+          "sha256": "6125611A2BFBCCB0A1FD5EE3E30389454D3F65140A9BA803456A69E6AE665DE9"
+        },
+        {
+          "header": "BSplSLib.hxx",
+          "file": "BSplSLib.hxx",
+          "sha256": "6688F99FFFA4BC8F2DC34681B83AF11BB98ADDF6F2FAA782E8B1A1CA913FDF03"
+        },
+        {
+          "header": "BSplSLib.hxx",
+          "file": "BSplSLib.cxx",
+          "sha256": "17B044646E81F607FF4BCEEFCCE46C3C866D967CFBFD4ACA4312274A3B561616"
+        }
+      ],
+      "source_proof": [
+        "The wrapper invokes the original exported public C++ copy constructor once on a pinned const native surface reference.",
+        "Original constructors copy poles, rational weights or BSplSLib::UnitWeights, U/V scalar flags and BSpline knots/flat knots/multiplicities/degrees/periodicity/knot distributions/continuity.",
+        "Original constructors clone myEvalRep with CloneSurfaceDesc, retain native derivative-bound fields and set myMaxDerivInvOk to false.",
+        "CloneSurfaceDesc synchronously uses the representation object virtual Copy internally, preserving the original implementation.",
+        "Only the source parameter reference is call-borrowed; the new native Handle owns the new surface and its original retained fields."
+      ]
+    },
+    {
+      "type": "GCPnts_UniformAbscissa",
+      "module": "Geometry",
+      "header": "GCPnts_UniformAbscissa.hxx",
+      "lifetime": "synchronous_state_call_no_reference_escape",
+      "parameter_types": {
+        "const Adaptor3d_Curve &": "Adaptor3d_Curve",
+        "const Adaptor2d_Curve2d &": "Adaptor2d_Curve2d"
+      },
+      "inheritance": {
+        "Standard_Transient": [],
+        "Adaptor3d_Curve": [
+          "Standard_Transient"
+        ],
+        "Adaptor2d_Curve2d": [
+          "Standard_Transient"
+        ],
+        "GeomAdaptor_TransformedCurve": [
+          "Adaptor3d_Curve"
+        ],
+        "BRepAdaptor_Curve": [
+          "GeomAdaptor_TransformedCurve"
+        ]
+      },
+      "storage_fields": {
+        "myDone": "bool",
+        "myNbPoints": "int",
+        "myAbscissa": "double",
+        "myParams": "opencascade::handle<NCollection_HArray1<double>>"
+      },
+      "methods": [
+        {
+          "signature": "GCPnts_UniformAbscissa::GCPnts_UniformAbscissa(const Adaptor3d_Curve &,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK15Adaptor3d_Curvedd",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theAbscissa",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK15Adaptor3d_Curvedd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::GCPnts_UniformAbscissa(const Adaptor3d_Curve &,const double,const double,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK15Adaptor3d_Curvedddd",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theAbscissa",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK15Adaptor3d_Curvedddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::GCPnts_UniformAbscissa(const Adaptor3d_Curve &,const int,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK15Adaptor3d_Curveid",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theNbPoints",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK15Adaptor3d_Curveid",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::GCPnts_UniformAbscissa(const Adaptor3d_Curve &,const int,const double,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK15Adaptor3d_Curveiddd",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theNbPoints",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK15Adaptor3d_Curveiddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::Initialize(const Adaptor3d_Curve &,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK15Adaptor3d_Curvedd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theAbscissa",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK15Adaptor3d_Curvedd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::Initialize(const Adaptor3d_Curve &,const double,const double,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK15Adaptor3d_Curvedddd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theAbscissa",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK15Adaptor3d_Curvedddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::Initialize(const Adaptor3d_Curve &,const int,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK15Adaptor3d_Curveid",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theNbPoints",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK15Adaptor3d_Curveid",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::Initialize(const Adaptor3d_Curve &,const int,const double,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK15Adaptor3d_Curveiddd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor3d_Curve &",
+              "default": null
+            },
+            {
+              "name": "theNbPoints",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK15Adaptor3d_Curveiddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::GCPnts_UniformAbscissa(const Adaptor2d_Curve2d &,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK17Adaptor2d_Curve2ddd",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theAbscissa",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK17Adaptor2d_Curve2ddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::GCPnts_UniformAbscissa(const Adaptor2d_Curve2d &,const double,const double,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK17Adaptor2d_Curve2ddddd",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theAbscissa",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK17Adaptor2d_Curve2ddddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::GCPnts_UniformAbscissa(const Adaptor2d_Curve2d &,const int,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK17Adaptor2d_Curve2did",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theNbPoints",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK17Adaptor2d_Curve2did",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::GCPnts_UniformAbscissa(const Adaptor2d_Curve2d &,const int,const double,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK17Adaptor2d_Curve2diddd",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theNbPoints",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissaC1ERK17Adaptor2d_Curve2diddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::Initialize(const Adaptor2d_Curve2d &,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK17Adaptor2d_Curve2ddd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theAbscissa",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK17Adaptor2d_Curve2ddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::Initialize(const Adaptor2d_Curve2d &,const double,const double,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK17Adaptor2d_Curve2ddddd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theAbscissa",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK17Adaptor2d_Curve2ddddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::Initialize(const Adaptor2d_Curve2d &,const int,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK17Adaptor2d_Curve2did",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theNbPoints",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK17Adaptor2d_Curve2did",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        },
+        {
+          "signature": "GCPnts_UniformAbscissa::Initialize(const Adaptor2d_Curve2d &,const int,const double,const double,const double)",
+          "native_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK17Adaptor2d_Curve2diddd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theC",
+              "type": "const Adaptor2d_Curve2d &",
+              "default": null
+            },
+            {
+              "name": "theNbPoints",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "theU1",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theU2",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "theToler",
+              "type": "const double",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "abstract": false,
+          "friend_owner": null,
+          "virtual_method": false,
+          "linkage_symbol": "_ZN22GCPnts_UniformAbscissa10InitializeERK17Adaptor2d_Curve2diddd",
+          "native_toolkits": [
+            "TKGeomBase"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "header": "GCPnts_AbscissaPoint.hxx",
+          "file": "GCPnts_AbscissaPoint.hxx",
+          "sha256": "6AF8A4F16FDADC96D25C91118FA1ED4979A65EFCD5F4B4FF8DCBC7D0388C83FE"
+        },
+        {
+          "header": "GCPnts_AbscissaPoint.hxx",
+          "file": "GCPnts_AbscissaPoint.cxx",
+          "sha256": "ED2BC3D7955120309A80840B128C561F70E3527DD2C1B84CAF5014EA1F0D3ABE"
+        },
+        {
+          "header": "GCPnts_AbscissaPoint.hxx",
+          "file": "GCPnts_TCurveTypes.hxx",
+          "sha256": "B5BD0F7497AC45906364B9DDEB17B269E26B5EDC1ACA16F18746883663415B8B"
+        },
+        {
+          "header": "GCPnts_AbscissaPoint.hxx",
+          "file": "GCPnts_AbscissaType.hxx",
+          "sha256": "95885E3D1BCE5435D04F620577BAC2D03F2AD2994FE54FC06D4B3833D47786E2"
+        },
+        {
+          "header": "CPnts_AbscissaPoint.hxx",
+          "file": "CPnts_AbscissaPoint.hxx",
+          "sha256": "1149FB28A8422D437B21477BB53BEC2C7EAAB4949CF05219C1567FC28C6F3006"
+        },
+        {
+          "header": "CPnts_AbscissaPoint.hxx",
+          "file": "CPnts_AbscissaPoint.cxx",
+          "sha256": "7E757F504D5E0DDFFA257150189020024DD9599B9BFBF2328198B9FBBC8BF0DF"
+        },
+        {
+          "header": "CPnts_MyGaussFunction.hxx",
+          "file": "CPnts_MyGaussFunction.hxx",
+          "sha256": "A987D0659606309FC4DE3AAFEF59B9974BEECB5793412BD2F92307C66DA1D840"
+        },
+        {
+          "header": "CPnts_MyGaussFunction.hxx",
+          "file": "CPnts_MyGaussFunction.cxx",
+          "sha256": "20A1F3D839BCCA5D835B83A3111DCE594EDDBCB1AD5F91FBC736474087119D14"
+        },
+        {
+          "header": "CPnts_MyGaussFunction.hxx",
+          "file": "CPnts_MyGaussFunction.lxx",
+          "sha256": "F0029F9E39BA08B726F80BA66D06A37000D7906F88B24E7DAD1340C00BD546D4"
+        },
+        {
+          "header": "CPnts_MyGaussFunction.hxx",
+          "file": "CPnts_RealFunction.hxx",
+          "sha256": "799049AB54D875C274964624B40989266C3F828BE65B349B88F3AE43DDD0B8D6"
+        },
+        {
+          "header": "math_GaussSingleIntegration.hxx",
+          "file": "math_GaussSingleIntegration.hxx",
+          "sha256": "A7A10F1891B3C85CC58EDBA4FF2ACB55224311A86B5AE989D617A1147B150147"
+        },
+        {
+          "header": "math_GaussSingleIntegration.hxx",
+          "file": "math_GaussSingleIntegration.cxx",
+          "sha256": "C9EA24486CA5502811EBB9D1820A2304B1206B4D3F2C036730B47249E6734B7E"
+        },
+        {
+          "header": "math_GaussSingleIntegration.hxx",
+          "file": "math_GaussSingleIntegration.lxx",
+          "sha256": "F08F9713150ACA628FEE73C3E5C8ED9F316CA9672A5C21D89E8B715562F5994B"
+        },
+        {
+          "header": "Adaptor3d_Curve.hxx",
+          "file": "Adaptor3d_Curve.hxx",
+          "sha256": "7A11A653E835BC4E2232B71519E72182F4DBD7694B0AC383565C9695EB3AC079"
+        },
+        {
+          "header": "Adaptor2d_Curve2d.hxx",
+          "file": "Adaptor2d_Curve2d.hxx",
+          "sha256": "F0F5DE19C50EAC6CC1B54218C4C6F4ED61C208E81421642B60633FFF59F426F7"
+        },
+        {
+          "header": "BRepAdaptor_Curve.hxx",
+          "file": "BRepAdaptor_Curve.hxx",
+          "sha256": "6252F25DEC42C1B04615CEE34C12770DF48E6D243B73780E5A605DCACE02A79B"
+        },
+        {
+          "header": "GeomAdaptor_TransformedCurve.hxx",
+          "file": "GeomAdaptor_TransformedCurve.hxx",
+          "sha256": "344FDCEA4310A51094503CE6D0A292342D3DC469FB96E177B1872C21C881B84C"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Handle.hxx",
+          "sha256": "17324EDFA4EAC229897635D359554F699E70E1C95522C17DADF7C8C34644C25F"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.hxx",
+          "sha256": "4C334B9C4F991527169E09D02B3063FBCBF1606EADD81D967AF869C1D10067D7"
+        },
+        {
+          "header": "Standard_Handle.hxx",
+          "file": "Standard_Transient.cxx",
+          "sha256": "E25CE7D0780869F13A0C909D4D281BD6EC36813E7BB214F4B4B0BA6A8DA132A0"
+        },
+        {
+          "header": "GCPnts_UniformAbscissa.hxx",
+          "file": "GCPnts_UniformAbscissa.hxx",
+          "sha256": "94F6236882E99825E49338DFE49786D99BAB815529E8BC5DC7C922A4E73082DE"
+        },
+        {
+          "header": "GCPnts_UniformAbscissa.hxx",
+          "file": "GCPnts_UniformAbscissa.cxx",
+          "sha256": "42A843BA5044B36FF2595E8B6268774C82EBB75731CBCF850AB2F3E10FCBD1D6"
+        },
+        {
+          "header": "CPnts_MyRootFunction.hxx",
+          "file": "CPnts_MyRootFunction.hxx",
+          "sha256": "4DBE720C4AC756E26B8824AFB19807FE1DEFE827B592EE4D81549D8851F2B382"
+        },
+        {
+          "header": "CPnts_MyRootFunction.hxx",
+          "file": "CPnts_MyRootFunction.cxx",
+          "sha256": "17C21B6AEC8FA6BF85270165F1E85D38D3B495D4AFE921042D467F3E7EC5A5C7"
+        },
+        {
+          "header": "CPnts_MyRootFunction.hxx",
+          "file": "CPnts_MyRootFunction.lxx",
+          "sha256": "60F47731A6A66E000EFCF44CC2039AEE0CA8B15ACD7141ECA8187EAA38DBD927"
+        },
+        {
+          "header": "math_FunctionRoot.hxx",
+          "file": "math_FunctionRoot.hxx",
+          "sha256": "0324326BD725B5AFC73CA38C86FF3BC67C81E27E56B48A7FA072230AC72C5266"
+        },
+        {
+          "header": "math_FunctionRoot.hxx",
+          "file": "math_FunctionRoot.cxx",
+          "sha256": "2137273C880882118A0D2AE14E573081ADABBA1C72875E36A78F9B2195617A77"
+        },
+        {
+          "header": "NCollection_HArray1.hxx",
+          "file": "NCollection_HArray1.hxx",
+          "sha256": "28DA2EEE9A8873260E5FBACFC28CF97D9F0C5EB31293B115B1CFD589A81E46EC"
+        },
+        {
+          "header": "NCollection_Array1.hxx",
+          "file": "NCollection_Array1.hxx",
+          "sha256": "02D5E15B2C98AF308827DB54741EAF68FFE3BCEC5BA9B918672629F884ED5635"
+        }
+      ],
+      "source_proof": [
+        "UniformAbscissa stores only myDone, myNbPoints, myAbscissa and an owning array of scalar parameters.",
+        "Each original constructor delegates to Initialize; Initialize/initialize compute synchronously from the original const adaptor reference.",
+        "Perform owns its local GCPnts_AbscissaPoint and CPnts root/Gauss function objects until each synchronous solve ends; their temporary curve pointers die within the outer pinned call.",
+        "Original analytic/composite/numerical sampling, tolerances, default forms, IsDone and error/state behavior remain in the original implementation."
+      ]
+    },
+    {
+      "type": "Graphic3d_AspectFillArea3d",
+      "module": "Visualization",
+      "header": "Graphic3d_AspectFillArea3d.hxx",
+      "lifetime": "copy_constructor_owned_result_no_source_reference_escape",
+      "implicit_copy_constructor": true,
+      "parameter_types": {
+        "const Graphic3d_AspectFillArea3d &": "Graphic3d_AspectFillArea3d"
+      },
+      "inheritance": {
+        "Graphic3d_AspectFillArea3d": [
+          "Graphic3d_Aspects"
+        ],
+        "Graphic3d_Aspects": [
+          "Standard_Transient"
+        ],
+        "Standard_Transient": []
+      },
+      "storage_fields": {},
+      "base_storage_fields": {
+        "Graphic3d_Aspects": {
+          "myProgram": "opencascade::handle<Graphic3d_ShaderProgram>",
+          "myTextureSet": "opencascade::handle<Graphic3d_TextureSet>",
+          "myMarkerImage": "opencascade::handle<Graphic3d_MarkerImage>",
+          "myHatchStyle": "opencascade::handle<Graphic3d_HatchStyle>",
+          "myTextFont": "opencascade::handle<TCollection_HAsciiString>",
+          "myFrontMaterial": "Graphic3d_MaterialAspect",
+          "myBackMaterial": "Graphic3d_MaterialAspect",
+          "myInteriorColor": "Quantity_ColorRGBA",
+          "myBackInteriorColor": "Quantity_ColorRGBA",
+          "myEdgeColor": "Quantity_ColorRGBA",
+          "myPolygonOffset": "Graphic3d_PolygonOffset",
+          "myInteriorStyle": "Aspect_InteriorStyle",
+          "myShadingModel": "Graphic3d_TypeOfShadingModel",
+          "myFaceCulling": "Graphic3d_TypeOfBackfacingModel",
+          "myAlphaMode": "Graphic3d_AlphaMode",
+          "myAlphaCutoff": "float",
+          "myLineType": "Aspect_TypeOfLine",
+          "myLineWidth": "float",
+          "myLineFactor": "unsigned short",
+          "myLinePattern": "unsigned short",
+          "myMarkerType": "Aspect_TypeOfMarker",
+          "myMarkerScale": "float",
+          "myTextStyle": "Aspect_TypeOfStyleText",
+          "myTextDisplayType": "Aspect_TypeOfDisplayText",
+          "myTextFontAspect": "Font_FontAspect",
+          "myTextAngle": "float",
+          "myToSkipFirstEdge": "bool",
+          "myToDistinguishMaterials": "bool",
+          "myToUseVertexColorForBackFaces": "bool",
+          "myToDrawEdges": "bool",
+          "myToDrawSilhouette": "bool",
+          "myToMapTexture": "bool",
+          "myIsTextZoomable": "bool"
+        }
+      },
+      "methods": [],
+      "sources": [
+        {
+          "header": "Graphic3d_AspectFillArea3d.hxx",
+          "file": "Graphic3d_AspectFillArea3d.hxx",
+          "sha256": "90CA501FE615CF717AA28B43247122AF49987B1ECFD46ABC8F1B9527F2053E67"
+        },
+        {
+          "header": "Graphic3d_AspectFillArea3d.hxx",
+          "file": "Graphic3d_AspectFillArea3d.cxx",
+          "sha256": "C17DD7936CF1D0FF596D1556BCA51316FE847CD30F73D7ED7BC57716668EBBE3"
+        },
+        {
+          "header": "Graphic3d_Aspects.hxx",
+          "file": "Graphic3d_Aspects.hxx",
+          "sha256": "46812BAADD376EEE4CF86A719FC3E47E99709C522D6C1D7AB94BB7717AD664D6"
+        },
+        {
+          "header": "Graphic3d_Aspects.hxx",
+          "file": "Graphic3d_Aspects.cxx",
+          "sha256": "FED4F6A2F879EB0EF742097A32E15C2560133E32BD37AF44CF4343AFB7FACDFA"
+        },
+        {
+          "header": "Standard_Transient.hxx",
+          "file": "Standard_Transient.hxx",
+          "sha256": "4C334B9C4F991527169E09D02B3063FBCBF1606EADD81D967AF869C1D10067D7"
+        }
+      ],
+      "reason": "W4: neither Graphic3d_AspectFillArea3d nor Graphic3d_Aspects declares a copy operation; the implicit copy constructor copies the value members and shares the Handle members (shader program, texture set, marker image, hatch style, font name) exactly as native C++ copy does. Standard_Transient's user copy constructor starts the new object's reference count at zero. Implicit copy construction is outside the member denominator (D155 category)."
+    }
+  ]
+}

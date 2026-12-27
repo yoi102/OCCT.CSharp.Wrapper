@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "native_type_api": "Standard_Failure::ExceptionType",
+  "signature": "Standard_Failure::ExceptionType() const",
+  "sources": [
+    {
+      "file": "Standard_Failure.hxx",
+      "sha256": "4ECF579B7F80CFC908C41C84F1862D4361B7AB01F74CD858689D319EB7B639D5"
+    },
+    {
+      "file": "Standard_DefineException.hxx",
+      "sha256": "718D83D7D37B327BF991526BE73F0CF41BA6B745CBFBD0ED7398D114C5CF1D8A"
+    }
+  ]
+}

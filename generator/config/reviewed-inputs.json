@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "window_handles": [
+    {
+      "type": "WNT_Window",
+      "module": "Visualization",
+      "header": "WNT_Window.hxx",
+      "signature": "WNT_Window::WNT_Window(void *const,const Quantity_NameOfColor)",
+      "native_symbol": "??0WNT_Window@@QEAA@QEAXW4Quantity_NameOfColor@@@Z",
+      "parameter": "theHandle",
+      "native_type": "void *const",
+      "rid": "win-x64",
+      "ownership": "foreign_window_adopted_not_destroyed",
+      "sources": [
+        {
+          "header": "WNT_Window.hxx",
+          "file": "WNT_Window.hxx",
+          "sha256": "0769A7B24F7AC418ADCEE6E6BE2883F091CA1A1CD88A19A5A6C934F2022EE206"
+        },
+        {
+          "header": "WNT_Window.hxx",
+          "file": "WNT_Window.cxx",
+          "sha256": "84E4936EDD703AB8391567E013B403524BA9110236FCCD69E944AE193D24A161"
+        },
+        {
+          "header": "Aspect_Handle.hxx",
+          "file": "Aspect_Handle.hxx",
+          "sha256": "297BBCD024E15A0F1E587465A4E210BEBB527A298A4586A17DFEF43CB442DC2F"
+        }
+      ],
+      "reason": "WNT_Window.cxx: the existing-handle constructor sets myIsForeign(true) and the destructor returns early for a foreign window, so the HWND stays owned by the caller (W1)."
+    }
+  ],
+  "default_opaque_pointers": [
+    {
+      "type": "V3d_View",
+      "module": "Visualization",
+      "header": "V3d_View.hxx",
+      "signature": "V3d_View::SetWindow(const opencascade::handle<Aspect_Window> &,void *const)",
+      "native_symbol": "?SetWindow@V3d_View@@QEAAXAEBV?$handle@VAspect_Window@@@opencascade@@QEAX@Z",
+      "parameter": "theContext",
+      "native_type": "void *const",
+      "default": "<native-default>",
+      "sources": [
+        {
+          "header": "V3d_View.hxx",
+          "file": "V3d_View.hxx",
+          "sha256": "F049CB8A1BE39C40B9364E31EEBB596DE8B2D302A902FA236BD9F0E563BA2C8C"
+        },
+        {
+          "header": "V3d_View.hxx",
+          "file": "V3d_View.cxx",
+          "sha256": "092DE1C7865DDEF1D6DB53595BE48B77297158F96205D70C18CF1D8459CC4012"
+        }
+      ],
+      "reason": "Aspect_RenderingContext defaults to nullptr, in which case OCCT creates its own graphic context; only that original default form is mapped (W2)."
+    }
+  ],
+  "operation_masks": [
+    {
+      "owner": "ShapeProcess",
+      "module": "Modeling",
+      "header": "ShapeProcess.hxx",
+      "type": "ShapeProcess::OperationsFlags",
+      "spellings": [
+        "const ShapeProcess::OperationsFlags &",
+        "const OperationsFlags &"
+      ],
+      "enum": "ShapeProcess::Operation",
+      "bits": 18,
+      "sources": [
+        {
+          "header": "ShapeProcess.hxx",
+          "file": "ShapeProcess.hxx",
+          "sha256": "D9E47EE490BFCC79350A80CCBFAFE0E26AECB9365342A0A1104F630B6E24FC62"
+        }
+      ],
+      "reason": "ShapeProcess.hxx: using OperationsFlags = std::bitset<Operation::Last + 1>; Operation values are 0..Last, so bit i selects Operation i (W5)."
+    }
+  ],
+  "text_suffixes": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scope": "supplemental semantic call-target indexing only; not a replacement for the production executable/SDK lock",
+  "captured_at": "2026-11-02T15:08:32.943882+00:00",
+  "rid": "win-x64",
+  "production_toolchain_fingerprint": "EB2F8A9ADF5AC69A80C07A1835E3A616420CE2B8F0DB9B83C7A9591A10BF6FC8",
+  "library": "<sdk:clang>/bin/libclang.dll",
+  "sha256": "14A1902BB14DB646CF6C0007DDA1E316B0A9BB3275319C1D4DB35DE25B09B801",
+  "version": "clang version 22.1.3 (https://github.com/llvm/llvm-project e9846648fd6183ee6d8cbdb4502213fcf902a211)",
+  "primary_clang_sha256": "A930DF7CA8BFD27ACB5055C8E95557990D1ED5446C982F71E8C59E149A91DB52",
+  "emits_objects": false,
+  "standard_library_include": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.44.35207/include",
+  "previous_production_toolchain_fingerprint": "005FA6638B46634E22D3394668154EB9B960107B6EFE689FC2F48CF07DD09436",
+  "rebound_at": "2026-12-11T07:27:35.972535+00:00",
+  "rebound_note": "Rebound after the vs_servicing_update migration (D185); libclang.dll and clang++.exe identities unchanged."
+}

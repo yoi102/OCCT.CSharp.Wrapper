@@ -1,0 +1,4390 @@
+{
+  "schema_version": 1,
+  "scope": "Source-reviewed owning iterator values; borrowed cursor and uninitialized-state families remain pending",
+  "win-x64": [
+    {
+      "type": "Expr_RUIterator",
+      "module": "Express",
+      "header": "Expr_RUIterator.hxx",
+      "header_sha256": "C5201208D1132F8356CC99B6487133B47645DC80957C890E9CF1928C754B9BDC",
+      "sources": [
+        {
+          "file": "Expr_RUIterator.hxx",
+          "sha256": "C5201208D1132F8356CC99B6487133B47645DC80957C890E9CF1928C754B9BDC"
+        },
+        {
+          "file": "Expr_RUIterator.cxx",
+          "sha256": "5F3A0933D6BAD7054BC73EF382E03E95277266583F1B924DF75BB1A69336FC47"
+        }
+      ],
+      "fields": {
+        "myMap": "NCollection_IndexedMap<opencascade::handle<Expr_NamedUnknown>>",
+        "myCurrent": "int"
+      },
+      "declarations": [
+        {
+          "signature": "Expr_RUIterator::Expr_RUIterator(const opencascade::handle<Expr_GeneralRelation> &)",
+          "native_symbol": "??0Expr_RUIterator@@QEAA@AEBV?$handle@VExpr_GeneralRelation@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "rel",
+              "type": "const opencascade::handle<Expr_GeneralRelation> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RUIterator::More() const",
+          "native_symbol": "?More@Expr_RUIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RUIterator::Next()",
+          "native_symbol": "?Next@Expr_RUIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RUIterator::Value() const",
+          "native_symbol": "?Value@Expr_RUIterator@@QEBA?AV?$handle@VExpr_NamedUnknown@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Expr_NamedUnknown>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RUIterator::operator delete(void *)",
+          "native_symbol": "??3Expr_RUIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator delete(void *,void *)",
+          "native_symbol": "??3Expr_RUIterator@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator delete[](void *)",
+          "native_symbol": "??_VExpr_RUIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator new(unsigned long long)",
+          "native_symbol": "??2Expr_RUIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator new(unsigned long long,void *)",
+          "native_symbol": "??2Expr_RUIterator@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator new[](unsigned long long)",
+          "native_symbol": "??_UExpr_RUIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "Expr_RUIterator::Expr_RUIterator(const opencascade::handle<Expr_GeneralRelation> &)",
+          "native_symbol": "??0Expr_RUIterator@@QEAA@AEBV?$handle@VExpr_GeneralRelation@@@opencascade@@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_parameter",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Expr_RUIterator::Next()",
+          "native_symbol": "?Next@Expr_RUIterator@@QEAAXXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "int_max",
+              "field": "myCurrent"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    },
+    {
+      "type": "Expr_RelationIterator",
+      "module": "Express",
+      "header": "Expr_RelationIterator.hxx",
+      "header_sha256": "E79F7B0EE05CCED1EB11535B82E3C8C1B0E9E9A3E6900A561999C003D9166DF5",
+      "sources": [
+        {
+          "file": "Expr_RelationIterator.hxx",
+          "sha256": "E79F7B0EE05CCED1EB11535B82E3C8C1B0E9E9A3E6900A561999C003D9166DF5"
+        },
+        {
+          "file": "Expr_RelationIterator.cxx",
+          "sha256": "EDD4ED9981FE21575C77A3E5890F6F108683AD1445762E2D16D4BCEA334C73D0"
+        }
+      ],
+      "fields": {
+        "myRelation": "NCollection_Array1<opencascade::handle<Expr_SingleRelation>>",
+        "current": "int"
+      },
+      "declarations": [
+        {
+          "signature": "Expr_RelationIterator::Expr_RelationIterator(const opencascade::handle<Expr_GeneralRelation> &)",
+          "native_symbol": "??0Expr_RelationIterator@@QEAA@AEBV?$handle@VExpr_GeneralRelation@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "rel",
+              "type": "const opencascade::handle<Expr_GeneralRelation> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RelationIterator::More() const",
+          "native_symbol": "?More@Expr_RelationIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RelationIterator::Next()",
+          "native_symbol": "?Next@Expr_RelationIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RelationIterator::Value() const",
+          "native_symbol": "?Value@Expr_RelationIterator@@QEBA?AV?$handle@VExpr_SingleRelation@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Expr_SingleRelation>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RelationIterator::operator delete(void *)",
+          "native_symbol": "??3Expr_RelationIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator delete(void *,void *)",
+          "native_symbol": "??3Expr_RelationIterator@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator delete[](void *)",
+          "native_symbol": "??_VExpr_RelationIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator new(unsigned long long)",
+          "native_symbol": "??2Expr_RelationIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator new(unsigned long long,void *)",
+          "native_symbol": "??2Expr_RelationIterator@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator new[](unsigned long long)",
+          "native_symbol": "??_UExpr_RelationIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "Expr_RelationIterator::Expr_RelationIterator(const opencascade::handle<Expr_GeneralRelation> &)",
+          "native_symbol": "??0Expr_RelationIterator@@QEAA@AEBV?$handle@VExpr_GeneralRelation@@@opencascade@@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_parameter",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Expr_RelationIterator::Next()",
+          "native_symbol": "?Next@Expr_RelationIterator@@QEAAXXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "int_max",
+              "field": "current"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    },
+    {
+      "type": "Expr_UnknownIterator",
+      "module": "Express",
+      "header": "Expr_UnknownIterator.hxx",
+      "header_sha256": "6C2F296FF660A1B523EEE5163173F76288D66980781A4E3A8A75E7275CEC8B32",
+      "sources": [
+        {
+          "file": "Expr_UnknownIterator.hxx",
+          "sha256": "6C2F296FF660A1B523EEE5163173F76288D66980781A4E3A8A75E7275CEC8B32"
+        },
+        {
+          "file": "Expr_UnknownIterator.cxx",
+          "sha256": "4965902E0C54E09B6D6DF00462F03BC6A336F4EF10F9D34EEA342EA0A0D5C7B2"
+        }
+      ],
+      "fields": {
+        "myMap": "NCollection_IndexedMap<opencascade::handle<Expr_NamedUnknown>>",
+        "myCurrent": "int"
+      },
+      "declarations": [
+        {
+          "signature": "Expr_UnknownIterator::Expr_UnknownIterator(const opencascade::handle<Expr_GeneralExpression> &)",
+          "native_symbol": "??0Expr_UnknownIterator@@QEAA@AEBV?$handle@VExpr_GeneralExpression@@@opencascade@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "exp",
+              "type": "const opencascade::handle<Expr_GeneralExpression> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::More() const",
+          "native_symbol": "?More@Expr_UnknownIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::Next()",
+          "native_symbol": "?Next@Expr_UnknownIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::Perform(const opencascade::handle<Expr_GeneralExpression> &)",
+          "native_symbol": "?Perform@Expr_UnknownIterator@@AEAAXAEBV?$handle@VExpr_GeneralExpression@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "exp",
+              "type": "const opencascade::handle<Expr_GeneralExpression> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::Value() const",
+          "native_symbol": "?Value@Expr_UnknownIterator@@QEBA?AV?$handle@VExpr_NamedUnknown@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Expr_NamedUnknown>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator delete(void *)",
+          "native_symbol": "??3Expr_UnknownIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator delete(void *,void *)",
+          "native_symbol": "??3Expr_UnknownIterator@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator delete[](void *)",
+          "native_symbol": "??_VExpr_UnknownIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator new(unsigned long long)",
+          "native_symbol": "??2Expr_UnknownIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator new(unsigned long long,void *)",
+          "native_symbol": "??2Expr_UnknownIterator@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator new[](unsigned long long)",
+          "native_symbol": "??_UExpr_UnknownIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "Expr_UnknownIterator::Expr_UnknownIterator(const opencascade::handle<Expr_GeneralExpression> &)",
+          "native_symbol": "??0Expr_UnknownIterator@@QEAA@AEBV?$handle@VExpr_GeneralExpression@@@opencascade@@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_parameter",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Expr_UnknownIterator::Next()",
+          "native_symbol": "?Next@Expr_UnknownIterator@@QEAAXXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "int_max",
+              "field": "myCurrent"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    },
+    {
+      "type": "Interface_CheckIterator",
+      "module": "DataExchange",
+      "header": "Interface_CheckIterator.hxx",
+      "header_sha256": "7CE22F853921FCF58292F387D9A3CE999CD54D827C44BCA60F5B37B998F3D40D",
+      "sources": [
+        {
+          "file": "Interface_CheckIterator.hxx",
+          "sha256": "7CE22F853921FCF58292F387D9A3CE999CD54D827C44BCA60F5B37B998F3D40D"
+        },
+        {
+          "file": "Interface_CheckIterator.cxx",
+          "sha256": "5B5AAD3CF7B96FAAE0BB26A2D9B7C7A24E51012D8EF4B8F90A01D5B35C393B11"
+        }
+      ],
+      "fields": {
+        "thelist": "opencascade::handle<NCollection_HSequence<opencascade::handle<Interface_Check>>>",
+        "thenums": "opencascade::handle<NCollection_HSequence<int>>",
+        "themod": "opencascade::handle<Interface_InterfaceModel>",
+        "thename": "TCollection_AsciiString",
+        "thecurr": "opencascade::handle<Interface_IntVal>"
+      },
+      "declarations": [
+        {
+          "signature": "Interface_CheckIterator::Add(const opencascade::handle<Interface_Check> &,const int)",
+          "native_symbol": "?Add@Interface_CheckIterator@@QEAAXAEBV?$handle@VInterface_Check@@@opencascade@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "ach",
+              "type": "const opencascade::handle<Interface_Check> &",
+              "default": null
+            },
+            {
+              "name": "num",
+              "type": "const int",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::CCheck(const int)",
+          "native_symbol": "?CCheck@Interface_CheckIterator@@QEAAAEAV?$handle@VInterface_Check@@@opencascade@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Interface_Check> &",
+          "parameters": [
+            {
+              "name": "num",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::CCheck(const opencascade::handle<Standard_Transient> &)",
+          "native_symbol": "?CCheck@Interface_CheckIterator@@QEAAAEAV?$handle@VInterface_Check@@@opencascade@@AEBV?$handle@VStandard_Transient@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Interface_Check> &",
+          "parameters": [
+            {
+              "name": "ent",
+              "type": "const opencascade::handle<Standard_Transient> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Check(const int) const",
+          "native_symbol": "?Check@Interface_CheckIterator@@QEBAAEBV?$handle@VInterface_Check@@@opencascade@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Interface_Check> &",
+          "parameters": [
+            {
+              "name": "num",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Check(const opencascade::handle<Standard_Transient> &) const",
+          "native_symbol": "?Check@Interface_CheckIterator@@QEBAAEBV?$handle@VInterface_Check@@@opencascade@@AEBV?$handle@VStandard_Transient@@@3@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Interface_Check> &",
+          "parameters": [
+            {
+              "name": "ent",
+              "type": "const opencascade::handle<Standard_Transient> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Checkeds(const bool,const bool) const",
+          "native_symbol": "?Checkeds@Interface_CheckIterator@@QEBA?AV?$handle@V?$NCollection_HSequence@V?$handle@VStandard_Transient@@@opencascade@@@@@opencascade@@_N0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<NCollection_HSequence<opencascade::handle<Standard_Transient>>>",
+          "parameters": [
+            {
+              "name": "failsonly",
+              "type": "const bool",
+              "default": null
+            },
+            {
+              "name": "global",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Clear()",
+          "native_symbol": "?Clear@Interface_CheckIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Complies(const Interface_CheckStatus) const",
+          "native_symbol": "?Complies@Interface_CheckIterator@@QEBA_NW4Interface_CheckStatus@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "status",
+              "type": "const Interface_CheckStatus",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Destroy()",
+          "native_symbol": "?Destroy@Interface_CheckIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Extract(const Interface_CheckStatus) const",
+          "native_symbol": "?Extract@Interface_CheckIterator@@QEBA?AV1@W4Interface_CheckStatus@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "Interface_CheckIterator",
+          "parameters": [
+            {
+              "name": "status",
+              "type": "const Interface_CheckStatus",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Extract(const char *const,const int,const Interface_CheckStatus) const",
+          "native_symbol": "?Extract@Interface_CheckIterator@@QEBA?AV1@QEBDHW4Interface_CheckStatus@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "Interface_CheckIterator",
+          "parameters": [
+            {
+              "name": "mess",
+              "type": "const char *",
+              "default": null
+            },
+            {
+              "name": "incl",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "status",
+              "type": "const Interface_CheckStatus",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Interface_CheckIterator()",
+          "native_symbol": "??0Interface_CheckIterator@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Interface_CheckIterator(const char *const)",
+          "native_symbol": "??0Interface_CheckIterator@@QEAA@QEBD@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const char *",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::IsEmpty(const bool) const",
+          "native_symbol": "?IsEmpty@Interface_CheckIterator@@QEBA_N_N@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "failsonly",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Merge(Interface_CheckIterator &)",
+          "native_symbol": "?Merge@Interface_CheckIterator@@QEAAXAEAV1@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "Interface_CheckIterator &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Model() const",
+          "native_symbol": "?Model@Interface_CheckIterator@@QEBA?AV?$handle@VInterface_InterfaceModel@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Interface_InterfaceModel>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::More() const",
+          "native_symbol": "?More@Interface_CheckIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Name() const",
+          "native_symbol": "?Name@Interface_CheckIterator@@QEBAPEBDXZ",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Next() const",
+          "native_symbol": "?Next@Interface_CheckIterator@@QEBAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Number() const",
+          "native_symbol": "?Number@Interface_CheckIterator@@QEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Print(Standard_OStream &,const bool,const int) const",
+          "native_symbol": "?Print@Interface_CheckIterator@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_NH@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "failsonly",
+              "type": "const bool",
+              "default": null
+            },
+            {
+              "name": "final",
+              "type": "const int",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Print(Standard_OStream &,const opencascade::handle<Interface_InterfaceModel> &,const bool,const int) const",
+          "native_symbol": "?Print@Interface_CheckIterator@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBV?$handle@VInterface_InterfaceModel@@@opencascade@@_NH@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "model",
+              "type": "const opencascade::handle<Interface_InterfaceModel> &",
+              "default": null
+            },
+            {
+              "name": "failsonly",
+              "type": "const bool",
+              "default": null
+            },
+            {
+              "name": "final",
+              "type": "const int",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Remove(const char *const,const int,const Interface_CheckStatus)",
+          "native_symbol": "?Remove@Interface_CheckIterator@@QEAA_NQEBDHW4Interface_CheckStatus@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "mess",
+              "type": "const char *",
+              "default": null
+            },
+            {
+              "name": "incl",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "status",
+              "type": "const Interface_CheckStatus",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::SetModel(const opencascade::handle<Interface_InterfaceModel> &)",
+          "native_symbol": "?SetModel@Interface_CheckIterator@@QEAAXAEBV?$handle@VInterface_InterfaceModel@@@opencascade@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "model",
+              "type": "const opencascade::handle<Interface_InterfaceModel> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::SetName(const char *const)",
+          "native_symbol": "?SetName@Interface_CheckIterator@@QEAAXQEBD@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const char *",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Start() const",
+          "native_symbol": "?Start@Interface_CheckIterator@@QEBAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Status() const",
+          "native_symbol": "?Status@Interface_CheckIterator@@QEBA?AW4Interface_CheckStatus@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "Interface_CheckStatus",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Value() const",
+          "native_symbol": "?Value@Interface_CheckIterator@@QEBAAEBV?$handle@VInterface_Check@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Interface_Check> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::operator delete(void *)",
+          "native_symbol": "??3Interface_CheckIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator delete(void *,void *)",
+          "native_symbol": "??3Interface_CheckIterator@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator delete[](void *)",
+          "native_symbol": "??_VInterface_CheckIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator new(unsigned long long)",
+          "native_symbol": "??2Interface_CheckIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator new(unsigned long long,void *)",
+          "native_symbol": "??2Interface_CheckIterator@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator new[](unsigned long long)",
+          "native_symbol": "??_UInterface_CheckIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::~Interface_CheckIterator()",
+          "native_symbol": "??_DInterface_CheckIterator@@QEAAXXZ",
+          "kind": "CXXDestructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "Interface_CheckIterator::Merge(Interface_CheckIterator &)",
+          "native_symbol": "?Merge@Interface_CheckIterator@@QEAAXAEAV1@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr",
+              "parameter": 0
+            },
+            {
+              "role": "nonnull_items",
+              "field": "thelist",
+              "parameter": 0
+            },
+            {
+              "role": "distinct_lists",
+              "field": "thelist",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Add(const opencascade::handle<Interface_Check> &,const int)",
+          "native_symbol": "?Add@Interface_CheckIterator@@QEAAXAEBV?$handle@VInterface_Check@@@opencascade@@H@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            },
+            {
+              "role": "nonnull_parameter",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Check(const int) const",
+          "native_symbol": "?Check@Interface_CheckIterator@@QEBAAEBV?$handle@VInterface_Check@@@opencascade@@H@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Check(const opencascade::handle<Standard_Transient> &) const",
+          "native_symbol": "?Check@Interface_CheckIterator@@QEBAAEBV?$handle@VInterface_Check@@@opencascade@@AEBV?$handle@VStandard_Transient@@@3@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::CCheck(const int)",
+          "native_symbol": "?CCheck@Interface_CheckIterator@@QEAAAEAV?$handle@VInterface_Check@@@opencascade@@H@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::CCheck(const opencascade::handle<Standard_Transient> &)",
+          "native_symbol": "?CCheck@Interface_CheckIterator@@QEAAAEAV?$handle@VInterface_Check@@@opencascade@@AEBV?$handle@VStandard_Transient@@@3@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::IsEmpty(const bool) const",
+          "native_symbol": "?IsEmpty@Interface_CheckIterator@@QEBA_N_N@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Status() const",
+          "native_symbol": "?Status@Interface_CheckIterator@@QEBA?AW4Interface_CheckStatus@@XZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Complies(const Interface_CheckStatus) const",
+          "native_symbol": "?Complies@Interface_CheckIterator@@QEBA_NW4Interface_CheckStatus@@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Extract(const Interface_CheckStatus) const",
+          "native_symbol": "?Extract@Interface_CheckIterator@@QEBA?AV1@W4Interface_CheckStatus@@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Extract(const char *const,const int,const Interface_CheckStatus) const",
+          "native_symbol": "?Extract@Interface_CheckIterator@@QEBA?AV1@QEBDHW4Interface_CheckStatus@@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Remove(const char *const,const int,const Interface_CheckStatus)",
+          "native_symbol": "?Remove@Interface_CheckIterator@@QEAA_NQEBDHW4Interface_CheckStatus@@@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Checkeds(const bool,const bool) const",
+          "native_symbol": "?Checkeds@Interface_CheckIterator@@QEBA?AV?$handle@V?$NCollection_HSequence@V?$handle@VStandard_Transient@@@opencascade@@@@@opencascade@@_N0@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Start() const",
+          "native_symbol": "?Start@Interface_CheckIterator@@QEBAXXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::More() const",
+          "native_symbol": "?More@Interface_CheckIterator@@QEBA_NXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Next() const",
+          "native_symbol": "?Next@Interface_CheckIterator@@QEBAXXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "handle_cursor_max",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Value() const",
+          "native_symbol": "?Value@Interface_CheckIterator@@QEBAAEBV?$handle@VInterface_Check@@@opencascade@@XZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Number() const",
+          "native_symbol": "?Number@Interface_CheckIterator@@QEBAHXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Print(Standard_OStream &,const bool,const int) const",
+          "native_symbol": "?Print@Interface_CheckIterator@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@_NH@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Print(Standard_OStream &,const opencascade::handle<Interface_InterfaceModel> &,const bool,const int) const",
+          "native_symbol": "?Print@Interface_CheckIterator@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBV?$handle@VInterface_InterfaceModel@@@opencascade@@_NH@Z",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::~Interface_CheckIterator()",
+          "native_symbol": "??_DInterface_CheckIterator@@QEAAXXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    },
+    {
+      "type": "TopOpeBRepBuild_BlockIterator",
+      "module": "Modeling",
+      "header": "TopOpeBRepBuild_BlockIterator.hxx",
+      "header_sha256": "34591074B471DADF61B9B55B0AAE08741163826A802F3589814CA785E5ABACCF",
+      "sources": [
+        {
+          "file": "TopOpeBRepBuild_BlockIterator.hxx",
+          "sha256": "34591074B471DADF61B9B55B0AAE08741163826A802F3589814CA785E5ABACCF"
+        },
+        {
+          "file": "TopOpeBRepBuild_BlockIterator.cxx",
+          "sha256": "7AD0C243AD76E3F5C6F9636171DF49826588F08AF769EBE141D6736859191855"
+        },
+        {
+          "file": "TopOpeBRepBuild_BlockIterator.lxx",
+          "sha256": "0DB08AD41CDAEF848E021C9F306CE6469F4C7A7BF7E06682D8B9E790BA499194"
+        }
+      ],
+      "fields": {
+        "myLower": "int",
+        "myUpper": "int",
+        "myValue": "int"
+      },
+      "declarations": [
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Extent() const",
+          "native_symbol": "?Extent@TopOpeBRepBuild_BlockIterator@@QEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Initialize()",
+          "native_symbol": "?Initialize@TopOpeBRepBuild_BlockIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::More() const",
+          "native_symbol": "?More@TopOpeBRepBuild_BlockIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Next()",
+          "native_symbol": "?Next@TopOpeBRepBuild_BlockIterator@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::TopOpeBRepBuild_BlockIterator()",
+          "native_symbol": "??0TopOpeBRepBuild_BlockIterator@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::TopOpeBRepBuild_BlockIterator(const int,const int)",
+          "native_symbol": "??0TopOpeBRepBuild_BlockIterator@@QEAA@HH@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "Lower",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Upper",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Value() const",
+          "native_symbol": "?Value@TopOpeBRepBuild_BlockIterator@@QEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator delete(void *)",
+          "native_symbol": "??3TopOpeBRepBuild_BlockIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator delete(void *,void *)",
+          "native_symbol": "??3TopOpeBRepBuild_BlockIterator@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator delete[](void *)",
+          "native_symbol": "??_VTopOpeBRepBuild_BlockIterator@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator new(unsigned long long)",
+          "native_symbol": "??2TopOpeBRepBuild_BlockIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator new(unsigned long long,void *)",
+          "native_symbol": "??2TopOpeBRepBuild_BlockIterator@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator new[](unsigned long long)",
+          "native_symbol": "??_UTopOpeBRepBuild_BlockIterator@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Next()",
+          "native_symbol": "?Next@TopOpeBRepBuild_BlockIterator@@QEAAXXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "int_max",
+              "field": "myValue"
+            }
+          ]
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Extent() const",
+          "native_symbol": "?Extent@TopOpeBRepBuild_BlockIterator@@QEBAHXZ",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "range_extent",
+              "lower": "myLower",
+              "upper": "myUpper"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "Expr_RUIterator",
+      "module": "Express",
+      "header": "Expr_RUIterator.hxx",
+      "header_sha256": "C5201208D1132F8356CC99B6487133B47645DC80957C890E9CF1928C754B9BDC",
+      "sources": [
+        {
+          "file": "Expr_RUIterator.hxx",
+          "sha256": "C5201208D1132F8356CC99B6487133B47645DC80957C890E9CF1928C754B9BDC"
+        },
+        {
+          "file": "Expr_RUIterator.cxx",
+          "sha256": "5F3A0933D6BAD7054BC73EF382E03E95277266583F1B924DF75BB1A69336FC47"
+        }
+      ],
+      "fields": {
+        "myMap": "NCollection_IndexedMap<opencascade::handle<Expr_NamedUnknown>>",
+        "myCurrent": "int"
+      },
+      "declarations": [
+        {
+          "signature": "Expr_RUIterator::Expr_RUIterator(const opencascade::handle<Expr_GeneralRelation> &)",
+          "native_symbol": "_ZN15Expr_RUIteratorC1ERKN11opencascade6handleI20Expr_GeneralRelationEE",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "rel",
+              "type": "const opencascade::handle<Expr_GeneralRelation> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RUIterator::More() const",
+          "native_symbol": "_ZNK15Expr_RUIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RUIterator::Next()",
+          "native_symbol": "_ZN15Expr_RUIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RUIterator::Value() const",
+          "native_symbol": "_ZNK15Expr_RUIterator5ValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Expr_NamedUnknown>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RUIterator::operator delete(void *)",
+          "native_symbol": "_ZN15Expr_RUIteratordlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator delete(void *,void *)",
+          "native_symbol": "_ZN15Expr_RUIteratordlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator delete[](void *)",
+          "native_symbol": "_ZN15Expr_RUIteratordaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator new(unsigned long)",
+          "native_symbol": "_ZN15Expr_RUIteratornwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN15Expr_RUIteratornwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RUIterator::operator new[](unsigned long)",
+          "native_symbol": "_ZN15Expr_RUIteratornaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "Expr_RUIterator::Expr_RUIterator(const opencascade::handle<Expr_GeneralRelation> &)",
+          "native_symbol": "_ZN15Expr_RUIteratorC1ERKN11opencascade6handleI20Expr_GeneralRelationEE",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_parameter",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Expr_RUIterator::Next()",
+          "native_symbol": "_ZN15Expr_RUIterator4NextEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "int_max",
+              "field": "myCurrent"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    },
+    {
+      "type": "Expr_RelationIterator",
+      "module": "Express",
+      "header": "Expr_RelationIterator.hxx",
+      "header_sha256": "E79F7B0EE05CCED1EB11535B82E3C8C1B0E9E9A3E6900A561999C003D9166DF5",
+      "sources": [
+        {
+          "file": "Expr_RelationIterator.hxx",
+          "sha256": "E79F7B0EE05CCED1EB11535B82E3C8C1B0E9E9A3E6900A561999C003D9166DF5"
+        },
+        {
+          "file": "Expr_RelationIterator.cxx",
+          "sha256": "EDD4ED9981FE21575C77A3E5890F6F108683AD1445762E2D16D4BCEA334C73D0"
+        }
+      ],
+      "fields": {
+        "myRelation": "NCollection_Array1<opencascade::handle<Expr_SingleRelation>>",
+        "current": "int"
+      },
+      "declarations": [
+        {
+          "signature": "Expr_RelationIterator::Expr_RelationIterator(const opencascade::handle<Expr_GeneralRelation> &)",
+          "native_symbol": "_ZN21Expr_RelationIteratorC1ERKN11opencascade6handleI20Expr_GeneralRelationEE",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "rel",
+              "type": "const opencascade::handle<Expr_GeneralRelation> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RelationIterator::More() const",
+          "native_symbol": "_ZNK21Expr_RelationIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RelationIterator::Next()",
+          "native_symbol": "_ZN21Expr_RelationIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RelationIterator::Value() const",
+          "native_symbol": "_ZNK21Expr_RelationIterator5ValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Expr_SingleRelation>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_RelationIterator::operator delete(void *)",
+          "native_symbol": "_ZN21Expr_RelationIteratordlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator delete(void *,void *)",
+          "native_symbol": "_ZN21Expr_RelationIteratordlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator delete[](void *)",
+          "native_symbol": "_ZN21Expr_RelationIteratordaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator new(unsigned long)",
+          "native_symbol": "_ZN21Expr_RelationIteratornwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN21Expr_RelationIteratornwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_RelationIterator::operator new[](unsigned long)",
+          "native_symbol": "_ZN21Expr_RelationIteratornaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "Expr_RelationIterator::Expr_RelationIterator(const opencascade::handle<Expr_GeneralRelation> &)",
+          "native_symbol": "_ZN21Expr_RelationIteratorC1ERKN11opencascade6handleI20Expr_GeneralRelationEE",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_parameter",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Expr_RelationIterator::Next()",
+          "native_symbol": "_ZN21Expr_RelationIterator4NextEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "int_max",
+              "field": "current"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    },
+    {
+      "type": "Expr_UnknownIterator",
+      "module": "Express",
+      "header": "Expr_UnknownIterator.hxx",
+      "header_sha256": "6C2F296FF660A1B523EEE5163173F76288D66980781A4E3A8A75E7275CEC8B32",
+      "sources": [
+        {
+          "file": "Expr_UnknownIterator.hxx",
+          "sha256": "6C2F296FF660A1B523EEE5163173F76288D66980781A4E3A8A75E7275CEC8B32"
+        },
+        {
+          "file": "Expr_UnknownIterator.cxx",
+          "sha256": "4965902E0C54E09B6D6DF00462F03BC6A336F4EF10F9D34EEA342EA0A0D5C7B2"
+        }
+      ],
+      "fields": {
+        "myMap": "NCollection_IndexedMap<opencascade::handle<Expr_NamedUnknown>>",
+        "myCurrent": "int"
+      },
+      "declarations": [
+        {
+          "signature": "Expr_UnknownIterator::Expr_UnknownIterator(const opencascade::handle<Expr_GeneralExpression> &)",
+          "native_symbol": "_ZN20Expr_UnknownIteratorC1ERKN11opencascade6handleI22Expr_GeneralExpressionEE",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "exp",
+              "type": "const opencascade::handle<Expr_GeneralExpression> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::More() const",
+          "native_symbol": "_ZNK20Expr_UnknownIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::Next()",
+          "native_symbol": "_ZN20Expr_UnknownIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::Perform(const opencascade::handle<Expr_GeneralExpression> &)",
+          "native_symbol": "_ZN20Expr_UnknownIterator7PerformERKN11opencascade6handleI22Expr_GeneralExpressionEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "exp",
+              "type": "const opencascade::handle<Expr_GeneralExpression> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::Value() const",
+          "native_symbol": "_ZNK20Expr_UnknownIterator5ValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Expr_NamedUnknown>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator delete(void *)",
+          "native_symbol": "_ZN20Expr_UnknownIteratordlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator delete(void *,void *)",
+          "native_symbol": "_ZN20Expr_UnknownIteratordlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator delete[](void *)",
+          "native_symbol": "_ZN20Expr_UnknownIteratordaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator new(unsigned long)",
+          "native_symbol": "_ZN20Expr_UnknownIteratornwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN20Expr_UnknownIteratornwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Expr_UnknownIterator::operator new[](unsigned long)",
+          "native_symbol": "_ZN20Expr_UnknownIteratornaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "Expr_UnknownIterator::Expr_UnknownIterator(const opencascade::handle<Expr_GeneralExpression> &)",
+          "native_symbol": "_ZN20Expr_UnknownIteratorC1ERKN11opencascade6handleI22Expr_GeneralExpressionEE",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_parameter",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Expr_UnknownIterator::Next()",
+          "native_symbol": "_ZN20Expr_UnknownIterator4NextEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "int_max",
+              "field": "myCurrent"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    },
+    {
+      "type": "Interface_CheckIterator",
+      "module": "DataExchange",
+      "header": "Interface_CheckIterator.hxx",
+      "header_sha256": "7CE22F853921FCF58292F387D9A3CE999CD54D827C44BCA60F5B37B998F3D40D",
+      "sources": [
+        {
+          "file": "Interface_CheckIterator.hxx",
+          "sha256": "7CE22F853921FCF58292F387D9A3CE999CD54D827C44BCA60F5B37B998F3D40D"
+        },
+        {
+          "file": "Interface_CheckIterator.cxx",
+          "sha256": "5B5AAD3CF7B96FAAE0BB26A2D9B7C7A24E51012D8EF4B8F90A01D5B35C393B11"
+        }
+      ],
+      "fields": {
+        "thelist": "opencascade::handle<NCollection_HSequence<opencascade::handle<Interface_Check>>>",
+        "thenums": "opencascade::handle<NCollection_HSequence<int>>",
+        "themod": "opencascade::handle<Interface_InterfaceModel>",
+        "thename": "TCollection_AsciiString",
+        "thecurr": "opencascade::handle<Interface_IntVal>"
+      },
+      "declarations": [
+        {
+          "signature": "Interface_CheckIterator::Add(const opencascade::handle<Interface_Check> &,const int)",
+          "native_symbol": "_ZN23Interface_CheckIterator3AddERKN11opencascade6handleI15Interface_CheckEEi",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "ach",
+              "type": "const opencascade::handle<Interface_Check> &",
+              "default": null
+            },
+            {
+              "name": "num",
+              "type": "const int",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::CCheck(const int)",
+          "native_symbol": "_ZN23Interface_CheckIterator6CCheckEi",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Interface_Check> &",
+          "parameters": [
+            {
+              "name": "num",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::CCheck(const opencascade::handle<Standard_Transient> &)",
+          "native_symbol": "_ZN23Interface_CheckIterator6CCheckERKN11opencascade6handleI18Standard_TransientEE",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Interface_Check> &",
+          "parameters": [
+            {
+              "name": "ent",
+              "type": "const opencascade::handle<Standard_Transient> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Check(const int) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5CheckEi",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Interface_Check> &",
+          "parameters": [
+            {
+              "name": "num",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Check(const opencascade::handle<Standard_Transient> &) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5CheckERKN11opencascade6handleI18Standard_TransientEE",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Interface_Check> &",
+          "parameters": [
+            {
+              "name": "ent",
+              "type": "const opencascade::handle<Standard_Transient> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Checkeds(const bool,const bool) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator8CheckedsEbb",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<NCollection_HSequence<opencascade::handle<Standard_Transient>>>",
+          "parameters": [
+            {
+              "name": "failsonly",
+              "type": "const bool",
+              "default": null
+            },
+            {
+              "name": "global",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Clear()",
+          "native_symbol": "_ZN23Interface_CheckIterator5ClearEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Complies(const Interface_CheckStatus) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator8CompliesE21Interface_CheckStatus",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "status",
+              "type": "const Interface_CheckStatus",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Destroy()",
+          "native_symbol": "_ZN23Interface_CheckIterator7DestroyEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Extract(const Interface_CheckStatus) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator7ExtractE21Interface_CheckStatus",
+          "kind": "CXXMethodDecl",
+          "result": "Interface_CheckIterator",
+          "parameters": [
+            {
+              "name": "status",
+              "type": "const Interface_CheckStatus",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Extract(const char *const,const int,const Interface_CheckStatus) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator7ExtractEPKci21Interface_CheckStatus",
+          "kind": "CXXMethodDecl",
+          "result": "Interface_CheckIterator",
+          "parameters": [
+            {
+              "name": "mess",
+              "type": "const char *",
+              "default": null
+            },
+            {
+              "name": "incl",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "status",
+              "type": "const Interface_CheckStatus",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Interface_CheckIterator()",
+          "native_symbol": "_ZN23Interface_CheckIteratorC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Interface_CheckIterator(const char *const)",
+          "native_symbol": "_ZN23Interface_CheckIteratorC1EPKc",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const char *",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::IsEmpty(const bool) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator7IsEmptyEb",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "failsonly",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Merge(Interface_CheckIterator &)",
+          "native_symbol": "_ZN23Interface_CheckIterator5MergeERS_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "other",
+              "type": "Interface_CheckIterator &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Model() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5ModelEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Interface_InterfaceModel>",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::More() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Name() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator4NameEv",
+          "kind": "CXXMethodDecl",
+          "result": "const char *",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Next() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Number() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator6NumberEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Print(Standard_OStream &,const bool,const int) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5PrintERSobi",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "failsonly",
+              "type": "const bool",
+              "default": null
+            },
+            {
+              "name": "final",
+              "type": "const int",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Print(Standard_OStream &,const opencascade::handle<Interface_InterfaceModel> &,const bool,const int) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5PrintERSoRKN11opencascade6handleI24Interface_InterfaceModelEEbi",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "model",
+              "type": "const opencascade::handle<Interface_InterfaceModel> &",
+              "default": null
+            },
+            {
+              "name": "failsonly",
+              "type": "const bool",
+              "default": null
+            },
+            {
+              "name": "final",
+              "type": "const int",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Remove(const char *const,const int,const Interface_CheckStatus)",
+          "native_symbol": "_ZN23Interface_CheckIterator6RemoveEPKci21Interface_CheckStatus",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "mess",
+              "type": "const char *",
+              "default": null
+            },
+            {
+              "name": "incl",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "status",
+              "type": "const Interface_CheckStatus",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::SetModel(const opencascade::handle<Interface_InterfaceModel> &)",
+          "native_symbol": "_ZN23Interface_CheckIterator8SetModelERKN11opencascade6handleI24Interface_InterfaceModelEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "model",
+              "type": "const opencascade::handle<Interface_InterfaceModel> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::SetName(const char *const)",
+          "native_symbol": "_ZN23Interface_CheckIterator7SetNameEPKc",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "const char *",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Start() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5StartEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Status() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator6StatusEv",
+          "kind": "CXXMethodDecl",
+          "result": "Interface_CheckStatus",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::Value() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5ValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Interface_Check> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "Interface_CheckIterator::operator delete(void *)",
+          "native_symbol": "_ZN23Interface_CheckIteratordlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator delete(void *,void *)",
+          "native_symbol": "_ZN23Interface_CheckIteratordlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator delete[](void *)",
+          "native_symbol": "_ZN23Interface_CheckIteratordaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator new(unsigned long)",
+          "native_symbol": "_ZN23Interface_CheckIteratornwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN23Interface_CheckIteratornwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::operator new[](unsigned long)",
+          "native_symbol": "_ZN23Interface_CheckIteratornaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "Interface_CheckIterator::~Interface_CheckIterator()",
+          "native_symbol": "_ZN23Interface_CheckIteratorD1Ev",
+          "kind": "CXXDestructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "Interface_CheckIterator::Merge(Interface_CheckIterator &)",
+          "native_symbol": "_ZN23Interface_CheckIterator5MergeERS_",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr",
+              "parameter": 0
+            },
+            {
+              "role": "nonnull_items",
+              "field": "thelist",
+              "parameter": 0
+            },
+            {
+              "role": "distinct_lists",
+              "field": "thelist",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Add(const opencascade::handle<Interface_Check> &,const int)",
+          "native_symbol": "_ZN23Interface_CheckIterator3AddERKN11opencascade6handleI15Interface_CheckEEi",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            },
+            {
+              "role": "nonnull_parameter",
+              "parameter": 0
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Check(const int) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5CheckEi",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Check(const opencascade::handle<Standard_Transient> &) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5CheckERKN11opencascade6handleI18Standard_TransientEE",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::CCheck(const int)",
+          "native_symbol": "_ZN23Interface_CheckIterator6CCheckEi",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::CCheck(const opencascade::handle<Standard_Transient> &)",
+          "native_symbol": "_ZN23Interface_CheckIterator6CCheckERKN11opencascade6handleI18Standard_TransientEE",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::IsEmpty(const bool) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator7IsEmptyEb",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Status() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator6StatusEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Complies(const Interface_CheckStatus) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator8CompliesE21Interface_CheckStatus",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Extract(const Interface_CheckStatus) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator7ExtractE21Interface_CheckStatus",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Extract(const char *const,const int,const Interface_CheckStatus) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator7ExtractEPKci21Interface_CheckStatus",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Remove(const char *const,const int,const Interface_CheckStatus)",
+          "native_symbol": "_ZN23Interface_CheckIterator6RemoveEPKci21Interface_CheckStatus",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Checkeds(const bool,const bool) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator8CheckedsEbb",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Start() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5StartEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::More() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator4MoreEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Next() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator4NextEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "handle_cursor_max",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Value() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5ValueEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Number() const",
+          "native_symbol": "_ZNK23Interface_CheckIterator6NumberEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            },
+            {
+              "role": "nonnull_field",
+              "field": "thecurr"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Print(Standard_OStream &,const bool,const int) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5PrintERSobi",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::Print(Standard_OStream &,const opencascade::handle<Interface_InterfaceModel> &,const bool,const int) const",
+          "native_symbol": "_ZNK23Interface_CheckIterator5PrintERSoRKN11opencascade6handleI24Interface_InterfaceModelEEbi",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        },
+        {
+          "signature": "Interface_CheckIterator::~Interface_CheckIterator()",
+          "native_symbol": "_ZN23Interface_CheckIteratorD1Ev",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "nonnull_items",
+              "field": "thelist"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    },
+    {
+      "type": "TopOpeBRepBuild_BlockIterator",
+      "module": "Modeling",
+      "header": "TopOpeBRepBuild_BlockIterator.hxx",
+      "header_sha256": "34591074B471DADF61B9B55B0AAE08741163826A802F3589814CA785E5ABACCF",
+      "sources": [
+        {
+          "file": "TopOpeBRepBuild_BlockIterator.hxx",
+          "sha256": "34591074B471DADF61B9B55B0AAE08741163826A802F3589814CA785E5ABACCF"
+        },
+        {
+          "file": "TopOpeBRepBuild_BlockIterator.cxx",
+          "sha256": "7AD0C243AD76E3F5C6F9636171DF49826588F08AF769EBE141D6736859191855"
+        },
+        {
+          "file": "TopOpeBRepBuild_BlockIterator.lxx",
+          "sha256": "0DB08AD41CDAEF848E021C9F306CE6469F4C7A7BF7E06682D8B9E790BA499194"
+        }
+      ],
+      "fields": {
+        "myLower": "int",
+        "myUpper": "int",
+        "myValue": "int"
+      },
+      "declarations": [
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Extent() const",
+          "native_symbol": "_ZNK29TopOpeBRepBuild_BlockIterator6ExtentEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Initialize()",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIterator10InitializeEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::More() const",
+          "native_symbol": "_ZNK29TopOpeBRepBuild_BlockIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Next()",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::TopOpeBRepBuild_BlockIterator()",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIteratorC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::TopOpeBRepBuild_BlockIterator(const int,const int)",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIteratorC1Eii",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "Lower",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Upper",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Value() const",
+          "native_symbol": "_ZNK29TopOpeBRepBuild_BlockIterator5ValueEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator delete(void *)",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIteratordlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator delete(void *,void *)",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIteratordlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator delete[](void *)",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIteratordaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator new(unsigned long)",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIteratornwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIteratornwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::operator new[](unsigned long)",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIteratornaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Next()",
+          "native_symbol": "_ZN29TopOpeBRepBuild_BlockIterator4NextEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "int_max",
+              "field": "myValue"
+            }
+          ]
+        },
+        {
+          "signature": "TopOpeBRepBuild_BlockIterator::Extent() const",
+          "native_symbol": "_ZNK29TopOpeBRepBuild_BlockIterator6ExtentEv",
+          "role": "owned_collection_checks",
+          "checks": [
+            {
+              "role": "range_extent",
+              "lower": "myLower",
+              "upper": "myUpper"
+            }
+          ]
+        }
+      ],
+      "lifetime": "native_value_owns_cursor_and_collections_independent_of_source_proxy",
+      "ownership_reads": "const_compiler_typed_fields_no_public_iterator_calls"
+    }
+  ]
+}

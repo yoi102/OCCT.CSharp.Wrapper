@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WrapperModule>Rendering</WrapperModule>
+    <PackageId>OCCT.Wrapper.Rendering</PackageId>
+    <Description>SWIG-generated OCCT Rendering bindings for .NET 10.</Description>
+  </PropertyGroup>
+  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+  <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">
+    <ProjectReference Include="../OCCT.Wrapper.Visualization/OCCT.Wrapper.Visualization.csproj" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.All" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.D3DHost" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Draw" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Essentials" />
+  </ItemGroup>
+  <Import Project="../Module.targets" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+</Project>

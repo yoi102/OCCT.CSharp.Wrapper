@@ -1,0 +1,2679 @@
+{
+  "schema_version": 1,
+  "records": {
+    "BRepFeat_Form": {
+      "bases": [
+        "BRepBuilderAPI_MakeShape"
+      ],
+      "storage_bases": [
+        "BRepBuilderAPI_MakeShape"
+      ],
+      "storage_complete": true,
+      "abstract": true,
+      "fields": {
+        "myFuse": "bool",
+        "myModify": "bool",
+        "myMap": "NCollection_DataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher>",
+        "myFShape": "TopoDS_Shape",
+        "myLShape": "TopoDS_Shape",
+        "myNewEdges": "NCollection_List<TopoDS_Shape>",
+        "myTgtEdges": "NCollection_List<TopoDS_Shape>",
+        "myPerfSelection": "BRepFeat_PerfSelection",
+        "myJustGluer": "bool",
+        "myJustFeat": "bool",
+        "mySbase": "TopoDS_Shape",
+        "mySkface": "TopoDS_Face",
+        "myGShape": "TopoDS_Shape",
+        "mySFrom": "TopoDS_Shape",
+        "mySUntil": "TopoDS_Shape",
+        "myGluedF": "NCollection_DataMap<TopoDS_Shape, TopoDS_Shape, TopTools_ShapeMapHasher>",
+        "mySbOK": "bool",
+        "mySkOK": "bool",
+        "myGSOK": "bool",
+        "mySFOK": "bool",
+        "mySUOK": "bool",
+        "myGFOK": "bool",
+        "myPSOK": "bool",
+        "myStatusError": "BRepFeat_StatusError"
+      },
+      "methods": [
+        {
+          "signature": "BRepFeat_Form::BRepFeat_Form()",
+          "native_symbol": "_ZN13BRepFeat_FormC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::BarycCurve()",
+          "native_symbol": "_ZN13BRepFeat_Form10BarycCurveEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Curve>",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_Form::BasisShapeValid()",
+          "native_symbol": "_ZN13BRepFeat_Form15BasisShapeValidEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::CurrentStatusError() const",
+          "native_symbol": "_ZNK13BRepFeat_Form18CurrentStatusErrorEv",
+          "kind": "CXXMethodDecl",
+          "result": "BRepFeat_StatusError",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::Curves(NCollection_Sequence<opencascade::handle<Geom_Curve>> &)",
+          "native_symbol": "_ZN13BRepFeat_Form6CurvesER20NCollection_SequenceIN11opencascade6handleI10Geom_CurveEEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "NCollection_Sequence<opencascade::handle<Geom_Curve>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_Form::FirstShape() const",
+          "native_symbol": "_ZNK13BRepFeat_Form10FirstShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "const NCollection_List<TopoDS_Shape> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::Generated(const TopoDS_Shape &)",
+          "native_symbol": "_ZN13BRepFeat_Form9GeneratedERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "const NCollection_List<TopoDS_Shape> &",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_Form::GeneratedShapeValid()",
+          "native_symbol": "_ZN13BRepFeat_Form19GeneratedShapeValidEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::GlobalPerform()",
+          "native_symbol": "_ZN13BRepFeat_Form13GlobalPerformEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::GluedFacesValid()",
+          "native_symbol": "_ZN13BRepFeat_Form15GluedFacesValidEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::IsDeleted(const TopoDS_Shape &)",
+          "native_symbol": "_ZN13BRepFeat_Form9IsDeletedERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_Form::LastShape() const",
+          "native_symbol": "_ZNK13BRepFeat_Form9LastShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "const NCollection_List<TopoDS_Shape> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::Modified(const TopoDS_Shape &)",
+          "native_symbol": "_ZN13BRepFeat_Form8ModifiedERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "const NCollection_List<TopoDS_Shape> &",
+          "parameters": [
+            {
+              "name": "F",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_Form::NewEdges() const",
+          "native_symbol": "_ZNK13BRepFeat_Form8NewEdgesEv",
+          "kind": "CXXMethodDecl",
+          "result": "const NCollection_List<TopoDS_Shape> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::PerfSelectionValid()",
+          "native_symbol": "_ZN13BRepFeat_Form18PerfSelectionValidEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::ShapeFromValid()",
+          "native_symbol": "_ZN13BRepFeat_Form14ShapeFromValidEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::ShapeUntilValid()",
+          "native_symbol": "_ZN13BRepFeat_Form15ShapeUntilValidEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::SketchFaceValid()",
+          "native_symbol": "_ZN13BRepFeat_Form15SketchFaceValidEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::TgtEdges() const",
+          "native_symbol": "_ZNK13BRepFeat_Form8TgtEdgesEv",
+          "kind": "CXXMethodDecl",
+          "result": "const NCollection_List<TopoDS_Shape> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::TransformShapeFU(const int)",
+          "native_symbol": "_ZN13BRepFeat_Form16TransformShapeFUEi",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [
+            {
+              "name": "flag",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::UpdateDescendants(const BRepAlgoAPI_BooleanOperation &,const TopoDS_Shape &,const bool)",
+          "native_symbol": "_ZN13BRepFeat_Form17UpdateDescendantsERK28BRepAlgoAPI_BooleanOperationRK12TopoDS_Shapeb",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "aBOP",
+              "type": "const BRepAlgoAPI_BooleanOperation &",
+              "default": null
+            },
+            {
+              "name": "SResult",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "SkipFace",
+              "type": "const bool",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::UpdateDescendants(const LocOpe_Gluer &)",
+          "native_symbol": "_ZN13BRepFeat_Form17UpdateDescendantsERK12LocOpe_Gluer",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "G",
+              "type": "const LocOpe_Gluer &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::operator delete(void *)",
+          "native_symbol": "_ZN13BRepFeat_FormdlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::operator delete(void *,void *)",
+          "native_symbol": "_ZN13BRepFeat_FormdlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::operator delete[](void *)",
+          "native_symbol": "_ZN13BRepFeat_FormdaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::operator new(unsigned long)",
+          "native_symbol": "_ZN13BRepFeat_FormnwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN13BRepFeat_FormnwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_Form::operator new[](unsigned long)",
+          "native_symbol": "_ZN13BRepFeat_FormnaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    },
+    "BRepFeat_MakePrism": {
+      "bases": [
+        "BRepFeat_Form"
+      ],
+      "storage_bases": [
+        "BRepFeat_Form"
+      ],
+      "storage_complete": true,
+      "abstract": false,
+      "fields": {
+        "myPbase": "TopoDS_Shape",
+        "mySlface": "NCollection_DataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher>",
+        "myDir": "gp_Dir",
+        "myCurves": "NCollection_Sequence<opencascade::handle<Geom_Curve>>",
+        "myBCurve": "opencascade::handle<Geom_Curve>",
+        "myStatusError": "BRepFeat_StatusError"
+      },
+      "methods": [
+        {
+          "signature": "BRepFeat_MakePrism::Add(const TopoDS_Edge &,const TopoDS_Face &)",
+          "native_symbol": "_ZN18BRepFeat_MakePrism3AddERK11TopoDS_EdgeRK11TopoDS_Face",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "E",
+              "type": "const TopoDS_Edge &",
+              "default": null
+            },
+            {
+              "name": "OnFace",
+              "type": "const TopoDS_Face &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::BRepFeat_MakePrism()",
+          "native_symbol": "_ZN18BRepFeat_MakePrismC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::BRepFeat_MakePrism(const TopoDS_Shape &,const TopoDS_Shape &,const TopoDS_Face &,const gp_Dir &,const int,const bool)",
+          "native_symbol": "_ZN18BRepFeat_MakePrismC1ERK12TopoDS_ShapeS2_RK11TopoDS_FaceRK6gp_Dirib",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "Sbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Pbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Skface",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Direction",
+              "type": "const gp_Dir &",
+              "default": null
+            },
+            {
+              "name": "Fuse",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Modify",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::BarycCurve()",
+          "native_symbol": "_ZN18BRepFeat_MakePrism10BarycCurveEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Curve>",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_MakePrism::Curves(NCollection_Sequence<opencascade::handle<Geom_Curve>> &)",
+          "native_symbol": "_ZN18BRepFeat_MakePrism6CurvesER20NCollection_SequenceIN11opencascade6handleI10Geom_CurveEEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "NCollection_Sequence<opencascade::handle<Geom_Curve>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_MakePrism::Init(const TopoDS_Shape &,const TopoDS_Shape &,const TopoDS_Face &,const gp_Dir &,const int,const bool)",
+          "native_symbol": "_ZN18BRepFeat_MakePrism4InitERK12TopoDS_ShapeS2_RK11TopoDS_FaceRK6gp_Dirib",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Sbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Pbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Skface",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Direction",
+              "type": "const gp_Dir &",
+              "default": null
+            },
+            {
+              "name": "Fuse",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Modify",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::Perform(const TopoDS_Shape &)",
+          "native_symbol": "_ZN18BRepFeat_MakePrism7PerformERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::Perform(const TopoDS_Shape &,const TopoDS_Shape &)",
+          "native_symbol": "_ZN18BRepFeat_MakePrism7PerformERK12TopoDS_ShapeS2_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "From",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::Perform(const double)",
+          "native_symbol": "_ZN18BRepFeat_MakePrism7PerformEd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Length",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::PerformFromEnd(const TopoDS_Shape &)",
+          "native_symbol": "_ZN18BRepFeat_MakePrism14PerformFromEndERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "FUntil",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::PerformThruAll()",
+          "native_symbol": "_ZN18BRepFeat_MakePrism14PerformThruAllEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::PerformUntilEnd()",
+          "native_symbol": "_ZN18BRepFeat_MakePrism15PerformUntilEndEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::PerformUntilHeight(const TopoDS_Shape &,const double)",
+          "native_symbol": "_ZN18BRepFeat_MakePrism18PerformUntilHeightERK12TopoDS_Shaped",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Length",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::operator delete(void *)",
+          "native_symbol": "_ZN18BRepFeat_MakePrismdlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::operator delete(void *,void *)",
+          "native_symbol": "_ZN18BRepFeat_MakePrismdlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::operator delete[](void *)",
+          "native_symbol": "_ZN18BRepFeat_MakePrismdaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::operator new(unsigned long)",
+          "native_symbol": "_ZN18BRepFeat_MakePrismnwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN18BRepFeat_MakePrismnwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePrism::operator new[](unsigned long)",
+          "native_symbol": "_ZN18BRepFeat_MakePrismnaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    },
+    "BRepFeat_MakeDPrism": {
+      "bases": [
+        "BRepFeat_Form"
+      ],
+      "storage_bases": [
+        "BRepFeat_Form"
+      ],
+      "storage_complete": true,
+      "abstract": false,
+      "fields": {
+        "myPbase": "TopoDS_Face",
+        "mySlface": "NCollection_DataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher>",
+        "myAngle": "double",
+        "myCurves": "NCollection_Sequence<opencascade::handle<Geom_Curve>>",
+        "myBCurve": "opencascade::handle<Geom_Curve>",
+        "myTopEdges": "NCollection_List<TopoDS_Shape>",
+        "myLatEdges": "NCollection_List<TopoDS_Shape>",
+        "myStatusError": "BRepFeat_StatusError"
+      },
+      "methods": [
+        {
+          "signature": "BRepFeat_MakeDPrism::Add(const TopoDS_Edge &,const TopoDS_Face &)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism3AddERK11TopoDS_EdgeRK11TopoDS_Face",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "E",
+              "type": "const TopoDS_Edge &",
+              "default": null
+            },
+            {
+              "name": "OnFace",
+              "type": "const TopoDS_Face &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::BRepFeat_MakeDPrism()",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrismC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::BRepFeat_MakeDPrism(const TopoDS_Shape &,const TopoDS_Face &,const TopoDS_Face &,const double,const int,const bool)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrismC1ERK12TopoDS_ShapeRK11TopoDS_FaceS5_dib",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "Sbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Pbase",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Skface",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Angle",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "Fuse",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Modify",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::BarycCurve()",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism10BarycCurveEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Curve>",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::BossEdges(const int)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism9BossEdgesEi",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "sig",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::Curves(NCollection_Sequence<opencascade::handle<Geom_Curve>> &)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism6CurvesER20NCollection_SequenceIN11opencascade6handleI10Geom_CurveEEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "NCollection_Sequence<opencascade::handle<Geom_Curve>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::Init(const TopoDS_Shape &,const TopoDS_Face &,const TopoDS_Face &,const double,const int,const bool)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism4InitERK12TopoDS_ShapeRK11TopoDS_FaceS5_dib",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Sbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Pbase",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Skface",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Angle",
+              "type": "const double",
+              "default": null
+            },
+            {
+              "name": "Fuse",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Modify",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::LatEdges()",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism8LatEdgesEv",
+          "kind": "CXXMethodDecl",
+          "result": "const NCollection_List<TopoDS_Shape> &",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::Perform(const TopoDS_Shape &)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism7PerformERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::Perform(const TopoDS_Shape &,const TopoDS_Shape &)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism7PerformERK12TopoDS_ShapeS2_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "From",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::Perform(const double)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism7PerformEd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Height",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::PerformFromEnd(const TopoDS_Shape &)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism14PerformFromEndERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "FUntil",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::PerformThruAll()",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism14PerformThruAllEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::PerformUntilEnd()",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism15PerformUntilEndEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::PerformUntilHeight(const TopoDS_Shape &,const double)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism18PerformUntilHeightERK12TopoDS_Shaped",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Height",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::TopEdges()",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrism8TopEdgesEv",
+          "kind": "CXXMethodDecl",
+          "result": "const NCollection_List<TopoDS_Shape> &",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::operator delete(void *)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrismdlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::operator delete(void *,void *)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrismdlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::operator delete[](void *)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrismdaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::operator new(unsigned long)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrismnwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrismnwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeDPrism::operator new[](unsigned long)",
+          "native_symbol": "_ZN19BRepFeat_MakeDPrismnaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    },
+    "BRepFeat_MakeRevol": {
+      "bases": [
+        "BRepFeat_Form"
+      ],
+      "storage_bases": [
+        "BRepFeat_Form"
+      ],
+      "storage_complete": true,
+      "abstract": false,
+      "fields": {
+        "myPbase": "TopoDS_Shape",
+        "mySlface": "NCollection_DataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher>",
+        "myAxis": "gp_Ax1",
+        "myCurves": "NCollection_Sequence<opencascade::handle<Geom_Curve>>",
+        "myBCurve": "opencascade::handle<Geom_Curve>",
+        "myStatusError": "BRepFeat_StatusError"
+      },
+      "methods": [
+        {
+          "signature": "BRepFeat_MakeRevol::Add(const TopoDS_Edge &,const TopoDS_Face &)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol3AddERK11TopoDS_EdgeRK11TopoDS_Face",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "E",
+              "type": "const TopoDS_Edge &",
+              "default": null
+            },
+            {
+              "name": "OnFace",
+              "type": "const TopoDS_Face &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::BRepFeat_MakeRevol()",
+          "native_symbol": "_ZN18BRepFeat_MakeRevolC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::BRepFeat_MakeRevol(const TopoDS_Shape &,const TopoDS_Shape &,const TopoDS_Face &,const gp_Ax1 &,const int,const bool)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevolC1ERK12TopoDS_ShapeS2_RK11TopoDS_FaceRK6gp_Ax1ib",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "Sbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Pbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Skface",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Axis",
+              "type": "const gp_Ax1 &",
+              "default": null
+            },
+            {
+              "name": "Fuse",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Modify",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::BarycCurve()",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol10BarycCurveEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Curve>",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::Curves(NCollection_Sequence<opencascade::handle<Geom_Curve>> &)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol6CurvesER20NCollection_SequenceIN11opencascade6handleI10Geom_CurveEEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "NCollection_Sequence<opencascade::handle<Geom_Curve>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::Init(const TopoDS_Shape &,const TopoDS_Shape &,const TopoDS_Face &,const gp_Ax1 &,const int,const bool)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol4InitERK12TopoDS_ShapeS2_RK11TopoDS_FaceRK6gp_Ax1ib",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Sbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Pbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Skface",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Axis",
+              "type": "const gp_Ax1 &",
+              "default": null
+            },
+            {
+              "name": "Fuse",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Modify",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::Perform(const TopoDS_Shape &)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol7PerformERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::Perform(const TopoDS_Shape &,const TopoDS_Shape &)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol7PerformERK12TopoDS_ShapeS2_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "From",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::Perform(const double)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol7PerformEd",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Angle",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::PerformThruAll()",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol14PerformThruAllEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::PerformUntilAngle(const TopoDS_Shape &,const double)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevol17PerformUntilAngleERK12TopoDS_Shaped",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Angle",
+              "type": "const double",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::operator delete(void *)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevoldlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::operator delete(void *,void *)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevoldlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::operator delete[](void *)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevoldaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::operator new(unsigned long)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevolnwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevolnwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakeRevol::operator new[](unsigned long)",
+          "native_symbol": "_ZN18BRepFeat_MakeRevolnaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    },
+    "BRepFeat_MakePipe": {
+      "bases": [
+        "BRepFeat_Form"
+      ],
+      "storage_bases": [
+        "BRepFeat_Form"
+      ],
+      "storage_complete": true,
+      "abstract": false,
+      "fields": {
+        "myPbase": "TopoDS_Shape",
+        "mySkface": "TopoDS_Face",
+        "mySlface": "NCollection_DataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher>",
+        "mySpine": "TopoDS_Wire",
+        "myCurves": "NCollection_Sequence<opencascade::handle<Geom_Curve>>",
+        "myBCurve": "opencascade::handle<Geom_Curve>"
+      },
+      "methods": [
+        {
+          "signature": "BRepFeat_MakePipe::Add(const TopoDS_Edge &,const TopoDS_Face &)",
+          "native_symbol": "_ZN17BRepFeat_MakePipe3AddERK11TopoDS_EdgeRK11TopoDS_Face",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "E",
+              "type": "const TopoDS_Edge &",
+              "default": null
+            },
+            {
+              "name": "OnFace",
+              "type": "const TopoDS_Face &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::BRepFeat_MakePipe()",
+          "native_symbol": "_ZN17BRepFeat_MakePipeC1Ev",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::BRepFeat_MakePipe(const TopoDS_Shape &,const TopoDS_Shape &,const TopoDS_Face &,const TopoDS_Wire &,const int,const bool)",
+          "native_symbol": "_ZN17BRepFeat_MakePipeC1ERK12TopoDS_ShapeS2_RK11TopoDS_FaceRK11TopoDS_Wireib",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "Sbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Pbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Skface",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Spine",
+              "type": "const TopoDS_Wire &",
+              "default": null
+            },
+            {
+              "name": "Fuse",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Modify",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::BarycCurve()",
+          "native_symbol": "_ZN17BRepFeat_MakePipe10BarycCurveEv",
+          "kind": "CXXMethodDecl",
+          "result": "opencascade::handle<Geom_Curve>",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_MakePipe::Curves(NCollection_Sequence<opencascade::handle<Geom_Curve>> &)",
+          "native_symbol": "_ZN17BRepFeat_MakePipe6CurvesER20NCollection_SequenceIN11opencascade6handleI10Geom_CurveEEE",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "S",
+              "type": "NCollection_Sequence<opencascade::handle<Geom_Curve>> &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false,
+          "virtual_method": true
+        },
+        {
+          "signature": "BRepFeat_MakePipe::Init(const TopoDS_Shape &,const TopoDS_Shape &,const TopoDS_Face &,const TopoDS_Wire &,const int,const bool)",
+          "native_symbol": "_ZN17BRepFeat_MakePipe4InitERK12TopoDS_ShapeS2_RK11TopoDS_FaceRK11TopoDS_Wireib",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Sbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Pbase",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Skface",
+              "type": "const TopoDS_Face &",
+              "default": null
+            },
+            {
+              "name": "Spine",
+              "type": "const TopoDS_Wire &",
+              "default": null
+            },
+            {
+              "name": "Fuse",
+              "type": "const int",
+              "default": null
+            },
+            {
+              "name": "Modify",
+              "type": "const bool",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::Perform()",
+          "native_symbol": "_ZN17BRepFeat_MakePipe7PerformEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::Perform(const TopoDS_Shape &)",
+          "native_symbol": "_ZN17BRepFeat_MakePipe7PerformERK12TopoDS_Shape",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::Perform(const TopoDS_Shape &,const TopoDS_Shape &)",
+          "native_symbol": "_ZN17BRepFeat_MakePipe7PerformERK12TopoDS_ShapeS2_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "From",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "Until",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::operator delete(void *)",
+          "native_symbol": "_ZN17BRepFeat_MakePipedlEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::operator delete(void *,void *)",
+          "native_symbol": "_ZN17BRepFeat_MakePipedlEPvS0_",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::operator delete[](void *)",
+          "native_symbol": "_ZN17BRepFeat_MakePipedaEPv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::operator new(unsigned long)",
+          "native_symbol": "_ZN17BRepFeat_MakePipenwEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::operator new(unsigned long,void *)",
+          "native_symbol": "_ZN17BRepFeat_MakePipenwEmPv",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        },
+        {
+          "signature": "BRepFeat_MakePipe::operator new[](unsigned long)",
+          "native_symbol": "_ZN17BRepFeat_MakePipenaEm",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true,
+          "virtual_method": false
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "header": "BRepFeat_Form.hxx",
+      "file": "BRepFeat_Form.hxx",
+      "sha256": "9E0C68F273AC8752B71F5376A51523AF4E94F109E86242CB3FA15B8D840524F2"
+    },
+    {
+      "header": "BRepFeat_Form.hxx",
+      "file": "BRepFeat_Form.cxx",
+      "sha256": "A83758874F9038D0D75BAB07396AFBC2976EABCB99A192663BDD7DC579D4B5CB"
+    },
+    {
+      "header": "BRepFeat_Form.hxx",
+      "file": "BRepFeat_Form.lxx",
+      "sha256": "A77CAF96AD5113DACB83748E3EE244D4AFB413976349730AEC8FA0529F6AE487"
+    },
+    {
+      "header": "BRepFeat_MakePrism.hxx",
+      "file": "BRepFeat_MakePrism.hxx",
+      "sha256": "390137C55ADA5817486C955398D8A40A32E8A0EACA9A2C4C1A6AE1DEF93CF8D5"
+    },
+    {
+      "header": "BRepFeat_MakePrism.hxx",
+      "file": "BRepFeat_MakePrism.cxx",
+      "sha256": "7BF670A1FBE68F5367FED060C44A67F30721CEDAC8B977F4A9786B1837C82D18"
+    },
+    {
+      "header": "BRepFeat_MakePrism.hxx",
+      "file": "BRepFeat_MakePrism.lxx",
+      "sha256": "DED74E0824BDB031D0D9E21B4759F31CE6485C7A2D2682919CAB21A3FD9C30B3"
+    },
+    {
+      "header": "BRepFeat_MakeDPrism.hxx",
+      "file": "BRepFeat_MakeDPrism.hxx",
+      "sha256": "3327FE355AAF40BCAD06271A397BD6C71DF53D2B9E385CD0EBE76E0EAA9E7E11"
+    },
+    {
+      "header": "BRepFeat_MakeDPrism.hxx",
+      "file": "BRepFeat_MakeDPrism.cxx",
+      "sha256": "D011C7061A8DE5F388C25CF14362DD020756BB877B9B1F9A75DF982D046D2923"
+    },
+    {
+      "header": "BRepFeat_MakeRevol.hxx",
+      "file": "BRepFeat_MakeRevol.hxx",
+      "sha256": "B42B049EB3AFEB382D1712E43E40A0EE608E156BC7B22C8E23D81537D2A3E4CD"
+    },
+    {
+      "header": "BRepFeat_MakeRevol.hxx",
+      "file": "BRepFeat_MakeRevol.cxx",
+      "sha256": "8D247EA59BB611A2C3E2ED57D18B3A8472A77AFD70344E015D4D238C32374828"
+    },
+    {
+      "header": "BRepFeat_MakeRevol.hxx",
+      "file": "BRepFeat_MakeRevol.lxx",
+      "sha256": "45877FDAD7B733E98D8EEF53ECCEC49A4EBB67A3B2BC5240914D9461E9547E03"
+    },
+    {
+      "header": "BRepFeat_MakePipe.hxx",
+      "file": "BRepFeat_MakePipe.hxx",
+      "sha256": "979821C8A974D2A9E2894FADE2BC19E9461EE22A1F03866F25925659D0391305"
+    },
+    {
+      "header": "BRepFeat_MakePipe.hxx",
+      "file": "BRepFeat_MakePipe.cxx",
+      "sha256": "E7D81244CCFF2E7D373F6FE7FFC71A91B79F8DE7B8DDEF48CFEEEB3BA4794CA2"
+    },
+    {
+      "header": "BRepFeat_MakePipe.hxx",
+      "file": "BRepFeat_MakePipe.lxx",
+      "sha256": "DDC12AD7EBCA5CE0241281A53C90E9357804F9E1E8598EAF3D56D46C408B0D92"
+    },
+    {
+      "header": "TopoDS_Shape.hxx",
+      "file": "TopoDS_Shape.hxx",
+      "sha256": "9535F666D49437F72151A484DAF9F60D065AC59D0DC765866211427E94085F65"
+    },
+    {
+      "header": "TopTools_ShapeMapHasher.hxx",
+      "file": "TopTools_ShapeMapHasher.hxx",
+      "sha256": "0F10C93946DF144FA1CC46433B29C78EAD9D87CE991B6968886E8EAE01D60B8D"
+    },
+    {
+      "header": "NCollection_DataMap.hxx",
+      "file": "NCollection_DataMap.hxx",
+      "sha256": "5224F18E42B517ADB5C93F38C98FDC404EBF75388DA43AE68BABE96DB390E24F"
+    },
+    {
+      "header": "NCollection_List.hxx",
+      "file": "NCollection_List.hxx",
+      "sha256": "A16CCC74B4EFC4B8A41AD2F2745F49C09A3F49EF72D03C12B5690BFF8C595BE6"
+    },
+    {
+      "header": "NCollection_BaseList.hxx",
+      "file": "NCollection_BaseList.hxx",
+      "sha256": "853715A23420A5B9C42F4C25504BB642109F085D418890370A978AAB5B8D00A2"
+    },
+    {
+      "header": "NCollection_ListNode.hxx",
+      "file": "NCollection_ListNode.hxx",
+      "sha256": "BB81BD9B62B55DC911E8C078ACA64484E053AE2BD1D6524F893B8D7357057D75"
+    }
+  ]
+}

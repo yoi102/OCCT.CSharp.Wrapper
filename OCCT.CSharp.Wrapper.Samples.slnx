@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Consumers/">
+    <Project Path="samples/ModelingStep/ModelingStep.csproj" />
+    <Project Path="samples/XdeAssembly/XdeAssembly.csproj" />
+    <Project Path="samples/MeshExport/MeshExport.csproj" />
+    <Project Path="samples/EssentialsSuite/EssentialsSuite.csproj" />
+    <Project Path="samples/Viewer.Wpf/Viewer.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/DeferredChecks/">
+    <Project Path="tests/Production.Consumer/Production.Consumer.csproj" />
+  </Folder>
+</Solution>

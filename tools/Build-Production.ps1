@@ -1,0 +1,18 @@
+#requires -Version 7.4
+param(
+    [Parameter(Mandatory)][string]$RunId,
+    [Parameter(Mandatory)][string]$Python,
+    [Parameter(Mandatory)][string]$ToolDescriptor,
+    [Parameter(Mandatory)][string]$ToolchainLock,
+    [string]$ProductionConfig = 'generator/config/production.json',
+    [ValidateSet('Release')][string]$Configuration = 'Release',
+    [ValidateSet('win-x64')][string]$Rid = 'win-x64',
+    [ValidateSet('Generate','Build','Pack')][string]$Action = 'Build'
+)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot
+$descriptor = Get-Content -LiteralPath $ToolDescriptor -Raw | ConvertFrom-Json
+if ($descriptor.rid -ne $Rid) { throw 'Tool descriptor RID differs from the requested build.' }
+# Compiler/SDK paths come from the descriptor, not a floating VS installation.
+& $Python "$PSScriptRoot/production.py" --workspace $root --config $ProductionConfig --descriptor $ToolDescriptor --tool-lock $ToolchainLock --run-id $RunId --action $Action
+if ($LASTEXITCODE -ne 0) { throw "Production $Action failed with exit code $LASTEXITCODE. Keep the run evidence." }

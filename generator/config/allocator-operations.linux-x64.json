@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "rid": "linux-x64",
+  "scope": "Original frozen allocator declarations, retained virtual dispatch; no original definition flags rewritten",
+  "types": [
+    {
+      "type": "NCollection_BaseAllocator",
+      "methods": [
+        {
+          "name": "Allocate",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_BaseAllocator::Allocate(const unsigned long)",
+          "native_symbol": "_ZN25NCollection_BaseAllocator8AllocateEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "AllocateOptimal",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_BaseAllocator::AllocateOptimal(const unsigned long)",
+          "native_symbol": "_ZN25NCollection_BaseAllocator15AllocateOptimalEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "Free",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_BaseAllocator::Free(void *)",
+          "native_symbol": "_ZN25NCollection_BaseAllocator4FreeEPv",
+          "result": "void",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "void *"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "NCollection_HeapAllocator",
+      "methods": [
+        {
+          "name": "Allocate",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_HeapAllocator::Allocate(const unsigned long)",
+          "native_symbol": "_ZN25NCollection_HeapAllocator8AllocateEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "AllocateOptimal",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_HeapAllocator::AllocateOptimal(const unsigned long)",
+          "native_symbol": "_ZN25NCollection_HeapAllocator15AllocateOptimalEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "Free",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_HeapAllocator::Free(void *)",
+          "native_symbol": "_ZN25NCollection_HeapAllocator4FreeEPv",
+          "result": "void",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "void *"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "NCollection_IncAllocator",
+      "methods": [
+        {
+          "name": "Allocate",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_IncAllocator::Allocate(const unsigned long)",
+          "native_symbol": "_ZN24NCollection_IncAllocator8AllocateEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "AllocateOptimal",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_IncAllocator::AllocateOptimal(const unsigned long)",
+          "native_symbol": "_ZN24NCollection_IncAllocator15AllocateOptimalEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "Free",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_IncAllocator::Free(void *)",
+          "native_symbol": "_ZN24NCollection_IncAllocator4FreeEPv",
+          "result": "void",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "void *"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "NCollection_AccAllocator",
+      "methods": [
+        {
+          "name": "Allocate",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_AccAllocator::Allocate(const unsigned long)",
+          "native_symbol": "_ZN24NCollection_AccAllocator8AllocateEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "AllocateOptimal",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_AccAllocator::AllocateOptimal(const unsigned long)",
+          "native_symbol": "_ZN24NCollection_AccAllocator15AllocateOptimalEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "Free",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_AccAllocator::Free(void *)",
+          "native_symbol": "_ZN24NCollection_AccAllocator4FreeEPv",
+          "result": "void",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "void *"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "NCollection_AlignedAllocator",
+      "methods": [
+        {
+          "name": "Allocate",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_AlignedAllocator::Allocate(const unsigned long)",
+          "native_symbol": "_ZN28NCollection_AlignedAllocator8AllocateEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "AllocateOptimal",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_AlignedAllocator::AllocateOptimal(const unsigned long)",
+          "native_symbol": "_ZN28NCollection_AlignedAllocator15AllocateOptimalEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "Free",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_AlignedAllocator::Free(void *)",
+          "native_symbol": "_ZN28NCollection_AlignedAllocator4FreeEPv",
+          "result": "void",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "void *"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "NCollection_WinHeapAllocator",
+      "methods": [
+        {
+          "name": "Allocate",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_WinHeapAllocator::Allocate(const unsigned long)",
+          "native_symbol": "_ZN28NCollection_WinHeapAllocator8AllocateEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "AllocateOptimal",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_WinHeapAllocator::AllocateOptimal(const unsigned long)",
+          "native_symbol": "_ZN28NCollection_WinHeapAllocator15AllocateOptimalEm",
+          "result": "void *",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "const unsigned long"
+          ]
+        },
+        {
+          "name": "Free",
+          "kind": "CXXMethodDecl",
+          "signature": "NCollection_WinHeapAllocator::Free(void *)",
+          "native_symbol": "_ZN28NCollection_WinHeapAllocator4FreeEPv",
+          "result": "void",
+          "access": "public",
+          "static": false,
+          "const": false,
+          "virtual_method": true,
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "parameters": [
+            "void *"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "description": "Initialize borrowed character field to null; does not change borrowed/owning storage semantics or add a field",
+  "edits": [
+    {
+      "before": "  thetype = Interface_ParamMisc;\n  thenum  = 0;",
+      "after": "  thetype = Interface_ParamMisc;\n  theval  = nullptr;\n  thenum  = 0;"
+    }
+  ]
+}

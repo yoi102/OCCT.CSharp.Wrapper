@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WrapperModule>Topology</WrapperModule>
+    <PackageId>OCCT.Wrapper.Topology</PackageId>
+    <Description>SWIG-generated OCCT Topology bindings for .NET 10.</Description>
+    <IsPackable Condition="'$(WrapperProfile)' != 'Bootstrap'">false</IsPackable>
+  </PropertyGroup>
+  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+  <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">
+    <ProjectReference Include="../OCCT.Wrapper.Foundation/OCCT.Wrapper.Foundation.csproj" />
+    <ProjectReference Include="../OCCT.Wrapper.Geometry/OCCT.Wrapper.Geometry.csproj" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.All" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Cascade" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.D3DHost" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.DataExchange" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Draw" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Essentials" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.GLTF" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.IGES" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.IVtk" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Mesh" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.MeshExchange" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.MeshVS" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Modeling" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.OBJ" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.OCAF" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.PLY" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Rendering" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.STEP" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.STL" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.TObj" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.VRML" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Visualization" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.XDE" />
+  </ItemGroup>
+  <Import Project="../Module.targets" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+</Project>

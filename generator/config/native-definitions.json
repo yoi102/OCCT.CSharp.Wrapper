@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "scope": "Hash-locked pristine upstream units or exact reviewed Clang-selected private definition ranges, compiled once into their owning bridge; no upstream file edits or private C# API admission",
+  "win-x64": [
+    {
+      "type": "BRepGraph_UsagePath",
+      "module": "Topology",
+      "toolkit": "TKBRep",
+      "header": "BRepGraph_UsagePath.hxx",
+      "source": "BRepGraph_UsagePath.cxx",
+      "sha256": "2AB7201A2389FD3E5F7FABE1664C7F95C242421EF743C8A61FE5C2AFF5B1D511",
+      "reason": "OCCT 8.0.1 defines IsEqual and HashCode without DLL export annotations; inline operator== also needs IsEqual",
+      "methods": {
+        "BRepGraph_UsagePath::IsEqual(const BRepGraph_UsagePath &) const": "?IsEqual@BRepGraph_UsagePath@@QEBA_NAEBV1@@Z",
+        "BRepGraph_UsagePath::HashCode() const": "?HashCode@BRepGraph_UsagePath@@QEBA_KXZ"
+      }
+    },
+    {
+      "mode": "private_definition_slices",
+      "type": "BRepMesh_EdgeDiscret",
+      "module": "Mesh",
+      "toolkit": "TKMesh",
+      "header": "BRepMesh_EdgeDiscret.hxx",
+      "header_sha256": "F403A99341CAAC74B5432598B3EF4B915EB3A886AAEB112FF19175D9D91342DA",
+      "source": "BRepMesh_EdgeDiscret.cxx",
+      "sha256": "B98326849DD038A55271667E2BA78FB40B22F850036791944EBF62FF3A46E73B",
+      "reason": "Public inline call operators require private definitions not exported by pristine OCCT 8.0.1; compile exact reviewed source ranges only, without public methods/RTTI or private API admission",
+      "public_roots": {
+        "BRepMesh_EdgeDiscret::operator()(const int) const": "??RBRepMesh_EdgeDiscret@@QEBAXH@Z"
+      },
+      "methods": {
+        "BRepMesh_EdgeDiscret::process(const int) const": "?process@BRepMesh_EdgeDiscret@@AEBAXH@Z",
+        "BRepMesh_EdgeDiscret::checkExistingPolygonAndUpdateStatus(const IMeshData::IEdgeHandle &,const IMeshData::IPCurveHandle &) const": "?checkExistingPolygonAndUpdateStatus@BRepMesh_EdgeDiscret@@AEBANAEBV?$handle@VIMeshData_Edge@@@opencascade@@AEBV?$handle@VIMeshData_PCurve@@@3@@Z"
+      },
+      "fragments": [
+        {
+          "kind": "preamble",
+          "begin": 0,
+          "end": 1083,
+          "sha256": "70000110D918C46D0691F76EF6BB1EBF7553E1023CBDF56087AADDDFCD640057"
+        },
+        {
+          "kind": "private_method",
+          "begin": 3809,
+          "end": 6730,
+          "sha256": "FEE6D6309DAFEF75A70A62A20EDDCD42644916A27C16A107F126AB02EA0E2079",
+          "signature": "BRepMesh_EdgeDiscret::process(const int) const",
+          "native_symbol": "?process@BRepMesh_EdgeDiscret@@AEBAXH@Z",
+          "clang_kind": "CXXMethodDecl"
+        },
+        {
+          "kind": "private_method",
+          "begin": 6833,
+          "end": 8127,
+          "sha256": "98B30A9B5208B806B672C026591322D4D752639B8E2406C35A29E7776B6EBE21",
+          "signature": "BRepMesh_EdgeDiscret::checkExistingPolygonAndUpdateStatus(const IMeshData::IEdgeHandle &,const IMeshData::IPCurveHandle &) const",
+          "native_symbol": "?checkExistingPolygonAndUpdateStatus@BRepMesh_EdgeDiscret@@AEBANAEBV?$handle@VIMeshData_Edge@@@opencascade@@AEBV?$handle@VIMeshData_PCurve@@@3@@Z",
+          "clang_kind": "CXXMethodDecl"
+        }
+      ]
+    },
+    {
+      "mode": "private_definition_slices",
+      "type": "BRepMesh_FaceChecker",
+      "module": "Mesh",
+      "toolkit": "TKMesh",
+      "header": "BRepMesh_FaceChecker.hxx",
+      "header_sha256": "F5F4DFCF6C78C1196684B3C22A89CC28EBED5E699ED3264ADB99381E7EB82498",
+      "source": "BRepMesh_FaceChecker.cxx",
+      "sha256": "65BB5E3DAF348E93726C5893489729B58448C1E9BF005EAE2B17358C8304E520",
+      "reason": "Public inline call operators require private definitions not exported by pristine OCCT 8.0.1; compile exact reviewed source ranges only, without public methods/RTTI or private API admission",
+      "public_roots": {
+        "BRepMesh_FaceChecker::operator()(const int) const": "??RBRepMesh_FaceChecker@@QEBAXH@Z"
+      },
+      "methods": {
+        "BRepMesh_FaceChecker::collectSegments()": "?collectSegments@BRepMesh_FaceChecker@@AEAAXXZ",
+        "BRepMesh_FaceChecker::perform(const int) const": "?perform@BRepMesh_FaceChecker@@AEBAXH@Z",
+        "BRepMesh_FaceChecker::collectResult()": "?collectResult@BRepMesh_FaceChecker@@AEAAXXZ"
+      },
+      "fragments": [
+        {
+          "kind": "preamble",
+          "begin": 0,
+          "end": 849,
+          "sha256": "0AB6F0A8AB52E6EFCBA44164EDD4CA971B8EF378B809A6778762001309069351"
+        },
+        {
+          "kind": "anonymous_namespace",
+          "begin": 919,
+          "end": 7104,
+          "sha256": "945A4D66CA17D7045A15A6166D4A128C07D8991F3F1BBE50FEF5306525257E79",
+          "clang_declarations": [
+            {
+              "name": "MaxTangentAngle",
+              "clang_kind": "VarDecl",
+              "begin": 931,
+              "end": 978,
+              "ast_sha256": "7DF1E25BA760B2B8A45391D9C12580F45BB01DAC197B4E476054CC513A1533AC",
+              "ast_path": "G:\\proCache\\OCCT.CSharp.Wrapper\\mesh-closure-01\\BRepMesh_FaceChecker-MaxTangentAngle.ast.jsons"
+            },
+            {
+              "name": "SegmentsFiller",
+              "clang_kind": "CXXRecordDecl",
+              "begin": 1056,
+              "end": 3633,
+              "ast_sha256": "302C222352DD8D2F3A1876FED57BE1C39BE5BB2917560FC9AC37530BFB05DEF8",
+              "ast_path": "G:\\proCache\\OCCT.CSharp.Wrapper\\mesh-closure-01\\BRepMesh_FaceChecker-SegmentsFiller.ast.jsons"
+            },
+            {
+              "name": "BndBox2dTreeSelector",
+              "clang_kind": "CXXRecordDecl",
+              "begin": 3712,
+              "end": 7088,
+              "ast_sha256": "9F41E2E816E992AA3F160D9A68FF25D19EF5EA8918439C09E4911B86473E4CA6",
+              "ast_path": "G:\\proCache\\OCCT.CSharp.Wrapper\\mesh-closure-01\\BRepMesh_FaceChecker-BndBox2dTreeSelector.ast.jsons"
+            }
+          ]
+        },
+        {
+          "kind": "private_method",
+          "begin": 8144,
+          "end": 8430,
+          "sha256": "7F14329EF9493582271EF8FFF1DD1A0CD121A243DAC4B5FEBFF11B5FA3834DE3",
+          "signature": "BRepMesh_FaceChecker::collectSegments()",
+          "native_symbol": "?collectSegments@BRepMesh_FaceChecker@@AEAAXXZ",
+          "clang_kind": "CXXMethodDecl"
+        },
+        {
+          "kind": "private_method",
+          "begin": 8533,
+          "end": 10056,
+          "sha256": "EADDC3C9B17C1B552DC9E34DB1A576A64F8E71DBFCD99EA67BFE3851BA77FA49",
+          "signature": "BRepMesh_FaceChecker::perform(const int) const",
+          "native_symbol": "?perform@BRepMesh_FaceChecker@@AEBAXH@Z",
+          "clang_kind": "CXXMethodDecl"
+        },
+        {
+          "kind": "private_method",
+          "begin": 10159,
+          "end": 10476,
+          "sha256": "2D865DC72E49FE18148AF3B05EF44AC353FDD99ED7DC6D3F5C6785D4A42E3369",
+          "signature": "BRepMesh_FaceChecker::collectResult()",
+          "native_symbol": "?collectResult@BRepMesh_FaceChecker@@AEAAXXZ",
+          "clang_kind": "CXXMethodDecl"
+        }
+      ]
+    },
+    {
+      "mode": "private_definition_slices",
+      "type": "BRepMesh_ModelHealer",
+      "module": "Mesh",
+      "toolkit": "TKMesh",
+      "header": "BRepMesh_ModelHealer.hxx",
+      "header_sha256": "86B76A23464BE0F25C343EEE7BBE765174CC2DF54C1E5335443BA998A04AB2C0",
+      "source": "BRepMesh_ModelHealer.cxx",
+      "sha256": "ED95C3CAFE6AE6658D1A3A5C74705E48F8DBF78353D7CD5D1358F575E2C2A908",
+      "reason": "Public inline call operators require private definitions not exported by pristine OCCT 8.0.1; compile exact reviewed source ranges only, without public methods/RTTI or private API admission",
+      "public_roots": {
+        "BRepMesh_ModelHealer::operator()(const int) const": "??RBRepMesh_ModelHealer@@QEBAXH@Z",
+        "BRepMesh_ModelHealer::operator()(const IMeshData::IFaceHandle &) const": "??RBRepMesh_ModelHealer@@QEBAXAEBV?$handle@VIMeshData_Face@@@opencascade@@@Z"
+      },
+      "methods": {
+        "BRepMesh_ModelHealer::amplifyEdges()": "?amplifyEdges@BRepMesh_ModelHealer@@AEAAXXZ",
+        "BRepMesh_ModelHealer::popEdgesToUpdate(IMeshData::MapOfIEdgePtr &)": "?popEdgesToUpdate@BRepMesh_ModelHealer@@AEAA_NAEAV?$NCollection_Shared@V?$NCollection_Map@PEAVIMeshData_Edge@@U?$NCollection_DefaultHasher@PEAVIMeshData_Edge@@@@@@X@@@Z",
+        "BRepMesh_ModelHealer::process(const IMeshData::IFaceHandle &) const": "?process@BRepMesh_ModelHealer@@AEBAXAEBV?$handle@VIMeshData_Face@@@opencascade@@@Z",
+        "BRepMesh_ModelHealer::fixFaceBoundaries(const IMeshData::IFaceHandle &) const": "?fixFaceBoundaries@BRepMesh_ModelHealer@@AEBAXAEBV?$handle@VIMeshData_Face@@@opencascade@@@Z",
+        "BRepMesh_ModelHealer::getCommonVertex(const IMeshData::IEdgeHandle &,const IMeshData::IEdgeHandle &) const": "?getCommonVertex@BRepMesh_ModelHealer@@AEBA?AVTopoDS_Vertex@@AEBV?$handle@VIMeshData_Edge@@@opencascade@@0@Z",
+        "BRepMesh_ModelHealer::connectClosestPoints(const IMeshData::IPCurveHandle &,const IMeshData::IPCurveHandle &,const IMeshData::IPCurveHandle &) const": "?connectClosestPoints@BRepMesh_ModelHealer@@AEBA_NAEBV?$handle@VIMeshData_PCurve@@@opencascade@@00@Z"
+      },
+      "fragments": [
+        {
+          "kind": "preamble",
+          "begin": 0,
+          "end": 1198,
+          "sha256": "CF97E396A1F3B0BB4E25E5EF03F47F41E3398BECFF46B42460704CD2D743D1A1"
+        },
+        {
+          "kind": "anonymous_namespace",
+          "begin": 1270,
+          "end": 3935,
+          "sha256": "CE5E71DBEFD748D1175BAADBCBCDED08CB48C9CAB8562386598C3E3190540193",
+          "clang_declarations": [
+            {
+              "name": "EdgeAmplifier",
+              "clang_kind": "CXXRecordDecl",
+              "begin": 1361,
+              "end": 3140,
+              "ast_sha256": "5718F2BD7791352CC9F66C9F79216C244ED7AD0DC974766E93CE90AE28286527",
+              "ast_path": "G:\\proCache\\OCCT.CSharp.Wrapper\\mesh-closure-01\\BRepMesh_ModelHealer-EdgeAmplifier.ast.jsons"
+            },
+            {
+              "name": "isSameWithSomeOf",
+              "clang_kind": "FunctionDecl",
+              "begin": 3212,
+              "end": 3461,
+              "ast_sha256": "FF862D8AC4D6C174C203EA3D0D35D3B39B28305EABC21DE7523B4E0C2658BA75",
+              "ast_path": "G:\\proCache\\OCCT.CSharp.Wrapper\\mesh-closure-01\\BRepMesh_ModelHealer-isSameWithSomeOf.ast.jsons"
+            },
+            {
+              "name": "isInToleranceWithSomeOf",
+              "clang_kind": "FunctionDecl",
+              "begin": 3542,
+              "end": 3920,
+              "ast_sha256": "EB19EC582741E77AA54AAF02DAA2578FB2FABB91E212E966BAB5671CA0B9F8D9",
+              "ast_path": "G:\\proCache\\OCCT.CSharp.Wrapper\\mesh-closure-01\\BRepMesh_ModelHealer-isInToleranceWithSomeOf.ast.jsons"
+            }
+          ]
+        },
+        {
+          "kind": "private_method",
+          "begin": 6091,
+          "end": 7622,
+          "sha256": "61473A1165E02618FDDECA97A13162227E123C244F76EB5C6331BB316A621AAB",
+          "signature": "BRepMesh_ModelHealer::amplifyEdges()",
+          "native_symbol": "?amplifyEdges@BRepMesh_ModelHealer@@AEAAXXZ",
+          "clang_kind": "CXXMethodDecl"
+        },
+        {
+          "kind": "private_method",
+          "begin": 7725,
+          "end": 8217,
+          "sha256": "A022BCFEB196D6ADB1E3DE3AF7C29439314B7D304164A6D2FC7AD0388D303678",
+          "signature": "BRepMesh_ModelHealer::popEdgesToUpdate(IMeshData::MapOfIEdgePtr &)",
+          "native_symbol": "?popEdgesToUpdate@BRepMesh_ModelHealer@@AEAA_NAEAV?$NCollection_Shared@V?$NCollection_Map@PEAVIMeshData_Edge@@U?$NCollection_DefaultHasher@PEAVIMeshData_Edge@@@@@@X@@@Z",
+          "clang_kind": "CXXMethodDecl"
+        },
+        {
+          "kind": "private_method",
+          "begin": 8320,
+          "end": 10027,
+          "sha256": "EC47F43B78E74B376F30EE8CC4E7CC791C7C5658D9461015E0AB747C58E3BAED",
+          "signature": "BRepMesh_ModelHealer::process(const IMeshData::IFaceHandle &) const",
+          "native_symbol": "?process@BRepMesh_ModelHealer@@AEBAXAEBV?$handle@VIMeshData_Face@@@opencascade@@@Z",
+          "clang_kind": "CXXMethodDecl"
+        },
+        {
+          "kind": "private_method",
+          "begin": 10130,
+          "end": 12922,
+          "sha256": "2CE730094B6258CE0536153F9765D83208BAEC6643BE258D8E41AC3D37879A75",
+          "signature": "BRepMesh_ModelHealer::fixFaceBoundaries(const IMeshData::IFaceHandle &) const",
+          "native_symbol": "?fixFaceBoundaries@BRepMesh_ModelHealer@@AEBAXAEBV?$handle@VIMeshData_Face@@@opencascade@@@Z",
+          "clang_kind": "CXXMethodDecl"
+        },
+        {
+          "kind": "private_method",
+          "begin": 13025,
+          "end": 14938,
+          "sha256": "2E46E5BF4D41E1E0D752A5E5C0C6B0803CA244CC56854138EA91AA6C92A73ED0",
+          "signature": "BRepMesh_ModelHealer::getCommonVertex(const IMeshData::IEdgeHandle &,const IMeshData::IEdgeHandle &) const",
+          "native_symbol": "?getCommonVertex@BRepMesh_ModelHealer@@AEBA?AVTopoDS_Vertex@@AEBV?$handle@VIMeshData_Edge@@@opencascade@@0@Z",
+          "clang_kind": "CXXMethodDecl"
+        },
+        {
+          "kind": "private_method",
+          "begin": 15041,
+          "end": 17587,
+          "sha256": "B79658B11A70C5AE5647889CE948ECAE0B799DF9837BA1CA37882D92744F8FC0",
+          "signature": "BRepMesh_ModelHealer::connectClosestPoints(const IMeshData::IPCurveHandle &,const IMeshData::IPCurveHandle &,const IMeshData::IPCurveHandle &) const",
+          "native_symbol": "?connectClosestPoints@BRepMesh_ModelHealer@@AEBA_NAEBV?$handle@VIMeshData_PCurve@@@opencascade@@00@Z",
+          "clang_kind": "CXXMethodDecl"
+        }
+      ]
+    },
+    {
+      "type": "ViewerTest_CmdParser",
+      "module": "Draw",
+      "toolkit": "TKViewerTest",
+      "header": "ViewerTest_CmdParser.hxx",
+      "source": "ViewerTest_CmdParser.cxx",
+      "sha256": "81EE6635AE44F67FD0849FD06A835E3752ECBEB3A8AC0C623FBD191ACDBED03D",
+      "reason": "Pristine OCCT defines these command-parser methods without export annotations; exact source unit compiled only in owning Draw bridge",
+      "methods": {
+        "ViewerTest_CmdParser::ViewerTest_CmdParser(const std::string &)": "??0ViewerTest_CmdParser@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "ViewerTest_CmdParser::AddOption(const std::string &,const std::string &)": "?AddOption@ViewerTest_CmdParser@@QEAA_KAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z",
+        "ViewerTest_CmdParser::Parse(int,const char *const *)": "?Parse@ViewerTest_CmdParser@@QEAAXHPEBQEBD@Z",
+        "ViewerTest_CmdParser::Arg(const std::string &,int,std::string &) const": "?Arg@ViewerTest_CmdParser@@QEBA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HAEAV23@@Z",
+        "ViewerTest_CmdParser::Arg(unsigned long long,int,std::string &) const": "?Arg@ViewerTest_CmdParser@@QEBA_N_KHAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "ViewerTest_CmdParser::Arg(const std::string &,int) const": "?Arg@ViewerTest_CmdParser@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV23@H@Z",
+        "ViewerTest_CmdParser::Arg(unsigned long long,int) const": "?Arg@ViewerTest_CmdParser@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_KH@Z"
+      }
+    },
+    {
+      "mode": "private_nested_destructor_slices",
+      "type": "OpenGl_GraduatedTrihedron",
+      "nested_type": "OpenGl_GraduatedTrihedron::Axis",
+      "module": "Rendering",
+      "toolkit": "TKOpenGl",
+      "alternate_toolkits": [
+        "TKOpenGles"
+      ],
+      "header": "OpenGl_GraduatedTrihedron.hxx",
+      "header_sha256": "BD9C8432A3E53B35F6B2BA5E527476F72B6CE37D239B24D496773722C85426D2",
+      "source": "OpenGl_GraduatedTrihedron.cxx",
+      "sha256": "49F9A993F3FA120246D60308A35A487EE52D4162DD8E54C509124A184FE09114",
+      "reason": "Implicit public trihedron copy needs the pristine defaulted destructor of its private Axis storage; compile only its exact Clang-selected definition without public definitions or private C# types",
+      "public_roots": {
+        "OpenGl_GraduatedTrihedron::OpenGl_GraduatedTrihedron()": "??0OpenGl_GraduatedTrihedron@@QEAA@XZ",
+        "OpenGl_GraduatedTrihedron::~OpenGl_GraduatedTrihedron()": "??_DOpenGl_GraduatedTrihedron@@QEAAXXZ"
+      },
+      "methods": {
+        "OpenGl_GraduatedTrihedron::Axis::~Axis()": "??_DAxis@OpenGl_GraduatedTrihedron@@QEAAXXZ"
+      },
+      "fragments": [
+        {
+          "kind": "preamble",
+          "begin": 0,
+          "end": 1033,
+          "sha256": "5241BA1997BED9E41909E804907C7E43FC8B9B8B9812F2CD414420D824141374"
+        },
+        {
+          "kind": "private_nested_destructor",
+          "begin": 30805,
+          "end": 30856,
+          "sha256": "5A1BB0E36044BA4F6D757A8BFDD5CBFCF6E4DD4384157E32E274A1B1ACCC5991",
+          "signature": "OpenGl_GraduatedTrihedron::Axis::~Axis()",
+          "native_symbol": "??_DAxis@OpenGl_GraduatedTrihedron@@QEAAXXZ",
+          "clang_kind": "CXXDestructorDecl",
+          "explicitly_defaulted": "default",
+          "clang_range": {
+            "begin": 30805,
+            "end": 30845
+          },
+          "ast_path": "G:\\proCache\\OCCT.CSharp.Wrapper\\nested-closure-01\\source-ast-02\\axis-source-ast.log",
+          "ast_sha256": "66ACDE68F2087703CD83BD20E1207A7743814EF06489163D41B7AD487FA9CAD5"
+        }
+      ],
+      "link_exports": [
+        {
+          "signature": "OpenGl_GraduatedTrihedron::Axis::~Axis()",
+          "native_symbol": "??_DAxis@OpenGl_GraduatedTrihedron@@QEAAXXZ",
+          "link_symbol": "??1Axis@OpenGl_GraduatedTrihedron@@QEAA@XZ",
+          "reason": "Unique Rendering bridge definition required by dependent native value-copy callers; no private C# API"
+        }
+      ]
+    }
+  ],
+  "linux-x64": []
+}

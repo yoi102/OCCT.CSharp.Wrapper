@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>14.0</LangVersion>
+    <Deterministic>true</Deterministic>
+    <Version Condition="'$(WrapperProfile)' == 'Bootstrap'">0.1.0-preview.1</Version>
+    <Version Condition="'$(WrapperProfile)' != 'Bootstrap'">8.0.1-preview.25</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <BaseOutputPath Condition="'$(WrapperArtifactsRoot)' != ''">$(WrapperArtifactsRoot)/$(MSBuildProjectName)/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath Condition="'$(WrapperArtifactsRoot)' != ''">$(WrapperArtifactsRoot)/$(MSBuildProjectName)/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

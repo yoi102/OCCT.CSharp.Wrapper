@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "dotnet_sdk_repair",
+  "status": "qualified_for_native_input_reuse",
+  "recorded_at": "2026-11-19T02:40:57.471935+00:00",
+  "previous_lock": "versions/production/history/win-x64-before-dotnet-repair-20261119.lock.json",
+  "previous_lock_sha256": "20443E69BC7A235BFF99EA16A29C7D836702A78A319835771D53AA9A5D6E186D",
+  "current_lock_sha256": "84DDB5CF34FFC27EA6F77BAE70E85DA72EBBB6D9FA7DE83EB85986602E79CD46",
+  "previous_fingerprint": "8AA31F5C9F9CE96579B4CB664BB0E84A434B73460514D3C2AAEF0D796F87BF3A",
+  "current_fingerprint": "005FA6638B46634E22D3394668154EB9B960107B6EFE689FC2F48CF07DD09436",
+  "capture": "reports/toolchains/20261119-dotnet-repair-capture-03/toolchain.observed.json",
+  "capture_sha256": "4829AFD662670979B1454DF3AF4F35993292DC0518DB3535ECE655273BE22BB6",
+  "added_files": 640,
+  "changed_files": [
+    {
+      "path": "dnx.cmd",
+      "previous_sha256": "CF94F2947E2873F9EE443C978FD6844B2C50C81354CE49F9BEEDE4AE22AF9E69",
+      "current_sha256": "D0C33474AEA4622FF27652AA5B825AF1267941209E43671B74CA5FE599789AE5"
+    }
+  ],
+  "qualification": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\dotnet-repair-20261119-01\\dotnet-repair-qualification.json",
+    "sha256": "9A1AED32C6B8A5302403487BF5410A429755FBF86CD83DA68A8F4865CDC47310"
+  },
+  "reuse_authorized": "native inputs only (third-party builds, OCCT install, Clang AST evidence); never SWIG/C#/native bridge/managed outputs"
+}

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <WrapperModule>D3DHost</WrapperModule>
+    <PackageId>OCCT.Wrapper.D3DHost</PackageId>
+    <Description>SWIG-generated OCCT D3DHost bindings for .NET 10.</Description>
+    <IsPackable Condition="'$(WrapperProfile)' != 'Bootstrap'">false</IsPackable>
+  </PropertyGroup>
+  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+  <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">
+    <ProjectReference Include="../OCCT.Wrapper.Rendering/OCCT.Wrapper.Rendering.csproj" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.All" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Draw" />
+    <InternalsVisibleTo Include="OCCT.Wrapper.Essentials" />
+  </ItemGroup>
+  <Import Project="../Module.targets" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+</Project>

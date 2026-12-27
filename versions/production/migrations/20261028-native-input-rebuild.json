@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "full_native_input_rebuild",
+  "status": "qualified_new_native_inputs_promoted",
+  "recorded_at": "2026-10-28T03:41:36.787050+00:00",
+  "locks": [
+    {
+      "path": "versions/production/win-x64.lock.json",
+      "previous_lock": "versions/production/history/win-x64-before-sdk-recovery-20261028.lock.json",
+      "previous_sha256": "457D670969F19C55619C7E40E39F2801C3DF6FDF82ED2CE55863871F8388A581",
+      "current_sha256": "CA359DB077D110A693386DCA0EAD7F66781DFC0F31ADA1B9061F180F6AD4E8E3",
+      "candidate": "G:\\proCache\\OCCT.CSharp.Wrapper\\dotnet-recovery-20261028-01\\candidate-toolchain-02.lock.json"
+    },
+    {
+      "path": "versions/production/third-party-win-x64.lock.json",
+      "previous_lock": "versions/production/history/third-party-win-x64-before-native-rebuild-20261028.lock.json",
+      "previous_sha256": "F1D6DA4D602A886D9B4F7D00819A937D798E089A7C3409E5C8344DA8EB6FCD6D",
+      "current_sha256": "61534BDAAD78D50911C617DED4568D31615D3FD2E20CDF67EAE494F3D04ACC8A",
+      "candidate": "G:\\proCache\\OCCT.CSharp.Wrapper\\qualified-native-candidate-20261028-01\\third-party-win-x64.qualified.json"
+    },
+    {
+      "path": "versions/production/third-party-gles-win-x64.lock.json",
+      "previous_lock": "versions/production/history/third-party-gles-win-x64-before-native-rebuild-20261028.lock.json",
+      "previous_sha256": "B34B6BFDA41A8EB52877D7542C492AA396BD41DAC0F11F949E0C716C140021F9",
+      "current_sha256": "FFBFA520085CB184183E87023527F7FD09DB05500C58D9DFF40C9D0C936B4C6C",
+      "candidate": "G:\\proCache\\OCCT.CSharp.Wrapper\\qualified-native-candidate-20261028-01\\third-party-gles-win-x64.qualified.json"
+    }
+  ],
+  "qualification": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper\\qualified-profiles-20261028-01\\verification.json",
+    "sha256": "4ED147CA852E0A758CD7175A631A346A0F7EDEF0D4F056B9C8CB1B5356919DD9"
+  },
+  "scope": "New isolated .NET SDK and completely rebuilt current-toolchain native dependencies with actual runtimes and strict desktop/GLES inputs. No historical SDK/AST/wrapper reuse authorized. Full OCCT/Wrapper production remains to run.",
+  "finished_at": "2026-10-28T03:41:36.888841+00:00",
+  "full_production": "not_run"
+}

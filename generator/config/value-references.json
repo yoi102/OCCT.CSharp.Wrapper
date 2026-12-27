@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "header": "NCollection_List.hxx",
+      "file": "NCollection_List.hxx",
+      "sha256": "A16CCC74B4EFC4B8A41AD2F2745F49C09A3F49EF72D03C12B5690BFF8C595BE6"
+    },
+    {
+      "header": "NCollection_BaseList.hxx",
+      "file": "NCollection_BaseList.hxx",
+      "sha256": "853715A23420A5B9C42F4C25504BB642109F085D418890370A978AAB5B8D00A2"
+    },
+    {
+      "header": "NCollection_BaseList.hxx",
+      "file": "NCollection_BaseList.cxx",
+      "sha256": "C83AC53DB89036128BD24B96BE644F05EA07F320C7A9CC50F20E22F8EC0FE171"
+    },
+    {
+      "header": "NCollection_ListNode.hxx",
+      "file": "NCollection_ListNode.hxx",
+      "sha256": "BB81BD9B62B55DC911E8C078ACA64484E053AE2BD1D6524F893B8D7357057D75"
+    },
+    {
+      "header": "NCollection_IndexedMap.hxx",
+      "file": "NCollection_IndexedMap.hxx",
+      "sha256": "4EA642521417DCDE1DB81FAD1F23FE9EA7BE3676A289376FA0633DFCC65E41F6"
+    },
+    {
+      "header": "NCollection_BaseMap.hxx",
+      "file": "NCollection_BaseMap.hxx",
+      "sha256": "D49709FDC4319EEE770CE22CDF69AE024228898698330165772010E424285962"
+    },
+    {
+      "header": "TopTools_LocationSet.hxx",
+      "file": "TopTools_LocationSet.hxx",
+      "sha256": "356D4F32B8E2729399EB96B191247D38FBD770C2490D8E721212C50CAD7BE186"
+    },
+    {
+      "header": "TopTools_LocationSet.hxx",
+      "file": "TopTools_LocationSet.cxx",
+      "sha256": "6D12FD646727337CB8F183244FD4327319C2C162B83157AAEB316A82F7B4EE2F"
+    },
+    {
+      "header": "Law_Composite.hxx",
+      "file": "Law_Composite.hxx",
+      "sha256": "B179F827D2E39D5AA73CFA95CE6FD1820D819B58900BF9DCA49EB846E0B428D5"
+    },
+    {
+      "header": "Law_Composite.hxx",
+      "file": "Law_Composite.cxx",
+      "sha256": "CDD73060499293A776C31C0D277CE03DCFAAFE70B6B6D3EEE8D5BF3168091BBF"
+    }
+  ],
+  "values": {
+    "TopTools_LocationSet": {
+      "fields": {
+        "myMap": "NCollection_IndexedMap<TopLoc_Location>"
+      },
+      "methods": [
+        {
+          "signature": "TopTools_LocationSet::Add(const TopLoc_Location &)",
+          "native_symbol": "?Add@TopTools_LocationSet@@QEAAHAEBVTopLoc_Location@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "L",
+              "type": "const TopLoc_Location &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Clear()",
+          "native_symbol": "?Clear@TopTools_LocationSet@@QEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Dump(Standard_OStream &) const",
+          "native_symbol": "?Dump@TopTools_LocationSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Index(const TopLoc_Location &) const",
+          "native_symbol": "?Index@TopTools_LocationSet@@QEBAHAEBVTopLoc_Location@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [
+            {
+              "name": "L",
+              "type": "const TopLoc_Location &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Location(const int) const",
+          "native_symbol": "?Location@TopTools_LocationSet@@QEBAAEBVTopLoc_Location@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "const TopLoc_Location &",
+          "parameters": [
+            {
+              "name": "I",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Read(Standard_IStream &,const Message_ProgressRange &)",
+          "native_symbol": "?Read@TopTools_LocationSet@@QEAAXAEAV?$basic_istream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "IS",
+              "type": "std::istream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopTools_LocationSet::TopTools_LocationSet()",
+          "native_symbol": "??0TopTools_LocationSet@@QEAA@XZ",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopTools_LocationSet::Write(Standard_OStream &,const Message_ProgressRange &) const",
+          "native_symbol": "?Write@TopTools_LocationSet@@QEBAXAEAV?$basic_ostream@DU?$char_traits@D@std@@@std@@AEBVMessage_ProgressRange@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "OS",
+              "type": "std::ostream &",
+              "default": null
+            },
+            {
+              "name": "theProgress",
+              "type": "const Message_ProgressRange &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "TopTools_LocationSet::operator delete(void *)",
+          "native_symbol": "??3TopTools_LocationSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopTools_LocationSet::operator delete(void *,void *)",
+          "native_symbol": "??3TopTools_LocationSet@@SAXPEAX0@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "void *",
+              "default": null
+            },
+            {
+              "name": "argument1",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopTools_LocationSet::operator delete[](void *)",
+          "native_symbol": "??_VTopTools_LocationSet@@SAXPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopTools_LocationSet::operator new(unsigned long long)",
+          "native_symbol": "??2TopTools_LocationSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopTools_LocationSet::operator new(unsigned long long,void *)",
+          "native_symbol": "??2TopTools_LocationSet@@SAPEAX_KPEAX@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "unsigned long long",
+              "default": null
+            },
+            {
+              "name": "theAddress",
+              "type": "void *",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "TopTools_LocationSet::operator new[](unsigned long long)",
+          "native_symbol": "??_UTopTools_LocationSet@@SAPEAX_K@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void *",
+          "parameters": [
+            {
+              "name": "theSize",
+              "type": "unsigned long long",
+              "default": null
+            }
+          ],
+          "static": true,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ]
+    }
+  }
+}

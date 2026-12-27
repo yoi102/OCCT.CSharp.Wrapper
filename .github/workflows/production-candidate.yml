@@ -1,0 +1,84 @@
+name: Production candidate (manual only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Explicit build action; runtime acceptance is separate
+        required: true
+        default: Pack
+        type: choice
+        options: [Generate, Build, Pack]
+      consumers:
+        description: Run the local Windows package-consumer matrix after Pack
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-win-x64-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    # Dedicated runner with a reviewed descriptor and complete frozen tool lock.
+    # This file creates no runner, hosted execution, release, or public feed.
+    runs-on: [self-hosted, Windows, X64, occt-wrapper]
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      WRAPPER_RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}-win-x64
+      WRAPPER_ACTION: ${{ inputs.action }}
+      PYTHONDONTWRITEBYTECODE: '1'
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Require provisioned production inputs
+        run: |
+          if (!$env:OCCTWRAP_PYTHON -or !$env:OCCTWRAP_TOOL_DESCRIPTOR) {
+            throw 'Set runner OCCTWRAP_PYTHON and OCCTWRAP_TOOL_DESCRIPTOR; see docs/delivery.md.'
+          }
+          if (!(Test-Path -LiteralPath versions/production/win-x64.lock.json)) {
+            throw 'Production tool lock is not frozen. A historical Bootstrap lock is insufficient.'
+          }
+          if ($env:WRAPPER_ACTION -ne 'Pack' -and '${{ inputs.consumers }}' -eq 'true') {
+            throw 'Consumer matrix requires action Pack.'
+          }
+          if ('${{ inputs.consumers }}' -eq 'true' -and !$env:OCCTWRAP_WRONG_ARCHITECTURE_DLL) {
+            throw 'Full local matrix requires a separately built x86/ARM64 DLL in OCCTWRAP_WRONG_ARCHITECTURE_DLL.'
+          }
+      - name: Acquire fixed official source archives
+        run: |
+          ./tools/Initialize-Dependencies.ps1 -RunDir "reports/acquisition/$env:WRAPPER_RUN_ID"
+      - name: Generate, build, or pack
+        run: |
+          ./build.ps1 -Profile Production -Modules All -Action $env:WRAPPER_ACTION -RunId $env:WRAPPER_RUN_ID -Python $env:OCCTWRAP_PYTHON -ToolDescriptor $env:OCCTWRAP_TOOL_DESCRIPTOR -ToolchainLock versions/production/win-x64.lock.json
+      - name: Preserve local candidate
+        if: inputs.action == 'Pack'
+        run: |
+          & $env:OCCTWRAP_PYTHON ./tools/delivery.py candidate --run "reports/runs/$env:WRAPPER_RUN_ID" --output "artifacts/candidates/$env:WRAPPER_RUN_ID"
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate assembly failed.' }
+      - name: Windows local consumer matrix (explicit opt-in)
+        if: inputs.action == 'Pack' && inputs.consumers
+        run: |
+          ./tools/Test-ProductionConsumers.ps1 -RunDir "reports/runs/$env:WRAPPER_RUN_ID-consumers" -BuildRun "reports/runs/$env:WRAPPER_RUN_ID" -Python $env:OCCTWRAP_PYTHON -Feed "artifacts/production/win-x64/$env:WRAPPER_RUN_ID/feed" -WrongArchitectureBinary $env:OCCTWRAP_WRONG_ARCHITECTURE_DLL
+      - name: Preserve success and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: production-${{ env.WRAPPER_RUN_ID }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            reports/runs/${{ env.WRAPPER_RUN_ID }}/
+            reports/runs/${{ env.WRAPPER_RUN_ID }}-consumers/
+            reports/acquisition/${{ env.WRAPPER_RUN_ID }}/
+            artifacts/candidates/${{ env.WRAPPER_RUN_ID }}/
+            artifacts/production/win-x64/${{ env.WRAPPER_RUN_ID }}/generated/

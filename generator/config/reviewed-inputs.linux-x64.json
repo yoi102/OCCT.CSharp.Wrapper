@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "window_handles": [],
+  "default_opaque_pointers": [
+    {
+      "type": "V3d_View",
+      "module": "Visualization",
+      "header": "V3d_View.hxx",
+      "signature": "V3d_View::SetWindow(const opencascade::handle<Aspect_Window> &,void *const)",
+      "native_symbol": "_ZN8V3d_View9SetWindowERKN11opencascade6handleI13Aspect_WindowEEPv",
+      "parameter": "theContext",
+      "native_type": "void *const",
+      "default": "<native-default>",
+      "sources": [
+        {
+          "header": "V3d_View.hxx",
+          "file": "V3d_View.hxx",
+          "sha256": "F049CB8A1BE39C40B9364E31EEBB596DE8B2D302A902FA236BD9F0E563BA2C8C"
+        },
+        {
+          "header": "V3d_View.hxx",
+          "file": "V3d_View.cxx",
+          "sha256": "092DE1C7865DDEF1D6DB53595BE48B77297158F96205D70C18CF1D8459CC4012"
+        }
+      ],
+      "reason": "Aspect_RenderingContext defaults to nullptr, in which case OCCT creates its own graphic context; only that original default form is mapped (W2)."
+    }
+  ],
+  "operation_masks": [
+    {
+      "owner": "ShapeProcess",
+      "module": "Modeling",
+      "header": "ShapeProcess.hxx",
+      "type": "ShapeProcess::OperationsFlags",
+      "spellings": [
+        "const ShapeProcess::OperationsFlags &",
+        "const OperationsFlags &"
+      ],
+      "enum": "ShapeProcess::Operation",
+      "bits": 18,
+      "sources": [
+        {
+          "header": "ShapeProcess.hxx",
+          "file": "ShapeProcess.hxx",
+          "sha256": "D9E47EE490BFCC79350A80CCBFAFE0E26AECB9365342A0A1104F630B6E24FC62"
+        }
+      ],
+      "reason": "ShapeProcess.hxx: using OperationsFlags = std::bitset<Operation::Last + 1>; Operation values are 0..Last, so bit i selects Operation i (W5)."
+    }
+  ],
+  "text_suffixes": [
+    {
+      "type": "LDOM_XmlReader",
+      "module": "OCAF",
+      "header": "LDOM_XmlReader.hxx",
+      "signature": "LDOM_XmlReader::getInteger(LDOMBasicString &,const char *,const char *)",
+      "native_symbol": "_ZN14LDOM_XmlReader10getIntegerER15LDOMBasicStringPKcS3_",
+      "begin_parameter": "theStart",
+      "parameter": "theEnd",
+      "native_type": "const char *",
+      "sources": [
+        {
+          "header": "LDOM_XmlReader.hxx",
+          "file": "LDOM_XmlReader.hxx",
+          "sha256": "E50D7D154C08F09A0A3480B72F87AD0BE47E2E4C00C33629B68937868DAED871"
+        },
+        {
+          "header": "LDOM_XmlReader.hxx",
+          "file": "LDOM_XmlReader.cxx",
+          "sha256": "5078FC431CD90C0A4D692E5B4751F516CE44C24962FC994C30411D824A559C46"
+        }
+      ],
+      "reason": "LDOM_XmlReader.cxx 787-801: succeeds only if strtol(theStart) stops exactly at theEnd, so theEnd must point into the text of theStart (D183). Windows does not export this member."
+    }
+  ]
+}

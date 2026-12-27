@@ -1,0 +1,3595 @@
+{
+  "schema_version": 1,
+  "scope": "Source-reviewed noncopyable owning shape/mesh family; borrowed views and unknown copies remain pending",
+  "dependencies": [
+    {
+      "header": "XCAFPrs_Style.hxx",
+      "file": "XCAFPrs_Style.hxx",
+      "sha256": "3ABB285138F08D187DC3009E44FB023A7B9E58DC62E5039A46784DBAD6574803"
+    },
+    {
+      "header": "XCAFPrs_Style.hxx",
+      "file": "XCAFPrs_Style.cxx",
+      "sha256": "E9D75AD3393E6383B61D0149E77D6FA5E591A5916916013248B42FF37541C531"
+    },
+    {
+      "header": "BRepLProp_SLProps.hxx",
+      "file": "BRepLProp_SLProps.hxx",
+      "sha256": "43711FD8B2A2013897184C4070F2A03C5F180B0EE4B52D31DB281F76A08DFD8C"
+    },
+    {
+      "header": "GeomLProp_SLProps.hxx",
+      "file": "GeomLProp_SLProps.hxx",
+      "sha256": "7F8BC49EF2E6DDF50DB343ECCFC0172BFFE9D2AAD4F7AD12D60A8EF2A0505F3C"
+    },
+    {
+      "header": "BRepAdaptor_Surface.hxx",
+      "file": "BRepAdaptor_Surface.hxx",
+      "sha256": "1D21370D77745DB603F47B8C92D76821AAC4DB387DC9C7E68062FAF18D13F866"
+    },
+    {
+      "header": "BRepAdaptor_Surface.hxx",
+      "file": "BRepAdaptor_Surface.cxx",
+      "sha256": "43B2073428D734B1F5C1F6AFFE8B1096738B15920144CE68B134EB132464E1D8"
+    },
+    {
+      "header": "GeomAdaptor_TransformedSurface.hxx",
+      "file": "GeomAdaptor_TransformedSurface.hxx",
+      "sha256": "FF2B2E383E3902BF87B20F374D1FDEFD2F203749770C2BF0760889C9FAEA5BEA"
+    },
+    {
+      "header": "GeomAdaptor_TransformedSurface.hxx",
+      "file": "GeomAdaptor_TransformedSurface.cxx",
+      "sha256": "D8390B9A286F14874CD6E218DB1F1BCA5022B8195B68B27D1BD32DF151B511E2"
+    },
+    {
+      "header": "GeomAdaptor_Surface.hxx",
+      "file": "GeomAdaptor_Surface.hxx",
+      "sha256": "EFF24D657FC2E7B39ED3887BB000B22278EF685A04ADD8D5C94BDE5D635A6891"
+    },
+    {
+      "header": "GeomAdaptor_Surface.hxx",
+      "file": "GeomAdaptor_Surface.cxx",
+      "sha256": "8B04435C1702DD1AE9763A0585206CC635DFE630BF0041EA6CC541315ECBCEF2"
+    },
+    {
+      "header": "TopExp_Explorer.hxx",
+      "file": "TopExp_Explorer.hxx",
+      "sha256": "2B23D9CE48FBBE5DA01C2EBB5F8C11EA1E2E98CD4D58E9D568FB50F20D70A961"
+    },
+    {
+      "header": "TopExp_Explorer.hxx",
+      "file": "TopExp_Explorer.cxx",
+      "sha256": "65CF87734603E918CF10147AA306D85FDD537B741382D25EC8C9553BC83ACD5A"
+    },
+    {
+      "header": "NCollection_LocalArray.hxx",
+      "file": "NCollection_LocalArray.hxx",
+      "sha256": "BD20FB1F390F8901AFCADA87F8686E20310271BDA1E75D822169EF5C7C4C3C7D"
+    },
+    {
+      "header": "NCollection_DataMap.hxx",
+      "file": "NCollection_DataMap.hxx",
+      "sha256": "5224F18E42B517ADB5C93F38C98FDC404EBF75388DA43AE68BABE96DB390E24F"
+    },
+    {
+      "header": "GeomLProp_SurfaceUtils.hxx",
+      "file": "GeomLProp_SurfaceUtils.hxx",
+      "sha256": "85B440A2AAF431028EBB10B4DB8CD6B17CD931B17B8431889D4C38DC98A03C95"
+    }
+  ],
+  "win-x64": [
+    {
+      "type": "RWMesh_ShapeIterator",
+      "header": "RWMesh_ShapeIterator.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "CAA91232B900FFA02748A8D4B575D38CE8C52EA3CB73B48C6EE2897BEEF81327",
+      "sources": [
+        {
+          "file": "RWMesh_ShapeIterator.hxx",
+          "sha256": "CAA91232B900FFA02748A8D4B575D38CE8C52EA3CB73B48C6EE2897BEEF81327"
+        },
+        {
+          "file": "RWMesh_ShapeIterator.cxx",
+          "sha256": "4FA4054BDACB9E44F4D27C8C622290F7C481559A824B54F7034CFE27F8639F4A"
+        }
+      ],
+      "fields": {
+        "myStyles": "NCollection_DataMap<TopoDS_Shape, XCAFPrs_Style, TopTools_ShapeMapHasher>",
+        "myDefStyle": "XCAFPrs_Style",
+        "myToMapColors": "bool",
+        "myIter": "TopExp_Explorer",
+        "myLocation": "TopLoc_Location",
+        "myTrsf": "gp_Trsf",
+        "myStyle": "XCAFPrs_Style",
+        "myColor": "Quantity_ColorRGBA",
+        "myShapeType": "TopAbs_ShapeEnum",
+        "myHasColor": "bool"
+      },
+      "bases": [],
+      "abstract": true,
+      "traits": {
+        "traits_measured": true,
+        "copyable": false,
+        "copy_assignable": false,
+        "public_destructor": true,
+        "heap_deletable": true,
+        "nothrow_destructible": true
+      },
+      "declarations": [
+        {
+          "signature": "RWMesh_ShapeIterator::Color() const",
+          "native_symbol": "?Color@RWMesh_ShapeIterator@@QEBAAEBVQuantity_ColorRGBA@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_ColorRGBA &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::ElemLower() const",
+          "native_symbol": "?ElemLower@RWMesh_ShapeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::ElemUpper() const",
+          "native_symbol": "?ElemUpper@RWMesh_ShapeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::ExploredShape() const",
+          "native_symbol": "?ExploredShape@RWMesh_ShapeIterator@@QEBAAEBVTopoDS_Shape@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::HasColor() const",
+          "native_symbol": "?HasColor@RWMesh_ShapeIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::IsEmpty() const",
+          "native_symbol": "?IsEmpty@RWMesh_ShapeIterator@@UEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::More() const",
+          "native_symbol": "?More@RWMesh_ShapeIterator@@UEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::NbNodes() const",
+          "native_symbol": "?NbNodes@RWMesh_ShapeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::Next()",
+          "native_symbol": "?Next@RWMesh_ShapeIterator@@UEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::NodeLower() const",
+          "native_symbol": "?NodeLower@RWMesh_ShapeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::NodeTransformed(const int) const",
+          "native_symbol": "?NodeTransformed@RWMesh_ShapeIterator@@QEBA?AVgp_Pnt@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::NodeUpper() const",
+          "native_symbol": "?NodeUpper@RWMesh_ShapeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::RWMesh_ShapeIterator(const TDF_Label &,const TopLoc_Location &,const TopAbs_ShapeEnum,const TopAbs_ShapeEnum,const bool,const XCAFPrs_Style &)",
+          "native_symbol": "??0RWMesh_ShapeIterator@@IEAA@AEBVTDF_Label@@AEBVTopLoc_Location@@W4TopAbs_ShapeEnum@@2_NAEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theShapeTypeFind",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "theShapeTypeAvoid",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "theToMapColors",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::RWMesh_ShapeIterator(const TopoDS_Shape &,const TopAbs_ShapeEnum,const TopAbs_ShapeEnum,const XCAFPrs_Style &)",
+          "native_symbol": "??0RWMesh_ShapeIterator@@IEAA@AEBVTopoDS_Shape@@W4TopAbs_ShapeEnum@@1AEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theShape",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "theShapeTypeFind",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "theShapeTypeAvoid",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::Shape() const",
+          "native_symbol": "?Shape@RWMesh_ShapeIterator@@UEBAAEBVTopoDS_Shape@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::Style() const",
+          "native_symbol": "?Style@RWMesh_ShapeIterator@@QEBAAEBVXCAFPrs_Style@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const XCAFPrs_Style &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::dispatchStyles(const TDF_Label &,const TopLoc_Location &,const XCAFPrs_Style &)",
+          "native_symbol": "?dispatchStyles@RWMesh_ShapeIterator@@IEAAXAEBVTDF_Label@@AEBVTopLoc_Location@@AEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::initShape()",
+          "native_symbol": "?initShape@RWMesh_ShapeIterator@@IEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::node(const int) const",
+          "native_symbol": "?node@RWMesh_ShapeIterator@@MEBA?AVgp_Pnt@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::resetShape()",
+          "native_symbol": "?resetShape@RWMesh_ShapeIterator@@IEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "RWMesh_ShapeIterator::NodeTransformed(const int) const",
+          "native_symbol": "?NodeTransformed@RWMesh_ShapeIterator@@QEBA?AVgp_Pnt@@H@Z",
+          "role": "owning_mesh_checks",
+          "check": "node"
+        }
+      ],
+      "owner_fields": [
+        "myStyles",
+        "myDefStyle",
+        "myStyle"
+      ],
+      "storage_semantics": "stable_noncopyable_owning_shape_style_and_mesh_values"
+    },
+    {
+      "type": "RWMesh_FaceIterator",
+      "header": "RWMesh_FaceIterator.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "12C65DC993B7D0A42150CC1514ECB12F95D819E7C136CE952085DC85878820C9",
+      "sources": [
+        {
+          "file": "RWMesh_FaceIterator.hxx",
+          "sha256": "12C65DC993B7D0A42150CC1514ECB12F95D819E7C136CE952085DC85878820C9"
+        },
+        {
+          "file": "RWMesh_FaceIterator.cxx",
+          "sha256": "924E1CE55B8125D17BB8DD7CDB93069CCCDB1CE5B4D12029D9C5324E8B830567"
+        }
+      ],
+      "fields": {
+        "myFace": "TopoDS_Face",
+        "myPolyTriang": "opencascade::handle<Poly_Triangulation>",
+        "mySLTool": "GeomLProp_SLPropsBase<BRepAdaptor_Surface>",
+        "myFaceAdaptor": "BRepAdaptor_Surface",
+        "myHasNormals": "bool",
+        "myIsMirrored": "bool"
+      },
+      "bases": [
+        "RWMesh_ShapeIterator"
+      ],
+      "abstract": false,
+      "traits": {
+        "traits_measured": true,
+        "copyable": false,
+        "copy_assignable": false,
+        "public_destructor": true,
+        "heap_deletable": true,
+        "nothrow_destructible": true
+      },
+      "declarations": [
+        {
+          "signature": "RWMesh_FaceIterator::ElemLower() const",
+          "native_symbol": "?ElemLower@RWMesh_FaceIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::ElemUpper() const",
+          "native_symbol": "?ElemUpper@RWMesh_FaceIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::Face() const",
+          "native_symbol": "?Face@RWMesh_FaceIterator@@QEBAAEBVTopoDS_Face@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Face &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::FaceColor() const",
+          "native_symbol": "?FaceColor@RWMesh_FaceIterator@@QEBAAEBVQuantity_ColorRGBA@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_ColorRGBA &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::FaceStyle() const",
+          "native_symbol": "?FaceStyle@RWMesh_FaceIterator@@QEBAAEBVXCAFPrs_Style@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const XCAFPrs_Style &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::HasFaceColor() const",
+          "native_symbol": "?HasFaceColor@RWMesh_FaceIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::HasNormals() const",
+          "native_symbol": "?HasNormals@RWMesh_FaceIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::HasTexCoords() const",
+          "native_symbol": "?HasTexCoords@RWMesh_FaceIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::IsEmpty() const",
+          "native_symbol": "?IsEmpty@RWMesh_FaceIterator@@UEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::IsEmptyMesh() const",
+          "native_symbol": "?IsEmptyMesh@RWMesh_FaceIterator@@QEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::More() const",
+          "native_symbol": "?More@RWMesh_FaceIterator@@UEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NbNodes() const",
+          "native_symbol": "?NbNodes@RWMesh_FaceIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NbTriangles() const",
+          "native_symbol": "?NbTriangles@RWMesh_FaceIterator@@QEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::Next()",
+          "native_symbol": "?Next@RWMesh_FaceIterator@@UEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeLower() const",
+          "native_symbol": "?NodeLower@RWMesh_FaceIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeTexCoord(const int) const",
+          "native_symbol": "?NodeTexCoord@RWMesh_FaceIterator@@QEBA?AVgp_Pnt2d@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt2d",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeUpper() const",
+          "native_symbol": "?NodeUpper@RWMesh_FaceIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NormalTransformed(int) const",
+          "native_symbol": "?NormalTransformed@RWMesh_FaceIterator@@QEBA?AVgp_Dir@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Dir",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::RWMesh_FaceIterator(const TDF_Label &,const TopLoc_Location &,const bool,const XCAFPrs_Style &)",
+          "native_symbol": "??0RWMesh_FaceIterator@@QEAA@AEBVTDF_Label@@AEBVTopLoc_Location@@_NAEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theToMapColors",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::RWMesh_FaceIterator(const TopoDS_Shape &,const XCAFPrs_Style &)",
+          "native_symbol": "??0RWMesh_FaceIterator@@QEAA@AEBVTopoDS_Shape@@AEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theShape",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::Shape() const",
+          "native_symbol": "?Shape@RWMesh_FaceIterator@@UEBAAEBVTopoDS_Shape@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::TriangleOriented(int) const",
+          "native_symbol": "?TriangleOriented@RWMesh_FaceIterator@@QEBA?AVPoly_Triangle@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "Poly_Triangle",
+          "parameters": [
+            {
+              "name": "theElemIndex",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::Triangulation() const",
+          "native_symbol": "?Triangulation@RWMesh_FaceIterator@@QEBAAEBV?$handle@VPoly_Triangulation@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Poly_Triangulation> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::initFace()",
+          "native_symbol": "?initFace@RWMesh_FaceIterator@@AEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::node(const int) const",
+          "native_symbol": "?node@RWMesh_FaceIterator@@UEBA?AVgp_Pnt@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::normal(int) const",
+          "native_symbol": "?normal@RWMesh_FaceIterator@@QEBA?AVgp_Dir@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Dir",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::resetFace()",
+          "native_symbol": "?resetFace@RWMesh_FaceIterator@@AEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::triangle(int) const",
+          "native_symbol": "?triangle@RWMesh_FaceIterator@@QEBA?AVPoly_Triangle@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "Poly_Triangle",
+          "parameters": [
+            {
+              "name": "theElemIndex",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "RWMesh_FaceIterator::NbTriangles() const",
+          "native_symbol": "?NbTriangles@RWMesh_FaceIterator@@QEBAHXZ",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::ElemUpper() const",
+          "native_symbol": "?ElemUpper@RWMesh_FaceIterator@@UEBAHXZ",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::TriangleOriented(int) const",
+          "native_symbol": "?TriangleOriented@RWMesh_FaceIterator@@QEBA?AVPoly_Triangle@@H@Z",
+          "role": "owning_mesh_checks",
+          "check": "triangle"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NormalTransformed(int) const",
+          "native_symbol": "?NormalTransformed@RWMesh_FaceIterator@@QEBA?AVgp_Dir@@H@Z",
+          "role": "owning_mesh_checks",
+          "check": "normal"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeUpper() const",
+          "native_symbol": "?NodeUpper@RWMesh_FaceIterator@@UEBAHXZ",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeTexCoord(const int) const",
+          "native_symbol": "?NodeTexCoord@RWMesh_FaceIterator@@QEBA?AVgp_Pnt2d@@H@Z",
+          "role": "owning_mesh_checks",
+          "check": "texcoord"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::node(const int) const",
+          "native_symbol": "?node@RWMesh_FaceIterator@@UEBA?AVgp_Pnt@@H@Z",
+          "role": "owning_mesh_checks",
+          "check": "node"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::normal(int) const",
+          "native_symbol": "?normal@RWMesh_FaceIterator@@QEBA?AVgp_Dir@@H@Z",
+          "role": "owning_mesh_checks",
+          "check": "normal"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::triangle(int) const",
+          "native_symbol": "?triangle@RWMesh_FaceIterator@@QEBA?AVPoly_Triangle@@H@Z",
+          "role": "owning_mesh_checks",
+          "check": "triangle"
+        }
+      ],
+      "owner_fields": [
+        "myPolyTriang"
+      ],
+      "storage_semantics": "stable_noncopyable_owning_shape_style_and_mesh_values"
+    },
+    {
+      "type": "RWMesh_EdgeIterator",
+      "header": "RWMesh_EdgeIterator.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "0503010502185B1D6D1D7CC2B3FBCB12BA5ED6113899E3DA24E11530C00A4706",
+      "sources": [
+        {
+          "file": "RWMesh_EdgeIterator.hxx",
+          "sha256": "0503010502185B1D6D1D7CC2B3FBCB12BA5ED6113899E3DA24E11530C00A4706"
+        },
+        {
+          "file": "RWMesh_EdgeIterator.cxx",
+          "sha256": "057EEC24CA742821EC7437444A75B2982644065C53F57D2858A10AA542E9ECB5"
+        }
+      ],
+      "fields": {
+        "myEdge": "TopoDS_Edge",
+        "myPolygon3D": "opencascade::handle<Poly_Polygon3D>"
+      },
+      "bases": [
+        "RWMesh_ShapeIterator"
+      ],
+      "abstract": false,
+      "traits": {
+        "traits_measured": true,
+        "copyable": false,
+        "copy_assignable": false,
+        "public_destructor": true,
+        "heap_deletable": true,
+        "nothrow_destructible": true
+      },
+      "declarations": [
+        {
+          "signature": "RWMesh_EdgeIterator::Edge() const",
+          "native_symbol": "?Edge@RWMesh_EdgeIterator@@QEBAAEBVTopoDS_Edge@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Edge &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::ElemLower() const",
+          "native_symbol": "?ElemLower@RWMesh_EdgeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::ElemUpper() const",
+          "native_symbol": "?ElemUpper@RWMesh_EdgeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::IsEmpty() const",
+          "native_symbol": "?IsEmpty@RWMesh_EdgeIterator@@UEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::More() const",
+          "native_symbol": "?More@RWMesh_EdgeIterator@@UEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::NbNodes() const",
+          "native_symbol": "?NbNodes@RWMesh_EdgeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::Next()",
+          "native_symbol": "?Next@RWMesh_EdgeIterator@@UEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::NodeLower() const",
+          "native_symbol": "?NodeLower@RWMesh_EdgeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::NodeUpper() const",
+          "native_symbol": "?NodeUpper@RWMesh_EdgeIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::Polygon3D() const",
+          "native_symbol": "?Polygon3D@RWMesh_EdgeIterator@@QEBAAEBV?$handle@VPoly_Polygon3D@@@opencascade@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Poly_Polygon3D> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::RWMesh_EdgeIterator(const TDF_Label &,const TopLoc_Location &,const bool,const XCAFPrs_Style &)",
+          "native_symbol": "??0RWMesh_EdgeIterator@@QEAA@AEBVTDF_Label@@AEBVTopLoc_Location@@_NAEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theToMapColors",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::RWMesh_EdgeIterator(const TopoDS_Shape &,const XCAFPrs_Style &)",
+          "native_symbol": "??0RWMesh_EdgeIterator@@QEAA@AEBVTopoDS_Shape@@AEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theShape",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::Shape() const",
+          "native_symbol": "?Shape@RWMesh_EdgeIterator@@UEBAAEBVTopoDS_Shape@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::initEdge()",
+          "native_symbol": "?initEdge@RWMesh_EdgeIterator@@AEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::node(const int) const",
+          "native_symbol": "?node@RWMesh_EdgeIterator@@UEBA?AVgp_Pnt@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::resetEdge()",
+          "native_symbol": "?resetEdge@RWMesh_EdgeIterator@@AEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "RWMesh_EdgeIterator::ElemUpper() const",
+          "native_symbol": "?ElemUpper@RWMesh_EdgeIterator@@UEBAHXZ",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::NodeUpper() const",
+          "native_symbol": "?NodeUpper@RWMesh_EdgeIterator@@UEBAHXZ",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::node(const int) const",
+          "native_symbol": "?node@RWMesh_EdgeIterator@@UEBA?AVgp_Pnt@@H@Z",
+          "role": "owning_mesh_checks",
+          "check": "node"
+        }
+      ],
+      "owner_fields": [
+        "myPolygon3D"
+      ],
+      "storage_semantics": "stable_noncopyable_owning_shape_style_and_mesh_values"
+    },
+    {
+      "type": "RWMesh_VertexIterator",
+      "header": "RWMesh_VertexIterator.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "8DE8D92DE8C87CC62CDBA2F114F8CC68FCBB7DDEA278CE199FC8E7DECD9BBE31",
+      "sources": [
+        {
+          "file": "RWMesh_VertexIterator.hxx",
+          "sha256": "8DE8D92DE8C87CC62CDBA2F114F8CC68FCBB7DDEA278CE199FC8E7DECD9BBE31"
+        },
+        {
+          "file": "RWMesh_VertexIterator.cxx",
+          "sha256": "EDA7890F0844F48439558720BB62F56382F6CFAAE8C0099EF27858D0363C325D"
+        }
+      ],
+      "fields": {
+        "myVertex": "TopoDS_Vertex",
+        "myPoint": "gp_Pnt"
+      },
+      "bases": [
+        "RWMesh_ShapeIterator"
+      ],
+      "abstract": false,
+      "traits": {
+        "traits_measured": true,
+        "copyable": false,
+        "copy_assignable": false,
+        "public_destructor": true,
+        "heap_deletable": true,
+        "nothrow_destructible": true
+      },
+      "declarations": [
+        {
+          "signature": "RWMesh_VertexIterator::ElemLower() const",
+          "native_symbol": "?ElemLower@RWMesh_VertexIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::ElemUpper() const",
+          "native_symbol": "?ElemUpper@RWMesh_VertexIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::IsEmpty() const",
+          "native_symbol": "?IsEmpty@RWMesh_VertexIterator@@UEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::More() const",
+          "native_symbol": "?More@RWMesh_VertexIterator@@UEBA_NXZ",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::NbNodes() const",
+          "native_symbol": "?NbNodes@RWMesh_VertexIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::Next()",
+          "native_symbol": "?Next@RWMesh_VertexIterator@@UEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_VertexIterator::NodeLower() const",
+          "native_symbol": "?NodeLower@RWMesh_VertexIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::NodeUpper() const",
+          "native_symbol": "?NodeUpper@RWMesh_VertexIterator@@UEBAHXZ",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::Point() const",
+          "native_symbol": "?Point@RWMesh_VertexIterator@@QEBAAEBVgp_Pnt@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const gp_Pnt &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::RWMesh_VertexIterator(const TDF_Label &,const TopLoc_Location &,const bool,const XCAFPrs_Style &)",
+          "native_symbol": "??0RWMesh_VertexIterator@@QEAA@AEBVTDF_Label@@AEBVTopLoc_Location@@_NAEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theToMapColors",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_VertexIterator::RWMesh_VertexIterator(const TopoDS_Shape &,const XCAFPrs_Style &)",
+          "native_symbol": "??0RWMesh_VertexIterator@@QEAA@AEBVTopoDS_Shape@@AEBVXCAFPrs_Style@@@Z",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theShape",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_VertexIterator::Shape() const",
+          "native_symbol": "?Shape@RWMesh_VertexIterator@@UEBAAEBVTopoDS_Shape@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::Vertex() const",
+          "native_symbol": "?Vertex@RWMesh_VertexIterator@@QEBAAEBVTopoDS_Vertex@@XZ",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Vertex &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::initVertex()",
+          "native_symbol": "?initVertex@RWMesh_VertexIterator@@AEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_VertexIterator::node(const int) const",
+          "native_symbol": "?node@RWMesh_VertexIterator@@UEBA?AVgp_Pnt@@H@Z",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::resetVertex()",
+          "native_symbol": "?resetVertex@RWMesh_VertexIterator@@AEAAXXZ",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [],
+      "owner_fields": [],
+      "storage_semantics": "stable_noncopyable_owning_shape_style_and_mesh_values"
+    }
+  ],
+  "source_review": {
+    "shapes": "stored TopoDS values and TopExp_Explorer own their native shape handles",
+    "styles": "owned map and style values; Material Handle document owner acquired with existing policy",
+    "normal_tool": "GeomLProp_SLPropsBase stores SurfaceType by value; no pointer to member adaptor, no copy/move proxies allowed",
+    "state": "constructors initialize flags; current-item and actual node/triangle range guards; normal fallback remains conditional",
+    "external_mesh_mutation": "normal fallback rejects missing initialized adaptor after normals removed through a shared triangulation",
+    "inheritance": "base is abstract, derived own wrappers delete concrete objects, no owning base copy/factory"
+  },
+  "linux-x64": [
+    {
+      "type": "RWMesh_ShapeIterator",
+      "header": "RWMesh_ShapeIterator.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "CAA91232B900FFA02748A8D4B575D38CE8C52EA3CB73B48C6EE2897BEEF81327",
+      "sources": [
+        {
+          "file": "RWMesh_ShapeIterator.hxx",
+          "sha256": "CAA91232B900FFA02748A8D4B575D38CE8C52EA3CB73B48C6EE2897BEEF81327"
+        },
+        {
+          "file": "RWMesh_ShapeIterator.cxx",
+          "sha256": "4FA4054BDACB9E44F4D27C8C622290F7C481559A824B54F7034CFE27F8639F4A"
+        }
+      ],
+      "fields": {
+        "myStyles": "NCollection_DataMap<TopoDS_Shape, XCAFPrs_Style, TopTools_ShapeMapHasher>",
+        "myDefStyle": "XCAFPrs_Style",
+        "myToMapColors": "bool",
+        "myIter": "TopExp_Explorer",
+        "myLocation": "TopLoc_Location",
+        "myTrsf": "gp_Trsf",
+        "myStyle": "XCAFPrs_Style",
+        "myColor": "Quantity_ColorRGBA",
+        "myShapeType": "TopAbs_ShapeEnum",
+        "myHasColor": "bool"
+      },
+      "bases": [],
+      "abstract": true,
+      "traits": {
+        "traits_measured": true,
+        "copyable": false,
+        "copy_assignable": false,
+        "public_destructor": true,
+        "heap_deletable": true,
+        "nothrow_destructible": true
+      },
+      "declarations": [
+        {
+          "signature": "RWMesh_ShapeIterator::Color() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator5ColorEv",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_ColorRGBA &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::ElemLower() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator9ElemLowerEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::ElemUpper() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator9ElemUpperEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::ExploredShape() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator13ExploredShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::HasColor() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator8HasColorEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::IsEmpty() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator7IsEmptyEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::More() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::NbNodes() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator7NbNodesEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::Next()",
+          "native_symbol": "_ZN20RWMesh_ShapeIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::NodeLower() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator9NodeLowerEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::NodeTransformed(const int) const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator15NodeTransformedEi",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::NodeUpper() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator9NodeUpperEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::RWMesh_ShapeIterator(const TDF_Label &,const TopLoc_Location &,const TopAbs_ShapeEnum,const TopAbs_ShapeEnum,const bool,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN20RWMesh_ShapeIteratorC1ERK9TDF_LabelRK15TopLoc_Location16TopAbs_ShapeEnumS6_bRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theShapeTypeFind",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "theShapeTypeAvoid",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "theToMapColors",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::RWMesh_ShapeIterator(const TopoDS_Shape &,const TopAbs_ShapeEnum,const TopAbs_ShapeEnum,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN20RWMesh_ShapeIteratorC1ERK12TopoDS_Shape16TopAbs_ShapeEnumS3_RK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theShape",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "theShapeTypeFind",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "theShapeTypeAvoid",
+              "type": "const TopAbs_ShapeEnum",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "missing_native_definition",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::Shape() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator5ShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::Style() const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator5StyleEv",
+          "kind": "CXXMethodDecl",
+          "result": "const XCAFPrs_Style &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::dispatchStyles(const TDF_Label &,const TopLoc_Location &,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN20RWMesh_ShapeIterator14dispatchStylesERK9TDF_LabelRK15TopLoc_LocationRK13XCAFPrs_Style",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::initShape()",
+          "native_symbol": "_ZN20RWMesh_ShapeIterator9initShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::node(const int) const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator4nodeEi",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_ShapeIterator::resetShape()",
+          "native_symbol": "_ZN20RWMesh_ShapeIterator10resetShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "protected",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "RWMesh_ShapeIterator::NodeTransformed(const int) const",
+          "native_symbol": "_ZNK20RWMesh_ShapeIterator15NodeTransformedEi",
+          "role": "owning_mesh_checks",
+          "check": "node"
+        }
+      ],
+      "owner_fields": [
+        "myStyles",
+        "myDefStyle",
+        "myStyle"
+      ],
+      "storage_semantics": "stable_noncopyable_owning_shape_style_and_mesh_values"
+    },
+    {
+      "type": "RWMesh_FaceIterator",
+      "header": "RWMesh_FaceIterator.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "12C65DC993B7D0A42150CC1514ECB12F95D819E7C136CE952085DC85878820C9",
+      "sources": [
+        {
+          "file": "RWMesh_FaceIterator.hxx",
+          "sha256": "12C65DC993B7D0A42150CC1514ECB12F95D819E7C136CE952085DC85878820C9"
+        },
+        {
+          "file": "RWMesh_FaceIterator.cxx",
+          "sha256": "924E1CE55B8125D17BB8DD7CDB93069CCCDB1CE5B4D12029D9C5324E8B830567"
+        }
+      ],
+      "fields": {
+        "myFace": "TopoDS_Face",
+        "myPolyTriang": "opencascade::handle<Poly_Triangulation>",
+        "mySLTool": "GeomLProp_SLPropsBase<BRepAdaptor_Surface>",
+        "myFaceAdaptor": "BRepAdaptor_Surface",
+        "myHasNormals": "bool",
+        "myIsMirrored": "bool"
+      },
+      "bases": [
+        "RWMesh_ShapeIterator"
+      ],
+      "abstract": false,
+      "traits": {
+        "traits_measured": true,
+        "copyable": false,
+        "copy_assignable": false,
+        "public_destructor": true,
+        "heap_deletable": true,
+        "nothrow_destructible": true
+      },
+      "declarations": [
+        {
+          "signature": "RWMesh_FaceIterator::ElemLower() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator9ElemLowerEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::ElemUpper() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator9ElemUpperEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::Face() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator4FaceEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Face &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::FaceColor() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator9FaceColorEv",
+          "kind": "CXXMethodDecl",
+          "result": "const Quantity_ColorRGBA &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::FaceStyle() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator9FaceStyleEv",
+          "kind": "CXXMethodDecl",
+          "result": "const XCAFPrs_Style &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::HasFaceColor() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator12HasFaceColorEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::HasNormals() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator10HasNormalsEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::HasTexCoords() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator12HasTexCoordsEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::IsEmpty() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator7IsEmptyEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::IsEmptyMesh() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator11IsEmptyMeshEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::More() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NbNodes() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator7NbNodesEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NbTriangles() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator11NbTrianglesEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::Next()",
+          "native_symbol": "_ZN19RWMesh_FaceIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeLower() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator9NodeLowerEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeTexCoord(const int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator12NodeTexCoordEi",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt2d",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeUpper() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator9NodeUpperEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NormalTransformed(int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator17NormalTransformedEi",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Dir",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::RWMesh_FaceIterator(const TDF_Label &,const TopLoc_Location &,const bool,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN19RWMesh_FaceIteratorC1ERK9TDF_LabelRK15TopLoc_LocationbRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theToMapColors",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::RWMesh_FaceIterator(const TopoDS_Shape &,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN19RWMesh_FaceIteratorC1ERK12TopoDS_ShapeRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theShape",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::Shape() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator5ShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::TriangleOriented(int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator16TriangleOrientedEi",
+          "kind": "CXXMethodDecl",
+          "result": "Poly_Triangle",
+          "parameters": [
+            {
+              "name": "theElemIndex",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::Triangulation() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator13TriangulationEv",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Poly_Triangulation> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::initFace()",
+          "native_symbol": "_ZN19RWMesh_FaceIterator8initFaceEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::node(const int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator4nodeEi",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::normal(int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator6normalEi",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Dir",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_FaceIterator::resetFace()",
+          "native_symbol": "_ZN19RWMesh_FaceIterator9resetFaceEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_FaceIterator::triangle(int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator8triangleEi",
+          "kind": "CXXMethodDecl",
+          "result": "Poly_Triangle",
+          "parameters": [
+            {
+              "name": "theElemIndex",
+              "type": "int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "RWMesh_FaceIterator::NbTriangles() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator11NbTrianglesEv",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::ElemUpper() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator9ElemUpperEv",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::TriangleOriented(int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator16TriangleOrientedEi",
+          "role": "owning_mesh_checks",
+          "check": "triangle"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NormalTransformed(int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator17NormalTransformedEi",
+          "role": "owning_mesh_checks",
+          "check": "normal"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeUpper() const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator9NodeUpperEv",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::NodeTexCoord(const int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator12NodeTexCoordEi",
+          "role": "owning_mesh_checks",
+          "check": "texcoord"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::node(const int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator4nodeEi",
+          "role": "owning_mesh_checks",
+          "check": "node"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::normal(int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator6normalEi",
+          "role": "owning_mesh_checks",
+          "check": "normal"
+        },
+        {
+          "signature": "RWMesh_FaceIterator::triangle(int) const",
+          "native_symbol": "_ZNK19RWMesh_FaceIterator8triangleEi",
+          "role": "owning_mesh_checks",
+          "check": "triangle"
+        }
+      ],
+      "owner_fields": [
+        "myPolyTriang"
+      ],
+      "storage_semantics": "stable_noncopyable_owning_shape_style_and_mesh_values"
+    },
+    {
+      "type": "RWMesh_EdgeIterator",
+      "header": "RWMesh_EdgeIterator.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "0503010502185B1D6D1D7CC2B3FBCB12BA5ED6113899E3DA24E11530C00A4706",
+      "sources": [
+        {
+          "file": "RWMesh_EdgeIterator.hxx",
+          "sha256": "0503010502185B1D6D1D7CC2B3FBCB12BA5ED6113899E3DA24E11530C00A4706"
+        },
+        {
+          "file": "RWMesh_EdgeIterator.cxx",
+          "sha256": "057EEC24CA742821EC7437444A75B2982644065C53F57D2858A10AA542E9ECB5"
+        }
+      ],
+      "fields": {
+        "myEdge": "TopoDS_Edge",
+        "myPolygon3D": "opencascade::handle<Poly_Polygon3D>"
+      },
+      "bases": [
+        "RWMesh_ShapeIterator"
+      ],
+      "abstract": false,
+      "traits": {
+        "traits_measured": true,
+        "copyable": false,
+        "copy_assignable": false,
+        "public_destructor": true,
+        "heap_deletable": true,
+        "nothrow_destructible": true
+      },
+      "declarations": [
+        {
+          "signature": "RWMesh_EdgeIterator::Edge() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator4EdgeEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Edge &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::ElemLower() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator9ElemLowerEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::ElemUpper() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator9ElemUpperEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::IsEmpty() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator7IsEmptyEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::More() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::NbNodes() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator7NbNodesEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::Next()",
+          "native_symbol": "_ZN19RWMesh_EdgeIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::NodeLower() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator9NodeLowerEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::NodeUpper() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator9NodeUpperEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::Polygon3D() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator9Polygon3DEv",
+          "kind": "CXXMethodDecl",
+          "result": "const opencascade::handle<Poly_Polygon3D> &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::RWMesh_EdgeIterator(const TDF_Label &,const TopLoc_Location &,const bool,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN19RWMesh_EdgeIteratorC1ERK9TDF_LabelRK15TopLoc_LocationbRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theToMapColors",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::RWMesh_EdgeIterator(const TopoDS_Shape &,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN19RWMesh_EdgeIteratorC1ERK12TopoDS_ShapeRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theShape",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::Shape() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator5ShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::initEdge()",
+          "native_symbol": "_ZN19RWMesh_EdgeIterator8initEdgeEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::node(const int) const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator4nodeEi",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "theNode",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::resetEdge()",
+          "native_symbol": "_ZN19RWMesh_EdgeIterator9resetEdgeEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [
+        {
+          "signature": "RWMesh_EdgeIterator::ElemUpper() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator9ElemUpperEv",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::NodeUpper() const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator9NodeUpperEv",
+          "role": "owning_mesh_checks",
+          "check": "current"
+        },
+        {
+          "signature": "RWMesh_EdgeIterator::node(const int) const",
+          "native_symbol": "_ZNK19RWMesh_EdgeIterator4nodeEi",
+          "role": "owning_mesh_checks",
+          "check": "node"
+        }
+      ],
+      "owner_fields": [
+        "myPolygon3D"
+      ],
+      "storage_semantics": "stable_noncopyable_owning_shape_style_and_mesh_values"
+    },
+    {
+      "type": "RWMesh_VertexIterator",
+      "header": "RWMesh_VertexIterator.hxx",
+      "module": "MeshExchange",
+      "header_sha256": "8DE8D92DE8C87CC62CDBA2F114F8CC68FCBB7DDEA278CE199FC8E7DECD9BBE31",
+      "sources": [
+        {
+          "file": "RWMesh_VertexIterator.hxx",
+          "sha256": "8DE8D92DE8C87CC62CDBA2F114F8CC68FCBB7DDEA278CE199FC8E7DECD9BBE31"
+        },
+        {
+          "file": "RWMesh_VertexIterator.cxx",
+          "sha256": "EDA7890F0844F48439558720BB62F56382F6CFAAE8C0099EF27858D0363C325D"
+        }
+      ],
+      "fields": {
+        "myVertex": "TopoDS_Vertex",
+        "myPoint": "gp_Pnt"
+      },
+      "bases": [
+        "RWMesh_ShapeIterator"
+      ],
+      "abstract": false,
+      "traits": {
+        "traits_measured": true,
+        "copyable": false,
+        "copy_assignable": false,
+        "public_destructor": true,
+        "heap_deletable": true,
+        "nothrow_destructible": true
+      },
+      "declarations": [
+        {
+          "signature": "RWMesh_VertexIterator::ElemLower() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator9ElemLowerEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::ElemUpper() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator9ElemUpperEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::IsEmpty() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator7IsEmptyEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::More() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator4MoreEv",
+          "kind": "CXXMethodDecl",
+          "result": "bool",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::NbNodes() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator7NbNodesEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::Next()",
+          "native_symbol": "_ZN21RWMesh_VertexIterator4NextEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "virtual_dispatch",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_VertexIterator::NodeLower() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator9NodeLowerEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::NodeUpper() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator9NodeUpperEv",
+          "kind": "CXXMethodDecl",
+          "result": "int",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::Point() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator5PointEv",
+          "kind": "CXXMethodDecl",
+          "result": "const gp_Pnt &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::RWMesh_VertexIterator(const TDF_Label &,const TopLoc_Location &,const bool,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN21RWMesh_VertexIteratorC1ERK9TDF_LabelRK15TopLoc_LocationbRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theLabel",
+              "type": "const TDF_Label &",
+              "default": null
+            },
+            {
+              "name": "theLocation",
+              "type": "const TopLoc_Location &",
+              "default": null
+            },
+            {
+              "name": "theToMapColors",
+              "type": "const bool",
+              "default": "<native-default>"
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_VertexIterator::RWMesh_VertexIterator(const TopoDS_Shape &,const XCAFPrs_Style &)",
+          "native_symbol": "_ZN21RWMesh_VertexIteratorC1ERK12TopoDS_ShapeRK13XCAFPrs_Style",
+          "kind": "CXXConstructorDecl",
+          "result": "",
+          "parameters": [
+            {
+              "name": "theShape",
+              "type": "const TopoDS_Shape &",
+              "default": null
+            },
+            {
+              "name": "theStyle",
+              "type": "const XCAFPrs_Style &",
+              "default": "<native-default>"
+            }
+          ],
+          "static": false,
+          "const": false,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_VertexIterator::Shape() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator5ShapeEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Shape &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::Vertex() const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator6VertexEv",
+          "kind": "CXXMethodDecl",
+          "result": "const TopoDS_Vertex &",
+          "parameters": [],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::initVertex()",
+          "native_symbol": "_ZN21RWMesh_VertexIterator10initVertexEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "installed_native_export",
+          "definition_available": false
+        },
+        {
+          "signature": "RWMesh_VertexIterator::node(const int) const",
+          "native_symbol": "_ZNK21RWMesh_VertexIterator4nodeEi",
+          "kind": "CXXMethodDecl",
+          "result": "gp_Pnt",
+          "parameters": [
+            {
+              "name": "argument0",
+              "type": "const int",
+              "default": null
+            }
+          ],
+          "static": false,
+          "const": true,
+          "access": "public",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        },
+        {
+          "signature": "RWMesh_VertexIterator::resetVertex()",
+          "native_symbol": "_ZN21RWMesh_VertexIterator11resetVertexEv",
+          "kind": "CXXMethodDecl",
+          "result": "void",
+          "parameters": [],
+          "static": false,
+          "const": false,
+          "access": "private",
+          "deleted": false,
+          "template": false,
+          "variadic": false,
+          "ref_qualifier": null,
+          "linkage": "visible_definition",
+          "definition_available": true
+        }
+      ],
+      "guards": [],
+      "owner_fields": [],
+      "storage_semantics": "stable_noncopyable_owning_shape_style_and_mesh_values"
+    }
+  ]
+}

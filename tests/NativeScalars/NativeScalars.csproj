@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ScalarGeneratedRoot)/*.cs" LinkBase="Generated" />
+    <None Include="$(ScalarNativeRoot)/*" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="RequireFixtureInputs" BeforeTargets="CoreCompile">
+    <Error Condition="'$(ScalarGeneratedRoot)' == '' or !Exists('$(ScalarGeneratedRoot)/ScalarFixture.cs')" Text="Generate the fixture with the locked SWIG before compiling." />
+    <Error Condition="'$(ScalarNativeRoot)' == ''" Text="Pass the matching native fixture output directory." />
+  </Target>
+</Project>

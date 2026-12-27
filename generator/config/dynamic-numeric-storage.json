@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "scope": "Separate exact source contract for owned inline-buffered math_VectorBase; not static scalar-array eligibility",
+  "win-x64": [
+    {
+      "type": "math_VectorBase<double>",
+      "template": "math_VectorBase",
+      "element": "double",
+      "capacity": 32,
+      "header": "math_VectorBase.hxx",
+      "header_sha256": "5DFD5E907270F60B0C7323B2354BBE3EAD5CAE43862B5C6F00C8013F697F8EBE",
+      "implementation": "math_VectorBase.lxx",
+      "implementation_sha256": "FB1387D7609CBB6E88E64927D2BCCA58294A1506E74E9DD07273092D37F8F287",
+      "semantics": "owned_numeric_array_with_inline_buffer"
+    },
+    {
+      "type": "math_VectorBase<int>",
+      "template": "math_VectorBase",
+      "element": "int",
+      "capacity": 32,
+      "header": "math_VectorBase.hxx",
+      "header_sha256": "5DFD5E907270F60B0C7323B2354BBE3EAD5CAE43862B5C6F00C8013F697F8EBE",
+      "implementation": "math_VectorBase.lxx",
+      "implementation_sha256": "FB1387D7609CBB6E88E64927D2BCCA58294A1506E74E9DD07273092D37F8F287",
+      "semantics": "owned_numeric_array_with_inline_buffer"
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "math_VectorBase<double>",
+      "template": "math_VectorBase",
+      "element": "double",
+      "capacity": 32,
+      "header": "math_VectorBase.hxx",
+      "header_sha256": "5DFD5E907270F60B0C7323B2354BBE3EAD5CAE43862B5C6F00C8013F697F8EBE",
+      "implementation": "math_VectorBase.lxx",
+      "implementation_sha256": "FB1387D7609CBB6E88E64927D2BCCA58294A1506E74E9DD07273092D37F8F287",
+      "semantics": "owned_numeric_array_with_inline_buffer"
+    },
+    {
+      "type": "math_VectorBase<int>",
+      "template": "math_VectorBase",
+      "element": "int",
+      "capacity": 32,
+      "header": "math_VectorBase.hxx",
+      "header_sha256": "5DFD5E907270F60B0C7323B2354BBE3EAD5CAE43862B5C6F00C8013F697F8EBE",
+      "implementation": "math_VectorBase.lxx",
+      "implementation_sha256": "FB1387D7609CBB6E88E64927D2BCCA58294A1506E74E9DD07273092D37F8F287",
+      "semantics": "owned_numeric_array_with_inline_buffer"
+    }
+  ]
+}

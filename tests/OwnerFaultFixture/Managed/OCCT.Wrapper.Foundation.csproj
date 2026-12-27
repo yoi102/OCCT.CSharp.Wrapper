@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="$(OwnerFaultGeneratedRoot)/csharp/Foundation/*.cs" />
+    <Compile Include="../../../managed/OCCT.Wrapper.Foundation/BindingMemberAttribute.cs" Link="BindingMemberAttribute.cs" />
+    <Compile Include="../../../managed/OCCT.Wrapper.Foundation/Utf8Interop.cs" Link="Utf8Interop.cs" />
+  </ItemGroup>
+</Project>

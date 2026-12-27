@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>OCCT.Wrapper.InteropProbe</AssemblyName>
+    <PackageId>OCCT.Wrapper.InteropProbe</PackageId>
+    <Description>Test-only second-assembly probe. Not a public product module.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <NuspecFile>InteropProbe.nuspec</NuspecFile>
+    <NuspecBasePath>$(MSBuildProjectDirectory)/../..</NuspecBasePath>
+    <NuspecProperties>version=$(Version);configuration=$(Configuration)</NuspecProperties>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../managed/OCCT.Wrapper.Foundation/OCCT.Wrapper.Foundation.csproj" />
+    <Compile Include="../../generated/bootstrap/csharp/InteropProbe/*.cs" LinkBase="Generated" />
+    <None Include="../../artifacts/win-x64/$(Configuration)/native-build/bin/OCCT.Wrapper.InteropProbe.Native.dll" Pack="true" PackagePath="runtimes/win-x64/native" />
+    <None Include="../../packages/README.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "scope": "Compiler-observed and source-hash-locked concrete inline scalar array storage; not public template API generation",
+  "win-x64": [
+    {
+      "type": "NCollection_Vec3<float>",
+      "template": "NCollection_Vec3",
+      "element": "float",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<int>",
+      "template": "NCollection_Vec2",
+      "element": "int",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<double>",
+      "template": "NCollection_Vec2",
+      "element": "double",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<float>",
+      "template": "NCollection_Vec2",
+      "element": "float",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<int>",
+      "template": "NCollection_Vec3",
+      "element": "int",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<double>",
+      "template": "NCollection_Vec3",
+      "element": "double",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<int>",
+      "template": "NCollection_Vec4",
+      "element": "int",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<float>",
+      "template": "NCollection_Vec4",
+      "element": "float",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<double>",
+      "template": "NCollection_Vec4",
+      "element": "double",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<short>",
+      "template": "NCollection_Vec2",
+      "element": "short",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<unsigned int>",
+      "template": "NCollection_Vec2",
+      "element": "unsigned int",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<bool>",
+      "template": "NCollection_Vec2",
+      "element": "bool",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<unsigned char>",
+      "template": "NCollection_Vec2",
+      "element": "unsigned char",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<unsigned long long>",
+      "template": "NCollection_Vec2",
+      "element": "unsigned long long",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<bool>",
+      "template": "NCollection_Vec3",
+      "element": "bool",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<unsigned char>",
+      "template": "NCollection_Vec3",
+      "element": "unsigned char",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<unsigned long long>",
+      "template": "NCollection_Vec3",
+      "element": "unsigned long long",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<bool>",
+      "template": "NCollection_Vec4",
+      "element": "bool",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<unsigned char>",
+      "template": "NCollection_Vec4",
+      "element": "unsigned char",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<unsigned long long>",
+      "template": "NCollection_Vec4",
+      "element": "unsigned long long",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "NCollection_Vec3<float>",
+      "template": "NCollection_Vec3",
+      "element": "float",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<int>",
+      "template": "NCollection_Vec2",
+      "element": "int",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<double>",
+      "template": "NCollection_Vec2",
+      "element": "double",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<float>",
+      "template": "NCollection_Vec2",
+      "element": "float",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<int>",
+      "template": "NCollection_Vec3",
+      "element": "int",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<double>",
+      "template": "NCollection_Vec3",
+      "element": "double",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<int>",
+      "template": "NCollection_Vec4",
+      "element": "int",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<float>",
+      "template": "NCollection_Vec4",
+      "element": "float",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<double>",
+      "template": "NCollection_Vec4",
+      "element": "double",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<short>",
+      "template": "NCollection_Vec2",
+      "element": "short",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<unsigned int>",
+      "template": "NCollection_Vec2",
+      "element": "unsigned int",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<bool>",
+      "template": "NCollection_Vec2",
+      "element": "bool",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<unsigned char>",
+      "template": "NCollection_Vec2",
+      "element": "unsigned char",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec2<unsigned long long>",
+      "template": "NCollection_Vec2",
+      "element": "unsigned long long",
+      "extent": 2,
+      "field": "v",
+      "header": "NCollection_Vec2.hxx",
+      "header_sha256": "3CD5F42867A7AD41387BEB25DF16033E3CAD11C1B85F2A90C460BD84815626B9",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<bool>",
+      "template": "NCollection_Vec3",
+      "element": "bool",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<unsigned char>",
+      "template": "NCollection_Vec3",
+      "element": "unsigned char",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec3<unsigned long long>",
+      "template": "NCollection_Vec3",
+      "element": "unsigned long long",
+      "extent": 3,
+      "field": "v",
+      "header": "NCollection_Vec3.hxx",
+      "header_sha256": "50B592446F0C1B30B99F32CE0417D104535FCD4AB0FB9689626C993841D2802F",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<bool>",
+      "template": "NCollection_Vec4",
+      "element": "bool",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<unsigned char>",
+      "template": "NCollection_Vec4",
+      "element": "unsigned char",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    },
+    {
+      "type": "NCollection_Vec4<unsigned long long>",
+      "template": "NCollection_Vec4",
+      "element": "unsigned long long",
+      "extent": 4,
+      "field": "v",
+      "header": "NCollection_Vec4.hxx",
+      "header_sha256": "0980B0136795FCC386B2BFEF30F814EEDF5FA7C55FC38BA1B048BE670EFEDF66",
+      "semantics": "trivial_owned_scalar_array"
+    }
+  ]
+}

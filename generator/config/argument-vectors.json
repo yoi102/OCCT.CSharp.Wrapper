@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scope": "Exact counted const-char argv declarations whose original source borrows only during the native call; no approval for stored or mutable pointer arrays",
+  "win-x64": [
+    {
+      "type": "ViewerTest_CmdParser",
+      "module": "Draw",
+      "header": "ViewerTest_CmdParser.hxx",
+      "header_sha256": "F0F6DA6CA5F3A5BC544EA8D4BC41C420049DBA3E0F4D86E5494D173CFDB6179F",
+      "source": "ViewerTest_CmdParser.cxx",
+      "source_sha256": "81EE6635AE44F67FD0849FD06A835E3752ECBEB3A8AC0C623FBD191ACDBED03D",
+      "signature": "ViewerTest_CmdParser::Parse(int,const char *const *)",
+      "native_symbol": "?Parse@ViewerTest_CmdParser@@QEAAXHPEBQEBD@Z",
+      "count_index": 0,
+      "pointer_index": 1,
+      "lifetime": "borrowed_for_call",
+      "null_terminated": true
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "ViewerTest_CmdParser",
+      "module": "Draw",
+      "header": "ViewerTest_CmdParser.hxx",
+      "header_sha256": "F0F6DA6CA5F3A5BC544EA8D4BC41C420049DBA3E0F4D86E5494D173CFDB6179F",
+      "source": "ViewerTest_CmdParser.cxx",
+      "source_sha256": "81EE6635AE44F67FD0849FD06A835E3752ECBEB3A8AC0C623FBD191ACDBED03D",
+      "signature": "ViewerTest_CmdParser::Parse(int,const char *const *)",
+      "native_symbol": "_ZN20ViewerTest_CmdParser5ParseEiPKPKc",
+      "count_index": 0,
+      "pointer_index": 1,
+      "lifetime": "borrowed_for_call",
+      "null_terminated": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Managed/OCCT.Wrapper.Foundation.csproj" />
+    <Compile Remove="Program.cs" Condition="'$(Utf8FaultRepro)' == 'true'" />
+    <Compile Remove="ReproProgram.cs" Condition="'$(Utf8FaultRepro)' != 'true'" />
+  </ItemGroup>
+</Project>

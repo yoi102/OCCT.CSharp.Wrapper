@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "methods": [
+    {
+      "signature": "STEPControl_Reader::ReadStream(const char *const,std::istream &)",
+      "native_symbol": "_ZN18STEPControl_Reader10ReadStreamEPKcRSi",
+      "kind": "CXXMethodDecl",
+      "result": "IFSelect_ReturnStatus",
+      "parameters": [
+        {
+          "name": "theName",
+          "type": "const char *const",
+          "default": null
+        },
+        {
+          "name": "theIStream",
+          "type": "std::istream &",
+          "default": null
+        }
+      ],
+      "static": false,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "virtual_dispatch",
+      "definition_available": false,
+      "virtual_method": true
+    },
+    {
+      "signature": "STEPControl_Reader::ReadStream(const char *const,const DESTEP_Parameters &,std::istream &)",
+      "native_symbol": "_ZN18STEPControl_Reader10ReadStreamEPKcRK17DESTEP_ParametersRSi",
+      "kind": "CXXMethodDecl",
+      "result": "IFSelect_ReturnStatus",
+      "parameters": [
+        {
+          "name": "theName",
+          "type": "const char *const",
+          "default": null
+        },
+        {
+          "name": "theParams",
+          "type": "const DESTEP_Parameters &",
+          "default": null
+        },
+        {
+          "name": "theIStream",
+          "type": "std::istream &",
+          "default": null
+        }
+      ],
+      "static": false,
+      "const": false,
+      "access": "public",
+      "deleted": false,
+      "template": false,
+      "variadic": false,
+      "ref_qualifier": null,
+      "linkage": "installed_native_export",
+      "definition_available": false,
+      "virtual_method": false
+    }
+  ],
+  "sources": [
+    {
+      "header": "STEPControl_Reader.hxx",
+      "file": "STEPControl_Reader.hxx",
+      "sha256": "D528075C2CFB2F47BEE022A79ABD4936D23898BA167916368D3DADCEBD5A4BAC"
+    },
+    {
+      "header": "STEPControl_Reader.hxx",
+      "file": "STEPControl_Reader.cxx",
+      "sha256": "9A7B9693FA7FABE17B1A3FEAAD2EB6BD7739F76AEDAF853C5F41DD21898C3D7C"
+    },
+    {
+      "header": "XSControl_Reader.hxx",
+      "file": "XSControl_Reader.hxx",
+      "sha256": "026B41769D6F8301C0199B9930181C93EAD8BB2CD7D6A102CB51908A3FBD1A17"
+    },
+    {
+      "header": "XSControl_Reader.hxx",
+      "file": "XSControl_Reader.cxx",
+      "sha256": "9B5EED808A02E71CB1917DC984B804AB91C85B275630B35C9B3EAE537A24489A"
+    },
+    {
+      "header": "XSControl_WorkSession.hxx",
+      "file": "XSControl_WorkSession.hxx",
+      "sha256": "DCF59A4BFCC4E902281D968DBDCD8A67F8BAA1CC62BBAFCE40CE4B8AB0CD5FF8"
+    },
+    {
+      "header": "XSControl_WorkSession.hxx",
+      "file": "XSControl_WorkSession.cxx",
+      "sha256": "3EB181E671BA6B4D9EDCB16B70BDEB20F72F6366062ADFD7F467EAF458E926F0"
+    },
+    {
+      "header": "IFSelect_WorkSession.hxx",
+      "file": "IFSelect_WorkSession.hxx",
+      "sha256": "F721A307FFDA53CE411594EBBC75D6E1DF86BF0DD63F76661A698C33CCAE2D87"
+    },
+    {
+      "header": "IFSelect_WorkSession.hxx",
+      "file": "IFSelect_WorkSession.cxx",
+      "sha256": "C42B034AF4D016663E37FB2CDEA99ABF996CFB986401603ED9C66291E5F8039A"
+    },
+    {
+      "header": "StepSelect_WorkLibrary.hxx",
+      "file": "StepSelect_WorkLibrary.hxx",
+      "sha256": "9E6A61063D7D834EB10C51EF2696D3041C23EB47268989C3D0CCD06265836F8A"
+    },
+    {
+      "header": "StepSelect_WorkLibrary.hxx",
+      "file": "StepSelect_WorkLibrary.cxx",
+      "sha256": "412EBA947E83156890BE92AF3A75164B99149032F8CE6EC0BCF7C058293B54CF"
+    },
+    {
+      "header": "IFSelect_WorkLibrary.hxx",
+      "file": "IFSelect_WorkLibrary.hxx",
+      "sha256": "FCD032E4CA14949E80E1349DDD96625597B35ADF70040C83454643E6A84151E2"
+    },
+    {
+      "header": "StepFile_Read.hxx",
+      "file": "StepFile_Read.hxx",
+      "sha256": "BAF1E5E7D9F56C848BC9250762693B38929547B892C00502FE48C02AF621CC7B"
+    },
+    {
+      "header": "StepFile_Read.hxx",
+      "file": "StepFile_Read.cxx",
+      "sha256": "AA9F7946EA1586EBCC929F6478D54DDF8CE4F14540EECFAA74CE5605925EB9B2"
+    },
+    {
+      "header": "StepFile_Read.hxx",
+      "file": "StepFile_ReadData.hxx",
+      "sha256": "A690BF8D4E3475E2DF5FA7BEC869ED26098704E61B1017FFDEBDADEEC62F54DA"
+    },
+    {
+      "header": "StepFile_Read.hxx",
+      "file": "StepFile_ReadData.cxx",
+      "sha256": "9B90C33DBB0BB43D5BDF48D04E9390C2B28301A82FC60A715025C4A179118495"
+    },
+    {
+      "header": "StepFile_Read.hxx",
+      "file": "step.tab.hxx",
+      "sha256": "0177B18170E1E6747FD89174FF5DBEE845295DCEC5269266B6D551CF4972CB42"
+    },
+    {
+      "header": "StepFile_Read.hxx",
+      "file": "step.tab.cxx",
+      "sha256": "D418DDFA06D400022CBFD45B8B9D05615F89A972537FDCF062F3C5369DBCE523"
+    },
+    {
+      "header": "StepFile_Read.hxx",
+      "file": "lex.step.cxx",
+      "sha256": "B93082F50E5C6379E571F13EE2CDCA9D6FB3924194BE26DBA646EC0EA01DFCD9"
+    }
+  ]
+}

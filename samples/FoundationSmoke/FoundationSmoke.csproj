@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable><WrapperDevelopmentNative>true</WrapperDevelopmentNative></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../managed/OCCT.Wrapper.Foundation/OCCT.Wrapper.Foundation.csproj" /></ItemGroup>
+</Project>

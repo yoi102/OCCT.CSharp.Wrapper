@@ -1,0 +1,2344 @@
+{
+  "schema_version": 1,
+  "scope": "Explicit process-lifetime immutable symbols for exact source-reviewed retained const char pointer APIs; ordinary strings are never silently interned",
+  "win-x64": [
+    {
+      "type": "Draw_Drawable3D",
+      "module": "Draw",
+      "header": "Draw_Drawable3D.hxx",
+      "header_sha256": "461CF3F4CD091904E6E37CB463B1BCA62BCE4583A279C3A358C3243ADA9268B7",
+      "field": "myName",
+      "declaration": {
+        "signature": "Draw_Drawable3D::Name(const char *const)",
+        "native_symbol": "?Name@Draw_Drawable3D@@UEAAXQEBD@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "N",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "Draw_Drawable3D.hxx",
+          "sha256": "461CF3F4CD091904E6E37CB463B1BCA62BCE4583A279C3A358C3243ADA9268B7"
+        },
+        {
+          "file": "Draw_Drawable3D.cxx",
+          "sha256": "CE5049AE4D61E8A963680401C196AA6B87531C178913CAA4093846A96378E371"
+        },
+        {
+          "file": "Draw_VariableCommands.cxx",
+          "sha256": "EC20B4A6D5122D3F6D0496094D1EC26630960D01704732162B1F324D78F2904D"
+        }
+      ],
+      "semantics": "Original virtual Name stores the caller pointer; independently-lived immutable symbols keep all native copies/holders valid without inferring reachability from proxy counts"
+    },
+    {
+      "type": "BRepFill_AdvancedEvolved",
+      "module": "Modeling",
+      "header": "BRepFill_AdvancedEvolved.hxx",
+      "header_sha256": "A7E17A56F1ABB30F25E18E447BC560A54EFDFD45FF3852F6E2584E4DC4CF1DED",
+      "field": "myDebugShapesPath",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "BRepFill_AdvancedEvolved::SetTemporaryDirectory(const char *const)",
+        "native_symbol": "?SetTemporaryDirectory@BRepFill_AdvancedEvolved@@QEAAXQEBD@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "thePath",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "BRepFill_AdvancedEvolved.hxx",
+          "sha256": "A7E17A56F1ABB30F25E18E447BC560A54EFDFD45FF3852F6E2584E4DC4CF1DED"
+        },
+        {
+          "file": "BRepFill_AdvancedEvolved.cxx",
+          "sha256": "C8996192C3A514EA8F17C2CF4E17478B08282D4ABC7E3EE9D564A15B39BC24C8"
+        }
+      ],
+      "semantics": "Direct pointer setter; native copies retain same path; non-null immutable symbol required for delayed debug path use"
+    },
+    {
+      "type": "Interface_FileParameter",
+      "module": "DataExchange",
+      "header": "Interface_FileParameter.hxx",
+      "header_sha256": "807449DAE18FC7389F0E4E3260210634FEA2052DA325652E32E99BD7389F3648",
+      "field": "theval",
+      "field_type": "char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": true,
+      "declaration": {
+        "signature": "Interface_FileParameter::Init(const char *const,const Interface_ParamType)",
+        "native_symbol": "?Init@Interface_FileParameter@@QEAAXQEBDW4Interface_ParamType@@@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "val",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "typ",
+            "type": "const Interface_ParamType",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_FileParameter.hxx",
+          "sha256": "807449DAE18FC7389F0E4E3260210634FEA2052DA325652E32E99BD7389F3648"
+        },
+        {
+          "file": "Interface_FileParameter.cxx",
+          "sha256": "E9975142015803B6E76A207496DCC7438A4401BC23C178833643CE5A442CC7AA"
+        }
+      ],
+      "semantics": "Init stores address without ownership or deletion; read/clear/destroy do not mutate payload; symbol covers native shallow copies, not unrelated ParamSet page reallocation or uninitialized default instances"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const)",
+        "native_symbol": "??0Interface_MSG@@QEAA@QEBD@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const int)",
+        "native_symbol": "??0Interface_MSG@@QEAA@QEBDH@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "i1",
+            "type": "const int",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const int,const int)",
+        "native_symbol": "??0Interface_MSG@@QEAA@QEBDHH@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "i1",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "i2",
+            "type": "const int",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const double,const int)",
+        "native_symbol": "??0Interface_MSG@@QEAA@QEBDNH@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "r1",
+            "type": "const double",
+            "default": null
+          },
+          {
+            "name": "intervals",
+            "type": "const int",
+            "default": "<native-default>"
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const char *const)",
+        "native_symbol": "??0Interface_MSG@@QEAA@QEBD0@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "str",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const int,const char *const)",
+        "native_symbol": "??0Interface_MSG@@QEAA@QEBDH0@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "ival",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "str",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_ParamSet",
+      "module": "DataExchange",
+      "header": "Interface_ParamSet.hxx",
+      "header_sha256": "96702F2DEF532C30F5D14A7E636FAA732F4C647E7D0A43751EEA1D1B74BD42C8",
+      "field": "theval",
+      "field_type": "char *",
+      "virtual_method": false,
+      "parameter_index": 0,
+      "allow_null": true,
+      "length_parameter_index": 1,
+      "source_override_fingerprint": "F65EEDCE1A44A2CDFD8DE7FE3D013F895CAAEE4A36E814222D9B7837E47A8099",
+      "declaration": {
+        "signature": "Interface_ParamSet::Append(const char *const,const int,const Interface_ParamType,const int)",
+        "native_symbol": "?Append@Interface_ParamSet@@QEAAHQEBDHW4Interface_ParamType@@H@Z",
+        "kind": "CXXMethodDecl",
+        "result": "int",
+        "parameters": [
+          {
+            "name": "val",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "lnval",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "typ",
+            "type": "const Interface_ParamType",
+            "default": null
+          },
+          {
+            "name": "nument",
+            "type": "const int",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "retention_path": [
+        {
+          "type": "Interface_ParamSet",
+          "field": "thelist",
+          "canonical_type": "opencascade::handle<Interface_ParamList>"
+        },
+        {
+          "type": "Interface_FileParameter",
+          "field": "theval",
+          "canonical_type": "char *"
+        }
+      ],
+      "sources": [
+        {
+          "file": "Interface_ParamSet.hxx",
+          "sha256": "96702F2DEF532C30F5D14A7E636FAA732F4C647E7D0A43751EEA1D1B74BD42C8"
+        },
+        {
+          "file": "Interface_ParamSet.cxx",
+          "sha256": "14BFB1A17117D827AB364EBC4BB541564B108C934B5028CCEEBB64D8C9B0FE39"
+        },
+        {
+          "file": "Interface_FileParameter.cxx",
+          "sha256": "E9975142015803B6E76A207496DCC7438A4401BC23C178833643CE5A442CC7AA"
+        }
+      ],
+      "semantics": "Negative length stores explicit immutable symbol through FileParameter; nonnegative copies checked byte prefix. Original patched Append dispatch, receiver and result retained; borrowed results still pending."
+    },
+    {
+      "type": "NCollection_UtfIterator<char>",
+      "module": "Foundation",
+      "header": "NCollection_UtfIterator.hxx",
+      "header_sha256": "2BFCC2E02561E5C4FC9F0C4C8762602AAEBAA020BF2A39B179F951F347A573DE",
+      "field": "myPosition",
+      "field_type": "const char *",
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "NCollection_UtfIterator<char>::NCollection_UtfIterator(const char *)",
+        "native_symbol": "??0?$NCollection_UtfIterator@D@@QEAA@PEBD@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "theString",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "NCollection_UtfIterator.hxx",
+          "sha256": "2BFCC2E02561E5C4FC9F0C4C8762602AAEBAA020BF2A39B179F951F347A573DE"
+        },
+        {
+          "file": "NCollection_UtfIterator.lxx",
+          "sha256": "5B3624E2F8342C8C86D342D61845BCB368C7A289C4F6F9D0F1F3C34281C00E5D"
+        }
+      ],
+      "semantics": "Constructor and Init keep the caller buffer in myPosition/myPosNext for every later increment; the native iterator and its copies have no string storage of their own"
+    },
+    {
+      "type": "NCollection_UtfIterator<char>",
+      "module": "Foundation",
+      "header": "NCollection_UtfIterator.hxx",
+      "header_sha256": "2BFCC2E02561E5C4FC9F0C4C8762602AAEBAA020BF2A39B179F951F347A573DE",
+      "field": "myPosition",
+      "field_type": "const char *",
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "NCollection_UtfIterator<char>::Init(const char *)",
+        "native_symbol": "?Init@?$NCollection_UtfIterator@D@@QEAAXPEBD@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theString",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "NCollection_UtfIterator.hxx",
+          "sha256": "2BFCC2E02561E5C4FC9F0C4C8762602AAEBAA020BF2A39B179F951F347A573DE"
+        },
+        {
+          "file": "NCollection_UtfIterator.lxx",
+          "sha256": "5B3624E2F8342C8C86D342D61845BCB368C7A289C4F6F9D0F1F3C34281C00E5D"
+        }
+      ],
+      "semantics": "Constructor and Init keep the caller buffer in myPosition/myPosNext for every later increment; the native iterator and its copies have no string storage of their own"
+    },
+    {
+      "type": "Standard_ArrayStreamBuffer",
+      "module": "Foundation",
+      "header": "Standard_ArrayStreamBuffer.hxx",
+      "header_sha256": "A12154585FEE20870CDB197435C92CF02CA715F33E2A30433700A14E057DB6F4",
+      "field": "myBegin",
+      "field_type": "const char *",
+      "virtual_method": false,
+      "extent_parameter_index": 1,
+      "declaration": {
+        "signature": "Standard_ArrayStreamBuffer::Standard_ArrayStreamBuffer(const char *,const unsigned long long)",
+        "native_symbol": "??0Standard_ArrayStreamBuffer@@QEAA@PEBD_K@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "theBegin",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "theSize",
+            "type": "const unsigned long long",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Standard_ArrayStreamBuffer.hxx",
+          "sha256": "A12154585FEE20870CDB197435C92CF02CA715F33E2A30433700A14E057DB6F4"
+        },
+        {
+          "file": "Standard_ArrayStreamBuffer.cxx",
+          "sha256": "3C61C17FE2F5D7038B8FD378FCDB0B54CF9DC78E7C5AE5915296F41CBB1397EE"
+        }
+      ],
+      "semantics": "The stream buffer reads the caller array [theBegin, theBegin + theSize) for its whole lifetime; the extent may not exceed the symbol payload"
+    },
+    {
+      "type": "Standard_ArrayStreamBuffer",
+      "module": "Foundation",
+      "header": "Standard_ArrayStreamBuffer.hxx",
+      "header_sha256": "A12154585FEE20870CDB197435C92CF02CA715F33E2A30433700A14E057DB6F4",
+      "field": "myBegin",
+      "field_type": "const char *",
+      "virtual_method": true,
+      "extent_parameter_index": 1,
+      "declaration": {
+        "signature": "Standard_ArrayStreamBuffer::Init(const char *,const unsigned long long)",
+        "native_symbol": "?Init@Standard_ArrayStreamBuffer@@UEAAXPEBD_K@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theBegin",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "theSize",
+            "type": "const unsigned long long",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "virtual_dispatch",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Standard_ArrayStreamBuffer.hxx",
+          "sha256": "A12154585FEE20870CDB197435C92CF02CA715F33E2A30433700A14E057DB6F4"
+        },
+        {
+          "file": "Standard_ArrayStreamBuffer.cxx",
+          "sha256": "3C61C17FE2F5D7038B8FD378FCDB0B54CF9DC78E7C5AE5915296F41CBB1397EE"
+        }
+      ],
+      "semantics": "The stream buffer reads the caller array [theBegin, theBegin + theSize) for its whole lifetime; the extent may not exceed the symbol payload"
+    },
+    {
+      "type": "IVtkTools_SubPolyDataFilter",
+      "module": "IVtk",
+      "header": "IVtkTools_SubPolyDataFilter.hxx",
+      "header_sha256": "FE828B6E7CB5F0FE91AEFBD443BEC7F1AAD5723DC588A3FE1132CF1641860488",
+      "field": "myIdsArrayName",
+      "field_type": "const char *",
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "IVtkTools_SubPolyDataFilter::SetIdsArrayName(const char *)",
+        "native_symbol": "?SetIdsArrayName@IVtkTools_SubPolyDataFilter@@QEAAXPEBD@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theArrayName",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "IVtkTools_SubPolyDataFilter.hxx",
+          "sha256": "FE828B6E7CB5F0FE91AEFBD443BEC7F1AAD5723DC588A3FE1132CF1641860488"
+        },
+        {
+          "file": "IVtkTools_SubPolyDataFilter.cxx",
+          "sha256": "2C09E1D473B5EEAB66C8B9791AFD97E29F47FA23CCCAFD39CC6CDD65D0C761EF"
+        }
+      ],
+      "semantics": "Direct pointer setter; RequestData looks the array up by this address on a later pipeline update"
+    },
+    {
+      "type": "MoniTool_Timer",
+      "module": "DataExchange",
+      "header": "MoniTool_Timer.hxx",
+      "header_sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "allow_null": false,
+      "retained_in": "the original Dictionary() static NCollection_DataMap<const char*, occ::handle<MoniTool_Timer>> of MoniTool_Timer.cxx",
+      "declaration": {
+        "signature": "MoniTool_Timer::Timer(const char *const)",
+        "native_symbol": "?Timer@MoniTool_Timer@@SA?AV?$handle@VMoniTool_Timer@@@opencascade@@QEBD@Z",
+        "kind": "CXXMethodDecl",
+        "result": "opencascade::handle<MoniTool_Timer>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "MoniTool_Timer.hxx",
+          "sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF"
+        },
+        {
+          "file": "MoniTool_Timer.lxx",
+          "sha256": "0DF775CB4AF059EE99DBDCA4529E596FD37B1354F5FBAF97761459D4B344BACE"
+        },
+        {
+          "file": "MoniTool_Timer.cxx",
+          "sha256": "DB0D11E68357855D269834626CF5FE2E646E0C7F16E77DC5041EF8164D794240"
+        }
+      ],
+      "semantics": "Timer(name) binds the caller pointer itself as a key of a process-wide map; Start and Stop call Timer(name); the hasher reads the key on every later lookup"
+    },
+    {
+      "type": "MoniTool_Timer",
+      "module": "DataExchange",
+      "header": "MoniTool_Timer.hxx",
+      "header_sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "allow_null": false,
+      "retained_in": "the original Dictionary() static NCollection_DataMap<const char*, occ::handle<MoniTool_Timer>> of MoniTool_Timer.cxx",
+      "declaration": {
+        "signature": "MoniTool_Timer::Start(const char *const)",
+        "native_symbol": "?Start@MoniTool_Timer@@SAXQEBD@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "MoniTool_Timer.hxx",
+          "sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF"
+        },
+        {
+          "file": "MoniTool_Timer.lxx",
+          "sha256": "0DF775CB4AF059EE99DBDCA4529E596FD37B1354F5FBAF97761459D4B344BACE"
+        },
+        {
+          "file": "MoniTool_Timer.cxx",
+          "sha256": "DB0D11E68357855D269834626CF5FE2E646E0C7F16E77DC5041EF8164D794240"
+        }
+      ],
+      "semantics": "Timer(name) binds the caller pointer itself as a key of a process-wide map; Start and Stop call Timer(name); the hasher reads the key on every later lookup"
+    },
+    {
+      "type": "MoniTool_Timer",
+      "module": "DataExchange",
+      "header": "MoniTool_Timer.hxx",
+      "header_sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "allow_null": false,
+      "retained_in": "the original Dictionary() static NCollection_DataMap<const char*, occ::handle<MoniTool_Timer>> of MoniTool_Timer.cxx",
+      "declaration": {
+        "signature": "MoniTool_Timer::Stop(const char *const)",
+        "native_symbol": "?Stop@MoniTool_Timer@@SAXQEBD@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "MoniTool_Timer.hxx",
+          "sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF"
+        },
+        {
+          "file": "MoniTool_Timer.lxx",
+          "sha256": "0DF775CB4AF059EE99DBDCA4529E596FD37B1354F5FBAF97761459D4B344BACE"
+        },
+        {
+          "file": "MoniTool_Timer.cxx",
+          "sha256": "DB0D11E68357855D269834626CF5FE2E646E0C7F16E77DC5041EF8164D794240"
+        }
+      ],
+      "semantics": "Timer(name) binds the caller pointer itself as a key of a process-wide map; Start and Stop call Timer(name); the hasher reads the key on every later lookup"
+    },
+    {
+      "type": "MoniTool_TimerSentry",
+      "module": "DataExchange",
+      "header": "MoniTool_TimerSentry.hxx",
+      "header_sha256": "17D1493F1CC1AB71F18F437D8D9262188073BC4E8E94A59A5B6A3C74EA8928FE",
+      "field": null,
+      "virtual_method": false,
+      "allow_null": false,
+      "retained_in": "the original Dictionary() static NCollection_DataMap<const char*, occ::handle<MoniTool_Timer>> of MoniTool_Timer.cxx",
+      "declaration": {
+        "signature": "MoniTool_TimerSentry::MoniTool_TimerSentry(const char *const)",
+        "native_symbol": "??0MoniTool_TimerSentry@@QEAA@QEBD@Z",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "cname",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "MoniTool_TimerSentry.hxx",
+          "sha256": "17D1493F1CC1AB71F18F437D8D9262188073BC4E8E94A59A5B6A3C74EA8928FE"
+        },
+        {
+          "file": "MoniTool_TimerSentry.lxx",
+          "sha256": "2B9DAC2D84F8D620163EFF6BF02982276E7ED069F0BC3EB198675441864746EE"
+        },
+        {
+          "file": "MoniTool_Timer.cxx",
+          "sha256": "DB0D11E68357855D269834626CF5FE2E646E0C7F16E77DC5041EF8164D794240"
+        }
+      ],
+      "semantics": "The constructor calls MoniTool_Timer::Timer(cname), which keeps the caller pointer as a process-wide map key"
+    },
+    {
+      "type": "TDF_DerivedAttribute",
+      "module": "OCAF",
+      "header": "TDF_DerivedAttribute.hxx",
+      "header_sha256": "2B8C29DED95DE006810CAEF6ADA5EA28906FB31EFE4C668C53DB64A15F19EDA9",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "parameter_indexes": [
+        1,
+        2
+      ],
+      "omitted_default": true,
+      "allow_null": true,
+      "retained_in": "CreatorData::myNameSpace and CreatorData::myTypeName of the static creators list in TDF_DerivedAttribute.cxx",
+      "declaration": {
+        "signature": "TDF_DerivedAttribute::Register(opencascade::handle<TDF_Attribute> (*)(),const char *,const char *)",
+        "native_symbol": "?Register@TDF_DerivedAttribute@@SAP6A?AV?$handle@VTDF_Attribute@@@opencascade@@XZP6A?AV23@XZPEBD1@Z",
+        "kind": "CXXMethodDecl",
+        "result": "opencascade::handle<TDF_Attribute> (*)()",
+        "parameters": [
+          {
+            "name": "theNewAttributeFunction",
+            "type": "opencascade::handle<TDF_Attribute> (*)()",
+            "default": null
+          },
+          {
+            "name": "theNameSpace",
+            "type": "const char *",
+            "default": "<native-default>"
+          },
+          {
+            "name": "theTypeName",
+            "type": "const char *",
+            "default": "<native-default>"
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "TDF_DerivedAttribute.hxx",
+          "sha256": "2B8C29DED95DE006810CAEF6ADA5EA28906FB31EFE4C668C53DB64A15F19EDA9"
+        },
+        {
+          "file": "TDF_DerivedAttribute.cxx",
+          "sha256": "A9DA678BB9C7D8581CABA25D06B55012D55A23183B9B65FE7B26CEBBC09CF9BE"
+        }
+      ],
+      "semantics": "Register stores both pointers in a static list; they are read only when the registered types are first initialised; null keeps its original meaning"
+    },
+    {
+      "type": "Interface_FileReaderData",
+      "module": "DataExchange",
+      "header": "Interface_FileReaderData.hxx",
+      "header_sha256": "BA4BCD0BBC597627A5C5AE9B7B5E0B25471A966A415FA29285E19BA96D4F1260",
+      "field": null,
+      "virtual_method": false,
+      "parameter_index": 1,
+      "allow_null": true,
+      "retained_in": "Interface_FileParameter::theval through Interface_ParamSet::Append(aval, -1, ...) of the receiver",
+      "declaration": {
+        "signature": "Interface_FileReaderData::AddParam(const int,const char *const,const Interface_ParamType,const int)",
+        "native_symbol": "?AddParam@Interface_FileReaderData@@QEAAXHQEBDW4Interface_ParamType@@H@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "num",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "aval",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "atype",
+            "type": "const Interface_ParamType",
+            "default": null
+          },
+          {
+            "name": "nument",
+            "type": "const int",
+            "default": "<native-default>"
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_FileReaderData.hxx",
+          "sha256": "BA4BCD0BBC597627A5C5AE9B7B5E0B25471A966A415FA29285E19BA96D4F1260"
+        },
+        {
+          "file": "Interface_FileReaderData.cxx",
+          "sha256": "3B62E4ED76CA88A5EC0DC2FF96E8D605C8670F1C2D47307F66D64CFBA2A1F272"
+        },
+        {
+          "file": "Interface_ParamSet.cxx",
+          "sha256": "14BFB1A17117D827AB364EBC4BB541564B108C934B5028CCEEBB64D8C9B0FE39"
+        },
+        {
+          "file": "Interface_FileParameter.cxx",
+          "sha256": "E9975142015803B6E76A207496DCC7438A4401BC23C178833643CE5A442CC7AA"
+        }
+      ],
+      "semantics": "The CString form appends with length -1, which records the caller pointer without copying; the AsciiString overload copies and is unchanged"
+    },
+    {
+      "type": "StepData_StepReaderData",
+      "module": "STEP",
+      "header": "StepData_StepReaderData.hxx",
+      "header_sha256": "E643A0C0D5616620052974637F12BB6E79208E6BD83AC4E4277BB5A54F2330F2",
+      "field": null,
+      "virtual_method": false,
+      "parameter_index": 1,
+      "allow_null": false,
+      "retained_in": "Interface_FileParameter::theval through Interface_FileReaderData::AddParam(num, aval, ...) of the receiver",
+      "declaration": {
+        "signature": "StepData_StepReaderData::AddStepParam(const int,const char *const,const Interface_ParamType,const int)",
+        "native_symbol": "?AddStepParam@StepData_StepReaderData@@QEAAXHQEBDW4Interface_ParamType@@H@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "num",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "aval",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "atype",
+            "type": "const Interface_ParamType",
+            "default": null
+          },
+          {
+            "name": "nument",
+            "type": "const int",
+            "default": "<native-default>"
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "StepData_StepReaderData.hxx",
+          "sha256": "E643A0C0D5616620052974637F12BB6E79208E6BD83AC4E4277BB5A54F2330F2"
+        },
+        {
+          "file": "StepData_StepReaderData.cxx",
+          "sha256": "430FE8C21033785C03F93602F13754DB1E34CF3D3ACCECB235ACAF26B3736E61"
+        }
+      ],
+      "semantics": "Every branch forwards the caller pointer to the retaining Interface_FileReaderData::AddParam CString form after reading its characters"
+    },
+    {
+      "type": "Draw_Drawable3D",
+      "module": "Draw",
+      "header": "Draw_Drawable3D.hxx",
+      "header_sha256": "461CF3F4CD091904E6E37CB463B1BCA62BCE4583A279C3A358C3243ADA9268B7",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "allow_null": false,
+      "retained_in": "the static factory NCollection_DataMap<const char*, FactoryFunction_t> of Draw_Drawable3D.cxx",
+      "declaration": {
+        "signature": "Draw_Drawable3D::RegisterFactory(const char *const,const FactoryFunction_t &)",
+        "native_symbol": "?RegisterFactory@Draw_Drawable3D@@SAXQEBDAEBQ6A?AV?$handle@VDraw_Drawable3D@@@opencascade@@AEAV?$basic_istream@DU?$char_traits@D@std@@@std@@@Z@Z",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theType",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "theFactory",
+            "type": "opencascade::handle<Draw_Drawable3D> (*const)(std::istream &) &",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Draw_Drawable3D.hxx",
+          "sha256": "461CF3F4CD091904E6E37CB463B1BCA62BCE4583A279C3A358C3243ADA9268B7"
+        },
+        {
+          "file": "Draw_Drawable3D.cxx",
+          "sha256": "CE5049AE4D61E8A963680401C196AA6B87531C178913CAA4093846A96378E371"
+        }
+      ],
+      "semantics": "RegisterFactory binds the caller pointer itself as a key of the process-wide factory map used by every later Restore"
+    }
+  ],
+  "linux-x64": [
+    {
+      "type": "Draw_Drawable3D",
+      "module": "Draw",
+      "header": "Draw_Drawable3D.hxx",
+      "header_sha256": "461CF3F4CD091904E6E37CB463B1BCA62BCE4583A279C3A358C3243ADA9268B7",
+      "field": "myName",
+      "declaration": {
+        "signature": "Draw_Drawable3D::Name(const char *const)",
+        "native_symbol": "_ZN15Draw_Drawable3D4NameEPKc",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "N",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "Draw_Drawable3D.hxx",
+          "sha256": "461CF3F4CD091904E6E37CB463B1BCA62BCE4583A279C3A358C3243ADA9268B7"
+        },
+        {
+          "file": "Draw_Drawable3D.cxx",
+          "sha256": "CE5049AE4D61E8A963680401C196AA6B87531C178913CAA4093846A96378E371"
+        },
+        {
+          "file": "Draw_VariableCommands.cxx",
+          "sha256": "EC20B4A6D5122D3F6D0496094D1EC26630960D01704732162B1F324D78F2904D"
+        }
+      ],
+      "semantics": "Original virtual Name stores the caller pointer; independently-lived immutable symbols keep all native copies/holders valid without inferring reachability from proxy counts"
+    },
+    {
+      "type": "BRepFill_AdvancedEvolved",
+      "module": "Modeling",
+      "header": "BRepFill_AdvancedEvolved.hxx",
+      "header_sha256": "A7E17A56F1ABB30F25E18E447BC560A54EFDFD45FF3852F6E2584E4DC4CF1DED",
+      "field": "myDebugShapesPath",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "BRepFill_AdvancedEvolved::SetTemporaryDirectory(const char *const)",
+        "native_symbol": "_ZN24BRepFill_AdvancedEvolved21SetTemporaryDirectoryEPKc",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "thePath",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "BRepFill_AdvancedEvolved.hxx",
+          "sha256": "A7E17A56F1ABB30F25E18E447BC560A54EFDFD45FF3852F6E2584E4DC4CF1DED"
+        },
+        {
+          "file": "BRepFill_AdvancedEvolved.cxx",
+          "sha256": "C8996192C3A514EA8F17C2CF4E17478B08282D4ABC7E3EE9D564A15B39BC24C8"
+        }
+      ],
+      "semantics": "Direct pointer setter; native copies retain same path; non-null immutable symbol required for delayed debug path use"
+    },
+    {
+      "type": "Interface_FileParameter",
+      "module": "DataExchange",
+      "header": "Interface_FileParameter.hxx",
+      "header_sha256": "807449DAE18FC7389F0E4E3260210634FEA2052DA325652E32E99BD7389F3648",
+      "field": "theval",
+      "field_type": "char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": true,
+      "declaration": {
+        "signature": "Interface_FileParameter::Init(const char *const,const Interface_ParamType)",
+        "native_symbol": "_ZN23Interface_FileParameter4InitEPKc19Interface_ParamType",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "val",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "typ",
+            "type": "const Interface_ParamType",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_FileParameter.hxx",
+          "sha256": "807449DAE18FC7389F0E4E3260210634FEA2052DA325652E32E99BD7389F3648"
+        },
+        {
+          "file": "Interface_FileParameter.cxx",
+          "sha256": "E9975142015803B6E76A207496DCC7438A4401BC23C178833643CE5A442CC7AA"
+        }
+      ],
+      "semantics": "Init stores address without ownership or deletion; read/clear/destroy do not mutate payload; symbol covers native shallow copies, not unrelated ParamSet page reallocation or uninitialized default instances"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const)",
+        "native_symbol": "_ZN13Interface_MSGC1EPKc",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const int)",
+        "native_symbol": "_ZN13Interface_MSGC1EPKci",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "i1",
+            "type": "const int",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const int,const int)",
+        "native_symbol": "_ZN13Interface_MSGC1EPKcii",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "i1",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "i2",
+            "type": "const int",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const double,const int)",
+        "native_symbol": "_ZN13Interface_MSGC1EPKcdi",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "r1",
+            "type": "const double",
+            "default": null
+          },
+          {
+            "name": "intervals",
+            "type": "const int",
+            "default": "<native-default>"
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const char *const)",
+        "native_symbol": "_ZN13Interface_MSGC1EPKcS1_",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "str",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_MSG",
+      "module": "DataExchange",
+      "header": "Interface_MSG.hxx",
+      "header_sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0",
+      "field": "thekey",
+      "field_type": "const char *",
+      "parameter_index": 0,
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "Interface_MSG::Interface_MSG(const char *const,const int,const char *const)",
+        "native_symbol": "_ZN13Interface_MSGC1EPKciS1_",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "ival",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "str",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_MSG.hxx",
+          "sha256": "1B887992961FFCEA9805CDA04378DAAD17316BFDDCCF755426331C63F75B2FD0"
+        },
+        {
+          "file": "Interface_MSG.cxx",
+          "sha256": "0E55BF5900B2DE2F29136226B66C3E437F94F778723DA8139180AC526BC2C333"
+        }
+      ],
+      "semantics": "All six constructors retain key pointer; remaining string arguments are consumed during formatting; key must be non-null; this migration does not qualify native format bounds or shallow-copy ownership"
+    },
+    {
+      "type": "Interface_ParamSet",
+      "module": "DataExchange",
+      "header": "Interface_ParamSet.hxx",
+      "header_sha256": "96702F2DEF532C30F5D14A7E636FAA732F4C647E7D0A43751EEA1D1B74BD42C8",
+      "field": "theval",
+      "field_type": "char *",
+      "virtual_method": false,
+      "parameter_index": 0,
+      "allow_null": true,
+      "length_parameter_index": 1,
+      "source_override_fingerprint": "1747434725492D1A2E3DC881D1D641B717B94C43808A6D7532659A9084DD584D",
+      "declaration": {
+        "signature": "Interface_ParamSet::Append(const char *const,const int,const Interface_ParamType,const int)",
+        "native_symbol": "_ZN18Interface_ParamSet6AppendEPKci19Interface_ParamTypei",
+        "kind": "CXXMethodDecl",
+        "result": "int",
+        "parameters": [
+          {
+            "name": "val",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "lnval",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "typ",
+            "type": "const Interface_ParamType",
+            "default": null
+          },
+          {
+            "name": "nument",
+            "type": "const int",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "retention_path": [
+        {
+          "type": "Interface_ParamSet",
+          "field": "thelist",
+          "canonical_type": "opencascade::handle<Interface_ParamList>"
+        },
+        {
+          "type": "Interface_FileParameter",
+          "field": "theval",
+          "canonical_type": "char *"
+        }
+      ],
+      "sources": [
+        {
+          "file": "Interface_ParamSet.hxx",
+          "sha256": "96702F2DEF532C30F5D14A7E636FAA732F4C647E7D0A43751EEA1D1B74BD42C8"
+        },
+        {
+          "file": "Interface_ParamSet.cxx",
+          "sha256": "14BFB1A17117D827AB364EBC4BB541564B108C934B5028CCEEBB64D8C9B0FE39"
+        },
+        {
+          "file": "Interface_FileParameter.cxx",
+          "sha256": "E9975142015803B6E76A207496DCC7438A4401BC23C178833643CE5A442CC7AA"
+        }
+      ],
+      "semantics": "Negative length stores explicit immutable symbol through FileParameter; nonnegative copies checked byte prefix. Original patched Append dispatch, receiver and result retained; borrowed results still pending."
+    },
+    {
+      "type": "NCollection_UtfIterator<char>",
+      "module": "Foundation",
+      "header": "NCollection_UtfIterator.hxx",
+      "header_sha256": "2BFCC2E02561E5C4FC9F0C4C8762602AAEBAA020BF2A39B179F951F347A573DE",
+      "field": "myPosition",
+      "field_type": "const char *",
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "NCollection_UtfIterator<char>::NCollection_UtfIterator(const char *)",
+        "native_symbol": "_ZN23NCollection_UtfIteratorIcEC1EPKc",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "theString",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "NCollection_UtfIterator.hxx",
+          "sha256": "2BFCC2E02561E5C4FC9F0C4C8762602AAEBAA020BF2A39B179F951F347A573DE"
+        },
+        {
+          "file": "NCollection_UtfIterator.lxx",
+          "sha256": "5B3624E2F8342C8C86D342D61845BCB368C7A289C4F6F9D0F1F3C34281C00E5D"
+        }
+      ],
+      "semantics": "Constructor and Init keep the caller buffer in myPosition/myPosNext for every later increment; the native iterator and its copies have no string storage of their own"
+    },
+    {
+      "type": "NCollection_UtfIterator<char>",
+      "module": "Foundation",
+      "header": "NCollection_UtfIterator.hxx",
+      "header_sha256": "2BFCC2E02561E5C4FC9F0C4C8762602AAEBAA020BF2A39B179F951F347A573DE",
+      "field": "myPosition",
+      "field_type": "const char *",
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "NCollection_UtfIterator<char>::Init(const char *)",
+        "native_symbol": "_ZN23NCollection_UtfIteratorIcE4InitEPKc",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theString",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "NCollection_UtfIterator.hxx",
+          "sha256": "2BFCC2E02561E5C4FC9F0C4C8762602AAEBAA020BF2A39B179F951F347A573DE"
+        },
+        {
+          "file": "NCollection_UtfIterator.lxx",
+          "sha256": "5B3624E2F8342C8C86D342D61845BCB368C7A289C4F6F9D0F1F3C34281C00E5D"
+        }
+      ],
+      "semantics": "Constructor and Init keep the caller buffer in myPosition/myPosNext for every later increment; the native iterator and its copies have no string storage of their own"
+    },
+    {
+      "type": "Standard_ArrayStreamBuffer",
+      "module": "Foundation",
+      "header": "Standard_ArrayStreamBuffer.hxx",
+      "header_sha256": "A12154585FEE20870CDB197435C92CF02CA715F33E2A30433700A14E057DB6F4",
+      "field": "myBegin",
+      "field_type": "const char *",
+      "virtual_method": false,
+      "extent_parameter_index": 1,
+      "declaration": {
+        "signature": "Standard_ArrayStreamBuffer::Standard_ArrayStreamBuffer(const char *,const unsigned long)",
+        "native_symbol": "_ZN26Standard_ArrayStreamBufferC1EPKcm",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "theBegin",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "theSize",
+            "type": "const unsigned long",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Standard_ArrayStreamBuffer.hxx",
+          "sha256": "A12154585FEE20870CDB197435C92CF02CA715F33E2A30433700A14E057DB6F4"
+        },
+        {
+          "file": "Standard_ArrayStreamBuffer.cxx",
+          "sha256": "3C61C17FE2F5D7038B8FD378FCDB0B54CF9DC78E7C5AE5915296F41CBB1397EE"
+        }
+      ],
+      "semantics": "The stream buffer reads the caller array [theBegin, theBegin + theSize) for its whole lifetime; the extent may not exceed the symbol payload"
+    },
+    {
+      "type": "Standard_ArrayStreamBuffer",
+      "module": "Foundation",
+      "header": "Standard_ArrayStreamBuffer.hxx",
+      "header_sha256": "A12154585FEE20870CDB197435C92CF02CA715F33E2A30433700A14E057DB6F4",
+      "field": "myBegin",
+      "field_type": "const char *",
+      "virtual_method": true,
+      "extent_parameter_index": 1,
+      "declaration": {
+        "signature": "Standard_ArrayStreamBuffer::Init(const char *,const unsigned long)",
+        "native_symbol": "_ZN26Standard_ArrayStreamBuffer4InitEPKcm",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theBegin",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "theSize",
+            "type": "const unsigned long",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "virtual_dispatch",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Standard_ArrayStreamBuffer.hxx",
+          "sha256": "A12154585FEE20870CDB197435C92CF02CA715F33E2A30433700A14E057DB6F4"
+        },
+        {
+          "file": "Standard_ArrayStreamBuffer.cxx",
+          "sha256": "3C61C17FE2F5D7038B8FD378FCDB0B54CF9DC78E7C5AE5915296F41CBB1397EE"
+        }
+      ],
+      "semantics": "The stream buffer reads the caller array [theBegin, theBegin + theSize) for its whole lifetime; the extent may not exceed the symbol payload"
+    },
+    {
+      "type": "IVtkTools_SubPolyDataFilter",
+      "module": "IVtk",
+      "header": "IVtkTools_SubPolyDataFilter.hxx",
+      "header_sha256": "FE828B6E7CB5F0FE91AEFBD443BEC7F1AAD5723DC588A3FE1132CF1641860488",
+      "field": "myIdsArrayName",
+      "field_type": "const char *",
+      "virtual_method": false,
+      "allow_null": false,
+      "declaration": {
+        "signature": "IVtkTools_SubPolyDataFilter::SetIdsArrayName(const char *)",
+        "native_symbol": "_ZN27IVtkTools_SubPolyDataFilter15SetIdsArrayNameEPKc",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theArrayName",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "IVtkTools_SubPolyDataFilter.hxx",
+          "sha256": "FE828B6E7CB5F0FE91AEFBD443BEC7F1AAD5723DC588A3FE1132CF1641860488"
+        },
+        {
+          "file": "IVtkTools_SubPolyDataFilter.cxx",
+          "sha256": "2C09E1D473B5EEAB66C8B9791AFD97E29F47FA23CCCAFD39CC6CDD65D0C761EF"
+        }
+      ],
+      "semantics": "Direct pointer setter; RequestData looks the array up by this address on a later pipeline update"
+    },
+    {
+      "type": "MoniTool_Timer",
+      "module": "DataExchange",
+      "header": "MoniTool_Timer.hxx",
+      "header_sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "allow_null": false,
+      "retained_in": "the original Dictionary() static NCollection_DataMap<const char*, occ::handle<MoniTool_Timer>> of MoniTool_Timer.cxx",
+      "declaration": {
+        "signature": "MoniTool_Timer::Timer(const char *const)",
+        "native_symbol": "_ZN14MoniTool_Timer5TimerEPKc",
+        "kind": "CXXMethodDecl",
+        "result": "opencascade::handle<MoniTool_Timer>",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "MoniTool_Timer.hxx",
+          "sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF"
+        },
+        {
+          "file": "MoniTool_Timer.lxx",
+          "sha256": "0DF775CB4AF059EE99DBDCA4529E596FD37B1354F5FBAF97761459D4B344BACE"
+        },
+        {
+          "file": "MoniTool_Timer.cxx",
+          "sha256": "DB0D11E68357855D269834626CF5FE2E646E0C7F16E77DC5041EF8164D794240"
+        }
+      ],
+      "semantics": "Timer(name) binds the caller pointer itself as a key of a process-wide map; Start and Stop call Timer(name); the hasher reads the key on every later lookup"
+    },
+    {
+      "type": "MoniTool_Timer",
+      "module": "DataExchange",
+      "header": "MoniTool_Timer.hxx",
+      "header_sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "allow_null": false,
+      "retained_in": "the original Dictionary() static NCollection_DataMap<const char*, occ::handle<MoniTool_Timer>> of MoniTool_Timer.cxx",
+      "declaration": {
+        "signature": "MoniTool_Timer::Start(const char *const)",
+        "native_symbol": "_ZN14MoniTool_Timer5StartEPKc",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "MoniTool_Timer.hxx",
+          "sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF"
+        },
+        {
+          "file": "MoniTool_Timer.lxx",
+          "sha256": "0DF775CB4AF059EE99DBDCA4529E596FD37B1354F5FBAF97761459D4B344BACE"
+        },
+        {
+          "file": "MoniTool_Timer.cxx",
+          "sha256": "DB0D11E68357855D269834626CF5FE2E646E0C7F16E77DC5041EF8164D794240"
+        }
+      ],
+      "semantics": "Timer(name) binds the caller pointer itself as a key of a process-wide map; Start and Stop call Timer(name); the hasher reads the key on every later lookup"
+    },
+    {
+      "type": "MoniTool_Timer",
+      "module": "DataExchange",
+      "header": "MoniTool_Timer.hxx",
+      "header_sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "allow_null": false,
+      "retained_in": "the original Dictionary() static NCollection_DataMap<const char*, occ::handle<MoniTool_Timer>> of MoniTool_Timer.cxx",
+      "declaration": {
+        "signature": "MoniTool_Timer::Stop(const char *const)",
+        "native_symbol": "_ZN14MoniTool_Timer4StopEPKc",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "MoniTool_Timer.hxx",
+          "sha256": "901EDCE5006F3A8CFAF55DAA8ABE8C0AB54825365957B874D18EC34534FBEBEF"
+        },
+        {
+          "file": "MoniTool_Timer.lxx",
+          "sha256": "0DF775CB4AF059EE99DBDCA4529E596FD37B1354F5FBAF97761459D4B344BACE"
+        },
+        {
+          "file": "MoniTool_Timer.cxx",
+          "sha256": "DB0D11E68357855D269834626CF5FE2E646E0C7F16E77DC5041EF8164D794240"
+        }
+      ],
+      "semantics": "Timer(name) binds the caller pointer itself as a key of a process-wide map; Start and Stop call Timer(name); the hasher reads the key on every later lookup"
+    },
+    {
+      "type": "MoniTool_TimerSentry",
+      "module": "DataExchange",
+      "header": "MoniTool_TimerSentry.hxx",
+      "header_sha256": "17D1493F1CC1AB71F18F437D8D9262188073BC4E8E94A59A5B6A3C74EA8928FE",
+      "field": null,
+      "virtual_method": false,
+      "allow_null": false,
+      "retained_in": "the original Dictionary() static NCollection_DataMap<const char*, occ::handle<MoniTool_Timer>> of MoniTool_Timer.cxx",
+      "declaration": {
+        "signature": "MoniTool_TimerSentry::MoniTool_TimerSentry(const char *const)",
+        "native_symbol": "_ZN20MoniTool_TimerSentryC1EPKc",
+        "kind": "CXXConstructorDecl",
+        "result": "",
+        "parameters": [
+          {
+            "name": "cname",
+            "type": "const char *",
+            "default": null
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "visible_definition",
+        "definition_available": true
+      },
+      "sources": [
+        {
+          "file": "MoniTool_TimerSentry.hxx",
+          "sha256": "17D1493F1CC1AB71F18F437D8D9262188073BC4E8E94A59A5B6A3C74EA8928FE"
+        },
+        {
+          "file": "MoniTool_TimerSentry.lxx",
+          "sha256": "2B9DAC2D84F8D620163EFF6BF02982276E7ED069F0BC3EB198675441864746EE"
+        },
+        {
+          "file": "MoniTool_Timer.cxx",
+          "sha256": "DB0D11E68357855D269834626CF5FE2E646E0C7F16E77DC5041EF8164D794240"
+        }
+      ],
+      "semantics": "The constructor calls MoniTool_Timer::Timer(cname), which keeps the caller pointer as a process-wide map key"
+    },
+    {
+      "type": "TDF_DerivedAttribute",
+      "module": "OCAF",
+      "header": "TDF_DerivedAttribute.hxx",
+      "header_sha256": "2B8C29DED95DE006810CAEF6ADA5EA28906FB31EFE4C668C53DB64A15F19EDA9",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "parameter_indexes": [
+        1,
+        2
+      ],
+      "omitted_default": true,
+      "allow_null": true,
+      "retained_in": "CreatorData::myNameSpace and CreatorData::myTypeName of the static creators list in TDF_DerivedAttribute.cxx",
+      "declaration": {
+        "signature": "TDF_DerivedAttribute::Register(opencascade::handle<TDF_Attribute> (*)(),const char *,const char *)",
+        "native_symbol": "_ZN20TDF_DerivedAttribute8RegisterEPFN11opencascade6handleI13TDF_AttributeEEvEPKcS7_",
+        "kind": "CXXMethodDecl",
+        "result": "opencascade::handle<TDF_Attribute> (*)()",
+        "parameters": [
+          {
+            "name": "theNewAttributeFunction",
+            "type": "opencascade::handle<TDF_Attribute> (*)()",
+            "default": null
+          },
+          {
+            "name": "theNameSpace",
+            "type": "const char *",
+            "default": "<native-default>"
+          },
+          {
+            "name": "theTypeName",
+            "type": "const char *",
+            "default": "<native-default>"
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "TDF_DerivedAttribute.hxx",
+          "sha256": "2B8C29DED95DE006810CAEF6ADA5EA28906FB31EFE4C668C53DB64A15F19EDA9"
+        },
+        {
+          "file": "TDF_DerivedAttribute.cxx",
+          "sha256": "A9DA678BB9C7D8581CABA25D06B55012D55A23183B9B65FE7B26CEBBC09CF9BE"
+        }
+      ],
+      "semantics": "Register stores both pointers in a static list; they are read only when the registered types are first initialised; null keeps its original meaning"
+    },
+    {
+      "type": "Interface_FileReaderData",
+      "module": "DataExchange",
+      "header": "Interface_FileReaderData.hxx",
+      "header_sha256": "BA4BCD0BBC597627A5C5AE9B7B5E0B25471A966A415FA29285E19BA96D4F1260",
+      "field": null,
+      "virtual_method": false,
+      "parameter_index": 1,
+      "allow_null": true,
+      "retained_in": "Interface_FileParameter::theval through Interface_ParamSet::Append(aval, -1, ...) of the receiver",
+      "declaration": {
+        "signature": "Interface_FileReaderData::AddParam(const int,const char *const,const Interface_ParamType,const int)",
+        "native_symbol": "_ZN24Interface_FileReaderData8AddParamEiPKc19Interface_ParamTypei",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "num",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "aval",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "atype",
+            "type": "const Interface_ParamType",
+            "default": null
+          },
+          {
+            "name": "nument",
+            "type": "const int",
+            "default": "<native-default>"
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Interface_FileReaderData.hxx",
+          "sha256": "BA4BCD0BBC597627A5C5AE9B7B5E0B25471A966A415FA29285E19BA96D4F1260"
+        },
+        {
+          "file": "Interface_FileReaderData.cxx",
+          "sha256": "3B62E4ED76CA88A5EC0DC2FF96E8D605C8670F1C2D47307F66D64CFBA2A1F272"
+        },
+        {
+          "file": "Interface_ParamSet.cxx",
+          "sha256": "14BFB1A17117D827AB364EBC4BB541564B108C934B5028CCEEBB64D8C9B0FE39"
+        },
+        {
+          "file": "Interface_FileParameter.cxx",
+          "sha256": "E9975142015803B6E76A207496DCC7438A4401BC23C178833643CE5A442CC7AA"
+        }
+      ],
+      "semantics": "The CString form appends with length -1, which records the caller pointer without copying; the AsciiString overload copies and is unchanged"
+    },
+    {
+      "type": "StepData_StepReaderData",
+      "module": "STEP",
+      "header": "StepData_StepReaderData.hxx",
+      "header_sha256": "E643A0C0D5616620052974637F12BB6E79208E6BD83AC4E4277BB5A54F2330F2",
+      "field": null,
+      "virtual_method": false,
+      "parameter_index": 1,
+      "allow_null": false,
+      "retained_in": "Interface_FileParameter::theval through Interface_FileReaderData::AddParam(num, aval, ...) of the receiver",
+      "declaration": {
+        "signature": "StepData_StepReaderData::AddStepParam(const int,const char *const,const Interface_ParamType,const int)",
+        "native_symbol": "_ZN23StepData_StepReaderData12AddStepParamEiPKc19Interface_ParamTypei",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "num",
+            "type": "const int",
+            "default": null
+          },
+          {
+            "name": "aval",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "atype",
+            "type": "const Interface_ParamType",
+            "default": null
+          },
+          {
+            "name": "nument",
+            "type": "const int",
+            "default": "<native-default>"
+          }
+        ],
+        "static": false,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "StepData_StepReaderData.hxx",
+          "sha256": "E643A0C0D5616620052974637F12BB6E79208E6BD83AC4E4277BB5A54F2330F2"
+        },
+        {
+          "file": "StepData_StepReaderData.cxx",
+          "sha256": "430FE8C21033785C03F93602F13754DB1E34CF3D3ACCECB235ACAF26B3736E61"
+        }
+      ],
+      "semantics": "Every branch forwards the caller pointer to the retaining Interface_FileReaderData::AddParam CString form after reading its characters"
+    },
+    {
+      "type": "Draw_Drawable3D",
+      "module": "Draw",
+      "header": "Draw_Drawable3D.hxx",
+      "header_sha256": "461CF3F4CD091904E6E37CB463B1BCA62BCE4583A279C3A358C3243ADA9268B7",
+      "field": null,
+      "virtual_method": false,
+      "static_method": true,
+      "allow_null": false,
+      "retained_in": "the static factory NCollection_DataMap<const char*, FactoryFunction_t> of Draw_Drawable3D.cxx",
+      "declaration": {
+        "signature": "Draw_Drawable3D::RegisterFactory(const char *const,const FactoryFunction_t &)",
+        "native_symbol": "_ZN15Draw_Drawable3D15RegisterFactoryEPKcRKPFN11opencascade6handleIS_EERSiE",
+        "kind": "CXXMethodDecl",
+        "result": "void",
+        "parameters": [
+          {
+            "name": "theType",
+            "type": "const char *",
+            "default": null
+          },
+          {
+            "name": "theFactory",
+            "type": "opencascade::handle<Draw_Drawable3D> (*const)(std::istream &) &",
+            "default": null
+          }
+        ],
+        "static": true,
+        "const": false,
+        "access": "public",
+        "deleted": false,
+        "template": false,
+        "variadic": false,
+        "ref_qualifier": null,
+        "linkage": "installed_native_export",
+        "definition_available": false
+      },
+      "sources": [
+        {
+          "file": "Draw_Drawable3D.hxx",
+          "sha256": "461CF3F4CD091904E6E37CB463B1BCA62BCE4583A279C3A358C3243ADA9268B7"
+        },
+        {
+          "file": "Draw_Drawable3D.cxx",
+          "sha256": "CE5049AE4D61E8A963680401C196AA6B87531C178913CAA4093846A96378E371"
+        }
+      ],
+      "semantics": "RegisterFactory binds the caller pointer itself as a key of the process-wide factory map used by every later Restore"
+    }
+  ]
+}

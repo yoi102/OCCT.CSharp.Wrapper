@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "missing_dependency_source_recovery_and_partial_native_rebuild",
+  "status": "qualified_exact_inputs_promoted",
+  "observed_at": "2026-10-29T12:47:14.390Z",
+  "reason": "User confirmed manual cleanup of dependencies-20261028-02 and third-party; failed p48 preserved",
+  "previous_full_production": "reports/full-coverage/20261029-unsigned-abs-01/p48-result.json",
+  "tool_lock": {
+    "path": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper/versions/production/win-x64.lock.json",
+    "sha256": "07F0116AB47208891C86B825742260C2C9D7EB8D0FE0526A5DC5A512C3FDA911"
+  },
+  "locks": [
+    {
+      "target": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper/versions/production/third-party-win-x64.lock.json",
+      "previous_lock": "versions/production/history/third-party-win-x64-before-recovery-20261029.lock.json",
+      "previous_sha256": "61534BDAAD78D50911C617DED4568D31615D3FD2E20CDF67EAE494F3D04ACC8A",
+      "current_sha256": "3CEF160D2D97B2BA419DC5CE57C08CBA58212D317A01CB5CF6939167726FE338"
+    },
+    {
+      "target": "C:\\Users\\yoiri\\source\\repos\\OCCT.CSharp.Wrapper/versions/production/third-party-gles-win-x64.lock.json",
+      "previous_lock": "versions/production/history/third-party-gles-win-x64-before-recovery-20261029.lock.json",
+      "previous_sha256": "FFBFA520085CB184183E87023527F7FD09DB05500C58D9DFF40C9D0C936B4C6C",
+      "current_sha256": "24FB33C5C5D61878F2A2BBBCFD2B4DB733C7FBD30ACEF4177CBC5310D23C84D8"
+    }
+  ],
+  "rebuild": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper/native-r107-02/rebuild.json",
+    "sha256": "9CB32CD078B05135B41D8785FAC9F8594ECC641D9AD8EF705768BCEECD478BE8"
+  },
+  "sources": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper/dependency-restore-20261029-01/source-recovery.json",
+    "sha256": "DFA14484A38E7A0542423770E5337BDDD32DCBB1CE4348D46DBC378A905A62AB"
+  },
+  "desktop_runtime": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper/dependency-restore-20261029-01/desktop-runtime-01/qualification.json",
+    "sha256": "4D4A904C77072A40DF2586485F73C11B21EF62450D84F80938868552B706F8DE"
+  },
+  "gles_runtime": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper/dependency-restore-20261029-01/gles-runtime-01/qualification.json",
+    "sha256": "0F20366DCA37013640C23C90630602BF6BA12D869AE18F3AB36669D9E0C29019"
+  },
+  "strict_profiles": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper/dependency-restore-20261029-01/profile-verification-01/verification.json",
+    "sha256": "8973B299AF416642E77FC5B22FD477D93AD0E04AF3EB45C3C292E21F8461FD52"
+  },
+  "qualified_aggregate": {
+    "path": "G:\\proCache\\OCCT.CSharp.Wrapper/dependency-restore-20261029-01/qualified-01/qualification.json",
+    "sha256": "2937FA6A2ED307816AE86D3A6282CDF05032A2FAD1B9DEF81373C3A177D717D5"
+  },
+  "reuse": "VTK/zlib/ANGLE exact retained native installations and qualified Python-only tool migration; Tcl/Tk/FreeType rebuilt; RapidJSON restaged from exact archive",
+  "whole_occt_wrapper_production": "not_run_new_feature_fingerprints_require_new_OCCT_and_AST",
+  "author_tool_lock_changed": false
+}

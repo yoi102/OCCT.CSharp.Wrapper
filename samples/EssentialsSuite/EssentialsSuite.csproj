@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.25</WrapperVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OCCT.Wrapper.Essentials" Version="[$(WrapperVersion)]" />
+    <Compile Include="../Common/OcafDocuments.cs" LinkBase="Common" />
+    <Compile Include="../Common/AssemblyModel.cs" LinkBase="Common" />
+    <Compile Include="../Common/MeshSnapshot.cs" LinkBase="Common" />
+  </ItemGroup>
+</Project>

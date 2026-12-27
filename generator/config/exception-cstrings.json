@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "rid": "win-x64",
+  "scope": "Complete Standard_Failure C-string family; only owning value copies/known base views under the Foundation exception guard",
+  "sources": [
+    {
+      "file": "Standard_Failure.hxx",
+      "sha256": "4ECF579B7F80CFC908C41C84F1862D4361B7AB01F74CD858689D319EB7B639D5"
+    },
+    {
+      "file": "Standard_Failure.cxx",
+      "sha256": "B9E8A22017F38FC43A7588460C1472E0E38E3962951CF84C1424CD302F0954D9"
+    },
+    {
+      "file": "Standard_OutOfMemory.hxx",
+      "sha256": "5FCB70381DCB186158569BC44BB425C9CB6F258562B55BA5BC0F42D7B5FB888C"
+    },
+    {
+      "file": "Standard_OutOfMemory.cxx",
+      "sha256": "46603F5EC764595FC5E4DB31760C5E104BC57E73D4240402DBA145839721DD9D"
+    },
+    {
+      "file": "Standard_DefineException.hxx",
+      "sha256": "718D83D7D37B327BF991526BE73F0CF41BA6B745CBFBD0ED7398D114C5CF1D8A"
+    }
+  ],
+  "dynamic_methods": [
+    {
+      "type": "Standard_Failure",
+      "method": {
+        "name": "what",
+        "kind": "CXXMethodDecl",
+        "result": "const char *",
+        "parameters": [],
+        "signature": "Standard_Failure::what() const",
+        "access": "public",
+        "static": false,
+        "const": true,
+        "virtual_method": true,
+        "native_symbol": "?what@Standard_Failure@@UEBAPEBDXZ",
+        "definition_available": false,
+        "linkage": "virtual_dispatch"
+      }
+    },
+    {
+      "type": "Standard_Failure",
+      "method": {
+        "name": "GetMessageString",
+        "kind": "CXXMethodDecl",
+        "result": "const char *",
+        "parameters": [],
+        "signature": "Standard_Failure::GetMessageString() const",
+        "access": "public",
+        "static": false,
+        "const": true,
+        "virtual_method": false,
+        "native_symbol": "?GetMessageString@Standard_Failure@@QEBAPEBDXZ",
+        "definition_available": true,
+        "linkage": "visible_definition"
+      }
+    },
+    {
+      "type": "Standard_Failure",
+      "method": {
+        "name": "GetStackString",
+        "kind": "CXXMethodDecl",
+        "result": "const char *",
+        "parameters": [],
+        "signature": "Standard_Failure::GetStackString() const",
+        "access": "public",
+        "static": false,
+        "const": true,
+        "virtual_method": false,
+        "native_symbol": "?GetStackString@Standard_Failure@@QEBAPEBDXZ",
+        "definition_available": false,
+        "linkage": "installed_native_export"
+      }
+    },
+    {
+      "type": "Standard_OutOfMemory",
+      "method": {
+        "name": "what",
+        "kind": "CXXMethodDecl",
+        "result": "const char *",
+        "parameters": [],
+        "signature": "Standard_OutOfMemory::what() const",
+        "access": "public",
+        "static": false,
+        "const": true,
+        "virtual_method": true,
+        "native_symbol": "?what@Standard_OutOfMemory@@UEBAPEBDXZ",
+        "definition_available": false,
+        "linkage": "virtual_dispatch"
+      }
+    }
+  ],
+  "virtual_type_name": "ExceptionType",
+  "literal_result": "exact_native_class_name_ASCII_literal",
+  "null_result": "native_exception_before_std_string_construction",
+  "runtime": "not_run"
+}
