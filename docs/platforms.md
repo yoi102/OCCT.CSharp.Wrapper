@@ -4,7 +4,7 @@
 
 | RID | 原生约定 | 源码入口 | 当前生产验证 |
 |---|---|---|---|
-| win-x64 | MSVC、Release /MD、PE x64、VC++ Runtime | build.ps1 / production.py | `8.0.1-preview.26`（2026-12-27–28，MIT + 包图标/仓库元数据）：桌面 `p107`/`cp107-01`（177,032/179,602，`s107-01` 5/5、严格 `REGEN-01` 15,579/15,579 零差异；自动 UI `ui107-03` 9/9 通过（`ui107-01`/`ui107-02` 熄屏白屏失败记录保留））与 GLES `g86`/`c86-01`（176,655/179,194）均一次通过本机矩阵（`passed_local_matrix_only`），待授权发布（线上 NuGet.org 仍为 `8.0.1-preview.25` 桌面未签名预览包）；干净系统（验收包已整理未执行）、人工 UI、CI 与签名未运行 |
+| win-x64 | MSVC、Release /MD、PE x64、VC++ Runtime | build.ps1 / production.py | `8.0.1-preview.26`（2026-12-27–28，MIT + 包图标/仓库元数据）：桌面 `p107`/`cp107-01`（177,032/179,602，`s107-01` 5/5、严格 `REGEN-01` 15,579/15,579 零差异；自动 UI `ui107-03` 9/9 通过（`ui107-01`/`ui107-02` 熄屏白屏失败记录保留））与 GLES `g86`/`c86-01`（176,655/179,194）均一次通过本机矩阵（`passed_local_matrix_only`）；2026-12-28 经授权已将 `win-x64` 桌面版 9 个未签名 MIT 预览包提交至 NuGet.org（验证/索引中，GLES 未推同一 NuGet.org 源）；干净系统（验收包已整理未执行）、人工 UI、CI 与签名未运行 |
 | linux-x64 | Clang 22.1.3 + LLD、ELF64、Ubuntu 24.04 sysroot（glibc 2.39、libstdc++ 13）、$ORIGIN | production.py + production-linux-x64.json | `8.0.1-preview.26`（2026-12-27–28，MIT + 包图标/仓库元数据）：`lp41`（复用 `lp03` OCCT 与 `lp40` AST）打包与不可变候选完成；`lc41-01`（WSLg `:0`）165/165 ×2、负面 7/7、运行归因 177,210/179,451（`passed_local_matrix_only`）；干净系统（验收包已整理未执行）、CI、合包与公开发布未运行 |
 | linux-arm64 | 原生 ARM64 工具组和 ELF64 | 同上，独立工具锁 | not_run |
 | osx-x64 | Xcode/Clang SDK、薄 Mach-O x64、@rpath | 同上，独立工具锁 | not_run |

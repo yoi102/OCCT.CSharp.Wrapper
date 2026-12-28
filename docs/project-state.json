@@ -3,14 +3,14 @@
   "updated_on": "2026-12-28",
   "timezone": "Asia/Tokyo",
   "current_scope": "full_occt_module_and_public_api_coverage",
-  "phase": "preview26_three_platform_local_verified_and_release_staging_prepared_external_gates_pending",
+  "phase": "preview26_win_x64_desktop_submitted_to_nuget_org_remaining_external_gates_pending",
   "implementation_started": true,
   "next_task_id": "RELEASE-EXTERNAL-GATES",
-  "next_task_condition": "2026-12-28: 8.0.1-preview.26 (MIT + 128x128 packages/icon.png + .nuspec projectUrl/repository/tags metadata) passed 100% of locally runnable 3-platform checks: production Pack, immutable candidate assembly, full consumer matrices (p107/cp107-01 177032/179602, g86/c86-01 176655/179194, lp41/lc41-01 177210/179451 WSLg :0), 5/5 samples s107-01, automated Viewer.Wpf UI ui107-03 (9/9 passed_automated_local_ui; ui107-01/02 idle display-off failures retained), strict REGEN-01 p107 vs r107 (15579/15579 exact bytes), and cross-RID contract compare p107 vs lp41 (status=different), with 0 .cs diffs vs preview.25 and persistent PATH unchanged (archived in reports/preview26-20261228/, 78 files + SHA256SUMS). Per-RID release archives, LGPL 2.1 corresponding source, and Windows/Linux CONSUME-02 offline clean-machine kits are staged in G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/ (prepared_not_executed). Live NuGet.org currently hosts 8.0.1-preview.25 win-x64 desktop (unsigned). Remaining external/owner gates (not_run / not_authorized): clean-machine CONSUME-02 execution (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, NuGet package signing, and authorized publication of 8.0.1-preview.26 (desktop to NuGet.org; GLES/Linux via separate release feeds). Bump to 8.0.1-preview.27 per D178 before any future repack.",
+  "next_task_condition": "2026-12-28: 8.0.1-preview.26 (MIT + 128x128 packages/icon.png + .nuspec projectUrl/repository/tags metadata) passed 100% of locally runnable 3-platform checks: production Pack, immutable candidate assembly, full consumer matrices (p107/cp107-01 177032/179602, g86/c86-01 176655/179194, lp41/lc41-01 177210/179451 WSLg :0), 5/5 samples s107-01, automated Viewer.Wpf UI ui107-03 (9/9 passed_automated_local_ui; ui107-01/02 idle display-off failures retained), strict REGEN-01 p107 vs r107 (15579/15579 exact bytes), and cross-RID contract compare p107 vs lp41 (status=different), with 0 .cs diffs vs preview.25 and persistent PATH unchanged (archived in reports/preview26-20261228/, 78 files + SHA256SUMS). On 2026-12-28 with explicit owner authorization: pushed main (14dbcba..b2829d5) to origin/main and submitted all 9 win-x64 desktop unsigned MIT preview packages (p107, SHA256 verified) to NuGet.org (owner yoiri via web upload after confirming expired NUGET_API_KEY HTTP 403; 0 pre-submit warnings, icon/license/repo metadata shown; currently in NuGet.org validation/indexing queue). Per-RID release archives, LGPL 2.1 corresponding source, and Windows/Linux CONSUME-02 offline clean-machine kits are staged in G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/. Remaining external/owner gates (not_run / not_authorized): GitHub Prerelease v8.0.1-preview.26 (and GLES/Linux separate release distribution), clean-machine CONSUME-02 execution (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, and NuGet package signing. Bump to 8.0.1-preview.27 per D178 before any future repack.",
   "current_summary": {
     "as_of": "2026-12-28",
     "development_version": "8.0.1-preview.26",
-    "last_consumer_validated_candidate": "8.0.1-preview.26 (2026-12-27/28, MIT + icon/metadata): p107 win-x64 (cp107-01 177032/179602, s107-01 samples 5/5, ui107-03 automated UI 9/9 passed with ui107-01/02 display-off failures retained, strict REGEN-01 15579/15579 exact bytes), g86 GLES (c86-01 176655/179194), lp41 linux-x64 (lc41-01 177210/179451, WSLg :0), MIT immutable candidates assembled, local matrices only; previous three-platform candidate 8.0.1-preview.25 (D194, p106/g85/lp40, win-x64 desktop unsigned prerelease live on NuGet.org)",
+    "last_consumer_validated_candidate": "8.0.1-preview.26 (2026-12-27/28, MIT + icon/metadata): p107 win-x64 (cp107-01 177032/179602, s107-01 samples 5/5, ui107-03 automated UI 9/9 passed with ui107-01/02 display-off failures retained, strict REGEN-01 15579/15579 exact bytes; 9/9 unsigned MIT packages submitted to NuGet.org on 2026-12-28, validating/indexing), g86 GLES (c86-01 176655/179194), lp41 linux-x64 (lc41-01 177210/179451, WSLg :0), MIT immutable candidates assembled, local matrices only; previous three-platform candidate 8.0.1-preview.25 (D194, p106/g85/lp40, win-x64 desktop unsigned prerelease live on NuGet.org + GitHub v8.0.1-preview.25)",
     "packages": {
       "product_modules": 25,
       "product_packages": 7,
@@ -101,7 +101,7 @@
     "evidence_archive": "reports/preview26-20261228/",
     "release_staging": {
       "path": "G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/",
-      "status": "prepared_not_executed_not_published",
+      "status": "prepared_win_x64_desktop_submitted_to_nuget_org_github_release_not_yet_created",
       "per_rid_archives": [
         "OCCT.Wrapper.8.0.1-preview.26-win-x64-desktop.zip",
         "OCCT.Wrapper.8.0.1-preview.26-win-x64-gles.zip",
@@ -239,11 +239,14 @@
       "modules_cmake_sha256": "791EA48EE369BFB3EF5D56639042D09B24A6B0CF7E0C9BD8FEDBA21F85DEB1E5"
     },
     "external_release_gates": {
+      "git_main_pushed": "14dbcba..b2829d5 (2026-12-28)",
       "clean_machine_consume_02": "prepared_not_executed",
       "manual_viewer_ui_acceptance": "not_run",
       "ci_workflow_dispatch": "not_run",
       "signing": "not_run",
-      "public_release": "not_authorized"
+      "nuget_org_win_x64_desktop": "submitted_validating_indexing_9_of_9_unsigned_MIT_owner_yoiri_2026-12-28 (NUGET_API_KEY HTTP 403 expired; uploaded via web UI with 0 pre-submit warnings)",
+      "github_prerelease_v8_0_1_preview_26": "not_authorized",
+      "gles_and_linux_public_distribution": "not_authorized"
     }
   },
   "d195_trilingual_readme_and_configurable_workspace": {

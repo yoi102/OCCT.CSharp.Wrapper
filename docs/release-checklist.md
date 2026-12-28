@@ -4,7 +4,7 @@
 
 ## 发布前置状态核对
 
-在执行以下外部步骤前，确认目标预览版本（当前最新三平台本机验证 MIT 候选 **`8.0.1-preview.26`**，含 128×128 `packages/icon.png` 包图标与 `.nuspec` 仓库元数据，证据归档 `reports/preview26-20261228/`，发布归档与 `CONSUME-02` 干净机离线验收包已整理于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.26\`，尚未推送 NuGet.org/GitHub Release；线上 NuGet.org 当前为 `8.0.1-preview.25` `win-x64` 桌面未签名预览包）已满足：
+在执行以下外部步骤前，确认目标预览版本（当前最新三平台本机验证 MIT 候选 **`8.0.1-preview.26`**，含 128×128 `packages/icon.png` 包图标与 `.nuspec` 仓库元数据，证据归档 `reports/preview26-20261228/`，发布归档与 `CONSUME-02` 干净机离线验收包已整理于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.26\`；2026-12-28 经所有者授权已将 `win-x64` 桌面版 9 个未签名 MIT 预览包提交至 NuGet.org 验证/索引队列，GitHub Prerelease 仍为 `v8.0.1-preview.25`）已满足：
 
 - [x]（`preview.25`、`preview.26` 均已核验）根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
 - [x]（`preview.25`、`preview.26` 均已核验）[THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
