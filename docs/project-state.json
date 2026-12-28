@@ -6,11 +6,11 @@
   "phase": "preview26_three_platform_local_verified_and_release_staging_prepared_external_gates_pending",
   "implementation_started": true,
   "next_task_id": "RELEASE-EXTERNAL-GATES",
-  "next_task_condition": "2026-12-28: 8.0.1-preview.26 (MIT + 128x128 packages/icon.png + .nuspec projectUrl/repository/tags metadata) passed full 3-platform local production Pack, immutable candidate assembly, full consumer matrices (p107/cp107-01 177032/179602, g86/c86-01 176655/179194, lp41/lc41-01 177210/179451 WSLg :0), 5/5 samples s107-01, strict REGEN-01 p107 vs r107 (15579/15579 exact bytes), and cross-RID contract compare p107 vs lp41 (status=different), with 0 .cs diffs vs preview.25 and persistent PATH unchanged (archived in reports/preview26-20261228/, 77 files + SHA256SUMS). Per-RID release archives, LGPL 2.1 corresponding source, and Windows/Linux CONSUME-02 offline clean-machine kits are staged in G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/ (prepared_not_executed). Automated UI ui107-01/ui107-02 failed under idle display power-off (blank white capture; retry ui107-03 with active display). Live NuGet.org currently hosts 8.0.1-preview.25 win-x64 desktop (unsigned). Remaining external/owner gates (not_run / not_authorized): clean-machine CONSUME-02 execution (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, NuGet package signing, and authorized publication of 8.0.1-preview.26 (desktop to NuGet.org; GLES/Linux via separate release feeds). Bump to 8.0.1-preview.27 per D178 before any future repack.",
+  "next_task_condition": "2026-12-28: 8.0.1-preview.26 (MIT + 128x128 packages/icon.png + .nuspec projectUrl/repository/tags metadata) passed 100% of locally runnable 3-platform checks: production Pack, immutable candidate assembly, full consumer matrices (p107/cp107-01 177032/179602, g86/c86-01 176655/179194, lp41/lc41-01 177210/179451 WSLg :0), 5/5 samples s107-01, automated Viewer.Wpf UI ui107-03 (9/9 passed_automated_local_ui; ui107-01/02 idle display-off failures retained), strict REGEN-01 p107 vs r107 (15579/15579 exact bytes), and cross-RID contract compare p107 vs lp41 (status=different), with 0 .cs diffs vs preview.25 and persistent PATH unchanged (archived in reports/preview26-20261228/, 78 files + SHA256SUMS). Per-RID release archives, LGPL 2.1 corresponding source, and Windows/Linux CONSUME-02 offline clean-machine kits are staged in G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/ (prepared_not_executed). Live NuGet.org currently hosts 8.0.1-preview.25 win-x64 desktop (unsigned). Remaining external/owner gates (not_run / not_authorized): clean-machine CONSUME-02 execution (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, NuGet package signing, and authorized publication of 8.0.1-preview.26 (desktop to NuGet.org; GLES/Linux via separate release feeds). Bump to 8.0.1-preview.27 per D178 before any future repack.",
   "current_summary": {
     "as_of": "2026-12-28",
     "development_version": "8.0.1-preview.26",
-    "last_consumer_validated_candidate": "8.0.1-preview.26 (2026-12-27/28, MIT + icon/metadata): p107 win-x64 (cp107-01 177032/179602, s107-01 samples 5/5, strict REGEN-01 15579/15579 exact bytes; ui107-01/02 display-off white capture pending ui107-03 retry), g86 GLES (c86-01 176655/179194), lp41 linux-x64 (lc41-01 177210/179451, WSLg :0), MIT immutable candidates assembled, local matrices only; previous three-platform candidate 8.0.1-preview.25 (D194, p106/g85/lp40, win-x64 desktop unsigned prerelease live on NuGet.org)",
+    "last_consumer_validated_candidate": "8.0.1-preview.26 (2026-12-27/28, MIT + icon/metadata): p107 win-x64 (cp107-01 177032/179602, s107-01 samples 5/5, ui107-03 automated UI 9/9 passed with ui107-01/02 display-off failures retained, strict REGEN-01 15579/15579 exact bytes), g86 GLES (c86-01 176655/179194), lp41 linux-x64 (lc41-01 177210/179451, WSLg :0), MIT immutable candidates assembled, local matrices only; previous three-platform candidate 8.0.1-preview.25 (D194, p106/g85/lp40, win-x64 desktop unsigned prerelease live on NuGet.org)",
     "packages": {
       "product_modules": 25,
       "product_packages": 7,
@@ -31,7 +31,7 @@
       "level": "inputs_only"
     },
     "latest_actual": {
-      "desktop_full_pipeline": "p107 2026-12-27: SWIG, native, managed, contract, Pack (9 MIT nupkg with icon.png & repo metadata), feed inspection, immutable candidate 8.0.1-preview.26-p107 (AST replay w74/p76, OCCT install w54/p54), strict REGEN-01 passed (p107 vs r107, 15579/15579 exact bytes); consumer matrix cp107-01 and samples s107-01 passed (local only); ui107-01/02 failed under idle display power-off (retry ui107-03 with active display)",
+      "desktop_full_pipeline": "p107 2026-12-27: SWIG, native, managed, contract, Pack (9 MIT nupkg with icon.png & repo metadata), feed inspection, immutable candidate 8.0.1-preview.26-p107 (AST replay w74/p76, OCCT install w54/p54), strict REGEN-01 passed (p107 vs r107, 15579/15579 exact bytes); consumer matrix cp107-01, samples s107-01, and automated UI ui107-03 (9/9; ui107-01/02 display-off failures retained) passed (local only)",
       "desktop_member_counts": {
         "candidate_public_members": 185393,
         "swig_generated": 179602,
@@ -88,7 +88,7 @@
       "FULL-03 SafeReferences attribute callbacks, driver NewEmpty, XML AddNamespace timing"
     ],
     "toolchain": "win-x64 lock re-frozen on 2026-12-11 via the vs_servicing_update migration (D185) after a Visual Studio update; SDK 10.0.402 and all compilers unchanged",
-    "latest_packed": "8.0.1-preview.26 (2026-12-27/28, three-platform MIT + icon/metadata): desktop p107/cp107-01 (177032/179602, strict REGEN-01 15579/15579 exact bytes, s107-01 5/5, candidate 8.0.1-preview.26-p107; ui107-01/02 display-off pending ui107-03), GLES g86/c86-01 (176655/179194, candidate 8.0.1-preview.26-gles-g86), linux-x64 lp41/lc41-01 (177210/179451, WSLg :0, candidate 8.0.1-preview.26-linux-lp41); all three consumer matrices passed on first try (local only, 0 .cs diffs vs preview.25); release archives & CONSUME-02 kits staged at G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/"
+    "latest_packed": "8.0.1-preview.26 (2026-12-27/28, three-platform MIT + icon/metadata): desktop p107/cp107-01 (177032/179602, strict REGEN-01 15579/15579 exact bytes, s107-01 5/5, ui107-03 9/9 passed with ui107-01/02 display-off failures retained, candidate 8.0.1-preview.26-p107), GLES g86/c86-01 (176655/179194, candidate 8.0.1-preview.26-gles-g86), linux-x64 lp41/lc41-01 (177210/179451, WSLg :0, candidate 8.0.1-preview.26-linux-lp41); all three consumer matrices passed on first try (local only, 0 .cs diffs vs preview.25); release archives & CONSUME-02 kits staged at G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/"
   },
   "preview26_icon_metadata_three_platform": {
     "date": "2026-12-28",
@@ -96,7 +96,7 @@
     "source_commit": "4b75bd2",
     "wrapper_license": "MIT",
     "package_icon_and_repo_metadata_enforced_in_all_27_nupkgs": true,
-    "status": "passed_local_three_platform_matrix_and_strict_regen01_automated_ui_display_off",
+    "status": "passed_local_three_platform_matrix_strict_regen01_and_automated_ui",
     "development_status": "implemented",
     "evidence_archive": "reports/preview26-20261228/",
     "release_staging": {
@@ -152,7 +152,7 @@
       "wrapper_gap_bindings": 6,
       "open_bindings": 34,
       "samples": "s107-01 passed_build_provenance_and_console_runtime (5/5 build/provenance, 4/4 console run)",
-      "automated_ui": "failed_display_off_retained (ui107-01, ui107-02 blank white PrintWindow capture while monitor off; retry ui107-03 with active display)",
+      "automated_ui": "ui107-03 passed_automated_local_ui (9/9 Viewer.Wpf scenarios, viewer_sha256 99a4ce63c5e0fb3cd6b12a5312301e3bf42c816b9a2b67e405c3710cde799b7c, PATH unchanged; ui107-01/ui107-02 idle display-off failures retained)",
       "manual_ui": "not_run",
       "clean_machine": "prepared_not_executed",
       "ci": "not_run",

@@ -37,7 +37,7 @@
 
 ## 门禁 2：人工 UI 验收（`Viewer.Wpf`）
 
-自动化脚本 `ui106-01` / `ui105-01`（9/9；`preview.26` 的 `ui107-01`/`ui107-02` 因熄屏白屏待亮屏复测 `ui107-03`）仅验证脚本可观测项，发布前需由真人操作一次发布版 `Viewer.Wpf.exe`（`preview.26` 可直接运行 `G:\proCache\OCCT.CSharp.Wrapper\s107-01\中文 日本語 publish\Viewer.Wpf\Viewer.Wpf.exe`）并勾选留档：
+自动化脚本 `ui107-03` / `ui106-01` / `ui105-01`（9/9；`preview.26` 熄屏白屏首轮失败记录 `ui107-01`/`ui107-02` 已保留）仅验证脚本可观测项，发布前需由真人操作一次发布版 `Viewer.Wpf.exe`（`preview.26` 可直接运行 `G:\proCache\OCCT.CSharp.Wrapper\s107-01\中文 日本語 publish\Viewer.Wpf\Viewer.Wpf.exe`）并勾选留档：
 
 1. [ ] 从目标版本的本地 `feed/` 发布 `samples/Viewer.Wpf`（`dotnet publish -c Release -r win-x64`），记录发布目录路径与 `SHA256SUMS`。
 2. [ ] 启动 `Viewer.Wpf.exe`，确认主窗口正常显示、无异常弹窗。
