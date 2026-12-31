@@ -72,8 +72,6 @@ jobs:
       DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: '0'
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
-      DOTNET_CLI_HOME: ${{ runner.temp }}\dotnet-home
-      NUGET_HTTP_CACHE_PATH: ${{ runner.temp }}\nuget-http-cache
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -95,6 +93,8 @@ jobs:
           if ('${{ inputs.consumers }}' -eq 'true' -and !$env:OCCTWRAP_WRONG_ARCHITECTURE_DLL) {
             throw 'Full local matrix requires a separately built x86/ARM64 DLL in OCCTWRAP_WRONG_ARCHITECTURE_DLL.'
           }
+          "DOTNET_CLI_HOME=$env:RUNNER_TEMP\dotnet-home" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "NUGET_HTTP_CACHE_PATH=$env:RUNNER_TEMP\nuget-http-cache" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Acquire fixed official source archives
         run: |
           ./tools/Initialize-Dependencies.ps1 -RunDir "reports/acquisition/$env:WRAPPER_RUN_ID"
