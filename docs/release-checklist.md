@@ -57,6 +57,7 @@
    - `OCCTWRAP_TOOL_DESCRIPTOR`：本机工具描述文件绝对路径
    - `OCCTWRAP_WRONG_ARCHITECTURE_DLL`：独立编译的 x86/ARM64 DLL 路径（用于负面场景）
    - （可选）`OCCTWRAP_REUSE_OCCT_RUN` / `OCCTWRAP_REPLAY_AST_RUN`：经生产锁与完整 SHA-256 校验的已验证输入（SWIG/C#/原生桥接/托管编译/打包仍全量执行）
+   - （当启用复用或第三方锁引用历史迁移锁时）`OCCTWRAP_LOCK_HISTORY_DIR`：指向本机保存的只读 `versions/production/history` 目录（该目录被 `.gitignore` 排除，不纳入 Git 仓库，运行时仍按精确 SHA-256 校验）
 3. **触发**：在 GitHub Actions 中手动触发 `Production candidate (manual only)`（`workflow_dispatch`），按需选择 `action=Pack`、`consumers=true`、`no_sweep=true|false`、`jobs=8`、`swig_jobs=2` 与 `sign_mode`。
 4. **归档核验**：下载 CI 上传的 `production-ci-*` artifact，核对 `package-inspection.json`、`candidate.json`（`wrapper_license: "MIT"`）及消费者矩阵结果，登记 run URL 与摘要至 `docs/progress.md`。
 

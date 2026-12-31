@@ -225,6 +225,8 @@ def build(arguments) -> None:
         write_json(run / "source-inputs.json", inputs)
         state["source_fingerprint"] = inputs["fingerprint"]
         environment = tool_environment(descriptor)
+        if os.environ.get("OCCTWRAP_LOCK_HISTORY_DIR"):
+            environment["OCCTWRAP_LOCK_HISTORY_DIR"] = os.environ["OCCTWRAP_LOCK_HISTORY_DIR"]
         environment["PYTHONPATH"] = str(workspace / "generator")
         environment["NUGET_PACKAGES"] = str(artifact / "nuget-cache")
         environment["NUGET_HTTP_CACHE_PATH"] = str(artifact / "nuget-http-cache")

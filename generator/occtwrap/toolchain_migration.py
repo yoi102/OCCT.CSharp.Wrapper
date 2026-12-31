@@ -6,10 +6,14 @@ current AST reader, traits, native bridge build or runtime qualification.
 """
 from pathlib import Path
 import hashlib
+import os
 import re
 
 from .model import confined, read_json, sha256
 from .provenance import fingerprint
+
+
+ENV_LOCK_HISTORY_DIR = 'OCCTWRAP_LOCK_HISTORY_DIR'
 
 
 def native_identity(identity: dict) -> dict:
@@ -38,6 +42,12 @@ def verify_native_input_lock(workspace: Path, current_lock: Path, previous_sha25
                 or receipt.get('current_lock_sha256') != current_sha256):
             raise ValueError('Invalid or changed explicit Python migration receipt')
         original_path = confined(workspace, receipt['previous_lock'])
+        if not original_path.is_file():
+            history_dir = os.environ.get(ENV_LOCK_HISTORY_DIR)
+            if history_dir:
+                fallback = confined(Path(history_dir).resolve(), Path(receipt['previous_lock']).name)
+                if fallback.is_file():
+                    original_path = fallback
         if sha256(original_path) != previous_sha256:
             raise ValueError('Historical Python migration tool lock changed')
         original = read_json(original_path)

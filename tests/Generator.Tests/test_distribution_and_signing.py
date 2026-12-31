@@ -290,6 +290,61 @@ Successfully verified package 'OCCT.Wrapper.Modeling.8.0.1-preview.29.nupkg'.
             with self.assertRaises(FileExistsError):
                 sign_feed(feed, out_dir, mode="store", dotnet=fake_dotnet, certificate_subject_name="yoiri", allow_untrusted_root=True)
 
+    def test_lock_history_dir_fallback_resolves_gitignored_previous_lock_with_exact_sha256(self):
+        from occtwrap.provenance import fingerprint
+        from occtwrap.toolchain_migration import ENV_LOCK_HISTORY_DIR, verify_native_input_lock
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ws = root / "clean-checkout"
+            hist = root / "external-history"
+            (ws / "versions/production/migrations").mkdir(parents=True)
+            hist.mkdir()
+            identity = {"schema_version": 1, "rid": "win-x64", "abi": {}, "tools": {}}
+            lock_data = {"status": "frozen", "identity": identity, "fingerprint": fingerprint(identity), "source_inventory": {"files": []}}
+            prev_lock = hist / "prev.lock.json"
+            write_json(prev_lock, lock_data)
+            prev_sha = sha256(prev_lock)
+            receipt_rel = "versions/production/migrations/refresh.json"
+            cur_lock = ws / "versions/production/win-x64.lock.json"
+            cur_data = {**lock_data, "native_input_migrations": [receipt_rel]}
+            write_json(cur_lock, cur_data)
+            cur_sha = sha256(cur_lock)
+            proof = root / "proof.json"
+            fixture_doc = root / "fixture.json"
+            log = root / "stage.log"
+            log.write_text("ok", encoding="utf-8")
+            write_json(fixture_doc, {
+                "status": "passed",
+                "commands": [{"log": str(log), "exit_code": 0} for _ in range(1)],
+                "runtime_counts": {"Foundation": {"complete_members": 1, "complete_variants": 1}},
+            })
+            # Build minimal qualification that gets past SHA-256 lock lookup (rejects on tampered hash first).
+            write_json(ws / receipt_rel, {
+                "schema_version": 1,
+                "kind": "qualification_evidence_refresh",
+                "status": "qualified_for_native_input_reuse",
+                "previous_lock": "versions/production/history/prev.lock.json",
+                "previous_lock_sha256": prev_sha,
+                "current_lock_sha256": cur_sha,
+                "previous_fingerprint": lock_data["fingerprint"],
+                "current_fingerprint": cur_data["fingerprint"],
+                "qualification": {"path": str(proof), "sha256": "0" * 64},
+            })
+            proof.write_text("{}", encoding="utf-8")
+            # Without fallback env var, clean checkout fails FileNotFoundError.
+            with patch.dict(os.environ, {}, clear=False):
+                os.environ.pop(ENV_LOCK_HISTORY_DIR, None)
+                with self.assertRaises(FileNotFoundError):
+                    verify_native_input_lock(ws, cur_lock, prev_sha)
+            # With fallback env var, lock resolves and proceeds past lock SHA-256 verification to qualification hash check.
+            with patch.dict(os.environ, {ENV_LOCK_HISTORY_DIR: str(hist)}, clear=False):
+                with self.assertRaisesRegex(ValueError, "qualification evidence changed"):
+                    verify_native_input_lock(ws, cur_lock, prev_sha)
+                # Tampered external history file is rejected immediately.
+                prev_lock.write_text("{}", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Historical Python migration tool lock changed"):
+                    verify_native_input_lock(ws, cur_lock, prev_sha)
+
 
 if __name__ == "__main__":
     unittest.main()
