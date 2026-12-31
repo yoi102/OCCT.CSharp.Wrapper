@@ -102,7 +102,7 @@ internal static partial class SweepCases
             Commands();
             Draw.Set("direct", Keep(Keep(Handle_DDF_Data.Create(data), made).AsDraw_Drawable3D(), made));
             nint[] words = [.. new[] { "command", "direct", "0:1" }.Select(System.Runtime.InteropServices.Marshal.StringToHGlobalAnsi)];
-            nint list = System.Runtime.InteropServices.Marshal.AllocHGlobal(words.Length * nint.Size);
+            nint list = System.Runtime.InteropServices.Marshal.AllocHGlobal(words.Length * IntPtr.Size);
             try
             {
                 System.Runtime.InteropServices.Marshal.Copy(words, 0, list, words.Length);

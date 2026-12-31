@@ -6,12 +6,16 @@ param(
     [Parameter(Mandatory, ParameterSetName='Build')][string]$BuildRun,
     [Parameter(Mandatory, ParameterSetName='Merged')][string]$MergedCandidate,
     [Parameter(Mandatory)][string]$Python,
-    [string]$Version = '8.0.1-preview.26',
+    [string]$Version = '8.0.1-preview.28',
+    [ValidatePattern('^net(?:6|7|8|9|10|11)\.0$')][string]$Framework = 'net10.0',
+    [string]$SdkVersion,
+    [string]$Dotnet,
     [ValidateSet('win-x64')][string]$Rid = 'win-x64',
     [string]$WrongArchitectureBinary,
     # Signature-verified private targeting pack (tools/Prepare-TargetingPack.py)
     # for an incomplete SDK packs directory; process-scoped MSBuild property only.
     [string]$TargetingPackReceipt,
+    [switch]$NoSweep,
     [ValidateRange(30,43200)][int]$TimeoutSeconds = 28800
 )
 . "$PSScriptRoot/Build.Common.ps1"
@@ -41,7 +45,8 @@ $pythonExecutable = (Resolve-Path -LiteralPath $Python).Path
 # also uses it to classify fully qualified executables when invoking pipelines.
 # Allow the .exe tools used here without inheriting shell/script associations.
 $env:PATHEXT = '.EXE'
-$dotnet = (Get-Command dotnet.exe -CommandType Application).Source
+$dotnet = if ($Dotnet) { (Resolve-Path -LiteralPath $Dotnet).Path } else { (Get-Command dotnet.exe -CommandType Application).Source }
+$effectiveSdkVersion = if ($SdkVersion) { $SdkVersion } else { (Get-Content -LiteralPath (Join-Path $root 'global.json') -Raw | ConvertFrom-Json).sdk.version }
 $source = Join-Path $matrix 'source'
 $localFeed = Join-Path $matrix 'feed'
 $cache = Join-Path $matrix 'packages'
@@ -49,7 +54,7 @@ $foreign = Join-Path $matrix 'foreign-working-directory'
 $null = New-Item -ItemType Directory -Path $source,$localFeed,$cache,$foreign -Force
 $summaryPath = Join-Path $matrix 'matrix.json'
 $summary = [ordered]@{
-    status='running'; version=$Version; rid=$Rid; clean_machine='not_run'; ci='not_run'
+    status='running'; version=$Version; framework=$Framework; sdk_version=$effectiveSdkVersion; sweep_skipped=[bool]$NoSweep; rid=$Rid; clean_machine='not_run'; ci='not_run'
     source_feed=$sourceFeed; input_build_evidence=$buildEvidence; merged_candidate=$mergedRoot; local_feed=$localFeed; package_cache=$cache; cases=@(); packages=@(); asset_provenance=@(); runtime_member_evidence=@()
 }
 Save-Json $summary $summaryPath
@@ -100,7 +105,12 @@ function Invoke-IsolatedConsumer([string]$Executable, [string[]]$Arguments, [str
 
 # Exit code 0 alone is not enough: a native destructor run at process exit (Draw's Tcl_Exit(0)) can replace it.
 function Assert-ConsumerResults([string]$Path, [string]$Name) {
-    $cases = @((Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json).results)
+    $reportDoc = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+    $expectedMajor = ($Framework -replace '^net(\d+)\.0$', '$1')
+    if ($reportDoc.framework -notlike ".NET $expectedMajor.0*") {
+        throw "Consumer $Name ran on unexpected runtime '$($reportDoc.framework)'; expected '.NET $expectedMajor.0*'."
+    }
+    $cases = @($reportDoc.results)
     $failedCases = @($cases | Where-Object { $_.status -ne 'passed' } | ForEach-Object { $_.name })
     if ($cases.Count -eq 0 -or $failedCases.Count -gt 0) {
         $record = $summary.cases | Where-Object { $_.name -eq $Name } | Select-Object -Last 1
@@ -148,7 +158,11 @@ try {
         Copy-Item -LiteralPath $package -Destination (Join-Path $localFeed $fileName)
         $summary.packages += @{file=$fileName; sha256=(Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash}
     }
-    Copy-Item -LiteralPath (Join-Path $root 'global.json') -Destination (Join-Path $matrix 'global.json')
+    if ($SdkVersion) {
+        Save-Json ([ordered]@{ sdk = [ordered]@{ version = $SdkVersion; rollForward = 'disable'; allowPrerelease = $false } }) (Join-Path $matrix 'global.json')
+    } else {
+        Copy-Item -LiteralPath (Join-Path $root 'global.json') -Destination (Join-Path $matrix 'global.json')
+    }
     # Prevent an ancestor wrapper build configuration from importing source or
     # generated project assets into this independent PackageReference consumer.
     '<Project />' | Set-Content -LiteralPath (Join-Path $matrix 'Directory.Build.props') -Encoding utf8
@@ -185,18 +199,18 @@ try {
         foreach ($mode in @('framework-dependent','self-contained')) {
             $selfContained = if ($mode -eq 'self-contained') {'true'} else {'false'}
             $publish = Join-Path $matrix "中文 日本語 publish/$mode"
-            $restoreArguments = @('restore',$project,'--configfile',$nuget,'--packages',$cache,'--no-http-cache','-r',$Rid,"-p:WrapperVersion=$Version","-p:SelfContained=$selfContained",'-p:RestoreFallbackFolders=','-p:RestoreAdditionalProjectFallbackFolders=')
+            $restoreArguments = @('restore',$project,'--configfile',$nuget,'--packages',$cache,'--no-http-cache','-r',$Rid,"-p:WrapperVersion=$Version","-p:ConsumerTargetFramework=$Framework","-p:SelfContained=$selfContained",'-p:RestoreFallbackFolders=','-p:RestoreAdditionalProjectFallbackFolders=')
             if (Test-Path -LiteralPath (Join-Path $source 'packages.lock.json')) { $restoreArguments += '--locked-mode' }
             Invoke-Logged $dotnet $restoreArguments (Join-Path $matrix "$mode.restore.log")
             Copy-Item -LiteralPath (Join-Path $source 'obj/project.assets.json') -Destination (Join-Path $matrix "$mode.assets.json")
             Copy-Item -LiteralPath (Join-Path $source 'packages.lock.json') -Destination (Join-Path $matrix "$mode.packages.lock.json")
-            Invoke-Logged $dotnet @('publish',$project,'--no-restore','-c','Release','-r',$Rid,'--self-contained',$selfContained,'-o',$publish,"-p:WrapperVersion=$Version") (Join-Path $matrix "$mode.publish.log")
+            Invoke-Logged $dotnet @('publish',$project,'--no-restore','-c','Release','-r',$Rid,'--self-contained',$selfContained,'-o',$publish,"-p:WrapperVersion=$Version","-p:ConsumerTargetFramework=$Framework") (Join-Path $matrix "$mode.publish.log")
             if ((Get-FileHash -LiteralPath (Join-Path $source 'obj/project.assets.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $matrix "$mode.assets.json")).Hash -or
                 (Get-FileHash -LiteralPath (Join-Path $source 'packages.lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $matrix "$mode.packages.lock.json")).Hash) {
                 throw 'Publish changed the restored asset/lock inputs.'
             }
             $provenance = Join-Path $matrix "$mode.asset-provenance.json"
-            $provenanceArguments = @((Join-Path $root 'tools/Inspect-ConsumerAssets.py')) + $inspectionSource + @('--feed',$localFeed,'--assets',(Join-Path $matrix "$mode.assets.json"),'--lock',(Join-Path $matrix "$mode.packages.lock.json"),'--cache',$cache,'--publish',$publish,'--project',$project,'--output',$provenance)
+            $provenanceArguments = @((Join-Path $root 'tools/Inspect-ConsumerAssets.py')) + $inspectionSource + @('--framework',$Framework,'--feed',$localFeed,'--assets',(Join-Path $matrix "$mode.assets.json"),'--lock',(Join-Path $matrix "$mode.packages.lock.json"),'--cache',$cache,'--publish',$publish,'--project',$project,'--output',$provenance)
             Invoke-Logged $pythonExecutable $provenanceArguments (Join-Path $matrix "$mode.asset-provenance.log")
             $summary.asset_provenance += $provenance
             Save-Json $summary $summaryPath
@@ -207,7 +221,9 @@ try {
                 Invoke-IsolatedConsumer $application @((Join-Path $matrix "$name.results.json"),(Join-Path $matrix "$name.work"),'--collect-continuously') $name
                 Assert-ConsumerResults (Join-Path $matrix "$name.results.json") $name
             }
-            Invoke-IsolatedConsumer $application @((Join-Path $matrix "$mode.results.json"),(Join-Path $matrix "$mode.work")) $mode
+            $consumerArgs = @((Join-Path $matrix "$mode.results.json"),(Join-Path $matrix "$mode.work"))
+            if ($NoSweep) { $consumerArgs += '--no-sweep' }
+            Invoke-IsolatedConsumer $application $consumerArgs $mode
             Assert-ConsumerResults (Join-Path $matrix "$mode.results.json") $mode
             if (!$MergedCandidate) {
                 $memberOutput = Join-Path $matrix "$mode.member-evidence"
@@ -280,7 +296,7 @@ try {
         Save-Json $document $manifestPath
         Invoke-IsolatedConsumer (Join-Path $negative 'Production.Consumer.exe') @('--expect-deployment-error',(Join-Path $matrix "$scenario.results.json"),$expectedType,$fragment) $scenario
     }
-    $summary.status = if ($WrongArchitectureBinary) { 'passed_local_matrix_only' } else { 'incomplete_wrong_architecture_not_run' }
+    $summary.status = if (!$WrongArchitectureBinary) { 'incomplete_wrong_architecture_not_run' } elseif ($NoSweep) { 'passed_local_tfm_matrix_no_sweep' } else { 'passed_local_matrix_only' }
     $summary.notes=@('Does not prove a clean machine, native leak freedom, CI or other platforms. Actual loaded module paths/hashes are in each positive work directory.')
 } catch {
     $summary.status='failed'

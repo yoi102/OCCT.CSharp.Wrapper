@@ -34,11 +34,17 @@ internal struct EvaluatorCall
     internal readonly ReadOnlySpan<double> StartEnd => Read(startEnd, 2);
     internal readonly ReadOnlySpan<double> SecondStartEnd => Read(secondStartEnd, 2);
     internal readonly ReadOnlySpan<double> Parameters => Read(parameters, parameterCount);
+#if NETSTANDARD2_0
+    internal readonly unsafe Span<double> Result => new((void*)result, checked((int)resultCount));
+    private static unsafe ReadOnlySpan<double> Read(nint address, int count) =>
+        address == 0 ? default : new ReadOnlySpan<double>((void*)address, count);
+#else
     internal readonly Span<double> Result => MemoryMarshal.CreateSpan(ref At(result), checked((int)resultCount));
 
     private static ref double At(nint address) => ref Unsafe.AddByteOffset(ref Unsafe.NullRef<double>(), address);
     private static ReadOnlySpan<double> Read(nint address, int count) =>
         address == 0 ? default : MemoryMarshal.CreateReadOnlySpan(ref At(address), count);
+#endif
 }
 
 internal delegate void EvaluatorTarget(ref EvaluatorCall call);
@@ -54,7 +60,7 @@ internal static class EvaluatorTable
     private static readonly ConcurrentDictionary<ulong, EvaluatorTarget> Targets = new();
     private static readonly DispatchEntry DispatchRoot = Call; // Rooted: native evaluators keep the two addresses.
     private static readonly ReleaseEntry ReleaseRoot = static key => Targets.TryRemove(key, out _);
-    private static ulong last;
+    private static long last;
 
     internal static readonly ulong Dispatch = (ulong)Marshal.GetFunctionPointerForDelegate(DispatchRoot);
     internal static readonly ulong Release = (ulong)Marshal.GetFunctionPointerForDelegate(ReleaseRoot);
@@ -63,14 +69,14 @@ internal static class EvaluatorTable
 
     internal static ulong Add(EvaluatorTarget target)
     {
-        ulong key = Interlocked.Increment(ref last);
+        ulong key = unchecked((ulong)Interlocked.Increment(ref last));
         Targets[key] = target;
         return key;
     }
 
     internal static ulong Add(BSplCurveFunction function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return Add((ref EvaluatorCall call) =>
         {
             call.ErrorCode = function(call.Order, call.StartEnd, call.Parameters[0], out double result);
@@ -80,7 +86,7 @@ internal static class EvaluatorTable
 
     internal static ulong Add(BSplSurfaceFunction function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return Add((ref EvaluatorCall call) =>
         {
             call.ErrorCode = function(call.Order, call.Parameters[0], call.Parameters[1], out double result);
@@ -103,7 +109,12 @@ internal static class EvaluatorTable
             {
                 string text = "The managed evaluator failed: " + error.GetType().FullName + ": " + error.Message;
                 byte[] bytes = new byte[messageSize];
+#if NETSTANDARD2_0
+                char[] chars = text.ToCharArray();
+                Encoding.UTF8.GetEncoder().Convert(chars, 0, chars.Length, bytes, 0, messageSize - 1, true, out _, out _, out _);
+#else
                 Encoding.UTF8.GetEncoder().Convert(text, bytes.AsSpan(0, messageSize - 1), true, out _, out _, out _);
+#endif
                 Marshal.Copy(bytes, 0, message, messageSize);
             }
             catch { /* The native side throws without the text. */ }

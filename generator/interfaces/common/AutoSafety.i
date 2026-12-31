@@ -88,7 +88,7 @@
     nativeHandle = new global::System.Runtime.InteropServices.HandleRef(this, pointer);
   }
   internal static global::System.Runtime.InteropServices.HandleRef getCPtr($csclassname obj) {
-    global::System.ArgumentNullException.ThrowIfNull(obj);
+    if (obj is null) throw new global::System.ArgumentNullException(nameof(obj));
     return obj.swigCPtr;
   }
 %}

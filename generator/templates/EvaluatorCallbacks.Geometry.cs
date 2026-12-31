@@ -32,25 +32,25 @@ internal static class GeometryEvaluators
 {
     internal static ulong Add(AdvApproxFunction function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
             call.ErrorCode = function(call.StartEnd, call.Parameters[0], call.Order, call.Result));
     }
 
     internal static ulong Add(AdvApp2VarFunction function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
             call.ErrorCode = function(call.StartEnd, call.SecondStartEnd, call.Favor, call.Constant, call.Parameters, call.Order, call.SecondOrder, call.Result));
     }
 
     internal static ulong Add(AppContFunction function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             Span<double> result = call.Result;
-            call.ErrorCode = function(call.Parameters[0], call.Order, result[..call.SecondOrder], result[call.SecondOrder..]) ? 0 : 1;
+            call.ErrorCode = function(call.Parameters[0], call.Order, result.Slice(0, call.SecondOrder), result.Slice(call.SecondOrder)) ? 0 : 1;
         });
     }
 }

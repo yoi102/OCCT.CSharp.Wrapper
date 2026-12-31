@@ -1,7 +1,12 @@
 <Project>
   <PropertyGroup>
+    <WrapperTargetFramework Condition="'$(WrapperTargetFramework)' == ''">net6.0</WrapperTargetFramework>
+    <WrapperTargetFrameworks Condition="'$(WrapperTargetFrameworks)' == ''">net6.0;netstandard2.0</WrapperTargetFrameworks>
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>$([MSBuild]::Unescape($(WrapperTargetFrameworks.Replace('+', ';'))))</TargetFrameworks>
+    <AllowUnsafeBlocks Condition="'$(TargetFramework)' == 'netstandard2.0'">true</AllowUnsafeBlocks>
     <WrapperRid Condition="'$(WrapperRid)' == ''">win-x64</WrapperRid>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.26</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
     <Version>$(WrapperVersion)</Version>
     <WrapperGeneratedRoot Condition="'$(WrapperGeneratedRoot)' == ''">$(MSBuildThisFileDirectory)../generated/production</WrapperGeneratedRoot>
     <WrapperNativeRoot>$(MSBuildThisFileDirectory)../artifacts/$(WrapperRid)/$(Configuration)/native-build</WrapperNativeRoot>
@@ -13,6 +18,7 @@
   </PropertyGroup>
   <!-- Dependency-only packages (All, Essentials) set IncludeBuildOutput=false and have no generated sources. -->
   <ItemGroup Condition="'$(IncludeBuildOutput)' != 'false'">
+    <Compile Include="$(MSBuildThisFileDirectory)Common/OcctNativeResolver.cs" Link="OcctNativeResolver.cs" Condition="'$(TargetFramework)' != 'netstandard2.0'" />
     <Compile Include="$(WrapperGeneratedRoot)/csharp/$(WrapperModule)/*.cs" LinkBase="Generated" />
   </ItemGroup>
   <Import Project="$(WrapperGeneratedRoot)/managed/$(WrapperModule).props" Condition="Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')" />

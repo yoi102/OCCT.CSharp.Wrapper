@@ -198,7 +198,7 @@ internal static partial class SweepCases
     {
         nint points = Keep(new CallerMemory(100, 100, 200, 100, 150, 200), made).Address;
         nint rows = Keep(new CallerMemory(0, 0, 0), made).Address;
-        for (int i = 0; i < 3; i++) Marshal.WriteIntPtr(rows, i * nint.Size, points + 2 * i * sizeof(double));
+        for (int i = 0; i < 3; i++) Marshal.WriteIntPtr(rows, i * IntPtr.Size, points + 2 * i * sizeof(double));
         return rows;
     }
 }

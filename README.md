@@ -6,18 +6,18 @@
 
 **English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-Modular, SWIG-generated C# bindings for **Open CASCADE Technology (OCCT 8.0.1)** targeting **.NET 10 (`net10.0`)**.
+Modular, SWIG-generated C# bindings for **Open CASCADE Technology (OCCT 8.0.1)** targeting **`.NET 6 / 7 / 8 / 9 / 10 / 11`**, **`.NET Standard 2.0 / 2.1`**, and **64-bit `.NET Framework 4.6.2–4.8.1`** (dual-base multi-targeting `net6.0;netstandard2.0`).
 
 `OCCT.CSharp.Wrapper` automates the full binding pipeline—from OCCT CMake metadata and Clang AST indexing to SWIG C# code generation, plain C++ per-module native bridges (no C++/CLI), and modular NuGet packages covering all 75 upstream OCCT targets across desktop OpenGL and OpenGL ES profiles.
 
-> **Current status**: Latest locally verified three-platform MIT candidate is **`8.0.1-preview.25`** (Windows x64 desktop, Windows x64 GLES, and Linux x64). Unsigned `win-x64` desktop prerelease packages (`8.0.1-preview.25`, 9 packages) are published on [NuGet.org](https://www.nuget.org/) alongside GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25) (with upstream OCCT 8.0.1 source archive and `SHA256SUMS`). Independent clean-machine validation, manual WPF UI acceptance, CI execution, package signing, and separate GLES/Linux public feeds remain open release gates; see [Verification Status](#verification-status--release-boundaries) and [docs/release-checklist.md](docs/release-checklist.md).
+> **Current status**: Latest MIT candidate is **`8.0.1-preview.28`** (D197, dual-base `net6.0;netstandard2.0` + unified **`occt/native/`** subfolder deployment with zero native DLLs/SOs in the consumer executable root): `win-x64` desktop (`p113` / `cp113-01` 177,015/179,602, strict `REGEN-01` 15,579/15,579 zero diffs, `mtfm113-01` `.NET 6.0–11.0` + 6× `Viewer.Wpf` + `.NET Standard 2.0` dual-host + `.NET Framework 4.6.2–4.8.1`, `s113-01` 5/5 samples, `ui113-03` 9/9 automated UI) and `win-x64` GLES (`g87` / `c87-02` 176,644/179,194 + `c87-netfx-01`) all passed local validation; `linux-x64` (`lp43`, 179,451 members) and cross-RID contract compare (`p113` vs `lp43`) are complete (`lc43-01` passed `collecting` 165/165 and 164 functional/`occt/native/` checks and hit the 12h timeout at ~89% of the full sweep; full `lc43-02` rerun is queued). Previous `win-x64` desktop prereleases **`8.0.1-preview.26`** and **`8.0.1-preview.25`** (plus GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25)) are on [NuGet.org](https://www.nuget.org/). Independent clean-machine validation, manual WPF UI acceptance, CI execution, package signing, and separate GLES/Linux public feeds remain open release gates; see [Verification Status](#verification-status--release-boundaries) and [docs/release-checklist.md](docs/release-checklist.md).
 
 ---
 
 ## Highlights
 
 - **Full OCCT 8.0.1 Coverage**: Driven by OCCT `adm/MODULES` + `PACKAGES.cmake` metadata and Clang AST analysis; desktop and GLES profiles together cover all **75** upstream targets across **25** modules (**179,602** generated, native-compiled, and managed-compiled members on `win-x64` desktop with `pending: 0`).
-- **Plain C++ Bridges + P/Invoke**: Built with **SWIG 4.5.1** and standard C++17 native bridges (`OCCT.Wrapper.<Module>.Native`), with zero C++/CLI (`/clr`) dependency and no .NET Framework target.
+- **Plain C++ Bridges + Multi-TFM P/Invoke + Clean `occt/native/` Layout**: Built with **SWIG 4.5.1** and standard C++17 native bridges (`OCCT.Wrapper.<Module>.Native`), with zero C++/CLI (`/clr`) dependency. Dual-base `net6.0;netstandard2.0` packages serve `.NET 6–11+` (zero external NuGet dependencies), `.NET Standard 2.0 / 2.1` class libraries, and 64-bit `.NET Framework 4.6.2–4.8.1` (only `System.Memory 4.5.5` on `OCCT.Wrapper.Modeling` for `netstandard2.0`). All native bridges, OCCT toolkits, third-party native libraries, and `DRAWEXE` deploy cleanly into **`occt/native/`** (alongside `occt/manifests/` and `occt/<resources>/`), keeping the consumer executable root free of native DLL/SO clutter.
 - **Deterministic Ownership & Safety**:
   - `Handle_<T>` proxies manage OCCT intrusive handles without directly deleting `Standard_Transient`.
   - Value returns copy safely; mutable references, borrowed views, retained references, and C# delegate-backed evaluator callbacks follow explicit lifetime rules.
@@ -31,10 +31,10 @@ Modular, SWIG-generated C# bindings for **Open CASCADE Technology (OCCT 8.0.1)**
 
 | Item | Baseline |
 |---|---|
-| Wrapper version | `8.0.1-preview.25` (follows frozen OCCT version + `-preview.N`) |
+| Wrapper version | `8.0.1-preview.28` (follows frozen OCCT version + `-preview.N`) |
 | Upstream OCCT | `8.0.1` (`V8.0.1`, commit `b8f597c677811d1f9f4d8a97f5ae2825c0353a42`) |
 | Binding generator | `SWIG 4.5.1` (`v4.5.1`, commit `88649f559942c29a228fa783dd01581e217bcb20`) + Clang AST |
-| Target framework | `.NET 10` (`net10.0`; WPF sample uses `net10.0-windows`) |
+| Target frameworks | Dual-base **`net6.0;netstandard2.0`** — supports `.NET 6 / 7 / 8 / 9 / 10 / 11`, `.NET Standard 2.0 / 2.1`, and 64-bit `.NET Framework 4.6.2–4.8.1` (`Viewer.Wpf` verified `net6.0-windows`–`net11.0-windows`) |
 | C++ standard | `C++17` (Release, dynamic CRT on Windows) |
 | Verified local RIDs | `win-x64` (Desktop OpenGL & GLES), `linux-x64` (Ubuntu 24.04 / glibc 2.39 baseline) |
 | Planned RIDs (not yet validated) | `linux-arm64`, `osx-x64`, `osx-arm64` |
@@ -58,7 +58,7 @@ Modules remain the unit of SWIG generation, type ownership, managed assemblies, 
 | `OCCT.Wrapper.Essentials` *(meta)* | Depends on `Modeling`, `Visualization`, `Rendering`, `OCAF`, `DataExchange` | Recommended default for typical CAD apps (excludes VTK & Draw) |
 | `OCCT.Wrapper.All` *(meta)* | Depends on `Essentials`, `IVtk`, `Draw` | Complete OCCT module set |
 
-> **Per-RID distribution**: Cross-RID contract comparison (`p106` vs `lp40`) confirmed platform-specific API and enum-width differences (`D3DHost`, `WNT_*`/`Xw_*`, MSVC vs Clang unscoped enum widths). Therefore `win-x64` desktop, `win-x64` GLES, and `linux-x64` are shipped as separate single-RID feeds—use one exact matching version and RID/profile throughout an application. See [packages/README.md](packages/README.md) and [docs/release-policy.md](docs/release-policy.md).
+> **Per-RID distribution**: Cross-RID contract comparison (`p113` vs `lp43`) confirmed platform-specific API and enum-width differences (`D3DHost`, `WNT_*`/`Xw_*`, MSVC vs Clang unscoped enum widths). Therefore `win-x64` desktop, `win-x64` GLES, and `linux-x64` are shipped as separate single-RID feeds—use one exact matching version and RID/profile throughout an application. See [packages/README.md](packages/README.md) and [docs/release-policy.md](docs/release-policy.md).
 
 ---
 
@@ -69,6 +69,7 @@ Modules remain the unit of SWIG generation, type ownership, managed assemblies, 
 Reference the exact preview version from [NuGet.org](https://www.nuget.org/) (`win-x64` desktop prerelease) or your local candidate feed, and specify the target RID:
 
 ```xml
+<!-- Modern .NET (net6.0 / net7.0 / net8.0 / net9.0 / net10.0 / net11.0) -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -76,15 +77,17 @@ Reference the exact preview version from [NuGet.org](https://www.nuget.org/) (`w
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OCCT.Wrapper.Essentials" Version="[8.0.1-preview.25]" />
+    <PackageReference Include="OCCT.Wrapper.Essentials" Version="[8.0.1-preview.28]" />
   </ItemGroup>
 </Project>
 ```
 
+For **64-bit `.NET Framework 4.6.2–4.8.1`** (SDK-style `PackageReference`), set `<PlatformTarget>x64</PlatformTarget>` and `<Prefer32Bit>false</Prefer32Bit>`—the package's `buildTransitive/` targets automatically deploy `occt/native/` and `occt/` resources across all supported `.NET` and `.NET Framework` targets (and reject `PlatformTarget=x86` or mismatched `RuntimeIdentifier` at build time). Class libraries can target `netstandard2.0` directly.
+
 Or via the .NET CLI:
 
 ```powershell
-dotnet add package OCCT.Wrapper.Essentials --version 8.0.1-preview.25
+dotnet add package OCCT.Wrapper.Essentials --version 8.0.1-preview.28
 ```
 
 ### 2. Minimal C# Example (Create a Box and Export STEP)
@@ -112,7 +115,7 @@ if (writer.Write("box.step") != IFSelect_ReturnStatus.IFSelect_RetDone)
 
 ### Runtime Notes
 
-- Always call `OcctRuntime.Initialize()` once before invoking OCCT native APIs; preserve standard NuGet `runtimes/<rid>/native` and `occt/` resource assets.
+- Always call `OcctRuntime.Initialize()` once before invoking OCCT native APIs; preserve the unified `occt/` folder (`occt/native/`, `occt/manifests/`, and `occt/<resources>/`). Zero native DLLs/SOs are placed in the application root directory.
 - Always `Dispose()` owning proxies (for example via `using`). Concurrent method calls and `Dispose()` on the same proxy instance are not supported.
 - **Windows prerequisite**: Target machines require the **Microsoft Visual C++ x64 Runtime** even for self-contained `.NET` deployments.
 - **Linux prerequisite**: `linux-x64` packages target Ubuntu 24.04 (`glibc 2.39` / `libstdc++`).
@@ -217,22 +220,23 @@ $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
 
 Verification layers are tracked independently—generation, compilation, local package consumption, clean-machine testing, UI acceptance, CI, and public release are never conflated.
 
-### Latest Locally Verified Candidate: `8.0.1-preview.25` (D194, MIT)
+### Latest Locally Verified Candidate: `8.0.1-preview.28` (D197, MIT, `net6.0;netstandard2.0` + `occt/native/`)
 
-| Profile / RID | Build / Matrix | Generated & Compiled Members | Runtime-Attributed (FDD) | Consumer Matrix & Additional Checks |
-|---|---|---|---|---|
-| `win-x64` Desktop | `p106` / `cp106-01` | 179,602 (`pending: 0`) | 177,027 (98.57%) | FDD/SCD 169/169, GC-stress 168/168, Negatives 7/7, Samples `s106-01` 5/5, Automated UI `ui106-01` 9/9, Strict `REGEN-01` 15,579/15,579 exact bytes |
-| `win-x64` GLES | `g85` / `c85-01` | 179,194 (`pending: 0`) | 176,652 (98.58%) | FDD/SCD 169/169, GC-stress 168/168, Negatives 7/7 |
-| `linux-x64` | `lp40` / `lc40-01` (WSLg `:0`) | 179,451 (`pending: 0`) | 177,210 (98.75%) | FDD/SCD 165/165, GC-stress 164/164, Negatives 7/7 |
+| Profile / RID | Build / Matrix | Generated & Compiled Members | Verified Target Frameworks & Checks |
+|---|---|---|---|
+| `win-x64` Desktop | `p113` / `cp113-01` + `mtfm113-01` + `s113-01` + `ui113-03` | 179,602 (`pending: 0`; native, `net6.0`, and `netstandard2.0` all attributed) | Full sweep `cp113-01` **177,015 / 179,602** (10/10, 0 root native DLLs); strict `REGEN-01` `p113` vs `r112` **15,579 / 15,579** zero diffs; `.NET 6.0 / 7.0 / 8.0 / 9.0 / 10.0 / 11.0` (168/168, 7/7 negatives, 6× `Viewer.Wpf`); `.NET Standard 2.0` (`net48` & `net10.0` hosts); `.NET Framework 4.6.2 / 4.7.2 / 4.8 / 4.8.1`; Samples `s113-01` 5/5; Automated UI `ui113-03` **9/9** |
+| `win-x64` GLES | `g87` / `c87-02` + `c87-netfx-01` | 179,194 (`pending: 0`; native, `net6.0`, `netstandard2.0`) | Full sweep `c87-02` **176,644 / 179,194** (10/10, 0 root native DLLs); `c87-netfx-01` (`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`) passed |
+| `linux-x64` (WSL Ubuntu 24.04) | `lp43` / `lc43-01` *(partial)* | 179,451 (`pending: 0`; native, `net6.0`, `netstandard2.0`) | Pack + immutable candidate + cross-RID compare (`p113` vs `lp43`) complete; `lc43-01` (WSLg `:0`) passed `collecting` 165/165 and 164 functional/`occt/native/` checks, timed out at 12h (~89% of full sweep); full `lc43-02` (`--timeout-seconds 86400`) queued |
 
 ### Remaining External / Owner Gates (`not_run`)
 
 See [docs/release-checklist.md](docs/release-checklist.md) for the step-by-step checklist:
 
+- Follow-up full `linux-x64` sweep `lc43-02` (`--timeout-seconds 86400`) for `8.0.1-preview.28`
 - Independent clean-machine validation (`CONSUME-02`; Windows Sandbox is explicitly forbidden by project policy)
 - Manual human UI acceptance of `samples/Viewer.Wpf`
 - Manual CI run via `.github/workflows/production-candidate.yml` (`workflow_dispatch`)
-- NuGet package code signing (current `8.0.1-preview.25` NuGet.org prerelease packages are unsigned)
+- NuGet package code signing (current NuGet.org prerelease packages are unsigned)
 - Separate public distribution channel for `win-x64` GLES and `linux-x64` feeds
 
 ---
@@ -244,7 +248,7 @@ OCCT.CSharp.Wrapper/
 ├── generator/               Clang AST + SWIG binding generator, configs, and SWIG .i interfaces
 │   └── config/workspace.json  Default local workspace cache root (.work)
 ├── native/                  Common C++ ownership/exception runtime, adapters, and OCCT source overrides
-├── managed/                 25 net10.0 module class libraries + Essentials & All meta-packages
+├── managed/                 25 dual-TFM (net6.0;netstandard2.0) module libraries + Essentials & All meta-packages
 ├── packages/                Package README, MIT/LGPL/third-party license notices
 ├── samples/                 5 PackageReference sample apps (OCCT.CSharp.Wrapper.Samples.slnx)
 ├── tests/                   Generator unit tests, native ownership tests, and production consumer suite

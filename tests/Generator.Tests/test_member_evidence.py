@@ -193,6 +193,32 @@ class MemberEvidence(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "hash"):
                 managed(plan, source, contract, {name: path})
 
+    def test_netstandard_dllimport_constant_and_dll_suffix_enforcement(self):
+        from occtwrap.__main__ import apply_netstandard_dllimport
+        with tempfile.TemporaryDirectory() as directory:
+            root, plan = Path(directory), fixture_plan()
+            write_output(root, plan)
+            pinvoke = root / "csharp/Foundation/OCCTFoundationPINVOKE.cs"
+            pinvoke.write_text("class OCCTFoundationPINVOKE {\n" + pinvoke.read_text(encoding="utf-8") + "\n}\n", encoding="utf-8")
+            apply_netstandard_dllimport(root / "csharp/Foundation", "OCCT", "Foundation", "OCCT.Wrapper.Foundation.Native")
+            text = pinvoke.read_text(encoding="utf-8")
+            self.assertIn('internal const string NativeLibraryName = "OCCT.Wrapper.Foundation.Native.dll";', text)
+            self.assertIn('internal const string NativeLibraryName = "OCCT.Wrapper.Foundation.Native";', text)
+            self.assertIn("DllImport(NativeLibraryName,", text)
+            source = generated(plan, root, root)
+            self.assertEqual("generated_members_attributed", source["status"])
+            path = root / "fixture.dll"
+            path.write_bytes(b"synthetic ns20 fixture")
+            name = "OCCT.Wrapper.Foundation"
+            methods = [{"binding_id": row["binding_id"], "public": True, "method": "Point::X|fixture",
+                        "imports": [{"library": name + ".Native.dll", "entry_point": row["entry_point"]}]} for row in source["members"]]
+            contract = {"status": "metadata_read_only", "assemblies": {name: {
+                "sha256": sha256(path), "target_framework": ".NETStandard,Version=v2.0", "binding_evidence": methods}}}
+            self.assertEqual("managed_members_attributed", managed(plan, source, contract, {name: path})["status"])
+            # Missing .dll on netstandard2.0 must fail; stray .dll on net6.0 must also fail.
+            contract["assemblies"][name]["target_framework"] = ".NETCoreApp,Version=v6.0"
+            self.assertEqual("incomplete", managed(plan, source, contract, {name: path})["status"])
+
     def test_category_emitters_tag_actual_adapters_and_handle_factories(self):
         method = Method("Value", "CXXMethodDecl", "const Point&", [], "Curve::Value() const", const=True)
         record = Record("Curve", "Curve", "Curve.hxx", "Geometry")

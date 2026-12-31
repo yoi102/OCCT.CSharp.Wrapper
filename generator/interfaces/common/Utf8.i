@@ -79,8 +79,8 @@ static_assert(std::is_nothrow_default_constructible_v<OCCTBinding::CapturedStrea
   try { temporary.assign(OCCTBinding::Utf8PacketData($input), OCCTBinding::Utf8PacketLength($input)); $1 = &temporary; }
   OCCT_AUTO_CATCH
 }
-%typemap(imtype, inattributes="[global::System.Runtime.InteropServices.MarshalAs(global::System.Runtime.InteropServices.UnmanagedType.LPUTF8Str)]") const char * "string"
-%typemap(csin) const char * "global::OCCT.Utf8Interop.Validate($csinput)"
+%typemap(imtype, out="global::System.IntPtr", inattributes="[global::System.Runtime.InteropServices.In, global::System.Runtime.InteropServices.MarshalAs(global::System.Runtime.InteropServices.UnmanagedType.LPArray, ArraySubType=global::System.Runtime.InteropServices.UnmanagedType.U1)]") const char * "byte[]"
+%typemap(csin) const char * "global::OCCT.Utf8Interop.EncodeNullTerminated($csinput)"
 %typemap(ctype) std::string "void *"
 %typemap(ctype) const std::string & "void *"
 %typemap(imtype, out="global::System.IntPtr", inattributes="[global::System.Runtime.InteropServices.In, global::System.Runtime.InteropServices.MarshalAs(global::System.Runtime.InteropServices.UnmanagedType.LPArray, ArraySubType=global::System.Runtime.InteropServices.UnmanagedType.U1)]") std::string "byte[]"

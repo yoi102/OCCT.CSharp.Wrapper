@@ -8,7 +8,7 @@ internal static class DeploymentCases
     {
         var checkedModules = new HashSet<string>(StringComparer.Ordinal);
         string directory = Path.Combine(AppContext.BaseDirectory, "occt", "manifests");
-        foreach (string file in Directory.GetFiles(directory, "*.json").Order(StringComparer.Ordinal))
+        foreach (string file in Directory.GetFiles(directory, "*.json").OrderBy(static f => f, StringComparer.Ordinal))
         {
             using JsonDocument document = JsonDocument.Parse(File.ReadAllText(file));
             JsonElement manifest = document.RootElement;
@@ -38,14 +38,14 @@ internal static class DeploymentCases
             OcctRuntime.CheckModuleAbi(module, fingerprint);
         }
         if (checkedModules.Count == 0) throw new InvalidOperationException("No packaged bridge ABI entries were checked.");
-        return checkedModules.Order(StringComparer.Ordinal).ToArray();
+        return checkedModules.OrderBy(static m => m, StringComparer.Ordinal).ToArray();
     }
 
     internal static void CheckLoadedModules(string report)
     {
         string root = Path.GetFullPath(AppContext.BaseDirectory);
         StringComparer paths = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
-        var expected = new Dictionary<string, (string Hash, string Kind)>(paths);
+        var expected = new Dictionary<string, (string RelativePath, string Hash, string Kind)>(paths);
         foreach (string manifest in Directory.GetFiles(Path.Combine(root, "occt", "manifests"), "*.json"))
         {
             using JsonDocument document = JsonDocument.Parse(File.ReadAllText(manifest));
@@ -60,12 +60,22 @@ internal static class DeploymentCases
             {
                 string kind = asset.GetProperty("kind").GetString()!;
                 if (kind is "bridge" or "toolkit" or "third_party")
-                    expected.Add(asset.GetProperty("runtime_path").GetString()!, (asset.GetProperty("sha256").GetString()!, kind));
+                {
+                    string relativePath = asset.GetProperty("runtime_path").GetString()!;
+                    string fileName = Path.GetFileName(relativePath);
+                    expected.Add(fileName, (relativePath, asset.GetProperty("sha256").GetString()!, kind));
+                }
             }
         }
         var rows = new List<object>();
         var seen = new HashSet<string>(paths);
         var errors = new List<string>();
+        foreach (string rootFile in Directory.EnumerateFiles(root))
+        {
+            string fileName = Path.GetFileName(rootFile);
+            if (expected.TryGetValue(fileName, out var asset) && asset.RelativePath.Contains('/', StringComparison.Ordinal))
+                errors.Add($"Native binary leaked into application root instead of {asset.RelativePath}: {fileName}");
+        }
         try
         {
             string physicalRoot = LoadedNativeModules.PhysicalPath(root).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
@@ -77,14 +87,16 @@ internal static class DeploymentCases
                 if (!physical.StartsWith(physicalRoot, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))
                     errors.Add($"Loaded module resolves outside this deployment: {module.Path} -> {physical}");
                 using FileStream stream = File.OpenRead(physical);
-                string hash = Convert.ToHexString(SHA256.HashData(stream));
+                using SHA256 sha = SHA256.Create();
+                string hash = Convert.ToHexString(sha.ComputeHash(stream));
                 rows.Add(new { file = name, path = module.Path, physical_path = physical, source = module.Source, sha256 = hash });
                 if (!seen.Add(name)) errors.Add($"Duplicate loaded native basename: {name}");
                 if (!expected.TryGetValue(name, out var asset)) errors.Add($"Undeclared OCCT native module: {name}");
                 else
                 {
-                    if (!paths.Equals(physical, LoadedNativeModules.PhysicalPath(Path.Combine(root, name))))
-                        errors.Add($"Loaded module is outside this deployment: {module.Path}");
+                    string expectedPath = Path.Combine(root, asset.RelativePath.Replace('/', Path.DirectorySeparatorChar));
+                    if (!paths.Equals(physical, LoadedNativeModules.PhysicalPath(expectedPath)))
+                        errors.Add($"Loaded module path differs from {asset.RelativePath}: {module.Path}");
                     if (!hash.Equals(asset.Hash, StringComparison.OrdinalIgnoreCase)) errors.Add($"Loaded module hash differs: {name}");
                 }
             }

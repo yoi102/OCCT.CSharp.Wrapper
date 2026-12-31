@@ -25,27 +25,30 @@ internal static class PolyEvaluators
 {
     internal static ulong Add(PolyLoopsTangent2d tangent)
     {
-        ArgumentNullException.ThrowIfNull(tangent);
+        if (tangent is null) throw new ArgumentNullException(nameof(tangent));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             bool done = tangent((int)call.Parameters[0], (int)call.Parameters[1], call.Order == 1, out double x, out double y);
             Span<double> result = call.Result;
-            (result[0], result[1]) = (x, y);
+            result[0] = x;
+            result[1] = y;
             call.ErrorCode = done ? 0 : 1;
         });
     }
 
     internal static ulong Add(PolyLoopsTangent3d tangent, PolyLoopsNormal3d normal)
     {
-        ArgumentNullException.ThrowIfNull(tangent);
-        ArgumentNullException.ThrowIfNull(normal);
+        if (tangent is null) throw new ArgumentNullException(nameof(tangent));
+        if (normal is null) throw new ArgumentNullException(nameof(normal));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             double x, y, z;
             bool done = call.Order == 2 ? normal((int)call.Parameters[0], out x, out y, out z) :
                 tangent((int)call.Parameters[0], (int)call.Parameters[1], call.Order == 1, out x, out y, out z);
             Span<double> result = call.Result;
-            (result[0], result[1], result[2]) = (x, y, z);
+            result[0] = x;
+            result[1] = y;
+            result[2] = z;
             call.ErrorCode = done ? 0 : 1;
         });
     }

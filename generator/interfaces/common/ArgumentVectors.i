@@ -4,7 +4,7 @@
 %exception OCCTBinding::Utf8Arguments::~Utf8Arguments() { OCCT_AUTO_DESTRUCTOR_EXCEPTION }
 %typemap(cscode) OCCTBinding::Utf8Arguments %{
   public static Utf8Arguments From(params string[] values) {
-    global::System.ArgumentNullException.ThrowIfNull(values);
+    if (values is null) throw new global::System.ArgumentNullException(nameof(values));
     var result = new Utf8Arguments();
     try {
       foreach (var value in values) result.Add(value);

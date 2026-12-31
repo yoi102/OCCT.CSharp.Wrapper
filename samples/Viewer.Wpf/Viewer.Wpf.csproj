@@ -1,12 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <SampleTargetFramework Condition="'$(SampleTargetFramework)' == ''">net10.0-windows</SampleTargetFramework>
+    <TargetFramework>$(SampleTargetFramework)</TargetFramework>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.26</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="OCCT.Wrapper.Modeling" Version="[$(WrapperVersion)]" />

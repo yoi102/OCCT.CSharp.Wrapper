@@ -30,7 +30,7 @@ internal static partial class SweepCases
     // Memory of the caller that OCCT reads as char **: the strings, and then the addresses.
     private static nint Words(params string[] words)
     {
-        nint memory = Marshal.AllocHGlobal(words.Length * nint.Size);
+        nint memory = Marshal.AllocHGlobal(words.Length * IntPtr.Size);
         nint[] texts = [.. words.Select(Marshal.StringToHGlobalAnsi)];
         Marshal.Copy(texts, 0, memory, texts.Length);
         sceneCleanup!.Add(() => { foreach (nint text in texts) Marshal.FreeHGlobal(text); Marshal.FreeHGlobal(memory); });

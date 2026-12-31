@@ -6,7 +6,7 @@
     <LangVersion>14.0</LangVersion>
     <Deterministic>true</Deterministic>
     <Version Condition="'$(WrapperProfile)' == 'Bootstrap'">0.1.0-preview.1</Version>
-    <Version Condition="'$(WrapperProfile)' != 'Bootstrap'">8.0.1-preview.26</Version>
+    <Version Condition="'$(WrapperProfile)' != 'Bootstrap'">8.0.1-preview.28</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <BaseOutputPath Condition="'$(WrapperArtifactsRoot)' != ''">$(WrapperArtifactsRoot)/$(MSBuildProjectName)/bin/</BaseOutputPath>
     <BaseIntermediateOutputPath Condition="'$(WrapperArtifactsRoot)' != ''">$(WrapperArtifactsRoot)/$(MSBuildProjectName)/obj/</BaseIntermediateOutputPath>

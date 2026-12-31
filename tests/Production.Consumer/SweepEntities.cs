@@ -102,7 +102,7 @@ internal static partial class SweepCases
     // Polygons as VRML keeps them: an array of pointers to a count and the indices. The memory is never freed, as the child ends after this target.
     private static nint Polygons(params int[] indices)
     {
-        nint polygon = System.Runtime.InteropServices.Marshal.AllocHGlobal(sizeof(int) * (indices.Length + 1)), table = System.Runtime.InteropServices.Marshal.AllocHGlobal(nint.Size);
+        nint polygon = System.Runtime.InteropServices.Marshal.AllocHGlobal(sizeof(int) * (indices.Length + 1)), table = System.Runtime.InteropServices.Marshal.AllocHGlobal(IntPtr.Size);
         System.Runtime.InteropServices.Marshal.WriteInt32(polygon, indices.Length);
         System.Runtime.InteropServices.Marshal.Copy(indices, 0, polygon + sizeof(int), indices.Length);
         System.Runtime.InteropServices.Marshal.WriteIntPtr(table, polygon);

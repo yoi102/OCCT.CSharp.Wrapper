@@ -158,7 +158,7 @@ def managed_source(contracts, namespace):
         state, handle = native + 'CallbackState', 'Handle_' + native
         action = f'Action<{state}, bool>' if short == 'Surface' else f'Action<{state}>'
         lines += [f'  public static ScopedCallbackRegistration<{handle}> Create{short}({action} compute) {{',
-                  '    ArgumentNullException.ThrowIfNull(compute);',
+                  '    if (compute is null) throw new ArgumentNullException(nameof(compute));',
                   '    ScopedCallbackScope.ValidateSynchronous(compute);',
                   f'    var tool = ScopedShapeUpgradeFactory.Create{short}Tool();', '    try {',
                   f'      return new ScopedCallbackRegistration<{handle}>(tool, ScopedShapeUpgradeFactory.{short}Id(tool), {kind},',

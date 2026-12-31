@@ -6,18 +6,18 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
 
-**.NET 10（`net10.0`）** 向けの **Open CASCADE Technology（OCCT 8.0.1）** モジュール式 SWIG C# ラッパーです。
+**`.NET 6 / 7 / 8 / 9 / 10 / 11`**、**`.NET Standard 2.0 / 2.1`**、および **64 ビット `.NET Framework 4.6.2–4.8.1`**（デュアルベース `net6.0;netstandard2.0`）向けの **Open CASCADE Technology（OCCT 8.0.1）** モジュール式 SWIG C# ラッパーです。
 
 `OCCT.CSharp.Wrapper` は、OCCT の CMake メタデータおよび Clang AST 解析から、SWIG C# コード生成、純粋な C++ ネイティブブリッジ（C++/CLI 不使用）、機能別のモジュール式 NuGet パッケージ構築までを一貫して自動化し、デスクトップ OpenGL と OpenGL ES の両プロファイルを通じて上流 OCCT の全 75 ターゲットをカバーします。
 
-> **現在のステータス**：3 プラットフォームのローカル検証を完了した最新の MIT 候補は **`8.0.1-preview.25`** です（Windows x64 デスクトップ、Windows x64 GLES、Linux x64）。`win-x64` デスクトップ版の未署名 MIT プレリリース（`8.0.1-preview.25`、全 9 パッケージ）は [NuGet.org](https://www.nuget.org/) に公開済みであり、上流 OCCT 8.0.1 ソースアーカイブと `SHA256SUMS` を添付した GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25) も公開しています。独立したクリーン環境検証、手動による WPF UI 受入テスト、CI 実行、パッケージ署名、および GLES／Linux 向け独立フィード公開は未実施のゲートとして残っています。詳細は[検証状況とリリース境界](#検証状況とリリース境界)および [docs/release-checklist.md](docs/release-checklist.md) を参照してください。
+> **現在のステータス**：最新の MIT 候補は **`8.0.1-preview.28`**（D197、デュアルベース `net6.0;netstandard2.0` + 統一 **`occt/native/`** サブフォルダ配置により実行ファイル直下のネイティブ DLL/SO 散乱ゼロ）です。`win-x64` デスクトップ（`p113`/`cp113-01` 177,015/179,602、厳密 `REGEN-01` 15,579/15,579 差分ゼロ、`mtfm113-01` `.NET 6.0–11.0` + 6 版 `Viewer.Wpf` + `.NET Standard 2.0` 両ホスト + `.NET Framework 4.6.2–4.8.1`、5/5 サンプル `s113-01`、9/9 自動 UI `ui113-03`）および `win-x64` GLES（`g87`/`c87-02` 176,644/179,194 + `c87-netfx-01`）がすべてローカル検証に合格し、`linux-x64`（`lp43`、179,451 メンバー）パッケージ化と RID 間契約比較（`p113` 対 `lp43`）も完了しています（`lc43-01` は `collecting` 165/165 と 164 機能/`occt/native/` 検証に合格し 12 時間タイムアウト時点で約 89%、完全再実行 `lc43-02` を後続予定）。先行版 **`8.0.1-preview.26`** および **`8.0.1-preview.25`**（GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25) 付）は [NuGet.org](https://www.nuget.org/) に提出・公開済みです。詳細は[検証状況とリリース境界](#検証状況とリリース境界)および [docs/release-checklist.md](docs/release-checklist.md) を参照してください。
 
 ---
 
 ## 主な特徴
 
 - **OCCT 8.0.1 の全面カバー**：OCCT の `adm/MODULES` と `PACKAGES.cmake` メタデータおよび Clang AST 解析を併用し、デスクトップ版と GLES 版の和集合で上流 **75** ターゲット・**25** モジュールを網羅しています（`win-x64` デスクトップ版では生成・ネイティブコンパイル・マネージドコンパイルともに **179,602** メンバー、`pending: 0`）。
-- **純粋 C++ ブリッジ + P/Invoke**：**SWIG 4.5.1** と標準 C++17 ネイティブブリッジ（`OCCT.Wrapper.<Module>.Native`）で構成され、C++/CLI（`/clr`）や旧 .NET Framework には依存しません。
+- **純粋 C++ ブリッジ + マルチ TFM P/Invoke + 統一 `occt/native/` 配置**：**SWIG 4.5.1** と標準 C++17 ネイティブブリッジ（`OCCT.Wrapper.<Module>.Native`）で構成され、C++/CLI（`/clr`）に依存しません。`net6.0;netstandard2.0` のデュアルベースで `.NET 6–11+`（外部 NuGet 依存ゼロ）、`.NET Standard 2.0 / 2.1`、64 ビット `.NET Framework 4.6.2–4.8.1`（`OCCT.Wrapper.Modeling` の `netstandard2.0` のみ `System.Memory 4.5.5` に依存）に対応し、すべてのネイティブブリッジ・OCCT Toolkit・サードパーティライブラリ・`DRAWEXE` を **`occt/native/`** に集約配置して実行ファイル直下をクリーンに保ちます。
 - **決定的な所有権管理とメモリ安全性**：
   - `Handle_<T>` プロキシは OCCT の侵入型 Handle を管理し、`Standard_Transient` を直接 `delete` しません。
   - 値返却は安全にコピーされ、変更可能参照・借用ビュー・参照保持・C# デリゲートによる評価コールバックに明示的なライフタイム規約を適用します。
@@ -31,10 +31,10 @@
 
 | 項目 | ベースライン |
 |---|---|
-| ラッパーバージョン | `8.0.1-preview.25`（固定 OCCT バージョン + `-preview.N`） |
+| ラッパーバージョン | `8.0.1-preview.28`（固定 OCCT バージョン + `-preview.N`） |
 | 上流 OCCT | `8.0.1`（`V8.0.1`、commit `b8f597c677811d1f9f4d8a97f5ae2825c0353a42`） |
 | バインディング生成器 | `SWIG 4.5.1`（`v4.5.1`、commit `88649f559942c29a228fa783dd01581e217bcb20`）+ Clang AST |
-| ターゲットフレームワーク | `.NET 10`（`net10.0`。WPF サンプルのみ `net10.0-windows`） |
+| ターゲットフレームワーク | デュアルベース **`net6.0;netstandard2.0`** — `.NET 6 / 7 / 8 / 9 / 10 / 11`、`.NET Standard 2.0 / 2.1`、64 ビット `.NET Framework 4.6.2–4.8.1` に対応（WPF サンプルは `net6.0-windows`–`net11.0-windows` 検証済み） |
 | C++ 標準 | `C++17`（Release、Windows は動的 CRT） |
 | ローカル検証済み RID | `win-x64`（デスクトップ OpenGL / GLES）、`linux-x64`（Ubuntu 24.04 / glibc 2.39 ベースライン） |
 | 対応予定 RID（未検証） | `linux-arm64`、`osx-x64`、`osx-arm64` |
@@ -58,7 +58,7 @@ SWIG 生成・型所有権・マネージドアセンブリ・ネイティブブ
 | `OCCT.Wrapper.Essentials` *（メタ）* | `Modeling`, `Visualization`, `Rendering`, `OCAF`, `DataExchange` に依存 | 一般的な CAD アプリ向けの推奨構成（VTK・Draw を除外） |
 | `OCCT.Wrapper.All` *（メタ）* | `Essentials`, `IVtk`, `Draw` に依存 | OCCT 全モジュール構成 |
 
-> **RID ごとの独立配布**：RID 間マネージド契約比較（`p106` 対 `lp40`）により、プラットフォーム固有モジュール（`D3DHost`、`WNT_*`/`Xw_*`）や MSVC／Clang 間の列挙型基底幅の差異が確認されています。そのため `win-x64` デスクトップ、`win-x64` GLES、`linux-x64` はそれぞれ独立した単一 RID フィードとして配布します。アプリケーション全体で同一バージョン・同一 RID／プロファイルを使用してください。詳細は [packages/README.md](packages/README.md) と [docs/release-policy.md](docs/release-policy.md) を参照してください。
+> **RID ごとの独立配布**：RID 間マネージド契約比較（`p113` 対 `lp43`）により、プラットフォーム固有モジュール（`D3DHost`、`WNT_*`/`Xw_*`）や MSVC／Clang 間の列挙型基底幅の差異が確認されています。そのため `win-x64` デスクトップ、`win-x64` GLES、`linux-x64` はそれぞれ独立した単一 RID フィードとして配布します。アプリケーション全体で同一バージョン・同一 RID／プロファイルを使用してください。詳細は [packages/README.md](packages/README.md) と [docs/release-policy.md](docs/release-policy.md) を参照してください。
 
 ---
 
@@ -69,6 +69,7 @@ SWIG 生成・型所有権・マネージドアセンブリ・ネイティブブ
 [NuGet.org](https://www.nuget.org/)（`win-x64` デスクトップ プレリリース）またはローカル候補フィードから厳密なバージョンと対象 RID を指定して参照します。
 
 ```xml
+<!-- モダン .NET（net6.0 / net7.0 / net8.0 / net9.0 / net10.0 / net11.0） -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -76,15 +77,17 @@ SWIG 生成・型所有権・マネージドアセンブリ・ネイティブブ
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OCCT.Wrapper.Essentials" Version="[8.0.1-preview.25]" />
+    <PackageReference Include="OCCT.Wrapper.Essentials" Version="[8.0.1-preview.28]" />
   </ItemGroup>
 </Project>
 ```
 
+**64 ビット `.NET Framework 4.6.2–4.8.1`**（SDK スタイル `PackageReference`）では `<PlatformTarget>x64</PlatformTarget>` と `<Prefer32Bit>false</Prefer32Bit>` を指定するだけで、パッケージ内の `buildTransitive/` ターゲットがすべての対応 `.NET`／`.NET Framework` 向けにネイティブライブラリとリソースを `occt/native/`・`occt/` へ自動配置し、`PlatformTarget=x86` や不一致な `RuntimeIdentifier` をビルド時に拒否します。共通クラスライブラリは `netstandard2.0` を直接ターゲットにできます。
+
 .NET CLI から追加する場合：
 
 ```powershell
-dotnet add package OCCT.Wrapper.Essentials --version 8.0.1-preview.25
+dotnet add package OCCT.Wrapper.Essentials --version 8.0.1-preview.28
 ```
 
 ### 2. 最小 C# サンプル（直方体を作成して STEP 出力）
@@ -112,7 +115,7 @@ if (writer.Write("box.step") != IFSelect_ReturnStatus.IFSelect_RetDone)
 
 ### 実行時の注意点
 
-- OCCT ネイティブ API を呼び出す前に必ず `OcctRuntime.Initialize()` を実行し、NuGet 標準の `runtimes/<rid>/native` と `occt/` リソース配置を保持してください。
+- OCCT ネイティブ API を呼び出す前に必ず `OcctRuntime.Initialize()` を実行し、統一された `occt/` フォルダ（`occt/native/`、`occt/manifests/`、`occt/<resources>/`）を保持してください。実行ファイル直下にはネイティブ DLL/SO を配置しません。
 - 所有権を持つプロキシは `using` 等で確実に `Dispose()` してください。同一インスタンスに対するメソッド呼び出しと `Dispose()` の並行実行はサポート対象外です。
 - **Windows 前提条件**：自己完結型（self-contained）`.NET` 発行であっても、実行環境には **Microsoft Visual C++ x64 Runtime** が別途必要です。
 - **Linux 前提条件**：`linux-x64` パッケージは Ubuntu 24.04（`glibc 2.39` / `libstdc++`）を基準にビルドされています。
@@ -217,22 +220,23 @@ $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
 
 本プロジェクトでは、生成・コンパイル・ローカル消費・クリーン環境・UI・CI・公開リリースの各段階を独立して記録し、ある段階の成功をもって別段階の完了とみなしません。
 
-### 最新ローカル検証済み候補：`8.0.1-preview.25`（D194・MIT）
+### 最新ローカル検証済み候補：`8.0.1-preview.28`（D197・MIT・`net6.0;netstandard2.0` + `occt/native/`）
 
-| プロファイル / RID | ビルド / 消費マトリクス | 生成・両側コンパイル済みメンバー | 実行時帰属メンバー（FDD） | 消費マトリクスおよび追加検証 |
-|---|---|---|---|---|
-| `win-x64` デスクトップ | `p106` / `cp106-01` | 179,602（`pending: 0`） | 177,027（98.57%） | FDD/SCD 各 169/169、GC ストレス 168/168、異常系 7/7、サンプル `s106-01` 5/5、自動 UI `ui106-01` 9/9、厳密 `REGEN-01` 15,579/15,579 完全一致 |
-| `win-x64` GLES | `g85` / `c85-01` | 179,194（`pending: 0`） | 176,652（98.58%） | FDD/SCD 各 169/169、GC ストレス 168/168、異常系 7/7 |
-| `linux-x64` | `lp40` / `lc40-01`（WSLg `:0`） | 179,451（`pending: 0`） | 177,210（98.75%） | FDD/SCD 各 165/165、GC ストレス 164/164、異常系 7/7 |
+| プロファイル / RID | ビルド / 消費マトリクス | 生成・両側コンパイル済みメンバー | 検証済みターゲットフレームワーク・追加検証 |
+|---|---|---|---|
+| `win-x64` デスクトップ | `p113` / `cp113-01` + `mtfm113-01` + `s113-01` + `ui113-03` | 179,602（`pending: 0`；ネイティブ・`net6.0`・`netstandard2.0` 全帰属） | 全量スイープ `cp113-01` **177,015 / 179,602**（10/10、ルート直下ネイティブ 0）；厳密 `REGEN-01` `p113` 対 `r112` **15,579 / 15,579** 差分ゼロ；`.NET 6.0–11.0`（6/6 + 6 版 `Viewer.Wpf`）；`.NET Standard 2.0` 両ホスト；`.NET Framework 4.6.2–4.8.1`；サンプル `s113-01` 5/5；自動 UI `ui113-03` **9/9** |
+| `win-x64` GLES | `g87` / `c87-02` + `c87-netfx-01` | 179,194（`pending: 0`；ネイティブ・`net6.0`・`netstandard2.0`） | 全量スイープ `c87-02` **176,644 / 179,194**（10/10、ルート直下ネイティブ 0）；`c87-netfx-01`（`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`）全合格 |
+| `linux-x64`（WSL Ubuntu 24.04） | `lp43` / `lc43-01` *（部分完了）* | 179,451（`pending: 0`；ネイティブ・`net6.0`・`netstandard2.0`） | パッケージ化・不変候補・RID 間契約比較（`p113` 対 `lp43`）完了；`lc43-01`（WSLg `:0`）は `collecting` 165/165 と 164 機能/`occt/native/` 検証に合格し 12 時間タイムアウト時点で約 89%、完全再実行 `lc43-02` を後続予定 |
 
 ### 未実施の外部／オーナー確認ゲート（`not_run`）
 
 具体的な実施手順は [docs/release-checklist.md](docs/release-checklist.md) を参照してください。
 
+- `8.0.1-preview.28` の `linux-x64` 完全スイープ再実行 `lc43-02`（`--timeout-seconds 86400`）
 - 独立したクリーン環境での検証（`CONSUME-02`、プロジェクト方針により Windows Sandbox は使用禁止）
 - `samples/Viewer.Wpf` の手動 UI 受入テスト
 - `.github/workflows/production-candidate.yml` の手動 CI 実行（`workflow_dispatch`）
-- NuGet パッケージのコード署名（現在の `8.0.1-preview.25` プレリリースは未署名）
+- NuGet パッケージのコード署名（現在の NuGet.org プレリリースは未署名）
 - `win-x64` GLES および `linux-x64` 向け独立フィードの公開配布方式の確定
 
 ---
@@ -244,7 +248,7 @@ OCCT.CSharp.Wrapper/
 ├── generator/               Clang AST + SWIG 生成器、設定、SWIG .i インターフェース
 │   └── config/workspace.json  ローカル作業キャッシュ先の既定設定（.work）
 ├── native/                  共通 C++ 所有権・例外ランタイム、アダプタ、OCCT ビルド時上書きパッチ
-├── managed/                 25 個の net10.0 モジュールライブラリと Essentials / All メタパッケージ
+├── managed/                 25 個のデュアルベース（net6.0;netstandard2.0）モジュールライブラリと Essentials / All メタパッケージ
 ├── packages/                パッケージ説明書および MIT / LGPL / サードパーティライセンス通知
 ├── samples/                 5 つの PackageReference サンプル（OCCT.CSharp.Wrapper.Samples.slnx）
 ├── tests/                   生成器単体テスト、ネイティブ所有権テスト、プロダクション消費テストスイート

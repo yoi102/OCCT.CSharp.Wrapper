@@ -118,7 +118,7 @@ class PackageGroups(unittest.TestCase):
                 bridge = workspace / "native/bin" / (name + ".Native.dll")
                 bridge.parent.mkdir(parents=True, exist_ok=True)
                 bridge.write_bytes(pe_image())
-                assembly = workspace / "managed" / name / "bin/Release/net10.0" / (name + ".dll")
+                assembly = workspace / "managed" / name / "bin/Release/net6.0" / (name + ".dll")
                 assembly.parent.mkdir(parents=True)
                 assembly.write_bytes(name.encode())
             output = workspace / "packaging"
@@ -132,8 +132,8 @@ class PackageGroups(unittest.TestCase):
                              {path.name for path in output.glob("*.nuspec")})
             nuspec = (output / "DataExchange.nuspec").read_text(encoding="utf-8")
             targets = set(re.findall(r'target="([^"]+)"', nuspec))
-            for target in ("lib/net10.0/OCCT.Wrapper.DataExchange.dll", "lib/net10.0/OCCT.Wrapper.STEP.dll",
-                           "runtimes/win-x64/native/OCCT.Wrapper.DataExchange.Native.dll", "runtimes/win-x64/native/OCCT.Wrapper.STEP.Native.dll",
+            for target in ("lib/net6.0/OCCT.Wrapper.DataExchange.dll", "lib/net6.0/OCCT.Wrapper.STEP.dll",
+                           "native/win-x64/OCCT.Wrapper.DataExchange.Native.dll", "native/win-x64/OCCT.Wrapper.STEP.Native.dll",
                            CONTENT + "occt/manifests/DataExchange.json", CONTENT + "occt/manifests/STEP.json",
                            "buildTransitive/OCCT.Wrapper.DataExchange.targets", "README.md", "icon.png"):
                 self.assertIn(target, targets)
@@ -141,11 +141,67 @@ class PackageGroups(unittest.TestCase):
             self.assertEqual(1, sum(target.startswith("buildTransitive/") for target in targets))
             self.assertEqual(["OCCT.Wrapper.Modeling"], re.findall(r'<dependency id="([^"]+)"', nuspec))
             self.assertIn("<id>OCCT.Wrapper.DataExchange</id>", nuspec)
-            self.assertIn("<description>SWIG-generated OCCT DataExchange (DataExchange, STEP), .NET 10, win-x64.", nuspec)
+            self.assertIn("<description>SWIG-generated OCCT DataExchange (DataExchange, STEP), .NET 6+ (net6.0; compatible with .NET 6, 7, 8, 9, 10, 11), win-x64.", nuspec)
             # The module manifest keeps the finer module graph for runtime ownership checks.
             self.assertEqual(["DataExchange", "Foundation"], read_json(output / "STEP.manifest.json")["depends_on"])
             self.assertEqual(sorted(["OCCT.Wrapper.Modeling", "OCCT.Wrapper.DataExchange"]),
                              sorted(re.findall(r'<dependency id="([^"]+)"', (output / "Essentials.nuspec").read_text(encoding="utf-8"))))
+
+    def test_dual_tfm_nuspec_and_feed_inspection_cover_net6_and_netstandard20_with_netfx_targets(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            config, plan = fixture()
+            config.update(framework="net6.0", frameworks=["net6.0", "netstandard2.0"],
+                          source_lock="lock.json", install_root="install", resources=[])
+            write_json(workspace / "lock.json", {"downloads": [{"id": "occt", "version": "8.0.1"}]})
+            (workspace / "packages/licenses").mkdir(parents=True)
+            (workspace / "packages/README.md").write_text("readme", encoding="utf-8")
+            (workspace / "packages/icon.png").write_bytes((REPOSITORY / "packages/icon.png").read_bytes())
+            for notice in ("LICENSE_MIT.txt", "LICENSE_LGPL_21.txt", "OCCT_LGPL_EXCEPTION.txt", "THIRD-PARTY-NOTICES.md"):
+                (workspace / "packages/licenses" / notice).write_text(notice, encoding="utf-8")
+            for module in plan["modules"]:
+                name = "OCCT.Wrapper." + module["name"]
+                bridge = workspace / "native/bin" / (name + ".Native.dll")
+                bridge.parent.mkdir(parents=True, exist_ok=True)
+                bridge.write_bytes(pe_image())
+                for fw in ("net6.0", "netstandard2.0"):
+                    assembly = workspace / "managed" / name / "bin/Release" / fw / (name + ".dll")
+                    assembly.parent.mkdir(parents=True)
+                    assembly.write_bytes(f"{name}:{fw}".encode())
+            output = workspace / "packaging"
+            report = prepare(workspace, config, {"toolkit_owners": {}}, plan, workspace / "native", "win-x64", "Release", output)
+            self.assertEqual(["net6.0", "netstandard2.0"], report["frameworks"])
+            modeling_nuspec = (output / "Modeling.nuspec").read_text(encoding="utf-8")
+            self.assertIn('<group targetFramework="net6.0"></group>', modeling_nuspec)
+            self.assertIn('<group targetFramework="netstandard2.0"><dependency id="System.Memory" version="4.5.5" /></group>', modeling_nuspec)
+            self.assertIn('include="any/any/occt/**/*"', modeling_nuspec)
+            dx_nuspec = (output / "DataExchange.nuspec").read_text(encoding="utf-8")
+            self.assertNotIn("System.Memory", dx_nuspec)
+            targets_xml = (output / "OCCT.Wrapper.Modeling.targets").read_text(encoding="utf-8")
+            self.assertIn("CheckOCCTNetFrameworkArchitecture", targets_xml)
+            self.assertIn("CheckOCCTSingleRid", targets_xml)
+            self.assertIn("../native/win-x64/**/*", targets_xml)
+            self.assertIn("occt/native/%(RecursiveDir)%(Filename)%(Extension)", targets_xml)
+            self.assertIn("../contentFiles/any/any/occt/**/*", targets_xml)
+            # Pack synthetic nupkgs directly from the generated nuspec file entries and inspect the feed.
+            feed = workspace / "feed"
+            feed.mkdir()
+            import xml.etree.ElementTree as ET
+            ns = {"n": "http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"}
+            for row in report["packages"]:
+                spec_path = Path(row["nuspec"])
+                spec = ET.fromstring(spec_path.read_text(encoding="utf-8"))
+                nupkg = feed / f"OCCT.Wrapper.{row['package']}.{VERSION}.nupkg"
+                with zipfile.ZipFile(nupkg, "w") as archive:
+                    archive.writestr(f"OCCT.Wrapper.{row['package']}.nuspec", spec_path.read_bytes())
+                    for file_node in spec.findall("n:files/n:file", ns):
+                        archive.writestr(file_node.attrib["target"], Path(file_node.attrib["src"]).read_bytes())
+            inspected = inspect_feed(feed, config, plan, "win-x64")
+            self.assertEqual(["net6.0", "netstandard2.0"], inspected["frameworks"])
+            foundation_manifest = read_json(output / "Foundation.manifest.json")
+            managed_fws = {item["framework"] for item in foundation_manifest["files"] if item["kind"] == "managed"}
+            self.assertEqual({"net6.0", "netstandard2.0"}, managed_fws)
 
     def test_feed_inspection_follows_the_package_layout_exactly(self):
         config, plan = fixture()
@@ -157,10 +213,11 @@ class PackageGroups(unittest.TestCase):
             rows = {row["package"]: row for row in inspection["packages"]}
             self.assertEqual(["DataExchange", "STEP"], rows["DataExchange"]["modules"])
             self.assertEqual(["Modeling"], rows["DataExchange"]["depends_on"])
-            self.assertEqual({"OCCT.Wrapper.DataExchange.dll", "OCCT.Wrapper.STEP.dll", "OCCT.Wrapper.DataExchange.Native.dll", "OCCT.Wrapper.STEP.Native.dll"},
+            self.assertEqual({"OCCT.Wrapper.DataExchange.dll", "OCCT.Wrapper.STEP.dll",
+                              "occt/native/OCCT.Wrapper.DataExchange.Native.dll", "occt/native/OCCT.Wrapper.STEP.Native.dll"},
                              {asset["runtime_path"] for asset in rows["DataExchange"]["assets"]})
             # Runtime ownership stays per module even though the files travel in one package.
-            self.assertEqual("STEP", inspection["runtime_owners"]["occt.wrapper.step.native.dll"])
+            self.assertEqual("STEP", inspection["runtime_owners"]["occt/native/occt.wrapper.step.native.dll"])
 
             write_feed(root / "no-manifest", config, plan, omit_manifest=("STEP",))
             with self.assertRaisesRegex(ValueError, "missing a member module manifest: DataExchange: STEP"):
@@ -179,7 +236,7 @@ class PackageGroups(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "dependencies differ from the exact module graph|Unexpected or duplicate package"):
                 inspect_feed(root / "ungrouped", config, plan, "win-x64")
 
-            stray = {"Draw": {"lib/net10.0/OCCT.Wrapper.STEP.dll": b"copied from another package"}}
+            stray = {"Draw": {"lib/net6.0/OCCT.Wrapper.STEP.dll": b"copied from another package"}}
             write_feed(root / "stray-assembly", config, plan, extra=stray)
             with self.assertRaisesRegex(ValueError, "Undeclared deployment assets: Draw"):
                 inspect_feed(root / "stray-assembly", config, plan, "win-x64")

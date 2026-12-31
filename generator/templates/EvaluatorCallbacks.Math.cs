@@ -41,7 +41,7 @@ internal static class MathEvaluators
 {
     internal static ulong Add(MathFunctionValue function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             bool done = function(call.Parameters[0], out double value);
@@ -52,7 +52,7 @@ internal static class MathEvaluators
 
     internal static ulong Add(MathFunctionValueAndDerivative function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             bool done = function(call.Parameters[0], out double value, out double derivative);
@@ -65,7 +65,7 @@ internal static class MathEvaluators
 
     internal static ulong Add(MathMultipleVarValue function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             bool done = function(call.Parameters, out double value);
@@ -76,7 +76,7 @@ internal static class MathEvaluators
 
     internal static ulong Add(MathMultipleVarGradient function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             Span<double> result = call.Result;
@@ -89,7 +89,7 @@ internal static class MathEvaluators
 
     internal static ulong Add(MathMultipleVarHessian function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             Span<double> result = call.Result;
@@ -103,22 +103,22 @@ internal static class MathEvaluators
 
     internal static ulong Add(MathEquations function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
             call.ErrorCode = function(call.Parameters, call.Result) ? 0 : 1);
     }
 
     internal static ulong Add(MathEquationsWithDerivatives function)
     {
-        ArgumentNullException.ThrowIfNull(function);
+        if (function is null) throw new ArgumentNullException(nameof(function));
         return EvaluatorTable.Add((ref EvaluatorCall call) =>
         {
             // Order 1: values; 2: derivatives; 3: values, then derivatives (equations × variables).
             Span<double> result = call.Result;
             int variables = call.Parameters.Length;
             int equations = call.Order == 3 ? result.Length / (1 + variables) : call.Order == 2 ? result.Length / variables : result.Length;
-            Span<double> values = (call.Order & 1) != 0 ? result[..equations] : default;
-            Span<double> derivatives = (call.Order & 2) != 0 ? result[((call.Order & 1) != 0 ? equations : 0)..] : default;
+            Span<double> values = (call.Order & 1) != 0 ? result.Slice(0, equations) : default;
+            Span<double> derivatives = (call.Order & 2) != 0 ? result.Slice((call.Order & 1) != 0 ? equations : 0) : default;
             call.ErrorCode = function(call.Parameters, values, derivatives) ? 0 : 1;
         });
     }

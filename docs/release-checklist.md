@@ -4,12 +4,12 @@
 
 ## 发布前置状态核对
 
-在执行以下外部步骤前，确认目标预览版本（当前最新三平台本机验证 MIT 候选 **`8.0.1-preview.26`**，含 128×128 `packages/icon.png` 包图标与 `.nuspec` 仓库元数据，证据归档 `reports/preview26-20261228/`，发布归档与 `CONSUME-02` 干净机离线验收包已整理于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.26\`；2026-12-28 经所有者授权已将 `win-x64` 桌面版 9 个未签名 MIT 预览包提交至 NuGet.org 验证/索引队列，GitHub Prerelease 仍为 `v8.0.1-preview.25`）已满足：
+在执行以下外部步骤前，确认目标预览版本（当前最新 MIT 候选 **`8.0.1-preview.28`**，D197，双基线 `net6.0;netstandard2.0` + 统一 `occt/native/` 原生子目录部署，证据归档 `reports/preview28-20261230/`，发布归档与 `CONSUME-02` 干净机离线验收包已整理于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.28\`）已满足：
 
-- [x]（`preview.25`、`preview.26` 均已核验）根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
-- [x]（`preview.25`、`preview.26` 均已核验）[THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
-- [x]（`preview.26` 已通过 `p107`/`g86`/`lp41` 与 `cp107-01`/`c86-01`/`lc41-01`）三平台（`win-x64` 桌面、`win-x64` GLES、`linux-x64`）均已完成 `Pack`、`inspect_feed`（含 `<license type="file">licenses/LICENSE_MIT.txt</license>`、`icon.png` 与 `<icon>icon.png</icon>`）、不可变候选整理与本机消费矩阵。
-- [x]（`preview.26` 已通过 `p107` vs `r107` 15,579/15,579 零差异）严格 `REGEN-01`（`tools/delivery.py compare-generation`）返回 `status: "passed"`（0 差异，含 `modules.cmake`）。
+- [x]（`preview.25`–`preview.28` 均已核验）根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
+- [x]（`preview.25`–`preview.28` 均已核验）[THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
+- [x]（`preview.28` 三平台 `p113`/`g87`/`lp43` 已完成 `Pack`、`inspect_feed` 与不可变候选；`cp113-01`/`mtfm113-01`/`s113-01`/`ui113-03` 与 `c87-02`/`c87-netfx-01` 全量通过；`lc43-01` 通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 校验、12h 超时处达 89%，完整重跑 `lc43-02` 待补跑）全部 27 个 `.nupkg` 核验含双目标框架 `lib/net6.0/` + `lib/netstandard2.0/`、`native/<rid>/`（零 `runtimes/`）、MIT 许可与 `icon.png`。
+- [x]（`preview.28` 已通过 `p113` vs `r112` 15,579/15,579 零差异）严格 `REGEN-01`（`tools/delivery.py compare-generation`）返回 `status: "passed"`（0 差异，含 `modules.cmake`）。
 
 ---
 
@@ -31,13 +31,13 @@
 
 1. **目标环境**：全新 Ubuntu 24.04 LTS x86_64（`glibc >= 2.39`，无 `/opt/occtwrap` 与开发机工具链）；如需渲染/窗口测试安装常规 X11/OpenGL 运行库（`libx11-6`、`libgl1` 等并记录精确包版本）。
 2. **复制 `feed/`**（9 个 `linux-x64` `.nupkg` + `SHA256SUMS`）并核对哈希。
-3. **执行消费与运行**：使用 `tools/Test-ProductionConsumers.py` 或独立 `dotnet publish -c Release -r linux-x64`（FDD 与 SCD），确认 `dl_iterate_phdr` 仅加载包内 `runtimes/linux-x64/native/` 与系统库，无 `$ORIGIN` 之外的开发机路径。
+3. **执行消费与运行**：使用 `tools/Test-ProductionConsumers.py` 或独立 `dotnet publish -c Release -r linux-x64`（FDD 与 SCD），确认 `dl_iterate_phdr` 仅加载包内部署至 `occt/native/` 的共享库与系统库，应用根目录零原生 `.so` 泄漏且无 `$ORIGIN` 之外的开发机路径。
 
 ---
 
 ## 门禁 2：人工 UI 验收（`Viewer.Wpf`）
 
-自动化脚本 `ui107-03` / `ui106-01` / `ui105-01`（9/9；`preview.26` 熄屏白屏首轮失败记录 `ui107-01`/`ui107-02` 已保留）仅验证脚本可观测项，发布前需由真人操作一次发布版 `Viewer.Wpf.exe`（`preview.26` 可直接运行 `G:\proCache\OCCT.CSharp.Wrapper\s107-01\中文 日本語 publish\Viewer.Wpf\Viewer.Wpf.exe`）并勾选留档：
+自动化脚本 `ui113-03` / `ui107-03` / `ui106-01` / `ui105-01`（9/9；`preview.28` 熄屏白屏失败记录 `ui113-01`/`ui113-02` 已保留）仅验证脚本可观测项，发布前需由真人操作一次发布版 `Viewer.Wpf.exe`（`preview.28` 可直接运行 `G:\proCache\OCCT.CSharp.Wrapper\s113-01\中文 日本語 publish\Viewer.Wpf\Viewer.Wpf.exe`）并勾选留档：
 
 1. [ ] 从目标版本的本地 `feed/` 发布 `samples/Viewer.Wpf`（`dotnet publish -c Release -r win-x64`），记录发布目录路径与 `SHA256SUMS`。
 2. [ ] 启动 `Viewer.Wpf.exe`，确认主窗口正常显示、无异常弹窗。

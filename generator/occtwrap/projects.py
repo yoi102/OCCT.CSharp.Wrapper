@@ -86,6 +86,12 @@ def author_projects(workspace: Path, config: dict, plan: dict | None = None) -> 
             # Shipped inside another package; only the lead module project is packed.
             # The historical Bootstrap profile still packs Foundation on its own.
             extra += "\n    <IsPackable Condition=\"'$(WrapperProfile)' != 'Bootstrap'\">false</IsPackable>"
+        netstandard = ""
+        if name == "Foundation":
+            netstandard = """
+  <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and '$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Memory" Version="4.5.5" />
+  </ItemGroup>"""
         bootstrap = ""
         if name == "Foundation":
             bootstrap = """
@@ -107,9 +113,9 @@ def author_projects(workspace: Path, config: dict, plan: dict | None = None) -> 
   <PropertyGroup>
     <WrapperModule>{name}</WrapperModule>
     <PackageId>OCCT.Wrapper.{name}</PackageId>
-    <Description>SWIG-generated OCCT {name} bindings for .NET 10.</Description>{extra}
+    <Description>SWIG-generated OCCT {name} bindings for .NET 6+, .NET Standard 2.0, and .NET Framework 4.6.2+.</Description>{extra}
   </PropertyGroup>
-  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
+  <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />{netstandard}
   <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">
 {references}
 {friend_items}

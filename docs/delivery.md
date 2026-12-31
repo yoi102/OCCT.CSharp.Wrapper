@@ -1,6 +1,6 @@
 # 生产交付与候选包
 
-本页描述生产交付入口。本机生成、构建、打包和本地包消费已获授权。win-x64 与 linux-x64 工具锁均已实际采集；当前最新通过三平台全量本机验证的 MIT 候选为 `8.0.1-preview.25`（D194；桌面 `p106`/`cp106-01` + 严格 REGEN-01 + 示例 `s106-01` + 自动 UI `ui106-01`、GLES `g85`/`c85-01`、Linux `lp40`/`lc40-01` 均已完成 9 包 MIT Pack、不可变候选整理与本机消费矩阵，历史 preview.24/p105 与 preview.1/p14 保留不变）。具体运行、失败修复、REGEN-01 与各层证据见 progress.md 与 project-state.json；工具锁、本机矩阵与不可变候选不能替代干净系统、CI、签名或公共发布。
+本页描述生产交付入口。本机生成、构建、打包和本地包消费已获授权。win-x64 与 linux-x64 工具锁均已实际采集；当前最新 MIT 候选为 **`8.0.1-preview.28`**（D197，2026-12-30–31，双基线 `net6.0;netstandard2.0` + 统一 `occt/native/` 原生子目录部署：`win-x64` 桌面 `p113`/`cp113-01`/`mtfm113-01`/`s113-01`/`ui113-03`/严格 `REGEN-01` 与 `win-x64` GLES `g87`/`c87-02`/`c87-netfx-01` 全通过，`linux-x64` `lp43` 与跨 RID 比对完成、`lc43-01` 部分通过待补 `lc43-02`），历史候选 `preview.27`/`preview.26`/`preview.25`/`preview.24`/`preview.1` 保留不变。具体运行、失败修复、REGEN-01 与各层证据见 progress.md 与 project-state.json；工具锁、本机矩阵与不可变候选不能替代干净系统、CI、签名或公共发布。
 
 ## 工具身份与源码输入
 
@@ -54,7 +54,7 @@ OCCTWRAP_PYTHON=/absolute/python3 sh ./build.sh \
 
 `binary.py` 从实际文件读取 PE imports/delay imports、ELF64 NEEDED/SONAME/RPATH、Mach-O64 load commands/install name。架构必须等于 RID，依赖必须由当前包组或显式 OS/CRT 前置条件解释；包的传递依赖必须到达原生文件拥有者。未知第三方导入会失败，不从本机 PATH 自动补 DLL。Linux 包内依赖使用 $ORIGIN，macOS 使用 @rpath/@loader_path；不允许开发机绝对路径。当前只支持小端 ELF64 和单架构小端 Mach-O64，fat/universal 图像会被拒绝。
 
-`delivery.inspect_feed` 再读取实际 nupkg，检查当前配置的完整产品包组（9 包布局：7 产品包 + `Essentials` + `All`）、统一版本、精确依赖、net10.0、指定 RID、manifest/实际资产哈希、唯一运行时归属、`.nuspec` 中 `<license type="file">licenses/LICENSE_MIT.txt</license>` 与 `<icon>icon.png</icon>` 声明、有效 PNG 图标 `icon.png`、全部许可证/声明文件（`LICENSE_MIT.txt`、`LICENSE_LGPL_21.txt`、`OCCT_LGPL_EXCEPTION.txt`、`THIRD-PARTY-NOTICES.md`）及 All 无重复资产。静态扫描不证明实际加载、Linux 符号最低版本、CRT 已安装或干净机器可用。
+`delivery.inspect_feed` 再读取实际 nupkg，检查当前配置的完整产品包组（9 包布局：7 产品包 + `Essentials` + `All`）、统一版本、精确依赖、双目标框架资产（`lib/net6.0/` 与 `lib/netstandard2.0/`，`OCCT.Wrapper.Modeling` 的 `netstandard2.0` 仅依赖 `System.Memory 4.5.5`）、统一 `native/<rid>/` 原生资产目录（禁止残留 `runtimes/` 展平路径，运行时清单指向 `occt/native/<file>`，D197）、共享 `contentFiles/any/any/occt/`、双份 `build/` 与 `buildTransitive/` `.targets`、指定 RID、manifest/实际资产哈希、唯一运行时归属、`.nuspec` 中 `<license type="file">licenses/LICENSE_MIT.txt</license>` 与 `<icon>icon.png</icon>` 声明、有效 PNG 图标 `icon.png`、全部许可证/声明文件（`LICENSE_MIT.txt`、`LICENSE_LGPL_21.txt`、`OCCT_LGPL_EXCEPTION.txt`、`THIRD-PARTY-NOTICES.md`）及 All 无重复资产。静态扫描不证明实际加载、Linux 符号最低版本、CRT 已安装或干净机器可用。
 
 ## 消费资产来源
 
@@ -62,9 +62,11 @@ tools/Test-ProductionConsumers.ps1 接受 `-BuildRun <成功Pack的报告目录>
 
 依赖框架的部署先以 `--collect-continuously` 运行一遍（约一分钟，Windows 与 Unix 相同）：除扫描外的全部用例执行期间，另一线程不停回收并终结，原生侧仍在使用却没有保活的代理会在用例中途被终结。结果在 `framework-dependent.collecting.results.json`，任一用例失败即矩阵失败；它不参与成员归因。
 
-- project.assets.json：只有指定 net10.0/RID 和缓存，没有源码项目或额外包，compile/runtime/native/build 选择与包一致。
+- project.assets.json：只有指定目标框架（`.NET 6–11`、`netstandard2.0/2.1` 或 `.NET Framework 4.6.2–4.8.1`）、RID（或 `.NET Framework` 无 RID）和隔离缓存，没有源码项目或未允许的额外包，compile/runtime/native/build 选择与包一致。
 - packages.lock.json 与缓存：统一版本、SHA-512、依赖图，缓存中的完整 nupkg 与 feed 的 SHA-256 相同；解包后的托管/native/资源/targets 也逐文件比对。
-- publish 与 .deps.json：包组/依赖/RID 与资产选择一致，每个部署文件匹配包内哈希，资源/清单没有多余或缺失项，没有混入其他 OCCT 文件。
+- publish 与 .deps.json（现代 `.NET`）或输出目录（`.NET Framework`）：包组/依赖/RID 与资产选择一致，每个部署文件匹配包内哈希，全部原生桥接/Toolkit/第三方库与 `DRAWEXE` 均位于 `occt/native/` 且应用根目录零原生库泄漏，资源/清单没有多余或缺失项，没有混入其他 OCCT 文件。
+
+Windows 多目标框架消费编排入口为 `tools/Test-MultiTfmConsumers.py`，在单次隔离驱动中依次验证 `.NET 6.0`–`11.0`（含 6 版 `Viewer.Wpf` 构建溯源）、`tests/NetStandard.Consumer`（`netstandard2.0` 在 `net48` 与 `net10.0` 双宿主实跑）及 `tests/NetFramework.Consumer`（`net462`/`net472`/`net48`/`net481` 无 RID 自动部署、`net48` 显式 `-r win-x64`、7 项负向场景与 `PlatformTarget=x86` MSBuild 拦截）。
 
 消费者源码可以来自较新的独立副本。原 feed 始终按 Pack 命令记录的工作目录解析，并核对 run 的原位置、源码指纹及打包时的 package-inspection；不会把消费脚本所在目录当作原构建根目录。显式传入 Inspect-ConsumerAssets.py 的 --workspace 时，该值必须等于原构建根。
 
@@ -83,7 +85,7 @@ tools/Test-ProductionConsumers.ps1 接受 `-BuildRun <成功Pack的报告目录>
 
 要求同一 run 的 Pack 已完成且作者源码没有变化。输出包含 feed、源码快照、报告副本、实际包检查、candidate.json 和 checksums.json。输出目录存在即失败，复制后复核哈希；失败记录保留。checksums.json 不包含自身，避免循环指纹。候选保留未运行的 runtime/consumer/clean-system/reproducibility 状态；另行运行的报告不得通过人工把 candidate 的 not_run 改为 passed 冒充生成时已通过。
 
-Build/Pack 使用 tools/ManagedContract：以独立输出编译该工具，再只读检查每个实际模块程序集，生成 managed-contract.json。候选要求该报告存在，并复制与 generated-files.json 哈希匹配的生成 C#/managed props 到 managed-inputs；不把生成的 C++ 移到公共托管快照。p14 全模块元数据检查和不可变候选整理已完成；真实跨 RID 比较仍待其他平台产物。以后可把完整候选复制到另一主机做跨 RID 源码/metadata 比较，见 [平台矩阵](platforms.md)。
+Build/Pack 使用 tools/ManagedContract：以独立输出编译该工具，再只读检查每个实际模块程序集（同时校验 `net6.0` 的裸 P/Invoke 库名与 `netstandard2.0` 的 `.dll` `NativeLibraryName`），生成 `managed-contract.json` 与 `managed-contract-netstandard2.0.json`。候选要求报告存在，并复制与 generated-files.json 哈希匹配的生成 C#/managed props 到 managed-inputs；不把生成的 C++ 移到公共托管快照。p14 全模块元数据检查和不可变候选整理已完成；真实跨 RID 比较已在 `preview.24`/`preview.25`/`preview.26`/`preview.28` 上完成并确认平台差异（见 [平台矩阵](platforms.md)）。
 
 复现比较入口：
 

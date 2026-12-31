@@ -1,7 +1,7 @@
 # OCCT.CSharp.Wrapper NuGet Packages
 
-SWIG-generated Open CASCADE Technology (OCCT 8.0.1) bindings for **.NET 10** (`net10.0`).
-Production **8.0.1-preview.26** ships seven product packages (covering 25 module
+SWIG-generated Open CASCADE Technology (OCCT 8.0.1) bindings targeting **`net6.0`** and **`netstandard2.0`** — supporting **.NET 6 / 7 / 8 / 9 / 10 / 11+**, **.NET Standard 2.0 / 2.1**, and **.NET Framework 4.6.2 / 4.7 / 4.7.1 / 4.7.2 / 4.8 / 4.8.1** (64-bit x64).
+Production **8.0.1-preview.28** ships seven product packages (covering 25 module
 assemblies and their native bridges) plus two dependency-only meta-packages:
 
 - `OCCT.Wrapper.Modeling`: Foundation, Geometry, Topology, Modeling, Mesh
@@ -26,8 +26,18 @@ All public types live in the `OCCT` namespace regardless of package split.
   as separate single-RID feeds because platform-specific modules (`D3DHost`,
   `WNT_*`/`Xw_*`) and compiler enum underlying widths differ across platforms.
 - Call `OCCT.OcctRuntime.Initialize()` before native OCCT operations, preserve
-  standard NuGet `runtimes/<rid>/native` and `occt/` resource assets, and
-  `Dispose()` owning proxies when finished.
+  the unified `occt/` folder (`occt/native/` for all native bridges, OCCT
+  toolkits, third-party native libraries, and `DRAWEXE`; `occt/manifests/` and
+  `occt/<resources>/` for manifests and resources), and `Dispose()` owning
+  proxies when finished. Native binaries are deployed cleanly under
+  `occt/native/` rather than cluttering the executable root directory.
+- On **.NET Framework 4.6.2–4.8.1** (`win-x64`), set `<PlatformTarget>x64</PlatformTarget>`
+  and `<Prefer32Bit>false</Prefer32Bit>` (or pass `-r win-x64`). The bundled
+  `buildTransitive/` and `build/` `.targets` automatically deploy `occt/native/`
+  and `occt/` resources into the output directory across all supported `.NET`
+  and `.NET Framework` targets (and reject `PlatformTarget=x86` at build time).
+  The `netstandard2.0` target depends only on `System.Memory 4.5.5` (for `Span<double>`
+  evaluator callbacks); the `net6.0` target has zero external NuGet dependencies.
 - Concurrent method calls and `Dispose()` on the same proxy instance are not
   supported.
 - Windows native binaries require the **Microsoft Visual C++ x64 Runtime** even

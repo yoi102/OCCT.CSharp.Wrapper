@@ -163,9 +163,19 @@ def generated(plan: dict, root: Path, xml_root: Path) -> dict:
             text = source.read_text(encoding="utf-8-sig")
             newlines = [match.start() for match in re.finditer("\n", text)]
             files[relative] = {"path": relative, "sha256": sha256(source)}
-            pattern = r'\[global::System\.Runtime\.InteropServices\.DllImport\("([^"\r\n]+)",\s*EntryPoint="([^"\r\n]+)"\)\]\s*(?:\[[^\r\n]+\]\s*)*public static extern [^\r\n(]+?\s+(\w+)\('
+            const_match = re.search(
+                r'#if\s+NETSTANDARD2_0\s+internal const string NativeLibraryName = "([^"\r\n]+)";\s+#else\s+internal const string NativeLibraryName = "([^"\r\n]+)";\s+#endif',
+                text,
+            )
+            native_const_lib = None
+            if const_match:
+                ns20_lib, default_lib = const_match.groups()
+                if ns20_lib == default_lib + ".dll":
+                    native_const_lib = default_lib
+            pattern = r'\[global::System\.Runtime\.InteropServices\.DllImport\((?:"([^"\r\n]+)"|(NativeLibraryName)),\s*EntryPoint="([^"\r\n]+)"\)\]\s*(?:\[[^\r\n]+\]\s*)*public static extern [^\r\n(]+?\s+(\w+)\('
             for match in re.finditer(pattern, text):
-                library, entry, method_name = match.groups()
+                literal_lib, const_ref, entry, method_name = match.groups()
+                library = literal_lib if literal_lib is not None else (native_const_lib or "")
                 imports[entry].append({"library": library, "method": method_name, "path": relative,
                                        "line": bisect_right(newlines, match.start()) + 1})
             marker_pattern = r'\[' + re.escape(ATTRIBUTE) + r'\("(b_[0-9a-f]{64})"\)\]'
@@ -281,10 +291,15 @@ def managed(plan: dict, source: dict, contract: dict, assemblies: dict[str, Path
         evidence_by_id = defaultdict(list)
         for row in evidence:
             evidence_by_id[row["binding_id"]].append(row)
+        expected_library = (
+            module["bridge"] + ".dll"
+            if metadata.get("target_framework") == ".NETStandard,Version=v2.0"
+            else module["bridge"]
+        )
         for key in sorted(owned):
             entry = sources[key]["entry_point"]
             matches = [row for row in evidence_by_id[key] if row["public"]
-                       and any(edge["library"] == module["bridge"] and edge["entry_point"] == entry for edge in row["imports"])]
+                       and any(edge["library"] == expected_library and edge["entry_point"] == entry for edge in row["imports"])]
             if not matches:
                 failures.append({"binding_id": key, "reason": "no public attributed compiled member reaches the expected PInvoke through IL calls"})
             rows.append({"binding_id": key, "member_id": expected[key]["member_id"], "owner": module["name"],

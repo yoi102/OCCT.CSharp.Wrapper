@@ -10,6 +10,15 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
+from .frameworks import (
+    content_prefix,
+    contract_filename,
+    extra_package_dependencies,
+    has_netstandard,
+    lib_prefix,
+    nuspec_framework_aliases,
+    package_frameworks,
+)
 from .model import confined, meta_packages, read_json, sha256, write_json
 from .packages import package_layout
 from .provenance import capture_tools, fingerprint, inventory, now, source_inventory
@@ -29,6 +38,12 @@ def zip_hash(archive: zipfile.ZipFile, name: str) -> str:
 def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: dict[str, dict] | None = None) -> dict:
     """Inspect actual nupkg contents, independent of their packing input files."""
     version = config["wrapper_version"]
+    frameworks = package_frameworks(config)
+    primary_framework = frameworks[0]
+    lib_prefixes = {fw: lib_prefix(fw) for fw in frameworks}
+    content = content_prefix(frameworks)
+    expect_build_targets = has_netstandard(frameworks)
+    alias_to_fw = {alias: fw for fw in frameworks for alias in nuspec_framework_aliases(fw)}
     modules = {module["name"]: module for module in plan["modules"]}
     meta = meta_packages(config)
     modules.update(meta)
@@ -49,8 +64,8 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
                 if path.is_absolute() or ".." in path.parts or "\\" in name or ":" in name or name.casefold() in folded:
                     raise ValueError(f"Duplicate or unsafe package entry: {package.name}: {name}")
                 folded.add(name.casefold())
-                if name.startswith("lib/") and not name.startswith("lib/net10.0/"):
-                    raise ValueError("Only net10.0 assemblies may be delivered.")
+                if name.startswith("lib/") and not any(name.startswith(prefix) for prefix in lib_prefixes.values()):
+                    raise ValueError(f"Only {', '.join(frameworks)} assemblies may be delivered.")
                 if name.startswith("runtimes/") and not any(name.startswith(f"runtimes/{platform}/native/") for platform in plans):
                     raise ValueError("Unexpected RID or non-native runtime asset: " + name)
             specs = [name for name in names if name.endswith(".nuspec")]
@@ -65,18 +80,28 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
                 raise ValueError("Unexpected or duplicate package: " + str(identifier))
             if metadata.findtext("n:version", namespaces=NS) != version:
                 raise ValueError("Mixed package version: " + str(identifier))
-            dependencies = metadata.findall("n:dependencies/n:group/n:dependency", NS)
             groups = metadata.findall("n:dependencies/n:group", NS)
-            if len(groups) != 1 or groups[0].attrib.get("targetFramework") not in ("net10.0", ".NETCoreApp10.0"):
-                raise ValueError("Exactly one net10.0 dependency group is required.")
-            actual = {item.attrib["id"]: item.attrib["version"] for item in dependencies}
-            expected = {"OCCT.Wrapper." + name: f"[{version}]" for name in layout[group]["depends_on"]}
-            if actual != expected or len(dependencies) != len(actual):
-                raise ValueError("Package dependencies differ from the exact module graph: " + group)
+            if len(groups) != len(frameworks):
+                raise ValueError(f"Exactly {len(frameworks)} dependency groups ({', '.join(frameworks)}) are required.")
+            seen_group_fws = set()
+            for dep_group in groups:
+                tf = dep_group.attrib.get("targetFramework")
+                fw = alias_to_fw.get(tf or "")
+                if fw is None or fw in seen_group_fws:
+                    raise ValueError(f"Unexpected or duplicate dependency group targetFramework {tf!r} in {group}.")
+                seen_group_fws.add(fw)
+                dependencies = dep_group.findall("n:dependency", NS)
+                actual = {item.attrib["id"]: item.attrib["version"] for item in dependencies}
+                expected = {
+                    **{"OCCT.Wrapper." + name: f"[{version}]" for name in layout[group]["depends_on"]},
+                    **extra_package_dependencies(layout[group]["modules"], fw),
+                }
+                if actual != expected or len(dependencies) != len(actual):
+                    raise ValueError(f"Package dependencies differ from the exact module graph: {group} ({fw})")
             declared, manifest_names, assets = set(), set(), []
             # A package carries one manifest per member module and nothing from any other module.
             for module in layout[group]["modules"]:
-                manifest_name = f"contentFiles/any/net10.0/occt/manifests/{module}.json"
+                manifest_name = f"{content}occt/manifests/{module}.json"
                 if manifest_name not in names:
                     raise ValueError(f"Package is missing a member module manifest: {group}: {module}")
                 manifest_names.add(manifest_name)
@@ -96,35 +121,58 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
                     if manifest.get("depends_on") != modules[module]["depends_on"]:
                         raise ValueError("Manifest dependencies differ from package dependencies.")
                     variant_declared = set()
+                    managed_fws_seen = set()
                     for item in manifest["files"]:
                         relative = item["runtime_path"]
                         kind = item["kind"]
                         if kind == "resource":
-                            member = "contentFiles/any/net10.0/" + relative
+                            member = content + relative
+                            owner_key = (platform, relative.casefold() if platform.startswith("win-") else relative)
                         elif kind == "managed":
-                            member = "lib/net10.0/" + relative
+                            if len(frameworks) > 1:
+                                asset_fw = item.get("framework")
+                                if asset_fw not in lib_prefixes:
+                                    raise ValueError(f"Multi-TFM managed entry requires a valid framework tag: {module}: {relative}")
+                            else:
+                                asset_fw = item.get("framework", primary_framework)
+                                if asset_fw != primary_framework:
+                                    raise ValueError(f"Managed entry framework mismatch: {module}: {asset_fw}")
+                            managed_fws_seen.add(asset_fw)
+                            member = lib_prefixes[asset_fw] + relative
+                            owner_key = (platform, asset_fw, relative.casefold() if platform.startswith("win-") else relative)
                         elif kind in ("toolkit", "bridge", "third_party", "executable"):
-                            member = f"runtimes/{platform}/native/" + relative
+                            if not relative.startswith("occt/native/") or "/" in relative.removeprefix("occt/native/"):
+                                raise ValueError(f"Native runtime_path must reside under occt/native/: {module}: {relative}")
+                            member = f"native/{platform}/" + relative.removeprefix("occt/native/")
+                            owner_key = (platform, relative.casefold() if platform.startswith("win-") else relative)
                         else:
                             raise ValueError("Unknown deployment asset kind: " + kind)
                         if member in variant_declared or member not in names or zip_hash(archive, member) != item["sha256"].upper():
                             raise ValueError(f"Missing, duplicate or changed package asset: {module}: {member}")
                         variant_declared.add(member)
-                        key = (platform, relative.casefold() if platform.startswith("win-") else relative)
-                        if key in owners:
-                            raise ValueError(f"Runtime asset has multiple owners: {relative}: {owners[key]}, {module}")
-                        owners[key] = module
+                        if owner_key in owners:
+                            raise ValueError(f"Runtime asset has multiple owners: {relative}: {owners[owner_key]}, {module}")
+                        owners[owner_key] = module
                     declared.update(variant_declared)
                     if module in meta and manifest["files"]:
                         raise ValueError(module + " must be a dependency-only package.")
-                    if module not in meta and (not any(item["kind"] == "bridge" for item in manifest["files"]) or not any(item["kind"] == "managed" for item in manifest["files"])):
-                        raise ValueError("Every product module needs a bridge and managed assembly: " + module)
+                    if module not in meta:
+                        if not any(item["kind"] == "bridge" for item in manifest["files"]) or managed_fws_seen != set(frameworks):
+                            raise ValueError("Every product module needs a bridge and managed assembly for every target framework: " + module)
                 assets.extend(variants[rid]["files"])
-            deployable = {name for name in names if name.startswith(("lib/", "runtimes/", "contentFiles/any/net10.0/"))}
+            deployable = {name for name in names if name.startswith(("lib/", "native/", "runtimes/", "contentFiles/"))}
             if deployable != declared | manifest_names:
                 raise ValueError("Undeclared deployment assets: " + group)
-            if {name for name in names if name.startswith("buildTransitive/")} != {f"buildTransitive/{identifier}.targets"}:
+            bt_target = f"buildTransitive/{identifier}.targets"
+            if {name for name in names if name.startswith("buildTransitive/")} != {bt_target}:
                 raise ValueError("Expected one resource-copy target named after the package: " + group)
+            build_entries = {name for name in names if name.startswith("build/")}
+            if expect_build_targets:
+                b_target = f"build/{identifier}.targets"
+                if build_entries != {b_target} or archive.read(b_target) != archive.read(bt_target):
+                    raise ValueError("Expected matching build/ and buildTransitive/ targets for .NET Framework support: " + group)
+            elif build_entries:
+                raise ValueError("Unexpected build/ targets in single-TFM package: " + group)
             license_node = metadata.find("n:license", NS)
             if license_node is None or license_node.attrib.get("type") != "file" or (license_node.text or "").strip() != "licenses/LICENSE_MIT.txt":
                 raise ValueError("Package nuspec must declare <license type=\"file\">licenses/LICENSE_MIT.txt</license>: " + group)
@@ -141,8 +189,17 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
             found.add(group)
     if found != set(layout):
         raise ValueError("Candidate feed does not contain the complete package group: " + ", ".join(sorted(set(layout) - found)))
-    result = {"schema_version": 1, "status": "package_contents_checked", "version": version, "rid": rid,
-              "abi_fingerprint": plans[rid]["abi_fingerprint"], "packages": rows, "runtime_owners": {key: owner for (platform, key), owner in owners.items() if platform == rid},
+    runtime_owners = {}
+    for owner_key, owner in owners.items():
+        if owner_key[0] != rid:
+            continue
+        if len(owner_key) == 2:
+            runtime_owners[owner_key[1]] = owner
+        elif owner_key[1] == primary_framework:
+            runtime_owners[owner_key[2]] = owner
+    result = {"schema_version": 1, "status": "package_contents_checked", "version": version,
+              "framework": primary_framework, "frameworks": list(frameworks), "rid": rid,
+              "abi_fingerprint": plans[rid]["abi_fingerprint"], "packages": rows, "runtime_owners": runtime_owners,
               "native_dependency_closure": "not_checked_by_this_inspector", "runtime": "not_run"}
     if variant_plans is not None:
         result.update(rids=sorted(plans), deployment_manifest_schema=2)
@@ -186,8 +243,11 @@ def candidate(workspace: Path, run: Path, output: Path) -> None:
                 destination = output / "evidence" / path.name
                 destination.parent.mkdir(exist_ok=True)
                 shutil.copyfile(path, destination)
-        if not (output / "evidence/managed-contract.json").is_file():
-            raise ValueError("Candidate requires the actual managed metadata contract from this build.")
+        frameworks = package_frameworks(config)
+        primary = frameworks[0]
+        for fw in frameworks:
+            if not (output / "evidence" / contract_filename(fw, primary)).is_file():
+                raise ValueError(f"Candidate requires the actual managed metadata contract for {fw} from this build.")
         generated = confined(workspace, build["generated_snapshot"])
         generated_files = read_json(run / "generated-files.json")
         for row in generated_files["files"]:
@@ -206,7 +266,8 @@ def candidate(workspace: Path, run: Path, output: Path) -> None:
         write_json(output / "managed-inputs.json", managed_inputs)
         write_json(output / "package-inspection.json", inspection)
         state = {"schema_version": 1, "created_at": now(), "status": "local_development_candidate",
-                 "version": config["wrapper_version"], "rid": build["rid"], "abi_fingerprint": plan["abi_fingerprint"],
+                 "version": config["wrapper_version"], "rid": build["rid"], "frameworks": list(frameworks),
+                 "abi_fingerprint": plan["abi_fingerprint"],
                  "source_fingerprint": inputs["fingerprint"], "build_run": str(run.relative_to(workspace)),
                  "generation": "succeeded", "native_compile": "succeeded", "managed_compile": "succeeded", "packaging": "succeeded",
                  "runtime": "not_run", "consumer_matrix": "not_run", "clean_system": "not_run", "reproducibility": "not_run",

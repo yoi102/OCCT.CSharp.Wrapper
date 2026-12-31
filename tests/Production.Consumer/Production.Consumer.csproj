@@ -1,11 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <ConsumerTargetFramework Condition="'$(ConsumerTargetFramework)' == ''">net10.0</ConsumerTargetFramework>
+    <TargetFramework>$(ConsumerTargetFramework)</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>14.0</LangVersion>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.26</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
     <!-- dotnet restore -r sets RuntimeIdentifiers (plural); defaulting the singular RID then would
          restore a second, unrequested win-x64 graph on other hosts. -->
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(RuntimeIdentifiers)' == ''">win-x64</RuntimeIdentifier>

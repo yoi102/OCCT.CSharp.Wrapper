@@ -12,6 +12,7 @@ import sys
 import tarfile
 
 from .delivery import inspect_feed
+from .frameworks import contract_filename, managed_members_filename, package_frameworks
 from .model import confined, read_json, sha256, write_json
 from .provenance import host_rid, install_inventory, inventory, now, run_logged, source_inventory, tool_environment, verify_tools
 from .member_evidence import apply_counts, managed as managed_members, native as native_members
@@ -345,7 +346,11 @@ def build(arguments) -> None:
             coverage = read_json(run / "coverage.json")
             apply_counts(coverage, native_report, "native_compiled_members")
             write_json(run / "coverage.json", coverage)
+            frameworks = package_frameworks(config)
+            primary_framework = frameworks[0]
             msbuild = ["-p:WrapperProfile=Production", "-p:WrapperRid=" + rid, "-p:WrapperVersion=" + config["wrapper_version"],
+                       "-p:WrapperTargetFramework=" + primary_framework,
+                       "-p:WrapperTargetFrameworks=" + "+".join(frameworks),
                        "-p:WrapperArtifactsRoot=" + str(managed), "-p:WrapperGeneratedRoot=" + str(generated), "-p:UseSharedCompilation=false", "-nr:false"]
             # The generated All graph is the exact selected profile. An authored
             # solution can also contain projects for another rendering backend.
@@ -353,17 +358,23 @@ def build(arguments) -> None:
             contract_artifacts = artifact / "contract-tool"
             invoke([tools["dotnet"], "build", "tools/ManagedContract/ManagedContract.csproj", "-c", "Release", "--nologo",
                     "-p:WrapperArtifactsRoot=" + str(contract_artifacts), "-p:UseSharedCompilation=false", "-nr:false"], "contract-tool-build")
-            assemblies = [str(managed / f"OCCT.Wrapper.{module['name']}" / "bin/Release/net10.0" / f"OCCT.Wrapper.{module['name']}.dll")
-                          for module in read_json(run / "binding-plan.json")["modules"]]
-            invoke([tools["dotnet"], str(contract_artifacts / "ManagedContract/bin/Release/net10.0/ManagedContract.dll"),
-                    str(run / "managed-contract.json"), *assemblies], "managed-contract")
-            member_report = managed_members(read_json(run / "binding-plan.json"), read_json(run / "generated-members.json"),
-                                            read_json(run / "managed-contract.json"), {Path(path).stem: Path(path) for path in assemblies})
-            write_json(run / "managed-members.json", member_report)
-            if member_report["status"] != "managed_members_attributed":
-                raise ValueError("Compiled member attribution failed; see managed-members.json.")
+            plan = read_json(run / "binding-plan.json")
+            generated_members = read_json(run / "generated-members.json")
             coverage = read_json(run / "coverage.json")
-            apply_counts(coverage, member_report, "managed_compiled_members")
+            for fw in frameworks:
+                assemblies = [str(managed / f"OCCT.Wrapper.{module['name']}" / "bin/Release" / fw / f"OCCT.Wrapper.{module['name']}.dll")
+                              for module in plan["modules"]]
+                contract_file = run / contract_filename(fw, primary_framework)
+                label = "managed-contract" if fw == primary_framework else f"managed-contract-{fw}"
+                invoke([tools["dotnet"], str(contract_artifacts / "ManagedContract/bin/Release/net10.0/ManagedContract.dll"),
+                        "--framework", fw, str(contract_file), *assemblies], label)
+                member_report = managed_members(plan, generated_members,
+                                                read_json(contract_file), {Path(path).stem: Path(path) for path in assemblies})
+                write_json(run / managed_members_filename(fw, primary_framework), member_report)
+                if member_report["status"] != "managed_members_attributed":
+                    raise ValueError(f"Compiled member attribution failed for {fw}; see {managed_members_filename(fw, primary_framework)}.")
+                if fw == primary_framework:
+                    apply_counts(coverage, member_report, "managed_compiled_members")
             write_json(run / "coverage.json", coverage)
             state["status"] = "built"
             if arguments.action == "Pack":

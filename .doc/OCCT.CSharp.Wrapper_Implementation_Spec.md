@@ -1,15 +1,15 @@
 # OCCT CSharp Wrapper 实施规格书
 
-版本 2.3 · 2026-10-24 · 面向开发人员与开发 AI
+版本 2.4 · 2026-12-29 · 面向开发人员与开发 AI
 
-本项目使用 SWIG 将 Open CASCADE Technology 的全部模块和公开 C++ API 封装为 C#，按功能模块交付 NuGet 包。2026-10-24 用户明确要求全部覆盖，覆盖此前有限 API 范围的完成条件；原 preview.1 为历史基线，当前全量开发版本为 8.0.1-preview.7，尚未完成。首期目标为 .NET 10 和 Windows x64，不支持 .NET Framework。构建和包结构应允许以后增加 Linux、macOS 和其他 CPU 架构，但每个平台必须独立构建、测试后才能声明支持。
+本项目使用 SWIG 将 Open CASCADE Technology 的全部模块和公开 C++ API 封装为 C#，按功能模块交付 NuGet 包。2026-10-24 用户明确要求全部覆盖，覆盖此前有限 API 范围的完成条件；2026-12-28–29 按用户要求（D196）将目标框架由单一 `net10.0` 扩展为双基线多目标 **`net6.0;netstandard2.0`**（覆盖 `.NET 6 / 7 / 8 / 9 / 10 / 11`、`.NET Standard 2.0 / 2.1` 类库及 64 位 `.NET Framework 4.6.2–4.8.1`）；2026-12-29–30 按用户要求（D197）进一步将全部原生库统一收纳部署至 **`occt/native/`** 子目录（应用 `exe` 根目录零原生库泄漏），当前版本为 `8.0.1-preview.28`。首期 RID 为 Windows x64（`win-x64`）；构建和包结构允许增加 Linux、macOS 和其他 CPU 架构，但每个平台必须独立构建、测试后才能声明支持。
 
 采用在线核实并已冻结的 OCCT 正式版 8.0.1 与 SWIG 4.5.1。本文定义技术要求和验收标准；当前实现、运行证据和未完成验收以 docs/progress.md 及 reports 为准。精选接口通过不代表全量兼容，也不代表整个阶段已验收。用户明确要求不使用 Windows Sandbox，该限制不自动豁免干净系统验证。
 
 ## 1 执行规则与范围
 
 1. 按 P0 至 P7 顺序实施。先完成 Foundation 最小生成、编译、打包和消费闭环，再扩大 API 范围，禁止一次生成全部 OCCT。
-2. C# 库目标固定为 `net10.0`。不增加 .NET Framework TFM、Developer Pack、`packages.config` 或旧式项目部署逻辑。
+2. C# 库采用双基线多目标框架 **`net6.0;netstandard2.0`**（D196）：`lib/net6.0/` 服务 `.NET 6–11+`（零外部 NuGet 依赖，裸 P/Invoke 库名兼容 Windows/Linux/macOS CoreCLR）；`lib/netstandard2.0/` 服务 `.NET Standard 2.0 / 2.1` 类库及 64 位 `.NET Framework 4.6.2–4.8.1`（仅 `OCCT.Wrapper.Modeling` 在 `netstandard2.0` 依赖 `System.Memory 4.5.5`，通过 `#if NETSTANDARD2_0` `.dll` 库名与 `build/`+`buildTransitive/` `.targets` 自动部署 `win-x64` 原生文件并拦截 `PlatformTarget=x86`）。继续使用冻结的 `.NET SDK 10.0.402` 与 SDK 风格 `PackageReference` 构建，不引入旧式 `packages.config` 或 .NET Framework Developer Pack 依赖。
 3. 使用 SWIG C# 后端生成代理、P/Invoke 和 C++ bridge；bridge 使用普通 C++，不使用 C++/CLI 或 `/clr`。
 4. 不修改 OCCT 原始源码，适配放入 `.i`、typemap、规则或最小 C++ adapter。无法避免的上游补丁须独立保存、说明影响并记录决策。
 5. 不手工修改自动生成目录。干净环境须能从固定输入重建。示例命令属于实施模板，只有真实日志才能证明执行成功。
@@ -43,7 +43,7 @@ NativeAOT、裁剪、single-file、移动端、浏览器、多个 OCCT 版本同
 | OCCT commit | `b8f597c677811d1f9f4d8a97f5ae2825c0353a42` | 官方 tag ref 指向的 commit；构建使用固定提交 |
 | SWIG | 4.5.1，标签 `v4.5.1` | 官方下载页当前稳定版，作为待验证生成器基线 |
 | SWIG commit | `88649f559942c29a228fa783dd01581e217bcb20` | 已将 annotated tag 解析至 commit |
-| .NET | `net10.0` | 用 .NET 10 SDK 编译，具体 SDK 补丁版在 P0 检测并固定 |
+| .NET | 双基线 `net6.0;netstandard2.0` | 继续使用冻结的 `.NET SDK 10.0.402` 编译，覆盖 `.NET 6–11`、`.NET Standard 2.0/2.1` 与 64 位 `.NET Framework 4.6.2–4.8.1`（D196） |
 | C++ | C++17 | OCCT 8.0.1 源码默认标准，bridge 保持一致 |
 | Windows 工具链 | MSVC v143 x64，Release，动态 CRT | 首轮候选，P0 实测后固定完整版本 |
 | CMake 和构建工具 | 支持所选工具链的固定稳定版 | 在 P0 检测固定；上游最低版本不等于推荐版本 |
@@ -76,7 +76,7 @@ OCCT.CSharp.Wrapper/
   README.md
   .doc/                              规范、Word、启动指令、上游证据
   global.json                        固定实际 .NET 10 SDK
-  Directory.Build.props              统一 net10.0 属性
+  Directory.Build.props              统一多目标与版本默认属性
   OCCT.CSharp.Wrapper.sln
   CMakeLists.txt / CMakePresets.json  原生构建入口
   build.ps1                          Windows 统一编排
@@ -90,7 +90,7 @@ OCCT.CSharp.Wrapper/
   native/common/                     原生辅助与错误处理
   native/adapters/                   少量 C++ 适配
   native/modules/                    每模块 bridge CMake target
-  managed/OCCT.Wrapper.<Module>/      SDK-style net10.0 类库
+  managed/OCCT.Wrapper.<Module>/      SDK-style 双目标（net6.0;netstandard2.0）类库
   generated/cpp/<Module>/            自动生成 C++
   generated/csharp/<Module>/         自动生成 C#
   packages/                          打包清单、可选校验 targets
@@ -102,7 +102,7 @@ OCCT.CSharp.Wrapper/
 
 这是目标结构，P0 不必创建所有空模块。生成器可先由 Python 驱动规则与 SWIG，稳定后再决定是否建立 C# 工具项目，避免推迟最小绑定验证。
 
-程序集统一命名为 `OCCT.Wrapper.<Module>`；NuGet 包把若干模块合并发布，包名取其中一个成员模块的名字（见 3.1）。命名空间暂定 `OCCT`。bridge 逻辑名为 `OCCT.Wrapper.<Module>.Native`，P/Invoke 不写死 `.dll` 后缀。Windows 输出 `.dll`，Linux 输出 `lib*.so`，macOS 输出 `lib*.dylib`，实际文件名必须由构建和加载测试确认。
+程序集统一命名为 `OCCT.Wrapper.<Module>`；NuGet 包把若干模块合并发布，包名取其中一个成员模块的名字（见 3.1）。命名空间为 `OCCT`。bridge 逻辑名为 `OCCT.Wrapper.<Module>.Native`：`net6.0` 目标的 P/Invoke 保持无扩展名裸名（兼容 Windows/Linux/macOS CoreCLR）；`netstandard2.0` 目标因 Win32 `LoadLibraryExW` 在 `.NET Framework` 下不会为含点号的文件名自动补 `.dll`，通过 `#if NETSTANDARD2_0` 常量使用 `OCCT.Wrapper.<Module>.Native.dll`（D196）。Windows 输出 `.dll`，Linux 输出 `lib*.so`，macOS 输出 `lib*.dylib`，实际文件名必须由构建和加载测试确认。
 
 ### 3.1 模块和原生库归属
 
@@ -247,22 +247,25 @@ Handle 规则基于 8.0.1 实际声明实现，不将其视为 `std::shared_ptr`
 
 ```text
 OCCT.Wrapper.Modeling.<version>.nupkg
-  lib/net10.0/OCCT.Wrapper.Foundation.dll
-  lib/net10.0/OCCT.Wrapper.Geometry.dll            （其余成员模块同理）
-  runtimes/win-x64/native/OCCT.Wrapper.Foundation.Native.dll
-  runtimes/win-x64/native/OCCT.Wrapper.Geometry.Native.dll
-  runtimes/win-x64/native/TKernel.dll
-  runtimes/win-x64/native/TKMath.dll
-  contentFiles/any/net10.0/occt/manifests/Foundation.json  （每个成员模块一份）
-  licenses/ 与 third-party notices
+  lib/net6.0/OCCT.Wrapper.Foundation.dll
+  lib/net6.0/OCCT.Wrapper.Geometry.dll              （其余成员模块同理，零外部依赖）
+  lib/netstandard2.0/OCCT.Wrapper.Foundation.dll
+  lib/netstandard2.0/OCCT.Wrapper.Geometry.dll      （服务 netstandard2.0/2.1 与 .NET Framework 4.6.2–4.8.1，仅 Modeling 依赖 System.Memory 4.5.5）
+  native/win-x64/OCCT.Wrapper.Foundation.Native.dll
+  native/win-x64/OCCT.Wrapper.Geometry.Native.dll
+  native/win-x64/TKernel.dll
+  native/win-x64/TKMath.dll                         （经 .targets 统一部署至消费输出目录的 occt/native/，exe 根目录零原生库，D197）
+  contentFiles/any/any/occt/manifests/Foundation.json  （每个成员模块一份，全框架共享）
+  icon.png / licenses/ 与 third-party notices
+  build/OCCT.Wrapper.Modeling.targets
   buildTransitive/OCCT.Wrapper.Modeling.targets
 ```
 
-文件由实际构建扫描决定，上例是候选布局。新 RID 增加对应 native 文件。初期可采用每个包包含已验证 RID 的方式；体积超过门槛后再决定是否拆 runtime 包。
+文件由实际构建扫描决定，上例为当前多框架 + 统一 `occt/native/` 子目录布局（D196、D197）。新 RID 增加对应 `native/<rid>/` 文件。初期采用按 RID 独立单 RID 包的方式；体积或跨 RID 契约条件满足后再评估合包或拆 runtime 包。
 
-使用 SDK-style PackageReference 和标准 `runtimes/<rid>/native` 资产选择，不沿用自定义 `native/win-x64` 和 Framework 复制逻辑。可选 targets 仅校验架构、冲突及资源，不与 SDK 默认资产处理竞争复制。
+使用 SDK-style `PackageReference` 与包内 `native/<rid>/` + `build/`/`buildTransitive/` `.targets` 统一部署方案（禁止 `runtimes/` 展平到 exe 根目录，不引入 `packages.config` 旧式布局）。包内 `.targets` 在全部非 `.NETStandard` 宿主上自动将 `native/<rid>/**/*` 与 `occt/**/*` 部署至消费输出目录的 `occt/native/` 与 `occt/`，由 `CheckOCCTSingleRid` 在编译期拦截不匹配 `RuntimeIdentifier`，并在 `.NETFramework` 下拦截 `PlatformTarget=x86`；现代 `.NET` 通过每模块 `[ModuleInitializer]`（`managed/Common/OcctNativeResolver.cs`）注册 `NativeLibrary.SetDllImportResolver(..., OcctRuntime.ResolveNativeLibrary)` 精确定位 `occt/native/`，Windows 侧由 `OcctRuntime.Initialize()` 配置 `AddDllDirectory` + `SetDllDirectoryW`（`.NET Framework` 宿主已占用时回退 `LoadLibraryExW(..., LOAD_WITH_ALTERED_SEARCH_PATH)`），Linux 侧由 `DT_RUNPATH=$ORIGIN` 直接解析。
 
-全包组使用相同 Wrapper 版本和 OCCT ABI 指纹。Wrapper 版本的前三段必须与所封装的 OCCT 正式版一致，后缀使用 `-preview.N`，N 为从 1 开始的预览编号。当前开发为 `8.0.1-preview.7`，旧 `8.0.1-preview.1` 至 `8.0.1-preview.6` 候选不可改写；同一版本号只对应一个 ABI 指纹，指纹变化时必须递增 N；OCCT 升级时同步前三段。NuGet 精确依赖使用 `[8.0.1-preview.7]` 这样的范围，裸版本下限不等于严格锁定。消费者可用 lock file 与 locked restore。打包检查重复路径、同名不同哈希、缺失依赖和许可证。
+全包组使用相同 Wrapper 版本和 OCCT ABI 指纹。Wrapper 版本的前三段必须与所封装的 OCCT 正式版一致，后缀使用 `-preview.N`，N 为从 1 开始的预览编号。当前版本为 `8.0.1-preview.28`（D197），旧候选 `8.0.1-preview.1` 至 `8.0.1-preview.27` 保持不可改写；同一版本号只对应一个 ABI 指纹，指纹变化时必须递增 N；OCCT 升级时同步前三段。NuGet 精确依赖使用 `[8.0.1-preview.28]` 这样的范围，裸版本下限不等于严格锁定。消费者可用 lock file 与 locked restore。打包检查重复路径、同名不同哈希、缺失依赖、MIT/LGPL 许可证、128×128 包图标、双目标框架元数据与 `occt/native/` 零根目录泄漏约束。
 
 ### 6.2 bridge 与传递依赖
 
@@ -284,7 +287,9 @@ VC++ Runtime 不属于 .NET Runtime。必须记录安装前置条件或允许的
 
 | 场景 | 状态要求 | 核心证据 |
 |---|---|---|
-| net10.0 Console，win-x64，本地 feed | 首期必须 | 只引用 nupkg，创建点、运算并释放 |
+| `.NET 6 / 7 / 8 / 9 / 10 / 11` Console，win-x64，本地 feed | 必须（D196） | 只引用 nupkg，FDD/SCD/连续 GC、168 用例、7 负例与资产溯源 |
+| `.NET Standard 2.0` 类库（`net48` + `net10.0` 双宿主） | 必须（D196） | 仅引用 nupkg，验证 `lib/netstandard2.0/` 编译、溯源与跨宿主运行 |
+| `.NET Framework 4.6.2 / 4.7.2 / 4.8 / 4.8.1`（x64） | 必须（D196） | 无 RID `buildTransitive/` 自动部署、显式 `-r win-x64`、全 25 桥接运行、7 负例与 `x86` 构建拦截 |
 | 上层模块传递引用 Foundation | 首期必须 | bridge、Toolkit 与资源完整到达最终应用 |
 | framework-dependent publish | 首期必须 | 从 publish 目录运行，记录已安装 .NET runtime |
 | self-contained publish | 首期必须 | 独立输出可运行，不借开发机 OCCT 路径 |
@@ -316,9 +321,10 @@ ValidateEnvironment → VerifyLockedInputs → ConfigureBuildInstallOCCT
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net6.0;netstandard2.0</TargetFrameworks>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks Condition="'$(TargetFramework)' == 'netstandard2.0'">true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../generated/csharp/Foundation/**/*.cs"
@@ -340,7 +346,7 @@ ValidateEnvironment → VerifyLockedInputs → ConfigureBuildInstallOCCT
 | Linux ARM64 / linux-arm64 | 预留 | glibc、第三方依赖及设备运行 |
 | macOS x64 / osx-x64 | 按需求评估 | 独立构建测试，不以 ARM64 结果替代 |
 
-glibc 与 musl 不等价，不声称 linux-x64 包可在 Alpine 直接运行。容器构建不能证明图形宿主集成。Viewer 后续按 WPF、Avalonia 等宿主分别设计；核心保持 net10.0，Windows UI 另建平台工程。
+glibc 与 musl 不等价，不声称 linux-x64 包可在 Alpine 直接运行。容器构建不能证明图形宿主集成。Viewer 按 WPF、Avalonia 等宿主分别设计；核心产品库保持平台中立的双基线 `net6.0;netstandard2.0`，Windows UI 另建 `net*-windows` 平台工程。
 
 ## 8 阶段与验收门槛
 

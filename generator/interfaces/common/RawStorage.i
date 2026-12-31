@@ -21,7 +21,7 @@
     }
   }
   internal void RetainOwner(object owner) {
-    global::System.ArgumentNullException.ThrowIfNull(owner);
+    if (owner is null) throw new global::System.ArgumentNullException(nameof(owner));
     retainedOwner = owner is $imclassname.IRawStorageOwner storage ? storage.RootOwner : owner;
   }
 %}

@@ -18,7 +18,7 @@ from test_delivery import pe_image
 
 
 VERSION = "8.0.1-preview.2"
-CONTENT = "contentFiles/any/net10.0/"
+CONTENT = "contentFiles/any/net6.0/"
 REPOSITORY = Path(__file__).resolve().parents[2]
 
 
@@ -54,7 +54,7 @@ def write_feed(feed: Path, config: dict, plan: dict, rid="win-x64", skip=(), pay
 <id>{identifier}</id><version>{VERSION}</version><description>fixture</description>
 <license type="file">licenses/LICENSE_MIT.txt</license>
 <icon>icon.png</icon>
-<dependencies><group targetFramework="net10.0">{graph}</group></dependencies>
+<dependencies><group targetFramework="net6.0">{graph}</group></dependencies>
 </metadata></package>'''.encode(),
                  "README.md": b"fixture only", "icon.png": b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x80\x00\x00\x00\x80",
                  "licenses/LICENSE_MIT.txt": b"fixture mit",
@@ -67,11 +67,11 @@ def write_feed(feed: Path, config: dict, plan: dict, rid="win-x64", skip=(), pay
                         "abi_fingerprint": plan["abi_fingerprint"], "depends_on": configured[name]["depends_on"], "files": [], "resources": []}
             payloads = []
             if name in product or name in payload_in:
-                payloads.append(("managed", "lib/net10.0/", assembly + ".dll", (name + " managed").encode()))
+                payloads.append(("managed", "lib/net6.0/" + assembly + ".dll", assembly + ".dll", (name + " managed").encode()))
             if name in product:
-                payloads.append(("bridge", f"runtimes/{rid}/native/", assembly + ".Native.dll", (name + " bridge").encode()))
-            for kind, prefix, runtime_path, value in payloads:
-                files[prefix + runtime_path] = value
+                payloads.append(("bridge", f"native/{rid}/" + assembly + ".Native.dll", "occt/native/" + assembly + ".Native.dll", (name + " bridge").encode()))
+            for kind, pkg_path, runtime_path, value in payloads:
+                files[pkg_path] = value
                 manifest["files"].append({"kind": kind, "runtime_path": runtime_path, "sha256": digest(value)})
             if name not in omit_manifest:
                 files[CONTENT + f"occt/manifests/{name}.json"] = json.dumps(manifest).encode()
@@ -151,7 +151,7 @@ class MetaPackages(unittest.TestCase):
                 bridge = workspace / "native/bin" / (name + ".Native.dll")
                 bridge.parent.mkdir(parents=True, exist_ok=True)
                 bridge.write_bytes(pe_image())
-                assembly = workspace / "managed" / name / "bin/Release/net10.0" / (name + ".dll")
+                assembly = workspace / "managed" / name / "bin/Release/net6.0" / (name + ".dll")
                 assembly.parent.mkdir(parents=True)
                 assembly.write_bytes(b"fixture managed")
             output = workspace / "packaging"
@@ -164,16 +164,17 @@ class MetaPackages(unittest.TestCase):
                 self.assertEqual(dependencies, manifest["depends_on"])
                 nuspec = (output / f"{name}.nuspec").read_text(encoding="utf-8")
                 self.assertNotIn('target="lib/', nuspec)
+                self.assertNotIn('target="native/', nuspec)
                 self.assertNotIn('target="runtimes/', nuspec)
                 # Package dependencies are derived per package; their order in the nuspec carries no meaning.
                 self.assertEqual(sorted("OCCT.Wrapper." + dependency for dependency in dependencies),
                                  sorted(re.findall(r'<dependency id="([^"]+)" version="\[' + re.escape(VERSION) + r'\]" />', nuspec)))
                 self.assertEqual(len(dependencies), nuspec.count("<dependency "))
-            self.assertIn('target="lib/net10.0/OCCT.Wrapper.Foundation.dll"', (output / "Foundation.nuspec").read_text(encoding="utf-8"))
+            self.assertIn('target="lib/net6.0/OCCT.Wrapper.Foundation.dll"', (output / "Foundation.nuspec").read_text(encoding="utf-8"))
             # Configured text tells the two sets apart on a feed; modules keep the generated wording.
-            self.assertIn("<description>Application set &lt;fixture&gt;, .NET 10, win-x64.", (output / "Essentials.nuspec").read_text(encoding="utf-8"))
-            self.assertIn("<description>SWIG-generated OCCT All, .NET 10, win-x64.", (output / "All.nuspec").read_text(encoding="utf-8"))
-            self.assertIn("<description>SWIG-generated OCCT Foundation, .NET 10, win-x64.", (output / "Foundation.nuspec").read_text(encoding="utf-8"))
+            self.assertIn("<description>Application set &lt;fixture&gt;, .NET 6+ (net6.0; compatible with .NET 6, 7, 8, 9, 10, 11), win-x64.", (output / "Essentials.nuspec").read_text(encoding="utf-8"))
+            self.assertIn("<description>SWIG-generated OCCT All, .NET 6+ (net6.0; compatible with .NET 6, 7, 8, 9, 10, 11), win-x64.", (output / "All.nuspec").read_text(encoding="utf-8"))
+            self.assertIn("<description>SWIG-generated OCCT Foundation, .NET 6+ (net6.0; compatible with .NET 6, 7, 8, 9, 10, 11), win-x64.", (output / "Foundation.nuspec").read_text(encoding="utf-8"))
             self.assertIn('<license type="file">licenses/LICENSE_MIT.txt</license>', (output / "Foundation.nuspec").read_text(encoding="utf-8"))
             self.assertIn("<icon>icon.png</icon>", (output / "Foundation.nuspec").read_text(encoding="utf-8"))
             self.assertIn("<projectUrl>https://github.com/yoi102/OCCT.CSharp.Wrapper</projectUrl>", (output / "Foundation.nuspec").read_text(encoding="utf-8"))
@@ -196,7 +197,7 @@ class MetaPackages(unittest.TestCase):
                 bridge = workspace / "native/bin" / (name + ".Native.dll")
                 bridge.parent.mkdir(parents=True, exist_ok=True)
                 bridge.write_bytes(pe_image())
-                assembly = workspace / "managed" / name / "bin/Release/net10.0" / (name + ".dll")
+                assembly = workspace / "managed" / name / "bin/Release/net6.0" / (name + ".dll")
                 assembly.parent.mkdir(parents=True)
                 assembly.write_bytes(b"fixture managed")
             (workspace / "packages").mkdir(parents=True)
@@ -210,7 +211,7 @@ class MetaPackages(unittest.TestCase):
             no_icon_tag = f'''<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"><metadata>
 <id>OCCT.Wrapper.Foundation</id><version>{VERSION}</version><description>fixture</description>
 <license type="file">licenses/LICENSE_MIT.txt</license>
-<dependencies><group targetFramework="net10.0"></group></dependencies>
+<dependencies><group targetFramework="net6.0"></group></dependencies>
 </metadata></package>'''.encode()
             write_feed(workspace / "missing-icon-tag", config, plan, extra={"Foundation": {"OCCT.Wrapper.Foundation.nuspec": no_icon_tag}})
             with self.assertRaisesRegex(ValueError, "must declare <icon>icon.png</icon>"):
@@ -235,7 +236,7 @@ class MetaPackages(unittest.TestCase):
                 bridge = workspace / "native/bin" / (name + ".Native.dll")
                 bridge.parent.mkdir(parents=True, exist_ok=True)
                 bridge.write_bytes(pe_image())
-                assembly = workspace / "managed" / name / "bin/Release/net10.0" / (name + ".dll")
+                assembly = workspace / "managed" / name / "bin/Release/net6.0" / (name + ".dll")
                 assembly.parent.mkdir(parents=True)
                 assembly.write_bytes(b"fixture managed")
             (workspace / "LICENSE").write_text("MIT A", encoding="utf-8")
@@ -247,7 +248,7 @@ class MetaPackages(unittest.TestCase):
             # inspect_feed must reject packages missing the MIT license metadata.
             bad_nuspec = f'''<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"><metadata>
 <id>OCCT.Wrapper.Foundation</id><version>{VERSION}</version><description>fixture</description>
-<dependencies><group targetFramework="net10.0"></group></dependencies>
+<dependencies><group targetFramework="net6.0"></group></dependencies>
 </metadata></package>'''.encode()
             write_feed(workspace / "missing-lic-tag", config, plan, extra={"Foundation": {"OCCT.Wrapper.Foundation.nuspec": bad_nuspec}})
             with self.assertRaisesRegex(ValueError, "must declare <license"):

@@ -1,11 +1,11 @@
 # 平台与兼容矩阵
 
-生产目标固定 net10.0；不加入 .NET Framework。首期验收 win-x64。以下其他 RID 已有构建入口源码，尚无工具采集、编译或运行结果，不能列为已支持平台。机器可读矩阵见 versions/platforms.json。
+生产目标采用双基线多目标框架 **`net6.0;netstandard2.0`**（D196，覆盖 `.NET 6 / 7 / 8 / 9 / 10 / 11`、`.NET Standard 2.0 / 2.1` 类库及 64 位 `.NET Framework 4.6.2–4.8.1`，使用冻结的 `.NET SDK 10.0.402` 构建）。首期验收 `win-x64`。以下其他 RID 已有构建入口源码，尚无工具采集、编译或运行结果，不能列为已支持平台。机器可读矩阵见 versions/platforms.json。
 
 | RID | 原生约定 | 源码入口 | 当前生产验证 |
 |---|---|---|---|
-| win-x64 | MSVC、Release /MD、PE x64、VC++ Runtime | build.ps1 / production.py | `8.0.1-preview.26`（2026-12-27–28，MIT + 包图标/仓库元数据）：桌面 `p107`/`cp107-01`（177,032/179,602，`s107-01` 5/5、严格 `REGEN-01` 15,579/15,579 零差异；自动 UI `ui107-03` 9/9 通过（`ui107-01`/`ui107-02` 熄屏白屏失败记录保留））与 GLES `g86`/`c86-01`（176,655/179,194）均一次通过本机矩阵（`passed_local_matrix_only`）；2026-12-28 经授权已将 `win-x64` 桌面版 9 个未签名 MIT 预览包提交至 NuGet.org（验证/索引中，GLES 未推同一 NuGet.org 源）；干净系统（验收包已整理未执行）、人工 UI、CI 与签名未运行 |
-| linux-x64 | Clang 22.1.3 + LLD、ELF64、Ubuntu 24.04 sysroot（glibc 2.39、libstdc++ 13）、$ORIGIN | production.py + production-linux-x64.json | `8.0.1-preview.26`（2026-12-27–28，MIT + 包图标/仓库元数据）：`lp41`（复用 `lp03` OCCT 与 `lp40` AST）打包与不可变候选完成；`lc41-01`（WSLg `:0`）165/165 ×2、负面 7/7、运行归因 177,210/179,451（`passed_local_matrix_only`）；干净系统（验收包已整理未执行）、CI、合包与公开发布未运行 |
+| win-x64 | MSVC、Release /MD、PE x64、VC++ Runtime | build.ps1 / production.py | **`8.0.1-preview.28`**（2026-12-30–31，D197，MIT + 双基线 `net6.0;netstandard2.0` + 统一 `occt/native/` 子目录部署）：桌面 `p113`（179,602 成员三侧归因，9 包 116.08 MiB）通过全量消费矩阵 `cp113-01`（177,015/179,602）、严格 `REGEN-01`（`p113` vs `r112` 15,579/15,579 零差异）、全框架矩阵 `mtfm113-01`（`.NET 6–11` + 6× `Viewer.Wpf` + `netstandard2.0` 双宿主 + `.NET Framework 4.6.2–4.8.1`）、示例 `s113-01`（5/5）与亮屏自动 UI `ui113-03`（9/9；保留熄屏失败 `ui113-01`/`ui113-02`）；GLES `g87`（179,194 成员三侧归因，9 包 117.96 MiB）通过全量消费矩阵 `c87-02`（176,644/179,194；保留 `c87-01` 失败记录）与 `c87-netfx-01`；干净系统、人工 UI、CI 与签名未运行 |
+| linux-x64 | Clang 22.1.3 + LLD、ELF64、Ubuntu 24.04 sysroot（glibc 2.39、libstdc++ 13）、$ORIGIN | production.py + production-linux-x64.json | **`8.0.1-preview.28`**（2026-12-30–31，D197，MIT + 双基线 `net6.0;netstandard2.0` + `occt/native/`）：`lp43`（复用 `lp03` OCCT 与 `lp40` AST，934/934 源码与 `p113` 一致）打包（9 包 276.38 MiB，179,451 成员三侧归因）与不可变候选及跨 RID 比对（`p113` vs `lp43`）已完成；`lc43-01`（WSLg `:0`）通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 零根目录泄漏校验、在 12h 超时线处完成约 89% 扫描，完整重跑 `lc43-02`（`--timeout-seconds 86400`）待补跑（上一完整通过 Linux 全量扫描候选为 `8.0.1-preview.26` `lp41`/`lc41-01` 177,210/179,451）；干净系统、CI、合包与公开发布未运行 |
 | linux-arm64 | 原生 ARM64 工具组和 ELF64 | 同上，独立工具锁 | not_run |
 | osx-x64 | Xcode/Clang SDK、薄 Mach-O x64、@rpath | 同上，独立工具锁 | not_run |
 | osx-arm64 | 原生 ARM64 SDK、薄 Mach-O arm64 | 同上，独立工具锁 | not_run |
@@ -63,7 +63,7 @@ Unix 仍需在实际目标主机使用以下命令；当前只有 Windows 本机
   --output reports/managed-contracts/<new-comparison-id>
 ```
 
-此命令只写兼容性比较报告，不生成合并包、上传或执行 native。2026-12-24（`8.0.1-preview.24` `p105` vs `lp39`）、2026-12-26（`8.0.1-preview.25` `p106` vs `lp40`）与 2026-12-27（`8.0.1-preview.26` `p107` vs `lp41`，`reports/preview26-20261228/contract-compare-p107-lp41/summary.json`）均已对真实不可变候选执行 `Compare-ManagedContracts.py`，核验通过且结果明确为 `status=different`（Windows 专属 `OCCT.Wrapper.D3DHost`、`WNT_*`/`Xw_*`、平台导出及 LLP64/LP64 枚举宽度差异），因此维持按 RID 独立候选分发，不执行合包。详细边界见 tools/ManagedContract/README.md。
+此命令只写兼容性比较报告，不生成合并包、上传或执行 native。2026-12-24（`8.0.1-preview.24` `p105` vs `lp39`）、2026-12-26（`8.0.1-preview.25` `p106` vs `lp40`）、2026-12-27（`8.0.1-preview.26` `p107` vs `lp41`）与 2026-12-30（`8.0.1-preview.28` `p113` vs `lp43`，`reports/preview28-20261230/contract-compare-p113-lp43/summary.json`）均已对真实不可变候选执行 `Compare-ManagedContracts.py`，核验通过且结果明确为 `status=different`（Windows 专属 `OCCT.Wrapper.D3DHost`、`WNT_*`/`Xw_*`、平台导出及 LLP64/LP64 枚举宽度差异，双框架清单零差异），因此维持按 RID 独立候选分发，不执行合包。详细边界见 tools/ManagedContract/README.md。
 
 合包及重新消费入口如下；必须先具备各目标平台独立候选：
 
@@ -90,4 +90,4 @@ Windows 使用 Test-ProductionConsumers.ps1 的 `-MergedCandidate <合包候选�
 
 所有合包 runtime/consumer/clean-machine/CI 状态重新记为 not_run，不能沿用原单 RID 结果。test_multi_rid.py、test_consumer_assets.py、test_unix_consumers.py 与 tests/DeploymentManifest 为相关场景源码；Python 规则场景已在 20261023-member-version-local-01 执行，DeploymentManifest .NET 场景已在 checks/20261023-infrastructure-01 通过；合成 ZIP/metadata fixture 不能证明真实 NuGet、SWIG 或 native 行为。
 
-WPF 查看器为独立 net10.0-windows 宿主，产品模块保持 net10.0。CLI 建模、XDE、OBJ 示例可作为未来平台消费者源码；有源码不等于已验证。NativeAOT、trimmed、single-file 和同进程多 OCCT 版本仍分别未承诺。
+WPF 查看器为独立 `net*-windows` 宿主（已在 `8.0.1-preview.28` `mtfm113-01` 验证 `net6.0-windows` 至 `net11.0-windows` 全部 6 版构建与资产溯源，并通过 `ui113-03` 9/9 自动 UI），产品模块保持平台中立的 `net6.0;netstandard2.0` 双基线与统一 `occt/native/` 原生子目录部署。CLI 建模、XDE、OBJ 示例可作为未来平台消费者源码；有源码不等于已验证。NativeAOT、trimmed、single-file 和同进程多 OCCT 版本仍分别未承诺。

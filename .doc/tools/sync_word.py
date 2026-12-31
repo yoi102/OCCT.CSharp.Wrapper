@@ -123,7 +123,7 @@ def main():
             inline(p, line)
         i += 1
     d.core_properties.title = 'OCCT CSharp Wrapper 实施规格书'
-    d.core_properties.subject = 'SWIG OCCT 8.0.1 net10.0 Windows x64'
+    d.core_properties.subject = 'SWIG OCCT 8.0.1 net6.0;netstandard2.0 (.NET 6-11 / .NET Standard 2.0 / .NET Framework 4.6.2-4.8.1) Windows x64'
     d.core_properties.comments = 'Generated from the adjacent Markdown specification.'
     d.save(OUTPUT)
     print(f'Synchronized {OUTPUT}; {len(d.paragraphs)} paragraphs; {len(d.tables)} tables')

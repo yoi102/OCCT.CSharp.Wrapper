@@ -7,6 +7,7 @@ import sys
 import zipfile
 
 from .delivery import inspect_feed, zip_hash
+from .frameworks import contract_filename, lib_prefix, package_frameworks
 from .model import meta_packages, read_json, write_json
 from .provenance import fingerprint, inventory, now, tree_files
 
@@ -56,25 +57,32 @@ def load_candidate(root: Path) -> dict:
     inspection = inspect_feed(root / "feed", config, plan, state["rid"])
     if inspection != read_json(root / "package-inspection.json"):
         raise ValueError("Candidate package inspection differs from actual bytes.")
-    contract = read_json(root / "evidence/managed-contract.json")
-    if contract.get("schema_version") != 1 or contract.get("status") != "metadata_read_only":
-        raise ValueError("Actual compiled-assembly metadata report is required.")
+    frameworks = package_frameworks(config)
+    primary = frameworks[0]
     assembly_names = {"OCCT.Wrapper." + module["name"] for module in plan["modules"]}
-    if set(contract["assemblies"]) != assembly_names:
-        raise ValueError("Contract report does not cover the complete managed module group.")
     meta = meta_packages(config)
-    for row in inspection["packages"]:
-        with zipfile.ZipFile(root / "feed" / row["path"]) as archive:
-            for module in row["modules"]:
-                if module in meta:
-                    continue
-                name = "OCCT.Wrapper." + module
-                if zip_hash(archive, "lib/net10.0/" + name + ".dll") != contract["assemblies"][name]["sha256"]:
-                    raise ValueError("Contract report belongs to a different compiled assembly: " + name)
-                if not contract["assemblies"][name].get("rows"):
-                    raise ValueError("Empty assembly contract: " + name)
+    contracts = {}
+    for fw in frameworks:
+        contract = read_json(root / "evidence" / contract_filename(fw, primary))
+        if contract.get("schema_version") != 1 or contract.get("status") != "metadata_read_only":
+            raise ValueError(f"Actual compiled-assembly metadata report is required for {fw}.")
+        if set(contract["assemblies"]) != assembly_names:
+            raise ValueError(f"Contract report for {fw} does not cover the complete managed module group.")
+        lib = lib_prefix(fw)
+        for row in inspection["packages"]:
+            with zipfile.ZipFile(root / "feed" / row["path"]) as archive:
+                for module in row["modules"]:
+                    if module in meta:
+                        continue
+                    name = "OCCT.Wrapper." + module
+                    if zip_hash(archive, lib + name + ".dll") != contract["assemblies"][name]["sha256"]:
+                        raise ValueError(f"Contract report ({fw}) belongs to a different compiled assembly: {name}")
+                    if not contract["assemblies"][name].get("rows"):
+                        raise ValueError(f"Empty assembly contract ({fw}): {name}")
+        contracts[fw] = contract
     return {"root": str(root), "state": state, "sources": sources, "generated": generated,
-            "inspection": inspection, "plan": plan, "config": config, "contract": contract}
+            "inspection": inspection, "plan": plan, "config": config,
+            "contract": contracts[primary], "contracts": contracts}
 
 
 def compare_inputs(left: dict, right: dict) -> list[dict]:
@@ -83,6 +91,10 @@ def compare_inputs(left: dict, right: dict) -> list[dict]:
     for key in ("version", "source_fingerprint"):
         if left["state"][key] != right["state"][key]:
             differences.append({"kind": key, "left": left["state"][key], "right": right["state"][key]})
+    left_fws = package_frameworks(left.get("config"))
+    right_fws = package_frameworks(right.get("config"))
+    if left_fws != right_fws:
+        differences.append({"kind": "framework", "left": list(left_fws), "right": list(right_fws)})
     for key in ("type_owners", "handle_owners"):
         if left["plan"][key] != right["plan"][key]:
             differences.append({"kind": key, "left": left["plan"][key], "right": right["plan"][key]})
@@ -95,17 +107,23 @@ def compare_inputs(left: dict, right: dict) -> list[dict]:
     for path in sorted(a.keys() | b.keys()):
         if a.get(path) != b.get(path):
             differences.append({"kind": "generated_managed_input", "path": path, "left": a.get(path), "right": b.get(path)})
-    a, b = left["contract"]["assemblies"], right["contract"]["assemblies"]
-    for name in sorted(a.keys() | b.keys()):
-        if name not in a or name not in b:
-            differences.append({"kind": "assembly_presence", "assembly": name, "left": name in a, "right": name in b})
+    left_contracts = left.get("contracts") or {left_fws[0]: left["contract"]}
+    right_contracts = right.get("contracts") or {right_fws[0]: right["contract"]}
+    for fw in sorted(set(left_contracts) | set(right_contracts)):
+        if fw not in left_contracts or fw not in right_contracts:
+            differences.append({"kind": "contract_framework", "framework": fw, "left": fw in left_contracts, "right": fw in right_contracts})
             continue
-        # SHA/MVID/debug paths may differ. Metadata and exact source equality are
-        # prerequisites, not a claim that every RID's native behavior is equal.
-        ar, br = a[name]["rows"], b[name]["rows"]
-        for identity in sorted(ar.keys() | br.keys()):
-            if ar.get(identity) != br.get(identity):
-                differences.append({"kind": "managed_metadata", "assembly": name, "member": identity, "left": ar.get(identity), "right": br.get(identity)})
+        a, b = left_contracts[fw]["assemblies"], right_contracts[fw]["assemblies"]
+        for name in sorted(a.keys() | b.keys()):
+            if name not in a or name not in b:
+                differences.append({"kind": "assembly_presence", "framework": fw, "assembly": name, "left": name in a, "right": name in b})
+                continue
+            # SHA/MVID/debug paths may differ. Metadata and exact source equality are
+            # prerequisites, not a claim that every RID's native behavior is equal.
+            ar, br = a[name]["rows"], b[name]["rows"]
+            for identity in sorted(ar.keys() | br.keys()):
+                if ar.get(identity) != br.get(identity):
+                    differences.append({"kind": "managed_metadata", "framework": fw, "assembly": name, "member": identity, "left": ar.get(identity), "right": br.get(identity)})
     return differences
 
 
@@ -123,7 +141,9 @@ def compare_candidates(candidates: list[Path], output: Path) -> dict:
         differences = [{"rid": value["state"]["rid"], **difference} for value in loaded[1:] for difference in compare_inputs(first, value)]
         report = {"schema_version": 1, "created_at": now(), "status": "equal_source_and_metadata" if not differences else "different",
                   "inputs": [{"candidate": item["root"], "rid": item["state"]["rid"], "abi_fingerprint": item["state"]["abi_fingerprint"],
-                              "source_fingerprint": item["state"]["source_fingerprint"], "assemblies": {name: row["sha256"] for name, row in item["contract"]["assemblies"].items()}}
+                              "source_fingerprint": item["state"]["source_fingerprint"],
+                              "assemblies": {name: row["sha256"] for name, row in item["contract"]["assemblies"].items()},
+                              "assemblies_by_framework": {fw: {name: row["sha256"] for name, row in c["assemblies"].items()} for fw, c in item["contracts"].items()}}
                              for item in loaded], "differences": differences, "runtime": "not_run",
                   "limitation": "Equal metadata and exact authored/generated inputs permit considering one managed assembly set. A merged package still needs fresh per-RID consumption; method IL bodies and native behavior are not compared here."}
         write_json(output / "comparison.json", report)

@@ -200,6 +200,8 @@
 | D193 | 2026-12-25 | FULL-05 七项技术复核与安全修复（可修改引用视图/Handle 写回、隐藏友元排除原因、BVH_Transform、对象数组指针、审核成员模板、OpenGl_GlFunctions 寿命、VrmlData 迭代器）；8.0.1-preview.24 三平台本机候选、示例、自动 UI、契约比对与 REGEN-01 实测 | 本文件 |
 | D194 | 2026-12-25 | 所有者确立 Wrapper 采用 MIT 许可证、完善 LGPL 2.1/第三方合规与 `Interface_ParamSet` 对应源码披露、确立按 RID 独立分发，并修复 `modules.cmake` 绝对路径以通过严格 REGEN-01（升为 `8.0.1-preview.25`） | 本文件 |
 | D195 | 2026-12-27 | 整理中日英三语 README，去除硬编码 `G:\proCache`，本地工作副本/缓存目录改为可配置并默认位于当前仓库根目录 `.work/` | 本文件 |
+| D196 | 2026-12-29 | 双目标框架基线 `net6.0;netstandard2.0`（支持 `.NET 6–11`、`.NET Standard 2.0/2.1` 与 64 位 `.NET Framework 4.6.2–4.8.1`），修复 Win32 `LoadLibrary` 含点 DLL 名规则并完成 `8.0.1-preview.27` `win-x64` 桌面打包与全框架本地消费矩阵 | 本文件 |
+| D197 | 2026-12-30 | 统一 `occt/native/` 原生子目录部署（`native/<rid>/` 打包、每模块 `[ModuleInitializer]` `DllImportResolver` + Windows `AddDllDirectory`/`SetDllDirectoryW`、exe 根目录零原生库泄漏）与 `8.0.1-preview.28` 三平台打包及桌面/GLES 全量本机验证 | 本文件 |
 
 ## D011 全部开发先行，验证暂缓
 
@@ -221,9 +223,9 @@
 
 ## D001 框架和平台
 
-状态：已确定。来源：用户要求和[规格第 1、7 章](../.doc/OCCT.CSharp.Wrapper_Implementation_Spec.md)。
+状态：已确定；**2026-12-29 由 D196 更新目标框架范围**。来源：用户要求和[规格第 1、7 章](../.doc/OCCT.CSharp.Wrapper_Implementation_Spec.md)。
 
-使用 SWIG，目标 net10.0，不支持 .NET Framework。首期只验收 win-x64，结构预留其他 RID；不为未来平台预先宣称通过。共享托管库保持平台中立，Windows UI 以后另建宿主项目。
+原基线使用 SWIG，目标仅 `net10.0`、不支持 `.NET Framework`。2026-12-28–29 按用户明确要求（D196）扩展为双基线多目标 **`net6.0;netstandard2.0`**，覆盖 `.NET 6–11`、`.NET Standard 2.0/2.1` 与 64 位 `.NET Framework 4.6.2–4.8.1`，同时保持冻结的 `.NET SDK 10.0.402` 构建链、纯 C++ bridge（无 C++/CLI）及平台中立共享托管库，Windows UI 仍另建宿主项目。首期只验收 `win-x64`，结构预留其他 RID；不为未来平台预先宣称通过。
 
 ## D002 版本冻结
 
@@ -1061,6 +1063,54 @@ p85（w83，preview.8）：SWIG 与原生各 173374，托管编译失败（CS011
 4. 发现 OCCT 缺陷：`gce_MakeCirc` 三点重合时不给 `TheError` 赋值就返回（`gce_MakeCirc.cxx:48-54`）。包与 ABI 未变。
 
 （p84 轮）生成器单测 659 项，2 项平台跳过。新增 4 个消费用例（`d179-using-directive-base`、`d179-used-template-instance`、`d179-size-result-is-64-bit`、`d179-function-address-field`）均在 cp84-01 两种部署中通过。
+
+## D197 统一 `occt/native/` 原生子目录部署与 `8.0.1-preview.28` 三平台打包验证（2026-12-30–31）
+
+状态：已完成实现、单测（852 项：850 通过、2 项平台跳过、0 失败）、三平台对齐同一 934 份冻结源码的 MIT 打包与不可变候选（桌面 `p113`、GLES `g87`、Linux `lp43`）、桌面全量本地验收（`cp113-01`、严格 `REGEN-01` `p113` vs `r112`、`mtfm113-01`、`s113-01`、`ui113-03` 9/9）、GLES 全量本地验收（`c87-02`、`c87-netfx-01`）与跨 RID 契约比对（`p113` vs `lp43`），证据归档 `reports/preview28-20261230/`（89 文件 + `SHA256SUMS`）；Linux 全量扫描 `lc43-01` 在 12h 超时线处完成约 89%（`collecting` 165/165 及 164 项功能与 `occt/native/` 校验已通过，按用户选择先推送 `main` 并上传 `win-x64` 桌面 9 包至 NuGet.org，随后补跑 `lc43-02` `--timeout-seconds 86400`）；干净机 `CONSUME-02`、人工 UI、CI、签名与 GLES/Linux 公开分发仍独立未执行或未授权。
+
+1. **用户需求与 NuGet 打包方案。** 2026-12-29 用户明确要求避免全部 OCCT/第三方原生 DLL 散落在消费应用 `exe` 根目录，希望统一收纳进单独子目录（按 D178 升为 **`8.0.1-preview.28`**，维持 7 产品包 + `Essentials`/`All` 共 9 包结构不变）。实测冻结 `.NET SDK 10.0.402` 验证：标准 `runtimes/<rid>/native/` 在 `dotnet publish -r <rid>` 下始终展平到 exe 根目录，而 `contentFiles/` 放置二进制触发 `NU5100`；改用 NuGet **`native/<rid>/`** 目录配合每包 `build/` + `buildTransitive/` `.targets`（对全部非 `.NETStandard` 宿主以 `<Visible>false</Visible>` 复制至 `occt/native/`，并由 `CheckOCCTSingleRid` 在编译期拦截不匹配 RID），7 个产品包 **`dotnet pack` 均 0 告警（0 `NU5100`）**，输出根目录彻底保持零原生二进制泄漏。
+2. **原生加载解析机制（跨现代 `.NET`、`.NET Framework` 与 Linux）。**
+   - **现代 `.NET`（`.NET 6–11`）**：新增 [managed/Common/OcctNativeResolver.cs](../managed/Common/OcctNativeResolver.cs)，通过 `#if !NETSTANDARD2_0` 下的 `file static class OcctModuleNativeResolver` + `[ModuleInitializer]`（`#pragma warning disable CA2255`，0 `CS0436`/0 `CA2255`）在全部 25 个模块程序集注册 `NativeLibrary.SetDllImportResolver(..., OcctRuntime.ResolveNativeLibrary)`，将 `OCCT.Wrapper.<Mod>.Native` 精确解析至 `occt/native/`；Linux 依赖 `lib*.so` 的 `DT_RUNPATH=$ORIGIN` 直接从 `occt/native/` 解析全部传递库与 `OSD_SharedLibrary::DlOpen`，无需 `LD_LIBRARY_PATH`。
+   - **Windows 传递依赖与 `.NET Framework 4.6.2–4.8.1`**：`OcctRuntime.Initialize()` 在完成全部清单、SHA-256、架构与环境变量核验后记录 `OcctRuntime.NativeDirectory`，并调用 `AddDllDirectory(nativeDirectory)` 与（宿主未占用时）`SetDllDirectoryW(nativeDirectory)`（既服务 `.NET Framework` 延迟 P/Invoke，也使 OCCT `OSD_SharedLibrary::DlOpen` 可加载 `occt/native/` 中的插件 DLL）；若宿主已占用 `SetDllDirectoryW`，`netstandard2.0` 分支通过 `LoadLibraryExW(..., LOAD_WITH_ALTERED_SEARCH_PATH)` 预加载已校验桥接库。
+   - **强校验与防泄漏**：`delivery.inspect_feed` 与 `consumer_assets.inspect_consumption` 禁止包内残留 `runtimes/` 路径，强校验全部 `bridge`/`toolkit`/`third_party`/`executable` 资产的 `runtime_path` 为 `occt/native/<file>`，并在消费端 `DeploymentCases.cs` 与 `NetFramework.Consumer` 中断言 100% 已加载模块均来自 `occt/native/` 且应用根目录 0 个原生二进制泄漏（新增单测 `test_native_binary_leaked_into_publish_root_is_rejected`，单测总数 852）。
+3. **中间失败记录与修复（完整保留）。**
+   - **`p112` vs `r112`（`regen-compare-p112-r112`）**：`p112` 完成后修改了 1 行 `tools/Test-MultiTfmConsumers.py`（兼容 `CheckOCCTSingleRid` 更早拦截 `win-x86` 的报错文本），导致 `r112` 源码指纹变为 `589B8CBC…`（`p112` 为 `33293515…`），比对显示 15,554 个 `.cs`/`.props`/`modules.cmake` 零差异、25 个 `_wrap.cxx` 仅唯一一行 `OcctWrapperAbiFingerprint()` 不同（非 ABI 差异 0）。遂冻结源码重建对齐的 `p113`，随后 `p113` vs `r112` 达成 **15,579 / 15,579 零差异通过**；被取代的 `p112` 系列与已校验 `r112` 于清理第 53 轮归档校验后删除（净释放 128.007 GiB）。
+   - **`ui113-01` / `ui113-02`**：夜间熄屏态导致 DWM 白屏捕获失败（`ui113-01` 亦误指构建中间目录 exe），均保留失败记录；亮屏桌面复测 `ui113-03` **9/9 通过**。
+   - **`c87-01`（GLES 首跑失败，168/169 通过）**：全量扫描 `part-059243` 复现上游 OCCT 堆破坏（`Interface_MSG::TDate` `Interface_MSG.cxx:514` 与 `Interface_FloatWriter::Convert` `Interface_FloatWriter.cxx:125` 声明 `const char* const text` 却强转 `(char*)text` 向 5 字节托管 UTF-8 缓冲 `"occt\0"` 执行 `Sprintf`，10/10 复现 GC 时 `0xC0000005`）。参照 D193 `GeomFill_LocFunction::DN` 先例在三平台打包完成后于 `tests/Production.Consumer/SweepCases.cs` `RunAlone` 隔离这两处上游签名，重跑 `c87-02` 一次通过（10/10）。
+   - **`lp42`**：因诊断 `c87-01` 时临时在仓库根目录落下 1 个 103 字节未跟踪 `occt` 文件而偏离 934 份源码，删除该文件后重跑干净的 `lp43`（与 `p113`/`g87` 核对 934/934 源码逐字节一致）；`lp42` 已归档删除。
+   - **`lc43-01`（Linux WSLg `:0`）**：`framework-dependent.collecting`（165/165）与 164 项功能/`occt/native/`/资产溯源全过，全量扫描推进至第 582 分片（约 89%，前 11 步崩溃统计与 `lc41-01` 逐类一致、零回归）时触及默认 12h 超时线（WSL `/wsl-capture-crash` 管道致每次崩溃多耗 ~3.3s）；保留记录，按用户确认先发布桌面版后以 `--timeout-seconds 86400` 补跑 `lc43-02`。
+4. **最终本机验证汇总（持久 `PATH` 全程不变，证据归档 `reports/preview28-20261230/`，发布暂存 `release-staging-8.0.1-preview.28/`）。**
+   - 桌面 **`p113`**：25 模块、179,602 成员三侧归因，9 包 116.08 MiB，ABI `E40526D5…`；`cp113-01` 10/10（FDD **177,015 / 179,602**、SCD 162,962、未观测 2,708 已归类）；严格 `REGEN-01` `p113` vs `r112` **15,579 / 15,579 零差异**；`mtfm113-01`（`.NET 6.0–11.0` + 6× `Viewer.Wpf` + `netstandard2.0` 双宿主 + `.NET Framework 4.6.2–4.8.1` 全过）；`s113-01` 5/5；`ui113-03` 9/9。
+   - GLES **`g87`**：24 模块、179,194 成员三侧归因，9 包 117.96 MiB，ABI `AA6B0626…`；`c87-02` 10/10（FDD **176,644 / 179,194**、SCD 162,605、未观测 2,671 已归类）；`c87-netfx-01`（`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`）全过。
+   - Linux **`lp43`**：24 模块、179,451 成员三侧归因，9 包 276.38 MiB，ABI `031CD975…`；跨 RID 契约比对 `contract-compare-p113-lp43` 确认 `status=different`（0 `framework` 差异）；`lc43-01` 部分通过待补 `lc43-02`。
+
+## D196 双目标框架基线 `net6.0;netstandard2.0`：支持 `.NET 6–11`、`.NET Standard 2.0/2.1` 与 `.NET Framework 4.6.2–4.8.1`（2026-12-29）
+
+状态：已完成（`8.0.1-preview.27` `win-x64` 桌面版 `p111` 打包、不可变候选、全量多目标框架本地消费矩阵 `mtfm111-03` + `mtfm111-netfx-01` 及 5/5 生产示例 `s111-01` 全部通过，生成器单测 851 项全部通过，证据归档 `reports/preview27-20261229/`）；`preview.27` 的 GLES、Linux、严格 `REGEN-01`、自动/人工 UI、干净机 `CONSUME-02`、CI、签名与公共发布仍独立未执行或未授权。
+
+1. **用户需求与架构选择。** 2026-12-28–29 用户依次明确要求支持 `.NET 6 / 7 / 8 / 9 / 11`、`.NET Framework` 及 `.NET Standard`。最终采用双基线多目标 **`net6.0;netstandard2.0`**（不新增 Windows 专属 `net472` TFM，也不放弃跨平台能力）：
+   - **`lib/net6.0/`**：覆盖 `.NET 6 / 7 / 8 / 9 / 10 / 11+`（含 `*-windows` 变体），零外部 NuGet 依赖，P/Invoke 库名保持无扩展名裸名（`"OCCT.Wrapper.<Mod>.Native"`），确保 Windows / Linux / macOS CoreCLR 原生解析一致。
+   - **`lib/netstandard2.0/`**：同时覆盖 **`.NET Standard 2.0 / 2.1`** 类库与 **64 位 `.NET Framework 4.6.2 / 4.7 / 4.7.1 / 4.7.2 / 4.8 / 4.8.1`**。唯一外部 NuGet 依赖是 `OCCT.Wrapper.Modeling`（`Foundation` 所在包）在 `netstandard2.0` 下的 `System.Memory 4.5.5`（用于公开的 `Span<double>`/`ReadOnlySpan<double>` 求值回调签名）；运行期清单解析改为内部零依赖 `MinimalJsonDocument`（`managed/OCCT.Wrapper.Foundation/NetStandardPolyfills.cs`），不引入 `System.Text.Json`。
+   - **构建链锁不变**：继续使用已冻结的 `.NET SDK 10.0.402` 构建全部 25 模块双目标程序集与 9 个 NuGet 包（`versions/production/win-x64.lock.json` 与 `linux-x64.lock.json` 无需变更）。
+2. **SWIG 生成、UTF-8/异常封送与 Win32 `LoadLibraryExW` 规则修复。**
+   - 移除生成代码及模板中的 `.NET 7+` / `.NET Core` 专属 API：`ArgumentNullException.ThrowIfNull` 改为显式 null 检查；`Array.MaxLength` 改为 `Utf8Interop.MaxArrayLength`；`Utf8.i` 的 `const char *` 封送由不支持 .NET Framework 的 `[MarshalAs(LPUTF8Str)] string` 改为 `[In, MarshalAs(LPArray, ArraySubType=U1)] byte[]` + `Utf8Interop.EncodeNullTerminated`；`ExceptionCallbacks.i` 改为 `IntPtr` + `[UnmanagedFunctionPointer(CallingConvention.Winapi)]` + `Utf8Interop.PtrToStringUtf8`。
+   - **关键根因（首次失败 `p109` / `netfx109-01`）**：首轮双基线包 `p109` 在 `.NET Framework 4.8` 实跑时抛出 `DllNotFoundException (0x8007007E)`——Win32 `LoadLibraryExW` 遇到含点号 `.` 的库名（如 `OCCT.Wrapper.Modeling.Native`）时**不会**自动补 `.dll` 后缀；而 WSL Linux CoreCLR 实测证明 `[DllImport("...Native.dll")]` 亦**不会**剥离 `.dll`（会去查 `lib...Native.dll.so`）。
+   - **统一修复**：`generator/occtwrap/__main__.py`（`apply_netstandard_dllimport`）与 `generator/templates/ScopedCallbacks.cs` 为所有 25 个 `OCCT<Mod>PINVOKE.cs` 及作用域回调注入条件编译 `NativeLibraryName` 常量（`#if NETSTANDARD2_0` 使用 `"OCCT.Wrapper.<Mod>.Native.dll"`，`#else` 使用 `"OCCT.Wrapper.<Mod>.Native"`），并由 `member_evidence.py` 强制校验 `.NETStandard,Version=v2.0` 与 `.NETCoreApp,Version=v6.0` 元数据的精确 P/Invoke 目标名；`OcctRuntime.Initialize()` 同步支持按运行期目标框架过滤部署清单中的 `managed` 条目。
+3. **NuGet 资源与 `.NET Framework` 自动部署。**
+   - 资源路径由 `contentFiles/any/net10.0/occt/` 改为所有 TFM 共享的 `contentFiles/any/any/occt/`，并在每个包同时输出内容一致的 `build/OCCT.Wrapper.<Pkg>.targets` 与 `buildTransitive/OCCT.Wrapper.<Pkg>.targets`：全框架复制 `occt/**/*`，在 `.NETFramework` 未指定 `RuntimeIdentifier` 时自动将 `runtimes/win-x64/native/**/*` 复制到输出目录，且通过 `CheckOCCTNetFrameworkArchitecture` 拦截 `PlatformTarget=x86`（报错）与提示 `Prefer32Bit=true`（警告）。
+   - `managed/Module.props` 与 `production.py` 采用 `+` 分隔符与 `[MSBuild]::Unescape(...)` 规避 MSBuild CLI 对 `;`/`,` 参数分割与转义问题；`tools/ManagedContract` 扩展校验 `netstandard2.0` 元数据；`consumer_assets.py` 扩展支持 `.NET 6–11`、`netstandard2.0/2.1` 及 `.NET Framework 4.6.2–4.8.1`（无 RID 与显式 `-r win-x64`）。
+4. **失败记录与修复重试（保留全部证据于 `reports/preview27-20261229/` 与 `evidence-archive-20261229-round51`）。**
+   - `p109` / `netfx109-01`（失败，已取代）：暴露 `.NET Framework` `LoadLibraryExW` 含点 DLL 名规则，修复后重跑并升级为 `p111`。
+   - `p110`（`w110`，中断）：在生成阶段耗时 2h01m31s 时因宿主机服务重启终止（退出码 `0x40010004`），已清理并完整重跑 `w111`/`p111`。
+   - `mtfm111-01`（消费测试编译失败）：`tests/Production.Consumer` 自身在 `net6.0` 下使用了 6 处 `.NET 7+` API（`nint.Size`、`Stream.ReadExactly`、`ProcessModule.FileName` 可空标注），仅修正测试消费端（不改动包装包）。
+   - `mtfm111-02`（宿主机包目录残缺失败）：本机 `C:\Program Files\dotnet\packs\Microsoft.{NETCore,WindowsDesktop}.App.Ref\{8.0.32,9.0.21}` 存在系统更新残留缺 `data\FrameworkList.xml`，在 [Test-MultiTfmConsumers.py](../tools/Test-MultiTfmConsumers.py) 中自动检测残缺目录并通过进程内 `NetCoreTargetingPackRoot` 指向隔离空目录，使 SDK 从官方 NuGet 源还原完整签名 pack 至隔离缓存（不改动系统目录与持久 PATH）。
+5. **最终本地全量验证结果（`8.0.1-preview.27`，`win-x64` 桌面，持久 `PATH` 全程不变）。**
+   - **生成器单测**：**851 项**（849 通过、2 项平台跳过、0 失败，含新增 `test_frameworks.py` 与更新的包/消费/成员契约单测）。
+   - **生产打包 `p111`**（`w111`，耗时 2h25m58s，复用 `w54/p54` OCCT + `w74/p76` AST）：`status=packed`，`package_contents_checked`，9 个 MIT `.nupkg` 共 **116.07 MiB**（`feeds\8.0.1-preview.27-p111`，`SHA256SUMS` 校验通过，不可变候选 `w111\workspace\artifacts\candidates\8.0.1-preview.27-p111`），ABI `A343E93A64B6…`，候选公开成员 185,393，原生 / `net6.0` / `netstandard2.0` 三组 25 模块成员归因均达 **179,602 成员 / 193,161 变体**（`pending: 0`，原生警告 853，双 TFM 托管警告合计 40，包警告 0）。
+   - **现代 `.NET` 全版本矩阵 `mtfm111-03`**（`c112`）：**6/6 版本全部通过**——`net6.0`（`.NET 6.0.36`）、`net7.0`（`.NET 7.0.20`）、`net8.0`（`.NET 8.0.34`/`8.0.32`）、`net9.0`（`.NET 9.0.23`/`9.0.21`）、`net10.0`（`.NET 10.0.16`/`10.0.13`）均由冻结 SDK `10.0.402` 构建，`net11.0`（`.NET 11.0.1`）由 SDK `11.0.101` 构建；每版 FDD `168/168`、SCD `168/168`、连续 GC `168/168`、负向部署 `7/7`（含真实 x86 DLL）与 `Inspect-ConsumerAssets.py` 溯源全部通过，全部 6 版 `Viewer.Wpf`（`net6.0-windows`–`net11.0-windows`）构建与溯源通过。
+   - **`.NET Standard 2.0` 与 `.NET Framework` 矩阵 `mtfm111-netfx-01`**（`c113`，SDK `10.0.402`）：`tests/NetStandard.Consumer`（`netstandard2.0`）构建、溯源并在 `net48`（`.NET Framework 4.8.9363.0`）与 `net10.0`（`.NET 10.0.16`）双宿主实跑通过（`volume=6000.0;min=5.000000;evals=2;step=15416`，`netstandard20-汉字.step` 350 实体）；`tests/NetFramework.Consumer` 在 **`net462`、`net472`、`net48`、`net481`** 四版本无 RID `PlatformTarget=x64` 下自动部署并全部通过 `10/10` 运行用例（25/25 原生桥接 ABI、98 个已加载 OCCT 模块、B-Rep/Mesh、ScopedCallbacks、UTF-8 + `const char*`、STEP Unicode 往返、`Span<double>` BFGS 回调、`Standard_ConstructionError` UTF-8 异常元数据、Dispose 守卫）与资产溯源；`net48` 另通过显式 `-r win-x64`（`10/10`）、`7/7` 负向部署（含真实 x86 DLL）与 `PlatformTarget=x86` MSBuild 拦截。
+   - **生产示例 `s111-01`**：5/5 示例（`ModelingStep`、`XdeAssembly`、`MeshExport` 含 STEP 导入、`EssentialsSuite`、`Viewer.Wpf`）构建与资产溯源通过，4/4 控制台示例运行通过。
+6. **未执行边界**：`8.0.1-preview.27` 的 `win-x64` GLES 与 `linux-x64` 构建/矩阵、严格 `REGEN-01`、`Viewer.Wpf` 自动与人工 UI、干净机 `CONSUME-02`、CI、签名与公开 NuGet/GitHub 发布均未执行或未授权，仍如实单列。
 
 ## D195 中日英三语 README 与可配置的本地工作副本目录（2026-12-27）
 

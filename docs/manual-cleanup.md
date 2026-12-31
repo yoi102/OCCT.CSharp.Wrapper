@@ -265,6 +265,63 @@ WSL（归档在 `evidence-archive-20261125-linux`，SHA256SUMS；ext4.vhdx 未�
 
 **暂时保留：** w84 的 dg87j、dg87m 与 diag-managed-m、diag-consumer（p87 失败时用于定位，通过后删除）；w82（p84）、g67、cp86-01 与 preview.6–8 的包（preview.9 通过后再清理）；preview.6 的 Linux 包是最近一次通过矩阵的 Linux 包。`8.0.1-preview.4-p70` 按用户要求保留。
 
+### 2026-12-30 第五十四轮（WSL）：归档并删除被 `lp43` 取代的 `lp42`
+
+删除前核对：0 个活动 WSL 构建/消费进程；`lp42` 因诊断 `c87-01` 时仓库根目录临时遗留 1 个 103 字节未跟踪 `occt` 文件导致源文件数（935）与 Windows `p113`/`g87`（934）不一致，已被干净的 `lp43`（934/934 源码一致）取代。已将 `lp42` 的 `production-build.json` 与 `source-inputs.json` 归档至 `G:\proCache\OCCT.CSharp.Wrapper\evidence-archive-20261230-linux-r54\lp42\` 后删除 `/opt/occtwrap/work/lp42`。
+
+### 2026-12-30 第五十三轮：归档并删除被 `p113` 取代的 `p112` 系列与已校验完成的 `r112`
+
+按 2026-11-25 直接删除授权。删除前核对：0 个活动进程；`p112`（源码指纹 `33293515…`）已被对齐源码指纹 `589B8CBC…` 的 `p113` 取代；`r112` 已完成严格 `REGEN-01`（`p113` vs `r112` 15,579/15,579 零差异），其 `occt-reuse.json`/`production-build.json`/`production-generation.json` 及两份比对报告已校验归档至 `reports/preview28-20261230/`，并将 4,515 份关键报告与日志（81.89 MiB）逐文件 SHA-256 核验归档至 `G:\proCache\OCCT.CSharp.Wrapper\evidence-archive-20261230-round53`（含 `summary.json`）后删除 `w112`、`c114`、`c115`、`s112-01`、`ui112-01`、`cp112-01`、`r112`、`feeds\8.0.1-preview.28-p112`。合计毛清理 **128.087 GiB**，验证归档 **81.89 MiB**，净释放 **128.007 GiB**，清理后 G: 盘可用 **194.47 GiB**。
+
+### 2026-12-30 第五十二轮：归档 `ui111-01` 并删除已被 `preview.28` 取代的 `preview.27` 工作副本
+
+按 2026-11-25 直接删除授权。删除前核对：0 个进程引用；`ui111-01` 观测记录与 8 张截图归档至 `reports/preview27-20261229/ui111-01/`（更新 `SHA256SUMS` 至 219 项），并将 3,334 份报告/日志（38.39 MiB）逐文件 SHA-256 核验归档至 `G:\proCache\OCCT.CSharp.Wrapper\evidence-archive-20261230-round52`（含 `summary.json`）后删除 `w111`、`c112`、`c113`、`s111-01`、`ui111-01`（完整保留 `feeds\8.0.1-preview.27-p111`）。合计毛清理 **90.521 GiB**，验证归档 **38.39 MiB**，净释放 **90.482 GiB**，清理后 G: 盘可用 **179.19 GiB**。
+
+### 2026-12-29 第五十一轮：归档并删除已被取代的 `preview.27` 中间目录（`w109`/`c109`/`c110`/`c111`/`feeds\8.0.1-preview.27-p109`）
+
+按 2026-11-25 直接删除授权。删除前核对：0 个活动构建/消费进程；`w109`/`p109` 因 `.NET Framework` `LoadLibraryExW` 含点 DLL 名缺陷（`netfx109-01`）已被 `w111`/`p111` 取代，且不位于任何复用链上；`c109`/`c110`/`c111` 为 `preview.27` 中间失败消费记录，其精简摘要与失败日志已归档至 `reports/preview27-20261229/`，并进一步将 670 份报告/日志（19.768 MiB）逐文件 SHA-256 核验归档至 `G:\proCache\OCCT.CSharp.Wrapper\evidence-archive-20261229-round51`（含 `summary.json` 与各子目录 `manifest.json`）后整目录删除。结构化台账同步登记于 [reports/cleanup-20261119-manual.json](../reports/cleanup-20261119-manual.json) 的 `deleted_20261229_round51`。
+
+| 已删除目录 | 删除前文件数 | 删除前 GiB | 归档文件数 | 归档 MiB | 说明 |
+|---|---:|---:|---:|---:|---|
+| `G:\proCache\OCCT.CSharp.Wrapper\w109` | 114,154 | 36.554 | 54 | 13.537 | 被 `w111`/`p111` 取代的 `p109` 构建目录（无 `#if NETSTANDARD2_0` `.dll` 修复） |
+| `G:\proCache\OCCT.CSharp.Wrapper\c109` | 1,913 | 1.416 | 19 | 0.185 | 首次 `.NET Framework` 失败记录 `netfx109-01` |
+| `G:\proCache\OCCT.CSharp.Wrapper\c110` | 2,167 | 1.720 | 16 | 0.468 | 消费端 `.NET 6` API 编译失败记录 `mtfm111-01` |
+| `G:\proCache\OCCT.CSharp.Wrapper\c111` | 16,192 | 14.602 | 580 | 5.577 | 宿主机残缺 `packs/8.0.32` 失败记录 `mtfm111-02` |
+| `G:\proCache\OCCT.CSharp.Wrapper\feeds\8.0.1-preview.27-p109` | 10 | 0.113 | 1 | 0.001 | 被 `feeds\8.0.1-preview.27-p111` 取代的旧包备份 |
+
+合计毛清理 **54.405 GiB**，验证归档 **19.768 MiB**，净释放 **54.386 GiB**，清理后 G: 盘可用 **193.91 GiB**（另因重启中断的半成品 `w110` 在启动 `w111` 前已直接移除）。完整保留当前有效 `preview.27` 产物与证据：`w111`（含不可变候选 `8.0.1-preview.27-p111`）、`feeds\8.0.1-preview.27-p111`、`c112`（`mtfm111-03`）、`c113`（`mtfm111-netfx-01`）与 `s111-01`，以及全部既有复用链与 `preview.26` 归档。
+
+### 2026-12-29 第五十轮：清理仓库残留、`preview.26` 构建中间产物/临时重生成副本 `r107` 及已取代的 `preview.25` 废弃工作副本
+
+按用户 2026-12-29 要求“去清理下不需要的旧的编译产物”及 2026-11-25 直接删除授权。删除前核对：Windows 与 WSL 均 0 个活动构建/消费进程；目标清理目录内 0 个符号链接/目录联接（WSL `lp41` 的 141 个符号链接全部位于完整保留的 `occt-install` 内）；`w107`/`g86`/`w106`/`g85` 与 WSL `lp41`/`lp40` 各自 `feed` 中的 9 个 `.nupkg` 均与 `feeds\8.0.1-preview.{26,25}-*` 逐文件 SHA-256 核验一致；桌面 `w107`（复用 `w54/p54` OCCT + `w74/p76` AST）、GLES `g86`（复用 `g60/g60` OCCT + `g81/g81` AST）、Linux `lp41`（复用 `lp03` OCCT + 重放 `lp40` AST）均非 AST 重放根；临时重生成副本 `r107` 已完成严格 `REGEN-01`（`regen-compare-p107-r107`，15,579/15,579 零差异并归档至 `reports/preview26-20261228/`）；当前进行中的 `8.0.1-preview.27` 工作副本（`w109`、`c109` 含失败日志 `netfx109-01`、`feeds\8.0.1-preview.27-p109` 及作者仓库未提交改动）与 `release-staging-8.0.1-preview.26` 全部原样保留。证据与日志逐文件校验 SHA-256（≥1 MiB 的 `.json`/`.jsonl`/`.step`/`.igs`/`.xml` 无损 gzip 并经解压 SHA-256 复核一致；`c85-01` 首次归档遇到 ANGLE 许可路径超 260 字符 `MAX_PATH` 后切换 `\\?\` 长路径续跑校验完成）后归档至 `G:\proCache\OCCT.CSharp.Wrapper\evidence-archive-20261229-round50`（Windows，48,682 文件 + `summary.json`，0.984 GiB）与 `G:\proCache\OCCT.CSharp.Wrapper\evidence-archive-20261229-linux-r50`（WSL，21,397 文件，0.197 GiB，含 `summary.json` 及各子目录 `manifest.json`/`SHA256SUMS`）；原地修剪目录各写入 `trim-20261229.json`（逐文件大小与 SHA-256）。结构化台账已更新至 [reports/cleanup-20261119-manual.json](../reports/cleanup-20261119-manual.json) 的 `deleted_20261229_round50`。
+
+**作者仓库侧**（`C:\Users\yoiri\source\repos\OCCT.CSharp.Wrapper`，`git status` 前后逐行一致，未动任何未提交源码）：
+- 清理 git 忽略的 `generator/occtwrap/__pycache__`、`tools/__pycache__`、`samples/FoundationSmoke/{bin,obj}`、`tests/{Foundation.Tests,InteropProbe,NativeLoadProbe}/{bin,obj}`：共 **10 个目录、273 个文件、3.20 MiB**（保留 `.vs/`、`external/`、`artifacts/local-tools/`、`reports/`、`versions/`）。
+
+**Windows 侧**（`G:\proCache\OCCT.CSharp.Wrapper`，毛清理 **107.137 GiB**，验证归档 **0.984 GiB**，净释放 **106.153 GiB**；计入 WSL 归档 0.197 GiB 后，G: 盘实际可用空间由 **140.08 GiB（150.41 GB）** 升至 **246.58 GiB（264.76 GB）**，净增 **+106.50 GiB**，持久用户/系统 `PATH` 前后逐字节一致）：
+
+| 对象 | 清理范围与数量 | 归档 / 保留与复核 |
+|---|---|---|
+| `w107`（preview.26 桌面 `p107`） | 修剪 `workspace\generated`、`bindings`、`native-build`、`generated`、`managed`、`contract-tool`、`dotnet-home`、`temp`：删除 44,537 个文件，**28.931 GiB** | 日志与独有 `bindings` 元数据归档至 `evidence-archive-20261229-round50\w107-trimmed`（5,928 文件，30.24 MiB）；完整保留不可变候选 `candidates\8.0.1-preview.26-p107`、`reports\runs\p107`、`feed`、`occt-install`、`occt-build`、`packaging`（剩余 4.974 GiB） |
+| `g86`（preview.26 GLES `g86`） | 修剪同上 8 个编译中间目录：删除 44,362 个文件，**28.709 GiB** | 归档至 `evidence-archive-20261229-round50\g86-trimmed`（5,899 文件，30.74 MiB）；完整保留不可变候选 `candidates\8.0.1-preview.26-gles-g86`、`reports\runs\g86`、`feed`、`occt-install`、`occt-build`、`packaging`（剩余 4.972 GiB） |
+| `r107`（preview.26 严格 `REGEN-01` 临时重生成副本） | 归档顶层清单、完整 `reports\runs\r107` 与独有 `bindings` 元数据/日志后整目录删除：95,140 个文件，**24.222 GiB** | 归档至 `evidence-archive-20261229-round50\r107`（5,945 文件，138.95 MiB）；保留 `regen-compare-p107-r107` 与 `reports/preview26-20261228/` 证据 |
+| `cp107-01`、`c86-01`、`s107-01`（preview.26 消费矩阵与示例） | 原地删除 `negative`/`packages`/`中文 日本語 publish`/`source`（bin/obj 二进制）/`http-cache`/`dotnet-home` 内可再生二进制：分别删 4,391（**4.580 GiB**）、4,358（**4.633 GiB**）、1,795（**3.149 GiB**），合计 **12.362 GiB** | 各自写入 `trim-20261229.json`（逐文件 SHA-256）；完整保留 `feed`、报告、日志、扫描明细、示例源码与 `输出/`（剩余 1.443 / 1.443 / 0.022 GiB） |
+| `w106`、`g85`（已取代的 preview.25 桌面/GLES 构建；9 包各留于 `feeds\8.0.1-preview.25-*`） | 归档报告、日志与候选元数据后整目录删除：分别删 68,462（**4.973 GiB**）、68,403（**4.971 GiB**） | 归档至 `evidence-archive-20261229-round50\{w106,g85}`（各 69 文件，183.55 / 183.26 MiB） |
+| `cp106-01`、`c85-01`、`s106-01`、`ui106-01`、`regen-compare-p106-r106`、`contract-compare-p106-lp40-02`（已取代的 preview.25 验证目录） | 归档后整目录删除：合计 32,594 文件，**2.969 GiB** | 逐目录归档至 `evidence-archive-20261229-round50\<目录>`（合计 30,740 文件，398.27 MiB；大 JSON/STEP 无损 gzip 校验，`c85-01` 采用 `\\?\` 长路径完整归档） |
+| 缓存根目录已删运行的 8 个零散日志 | 逐文件归档校验后删除（`r107`/`w106`/`g85`/`cp106-01`/`c85-01`/`s106-01`/`ui106-01`/`regen-compare-p106-r106`） | 归档至 `evidence-archive-20261229-round50\_root-logs-round50`（8 文件）；保留当前有效目录对应的 12 个根文件 |
+
+**WSL 侧**（`OCCT-Ubuntu-24.04`，合计清理 **43.265 GiB**；发行版内已用空间由 **100 GiB** 降至 **57 GiB**；已运行 `fstrim -v /` 裁剪 937.1 GiB，`ext4.vhdx` 仍占 G: 盘 **103.12 GiB**，如需把约 **45 GiB** 回收至 G: 盘可在管理员 PowerShell 中执行 `wsl --terminate OCCT-Ubuntu-24.04` 后运行 `Optimize-VHD -Path G:\proCache\OCCT.CSharp.Wrapper\wsl\OCCT-Ubuntu-24.04\ext4.vhdx -Mode Full`）：
+
+| 目录（WSL 内） | 清理范围与数量 | 归档 / 保留与复核 |
+|---|---|---|
+| `/opt/occtwrap/work/lp41`（preview.26 Linux `lp41`，重放 `lp40` AST） | 修剪 `workspace/generated`、`bindings`、`generated`、`native-build`、`managed`、`contract-tool`、`dotnet-home`、`nuget-http-cache`、`temp`：删除 44,395 个文件，**28.962 GiB** | 日志与独有 `bindings` 元数据归档至 `evidence-archive-20261229-linux-r50/lp41-trimmed`（5,916 文件，25.50 MiB）；完整保留 `candidates/8.0.1-preview.26-linux-lp41`、`reports/runs/lp41`、`feed`、`occt-install`（141 符号链接完好）、`occt-build`、`packaging` 与作者源码 |
+| `/opt/occtwrap/work/lc41-01`（preview.26 Linux 矩阵） | 原地删除 `negative`/`中文 日本語 publish`/`packages`/`source`（bin/obj 二进制）/`http-cache`/`dotnet-home` 内可再生二进制与 ELF：4,823 文件，**10.343 GiB** | 写入 `/opt/occtwrap/work/lc41-01/trim-20261229.json`（逐文件 SHA-256）；保留 `feed`、报告、日志与扫描明细 |
+| `/opt/occtwrap/work/lc40-01`（已取代的 preview.25 Linux 矩阵） | 归档后整目录删除：16,310 文件，**1.574 GiB** | 归档至 `evidence-archive-20261229-linux-r50/lc40-01`（15,371 文件，152.35 MiB） |
+| `/opt/occtwrap/work/lp40/workspace/artifacts/candidates/8.0.1-preview.25-linux-lp40`（`lp40` 内已取代的 preview.25 候选；9 包留于 `feeds\8.0.1-preview.25-linux-lp40`） | 归档候选元数据后仅删除该候选子目录：16,502 文件，**2.378 GiB** | 归档至 `evidence-archive-20261229-linux-r50/lp40-candidate-trimmed`（4 文件，1.67 MiB）；**完整保留 `lp40` Linux AST 重放根**（`bindings` 463 TU / 2,778 文件、`discovery.json`、`occt-install`、`reports/runs/lp40`、作者源码）并复核 `source_inventory`（`537F1D3F…`）与 `occt-install`（`837E9695…`）逐字节一致 |
+| `/opt/occtwrap/work/*.log`（已删历史运行的 97 个旧日志） | 归档校验后删除：97 文件，**7.53 MiB** | 归档至 `evidence-archive-20261229-linux-r50/_work-logs-round50`；保留 `lp03`/`lp40`/`lp41`/`lc41-01` 对应的 4 个 `.prepare.log` |
+
+**删后复核与保留：** 已复核 `w54/p54`（`91483968…`）、`g60/g60`（`464BAD88…` 及 `observed_in` 3/3）、`w74/p76`（`source_inventory` 一致、`bindings` 8,572、`occt-install` 7,873、`occt-build` 7,593）、`g81/g81`（`source_inventory` 一致、`bindings` 11,809、`occt-install` 7,859、`occt-build` 7,578）、WSL `lp03`（`837E9695…`）与 `lp40`（`source_inventory` `537F1D3F…` + `bindings` 463 TU / 2,778 文件）、`w107`/`g86`/WSL `lp41` 不可变候选、`ui107-01/02/03`、`regen-compare-p107-r107`、`contract-compare-p107-lp41`、`release-staging-8.0.1-preview.26`、当前进行中的 `preview.27`（`w109`/`c109`/`feeds\8.0.1-preview.27-p109`）及全部锁/工具/归档目录完整无损。**仍保留的可选项（待用户决定）：** 管理员压缩 WSL `ext4.vhdx`（103.12 GiB → 约 58 GiB，可再回收约 45 GiB）、旧版 `feeds\8.0.1-preview.6`–`preview.25`（保留 `preview.4-p70`、`preview.26-*` 与进行中的 `preview.27-p109`，其余约 6.9 GiB）、D180 故障复现证据 `own-20261204-*` / `race-20261204-*`（约 2.93 GiB）、未记明来源的 `session-scripts-20261126`（2.15 GiB）、历史 64 个 `evidence-archive-*`（合计 31.64 GiB，须保留 `evidence-archive-20261124\w80`）、WSL `/opt/occtwrap/build`（468 MiB）。
+
 ### 2026-12-27 第四十九轮：清理仓库残留、preview.25 构建中间产物及已取代的 preview.24/18/16 废弃工作副本
 
 按用户 2026-12-27 要求“清理下旧的编译产物”及 2026-11-25 直接删除授权。删除前核对：Windows 与 WSL 均 0 个活动构建/消费进程；所有目标目录 0 个符号链接/目录联接；`w106`/`g85`/`w105`/`g84`/`w96`/`g76` 与 WSL `lp40`/`lp39` 各自 `feed` 中的 9 个 `.nupkg` 均与 `feeds\8.0.1-preview.*` 逐文件 SHA-256 核验一致；`w106`（复用 `w54/p54` OCCT + `w74/p76` AST）与 `g85`（复用 `g60/g60` OCCT + `g81/g81` AST）的 `bindings/{binding-plan.json,generated-members.json}` 与 `reports/runs/*` 逐文件一致，且两者均非 AST 重放根；WSL `lp40` 为 Linux 全新 Clang 解析根（`replay_ast_run=null`），因此**完整保留 `lp40/bindings` 供后续 Linux AST 重放**，仅修剪其构建中间产物；`w93` 经核验仅剩孤立 `occt-install`（7,873 文件，0 报告/日志）。证据与日志逐文件校验 SHA-256（≥1 MiB 的 `.json`/`.jsonl`/`.step` 无损 gzip 并经解压 SHA-256 复核一致）后归档至 `G:\proCache\OCCT.CSharp.Wrapper\evidence-archive-20261227-round49`（Windows，38,763 文件，1.157 GiB，含 `summary.json` 及各子目录 `manifest.json`/`SHA256SUMS`）与 `G:\proCache\OCCT.CSharp.Wrapper\evidence-archive-20261227-linux-r49`（WSL，15,441 文件，0.300 GiB）；原地修剪目录各写入 `trim-20261227.json`（逐文件大小与 SHA-256）。结构化台账已更新至 [reports/cleanup-20261119-manual.json](../reports/cleanup-20261119-manual.json) 的 `deleted_20261227_round49`。

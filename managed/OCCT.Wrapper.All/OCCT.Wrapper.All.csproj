@@ -2,7 +2,7 @@
   <PropertyGroup>
     <WrapperModule>All</WrapperModule>
     <PackageId>OCCT.Wrapper.All</PackageId>
-    <Description>SWIG-generated OCCT All bindings for .NET 10.</Description>
+    <Description>SWIG-generated OCCT All bindings for .NET 6+, .NET Standard 2.0, and .NET Framework 4.6.2+.</Description>
     <IncludeBuildOutput>false</IncludeBuildOutput>
   </PropertyGroup>
   <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />

@@ -72,6 +72,31 @@ def main() -> int:
     return 0
 
 
+def apply_netstandard_dllimport(cs_dir: Path, namespace: str, module_name: str, bridge: str) -> None:
+    """Use explicit .dll suffix under NETSTANDARD2_0 so .NET Framework LoadLibrary
+    resolves dotted bridge names (Win32 does not append .dll when a name has dots),
+    while keeping the bare bridge name on net6.0+ for Windows/Linux/macOS CoreCLR."""
+    pinvoke_path = cs_dir / f"{namespace}{module_name}PINVOKE.cs"
+    if not pinvoke_path.is_file():
+        raise FileNotFoundError(f"Expected SWIG PINVOKE file is missing: {pinvoke_path}")
+    text = pinvoke_path.read_text(encoding="utf-8")
+    anchor = f"class {namespace}{module_name}PINVOKE {{"
+    if anchor not in text:
+        raise ValueError(f"Unexpected SWIG PINVOKE class header in {pinvoke_path}")
+    const_block = (
+        f"\n#if NETSTANDARD2_0\n"
+        f"  internal const string NativeLibraryName = \"{bridge}.dll\";\n"
+        f"#else\n"
+        f"  internal const string NativeLibraryName = \"{bridge}\";\n"
+        f"#endif\n"
+    )
+    needle = f'DllImport("{bridge}",'
+    if needle not in text:
+        raise ValueError(f"Expected DllImport(\"{bridge}\", ...) entries missing in {pinvoke_path}")
+    updated = text.replace(anchor, anchor + const_block, 1).replace(needle, "DllImport(NativeLibraryName,")
+    pinvoke_path.write_text(updated, encoding="utf-8", newline="\n")
+
+
 def generate(workspace: Path, output: Path, config: dict, discovery: dict, plan: dict, arguments) -> None:
     import os
     workers = getattr(arguments, 'swig_jobs', 1)
@@ -110,6 +135,8 @@ def generate(workspace: Path, output: Path, config: dict, discovery: dict, plan:
             with log.open("wb") as stream:
                 process = subprocess.run(command, cwd=workspace, env=environment, stdout=stream, stderr=subprocess.STDOUT, check=False)
             code = process.returncode
+            if code == 0:
+                apply_netstandard_dllimport(cs, config["namespace"], name, module["bridge"])
         except OSError as failure:
             error = str(failure)
         record = {"command": command, "working_directory": str(workspace), "started_at": started, "finished_at": datetime.now(timezone.utc).isoformat(), "exit_code": code, "log": str(log)}

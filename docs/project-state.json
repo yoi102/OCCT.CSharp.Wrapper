@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-28",
+  "updated_on": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "current_scope": "full_occt_module_and_public_api_coverage",
-  "phase": "preview26_win_x64_desktop_submitted_to_nuget_org_remaining_external_gates_pending",
+  "phase": "preview28_occt_native_subfolder_multi_tfm_desktop_gles_passed_linux_packed_ready_for_nuget_and_lc43_02",
   "implementation_started": true,
-  "next_task_id": "RELEASE-EXTERNAL-GATES",
-  "next_task_condition": "2026-12-28: 8.0.1-preview.26 (MIT + 128x128 packages/icon.png + .nuspec projectUrl/repository/tags metadata) passed 100% of locally runnable 3-platform checks: production Pack, immutable candidate assembly, full consumer matrices (p107/cp107-01 177032/179602, g86/c86-01 176655/179194, lp41/lc41-01 177210/179451 WSLg :0), 5/5 samples s107-01, automated Viewer.Wpf UI ui107-03 (9/9 passed_automated_local_ui; ui107-01/02 idle display-off failures retained), strict REGEN-01 p107 vs r107 (15579/15579 exact bytes), and cross-RID contract compare p107 vs lp41 (status=different), with 0 .cs diffs vs preview.25 and persistent PATH unchanged (archived in reports/preview26-20261228/, 78 files + SHA256SUMS). On 2026-12-28 with explicit owner authorization: pushed main (14dbcba..b2829d5) to origin/main and submitted all 9 win-x64 desktop unsigned MIT preview packages (p107, SHA256 verified) to NuGet.org (owner yoiri via web upload after confirming expired NUGET_API_KEY HTTP 403; 0 pre-submit warnings, icon/license/repo metadata shown; currently in NuGet.org validation/indexing queue). Per-RID release archives, LGPL 2.1 corresponding source, and Windows/Linux CONSUME-02 offline clean-machine kits are staged in G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/. Remaining external/owner gates (not_run / not_authorized): GitHub Prerelease v8.0.1-preview.26 (and GLES/Linux separate release distribution), clean-machine CONSUME-02 execution (Windows Sandbox forbidden), manual Viewer.Wpf UI acceptance, manual CI workflow_dispatch, and NuGet package signing. Bump to 8.0.1-preview.27 per D178 before any future repack.",
+  "next_task_id": "PREVIEW28-PUSH-NUGET-AND-LINUX-LC43-02",
+  "next_task_condition": "2026-12-30-31 (D197): 8.0.1-preview.28 (MIT, dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder deployment with zero native DLLs/SOs in consumer exe root) completed aligned 3-platform Pack & immutable candidates across exact 934 source files (desktop p113 179602 members 9 nupkgs 116.08 MiB ABI E40526D5..., GLES g87 179194 members 9 nupkgs 117.96 MiB ABI AA6B0626..., Linux lp43 179451 members 9 nupkgs 276.38 MiB ABI 031CD975..., 0 unexpected pack warnings across all 27 nupkgs). Desktop passed full sweep cp113-01 (10/10, FDD 177015/179602, SCD 162962, 2708 classified), strict REGEN-01 p113 vs r112 (15579/15579 zero diffs), multi-TFM mtfm113-01 (.NET 6.0-11.0 + 6x Viewer.Wpf + netstandard2.0 dual-host + .NET Framework 4.6.2-4.8.1), samples s113-01 (5/5), and bright-screen automated UI ui113-03 (9/9; idle display-off failures ui113-01/ui113-02 retained). GLES passed full sweep c87-02 (10/10, FDD 176644/179194, SCD 162605, 2671 classified; retained c87-01 upstream Interface_MSG::TDate/Interface_FloatWriter::Convert buffer-overrun failure and isolated in SweepCases.cs RunAlone) and c87-netfx-01 (netstandard2.0 + .NET Framework 4.6.2-4.8.1). Cross-RID contract compare p113 vs lp43 confirmed status=different (0 framework diffs). Linux lc43-01 (WSLg :0) passed collecting (165/165) and 164 functional/occt/native/ checks and timed out at 12h (~89% of FDD sweep, zero regressions vs lc41-01); per owner choice, push main and upload win-x64 desktop 9 packages to NuGet.org now, then follow up full Linux sweep lc43-02 (--timeout-seconds 86400). Evidence archived in reports/preview28-20261230/ (89 files + SHA256SUMS); release staged at G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.28/. CONSUME-02 clean-machine, manual UI, CI workflow_dispatch, signing, and GLES/Linux public feeds remain not_run / not_authorized.",
   "current_summary": {
-    "as_of": "2026-12-28",
-    "development_version": "8.0.1-preview.26",
-    "last_consumer_validated_candidate": "8.0.1-preview.26 (2026-12-27/28, MIT + icon/metadata): p107 win-x64 (cp107-01 177032/179602, s107-01 samples 5/5, ui107-03 automated UI 9/9 passed with ui107-01/02 display-off failures retained, strict REGEN-01 15579/15579 exact bytes; 9/9 unsigned MIT packages submitted to NuGet.org on 2026-12-28, validating/indexing), g86 GLES (c86-01 176655/179194), lp41 linux-x64 (lc41-01 177210/179451, WSLg :0), MIT immutable candidates assembled, local matrices only; previous three-platform candidate 8.0.1-preview.25 (D194, p106/g85/lp40, win-x64 desktop unsigned prerelease live on NuGet.org + GitHub v8.0.1-preview.25)",
+    "as_of": "2026-12-31",
+    "development_version": "8.0.1-preview.28",
+    "last_consumer_validated_candidate": "8.0.1-preview.28 (2026-12-30-31, D197, MIT, dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder): win-x64 desktop p113/cp113-01 (177015/179602) + strict REGEN-01 (p113 vs r112 15579/15579) + mtfm113-01 (.NET 6-11 + 6x Viewer.Wpf + netstandard2.0 + .NET Framework 4.6.2-4.8.1) + s113-01 (5/5) + ui113-03 (9/9); win-x64 GLES g87/c87-02 (176644/179194) + c87-netfx-01; linux-x64 lp43 packed & cross-RID compared (lc43-01 passed collecting 165/165 & 164 functional checks, timed out at 12h ~89%, lc43-02 follow-up queued)",
     "packages": {
       "product_modules": 25,
       "product_packages": 7,
@@ -31,7 +31,7 @@
       "level": "inputs_only"
     },
     "latest_actual": {
-      "desktop_full_pipeline": "p107 2026-12-27: SWIG, native, managed, contract, Pack (9 MIT nupkg with icon.png & repo metadata), feed inspection, immutable candidate 8.0.1-preview.26-p107 (AST replay w74/p76, OCCT install w54/p54), strict REGEN-01 passed (p107 vs r107, 15579/15579 exact bytes); consumer matrix cp107-01, samples s107-01, and automated UI ui107-03 (9/9; ui107-01/02 display-off failures retained) passed (local only)",
+      "desktop_full_pipeline": "p113 2026-12-30 (D197): dual-TFM net6.0;netstandard2.0 + unified occt/native/ subfolder Pack (9 MIT nupkg 116.08 MiB, 0 unexpected pack warnings), immutable candidate 8.0.1-preview.28-p113, strict REGEN-01 p113 vs r112 (15579/15579 zero diffs), cp113-01 full sweep (177015/179602), mtfm113-01 (.NET 6.0-11.0 + 6x Viewer.Wpf + netstandard2.0 + net462/472/48/481), samples s113-01 (5/5), and automated UI ui113-03 (9/9) all passed (local only)",
       "desktop_member_counts": {
         "candidate_public_members": 185393,
         "swig_generated": 179602,
@@ -39,8 +39,10 @@
         "managed_compiled": 179602,
         "excluded": 5791,
         "pending": 0,
-        "runtime_attributed": 177032,
-        "runtime_source": "cp107-01"
+        "runtime_attributed": 177015,
+        "runtime_source": "cp113-01 (full sweep on preview.28 p113; 177015/179602 FDD, 162962/179602 SCD, 2708 classified)",
+        "managed_net6_compiled": 179602,
+        "managed_netstandard20_compiled": 179602
       },
       "previous_full_25_module_swig_generation": "D141"
     },
@@ -57,11 +59,11 @@
       "gc_fault_matrix": "not_run"
     },
     "generator_unit_tests": {
-      "total": 842,
-      "passed": 840,
+      "total": 852,
+      "passed": 850,
       "skipped": 2,
       "failed": 0,
-      "date": "2026-12-27"
+      "date": "2026-12-30"
     },
     "workspace_cache_config": {
       "decision": "D195",
@@ -75,8 +77,10 @@
       "cli_override": "--cache-root"
     },
     "wrapper_license": "MIT (owner decided 2026-12-25, D194; LICENSE + packages/licenses/LICENSE_MIT.txt + THIRD-PARTY-NOTICES.md)",
-    "local_cache": "Repo build residues (75 git-ignored bin/obj/__pycache__ dirs, 14.96 MiB) and G:/proCache/OCCT.CSharp.Wrapper cleaned through Round 49 (2026-12-27, docs/manual-cleanup.md): Windows net freed 88.80 GiB -> G: free 310.77 GiB (333.68 GB), WSL freed 22.60 GiB -> used 54 GiB / 1007 GiB (fstrim done; ext4.vhdx 79.92 GiB awaits optional admin compact), persistent PATH unchanged; trimmed preview.25 intermediates/binaries (w106, g85, cp106-01, c85-01, s106-01, WSL lp40 keeping bindings as Linux AST replay root, WSL lc40-01), archived & removed superseded preview.24/18/16 dirs (w105, g84, cp105-02, c84-01, s105-01, ui105-01, regen-compare-p105-r105, contract-compare-p105-lp39-02, contract-compare-p106-lp40, w96, g76, cp95-12, w93, WSL lp39, WSL lc39-07, 89 obsolete root logs); keep verified reuse chain (w54, w74, g60, g81, WSL lp03, WSL lp40), current 8.0.1-preview.25 three-platform MIT immutable candidates/reports, feeds/*, evidence-archive-*, D180 evidence, tools, third-party, deps-20261119-02, and toolchain qualification dirs",
+    "local_cache": "Cleaned through Rounds 52-54 (2026-12-30, docs/manual-cleanup.md): Round 52 freed 90.482 GiB (superseded preview.27 work dirs, retaining feeds/8.0.1-preview.27-p111); Round 53 freed 128.007 GiB (superseded p112 series & verified r112 after archiving reports); Round 54 WSL archived & removed superseded lp42. Active preview.28 artifacts retained: w113, cp113-01, c116, s113-01, ui113-01..03, g87, c87-01..02, WSL lp43/lc43-01, feeds/8.0.1-preview.28-*, contract-compare-p113-lp43, regen-compare-p113-r112, release-staging-8.0.1-preview.28.",
     "next": [
+      "D197 (8.0.1-preview.28, 2026-12-30-31): dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder (0 native DLLs/SOs in consumer exe root) packed on all 3 platforms (p113/g87/lp43, 852 unit tests, 0 unexpected pack warnings); desktop (cp113-01 177015/179602, strict REGEN-01 15579/15579, mtfm113-01, s113-01 5/5, ui113-03 9/9) and GLES (c87-02 176644/179194, c87-netfx-01) fully passed; cross-RID p113 vs lp43 status=different; Linux lc43-01 passed collecting 165/165 & 164 functional checks and timed out at 12h (~89%) -> push main & upload win-x64 desktop 9 packages to NuGet.org first per user choice, then follow up lc43-02 (--timeout-seconds 86400)",
+      "D196 (8.0.1-preview.27, 2026-12-29): dual-base net6.0;netstandard2.0 supporting .NET 6-11, .NET Standard 2.0/2.1, and 64-bit .NET Framework 4.6.2-4.8.1 implemented and verified on win-x64 desktop (851 unit tests, p111 179602 members native/net6.0/netstandard2.0, mtfm111-03 6/6 .NET + 6x Viewer.Wpf, mtfm111-netfx-01 netstandard2.0 dual-host + 4/4 .NET Framework incl. no-RID auto-deploy/explicit RID/7 negatives/x86 guard, s111-01 5/5 samples, PATH unchanged, archived in reports/preview27-20261229/); remaining for preview.27: win-x64 GLES, linux-x64, strict REGEN-01, UI, CONSUME-02, CI, signing, public release",
       "D194 (8.0.1-preview.25, 2026-12-26): MIT license + LGPL 2.1/third-party compliance + strict REGEN-01 modules.cmake fix implemented and locally verified across ALL 3 platforms (834 unit tests, p106/cp106-01 177027/179602 + strict REGEN-01 15579/15579 + s106-01 5/5 + ui106-01 9/9, g85/c85-01 176652/179194, lp40/lc40-01 177210/179451 WSLg :0, contract-compare-p106-lp40-02 status=different, 27/27 MIT nupkgs verified, 0 .cs diffs vs preview.24, PATH unchanged); archived in reports/d194-20261225/; only external/owner release gates in docs/release-checklist.md remain open",
       "FULL-05 D193 (8.0.1-preview.24, 2026-12-25): all 7 registered items implemented, tested (832 unit tests: 830 passed, 2 skipped), packed with immutable candidates, and verified via local consumer matrices on all 3 platforms (p105/cp105-02 177008/179602 + s105-01 5/5 + ui105-01 9/9, g84/c84-01 176654/179194, lp39/lc39-07 177209/179451 WSLg :0); archived in reports/full05-20261224/; Cross-RID contract comparison p105 vs lp39 confirmed status=different; strict REGEN-01 compare-generation p105 vs r105 proved 15578/15579 .cs/.cxx/.props exact byte match but returned status=failed due to 50 per-run absolute include paths in modules.cmake; Round 46 cleanup archived and removed superseded preview.23 and failed intermediate workspaces",
       "External / owner-only release gates still open (see docs/release-checklist.md): clean-machine verification CONSUME-02 (Windows Sandbox forbidden); manual human UI acceptance of Viewer.Wpf; manual CI workflow_dispatch run; LGPL corresponding-source release asset assembly; signing and public release authorization (wrapper MIT license, LGPL 2.1 corresponding-source plan, per-RID policy, strict REGEN-01 modules.cmake fix, and 3-platform MIT preview.25 builds/matrices are all completed in D194)",
@@ -88,7 +92,343 @@
       "FULL-03 SafeReferences attribute callbacks, driver NewEmpty, XML AddNamespace timing"
     ],
     "toolchain": "win-x64 lock re-frozen on 2026-12-11 via the vs_servicing_update migration (D185) after a Visual Studio update; SDK 10.0.402 and all compilers unchanged",
-    "latest_packed": "8.0.1-preview.26 (2026-12-27/28, three-platform MIT + icon/metadata): desktop p107/cp107-01 (177032/179602, strict REGEN-01 15579/15579 exact bytes, s107-01 5/5, ui107-03 9/9 passed with ui107-01/02 display-off failures retained, candidate 8.0.1-preview.26-p107), GLES g86/c86-01 (176655/179194, candidate 8.0.1-preview.26-gles-g86), linux-x64 lp41/lc41-01 (177210/179451, WSLg :0, candidate 8.0.1-preview.26-linux-lp41); all three consumer matrices passed on first try (local only, 0 .cs diffs vs preview.25); release archives & CONSUME-02 kits staged at G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.26/"
+    "latest_packed": "8.0.1-preview.28 (2026-12-30-31, D197, MIT, dual-base net6.0;netstandard2.0 + unified occt/native/): desktop p113 (116.08 MiB), GLES g87 (117.96 MiB), linux-x64 lp43 (276.38 MiB), all 3 aligned on exact 934 source files",
+    "target_frameworks": {
+      "decision": "D196",
+      "package_frameworks": [
+        "net6.0",
+        "netstandard2.0"
+      ],
+      "supported_consumers": [
+        "net6.0",
+        "net7.0",
+        "net8.0",
+        "net9.0",
+        "net10.0",
+        "net11.0",
+        "netstandard2.0",
+        "netstandard2.1",
+        "net462",
+        "net47",
+        "net471",
+        "net472",
+        "net48",
+        "net481"
+      ],
+      "external_nuget_dependencies": {
+        "net6.0": [],
+        "netstandard2.0": [
+          "OCCT.Wrapper.Modeling -> System.Memory 4.5.5"
+        ]
+      },
+      "frozen_build_sdk": "10.0.402"
+    }
+  },
+  "preview28_occt_native_three_platform": {
+    "date": "2026-12-31",
+    "decision": "D197",
+    "version": "8.0.1-preview.28",
+    "wrapper_license": "MIT",
+    "frameworks": [
+      "net6.0",
+      "netstandard2.0"
+    ],
+    "native_layout": "native/<rid>/ in .nupkg deployed via build/+buildTransitive/ .targets into occt/native/ (0 native binaries in consumer exe root)",
+    "status": "passed_local_desktop_gles_full_and_linux_pack_cross_rid_lc43_02_followup_queued",
+    "development_status": "implemented",
+    "evidence_archive": "reports/preview28-20261230/",
+    "release_staging": "G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.28/",
+    "generator_unit_tests": {
+      "total": 852,
+      "passed": 850,
+      "skipped": 2,
+      "failed": 0
+    },
+    "source_files_aligned_across_3_platforms": 934,
+    "win_x64_desktop": {
+      "build_run": "p113",
+      "source_fingerprint": "589B8CBC9EC0ED09D9A77E24FDA9EE528F516BF67AF27A34A0534FC2E9746A8B",
+      "abi_fingerprint": "E40526D59B8B35808CAD4B23719B125130E3B4CDBE531B321B1E0E40D601361A",
+      "pack_status": "packed",
+      "package_inspection": "package_contents_checked",
+      "packages_count": 9,
+      "total_nupkg_mib": 116.08,
+      "unexpected_pack_warnings": 0,
+      "native_complete_members": 179602,
+      "managed_net6_complete_members": 179602,
+      "managed_netstandard20_complete_members": 179602,
+      "complete_variants": 193161,
+      "pending": 0,
+      "candidate": "G:/proCache/OCCT.CSharp.Wrapper/w113/workspace/artifacts/candidates/8.0.1-preview.28-p113",
+      "feed_backup": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.28-p113",
+      "consumer_sweep": {
+        "run": "cp113-01",
+        "status": "passed_local_matrix_only",
+        "cases_passed": "10/10",
+        "fdd_runtime_members": 177015,
+        "fdd_runtime_variants": 190453,
+        "scd_runtime_members": 162962,
+        "scd_runtime_variants": 174104,
+        "not_observed_classified": 2708,
+        "wrapper_gap": 6,
+        "open": 52,
+        "root_native_leaks": 0,
+        "path_unchanged": true
+      },
+      "regen_01": {
+        "run": "regen-compare-p113-r112",
+        "left": "p113",
+        "right": "r112",
+        "status": "passed",
+        "files_compared": 15579,
+        "differences": 0,
+        "prior_diff_retained": "regen-compare-p112-r112 (25 _wrap.cxx OcctWrapperAbiFingerprint-only diffs after 1-line Test-MultiTfmConsumers.py edit, 0 non-ABI diffs)"
+      },
+      "multi_tfm": {
+        "run": "mtfm113-01",
+        "status": "passed_local_multi_tfm_matrix",
+        "modern_net": [
+          "net6.0",
+          "net7.0",
+          "net8.0",
+          "net9.0",
+          "net10.0",
+          "net11.0"
+        ],
+        "viewer_wpf_tfms": 6,
+        "netstandard20": "passed (net48 + net10.0 hosts)",
+        "netframework": [
+          "net462",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "path_unchanged": true
+      },
+      "samples": "s113-01 passed_build_provenance_and_console_runtime (5/5)",
+      "automated_ui": {
+        "run": "ui113-03",
+        "status": "passed_automated_local_ui",
+        "cases": "9/9",
+        "viewer_sha256": "25cdd9c6d73f4c7d6f9e214a82355a488a89dd2f3455b31f3a851c17c5da082e",
+        "prior_failures_retained": [
+          "ui113-01 (intermediate bin path + display-off)",
+          "ui113-02 (overnight display-off white capture)"
+        ],
+        "path_unchanged": true
+      }
+    },
+    "win_x64_gles": {
+      "build_run": "g87",
+      "source_fingerprint": "589B8CBC9EC0ED09D9A77E24FDA9EE528F516BF67AF27A34A0534FC2E9746A8B",
+      "abi_fingerprint": "AA6B062696A3D01ED9AFEF601598BC572BEC085BD63989534941354820607D4F",
+      "pack_status": "packed",
+      "packages_count": 9,
+      "total_nupkg_mib": 117.96,
+      "unexpected_pack_warnings": 0,
+      "native_complete_members": 179194,
+      "managed_net6_complete_members": 179194,
+      "managed_netstandard20_complete_members": 179194,
+      "complete_variants": 192728,
+      "candidate": "G:/proCache/OCCT.CSharp.Wrapper/g87/workspace/artifacts/candidates/8.0.1-preview.28-gles-g87",
+      "feed_backup": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.28-gles-g87",
+      "consumer_sweep": {
+        "run": "c87-02",
+        "status": "passed_local_matrix_only",
+        "cases_passed": "10/10",
+        "fdd_runtime_members": 176644,
+        "fdd_runtime_variants": 190057,
+        "scd_runtime_members": 162605,
+        "scd_runtime_variants": 173722,
+        "not_observed_classified": 2671,
+        "wrapper_gap": 6,
+        "open": 45,
+        "prior_failure_retained": "c87-01 (168/169 passed; part-059243 hit upstream OCCT Interface_MSG::TDate/Interface_FloatWriter::Convert buffer overrun into 5-byte managed UTF-8 buffer -> isolated in SweepCases.cs RunAlone per D193 precedent)",
+        "path_unchanged": true
+      },
+      "netfx_and_netstandard": {
+        "run": "c87-netfx-01",
+        "status": "passed_local_multi_tfm_matrix",
+        "path_unchanged": true
+      }
+    },
+    "linux_x64": {
+      "build_run": "lp43",
+      "source_fingerprint": "D2FEDC61D28C0A404C5F02A1EA22B165B773DCD7F5FC92770F45DDFED98A3DF8",
+      "abi_fingerprint": "031CD975415B10684583ED282957A46997E6ABF447768F1C0A9AA0DF96601E7D",
+      "pack_status": "packed",
+      "packages_count": 9,
+      "total_nupkg_mib": 276.38,
+      "unexpected_pack_warnings": 0,
+      "native_complete_members": 179451,
+      "managed_net6_complete_members": 179451,
+      "managed_netstandard20_complete_members": 179451,
+      "complete_variants": 193041,
+      "candidate": "/opt/occtwrap/work/lp43/workspace/artifacts/candidates/8.0.1-preview.28-linux-lp43",
+      "feed_backup": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.28-linux-lp43",
+      "prior_superseded_build": "lp42 (had 1 extra untracked 103-byte 'occt' diag file; removed and rebuilt cleanly as lp43 matching exact 934 source files)",
+      "cross_rid_contract_compare": {
+        "run": "contract-compare-p113-lp43",
+        "status": "different",
+        "framework_diffs": 0
+      },
+      "consumer_matrix": {
+        "run": "lc43-01",
+        "status": "timed_out_at_12h_partial_89pct",
+        "collecting": "passed (165/165)",
+        "functional_and_occt_native_checks": "passed",
+        "sweep_parts_completed": 582,
+        "note": "Steps 1-11 process_ended counts matched lc41-01 to single digit (zero regressions); WSL /wsl-capture-crash pipe added ~3.3s/crash hitting default 43200s limit. Per owner choice, lc43-02 (--timeout-seconds 86400) queued after win-x64 NuGet.org upload."
+      }
+    },
+    "manual_ui": "not_run",
+    "clean_machine": "not_run",
+    "ci": "not_run",
+    "signing": "not_run",
+    "public_release": "authorized_for_win_x64_desktop_nuget_org_pending_upload"
+  },
+  "preview27_multi_tfm_win_x64": {
+    "date": "2026-12-29",
+    "decision": "D196",
+    "version": "8.0.1-preview.27",
+    "wrapper_license": "MIT",
+    "frameworks": [
+      "net6.0",
+      "netstandard2.0"
+    ],
+    "status": "passed_local_win_x64_desktop_multi_tfm_matrix_and_samples",
+    "development_status": "implemented",
+    "evidence_archive": "reports/preview27-20261229/",
+    "generator_unit_tests": {
+      "total": 851,
+      "passed": 849,
+      "skipped": 2,
+      "failed": 0
+    },
+    "prior_failures_retained": {
+      "p109_and_netfx109_01": "DllNotFoundException (0x8007007E) on .NET Framework 4.8 because Win32 LoadLibraryExW does not append .dll to dotted names; live WSL probe also confirmed Linux CoreCLR does not strip .dll -> fixed via #if NETSTANDARD2_0 NativeLibraryName",
+      "p110_w110": "Interrupted at 2h01m31s by host server restart (0x40010004); cleanly restarted as w111/p111",
+      "mtfm111_01": "tests/Production.Consumer failed net6.0 compile due to 6 .NET 7+ test-harness APIs (nint.Size, Stream.ReadExactly, CS8604); fixed in test harness only",
+      "mtfm111_02": "Host C:/Program Files/dotnet/packs/Microsoft.{NETCore,WindowsDesktop}.App.Ref/{8.0.32,9.0.21} missing data/FrameworkList.xml; handled cleanly via process-scoped NetCoreTargetingPackRoot in Test-MultiTfmConsumers.py"
+    },
+    "win_x64_desktop": {
+      "build_run": "p111",
+      "duration": "2h25m58s",
+      "source_fingerprint": "12168D69E82BE7D8B9E1DF8DCBA41A59D7065BDCFCC23365893D9A8E8D577237",
+      "abi_fingerprint": "A343E93A64B60FEDB9AD7EE2425F934CDF189DC44AEAAC7FE88728B06C268DCC",
+      "pack_status": "packed",
+      "package_inspection": "package_contents_checked",
+      "packages_count": 9,
+      "total_nupkg_mib": 116.07,
+      "candidate_public_members": 185393,
+      "native_complete_members": 179602,
+      "managed_net6_complete_members": 179602,
+      "managed_netstandard20_complete_members": 179602,
+      "complete_variants": 193161,
+      "excluded_members": 5791,
+      "pending": 0,
+      "native_warnings": 853,
+      "managed_warnings_two_tfms": 40,
+      "package_warnings": 0,
+      "candidate": "G:/proCache/OCCT.CSharp.Wrapper/w111/workspace/artifacts/candidates/8.0.1-preview.27-p111",
+      "feed_backup": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.27-p111",
+      "modern_net_matrix": {
+        "run": "mtfm111-03",
+        "status": "passed_all_6_modern_net_tfms_and_wpf",
+        "sdk_10": "10.0.402",
+        "sdk_11": "11.0.101",
+        "frameworks": {
+          "net6.0": {
+            "runtime": ".NET 6.0.36",
+            "fdd": "168/168",
+            "scd": "168/168",
+            "collecting": "168/168",
+            "negatives": "7/7",
+            "viewer_wpf": "net6.0-windows passed_build_and_provenance"
+          },
+          "net7.0": {
+            "runtime": ".NET 7.0.20",
+            "fdd": "168/168",
+            "scd": "168/168",
+            "collecting": "168/168",
+            "negatives": "7/7",
+            "viewer_wpf": "net7.0-windows passed_build_and_provenance"
+          },
+          "net8.0": {
+            "runtime": ".NET 8.0.34 / 8.0.32",
+            "fdd": "168/168",
+            "scd": "168/168",
+            "collecting": "168/168",
+            "negatives": "7/7",
+            "viewer_wpf": "net8.0-windows passed_build_and_provenance"
+          },
+          "net9.0": {
+            "runtime": ".NET 9.0.23 / 9.0.21",
+            "fdd": "168/168",
+            "scd": "168/168",
+            "collecting": "168/168",
+            "negatives": "7/7",
+            "viewer_wpf": "net9.0-windows passed_build_and_provenance"
+          },
+          "net10.0": {
+            "runtime": ".NET 10.0.16 / 10.0.13",
+            "fdd": "168/168",
+            "scd": "168/168",
+            "collecting": "168/168",
+            "negatives": "7/7",
+            "viewer_wpf": "net10.0-windows passed_build_and_provenance"
+          },
+          "net11.0": {
+            "runtime": ".NET 11.0.1",
+            "fdd": "168/168",
+            "scd": "168/168",
+            "collecting": "168/168",
+            "negatives": "7/7",
+            "viewer_wpf": "net11.0-windows passed_build_and_provenance"
+          }
+        }
+      },
+      "netstandard_and_netframework_matrix": {
+        "run": "mtfm111-netfx-01",
+        "status": "passed_local_multi_tfm_matrix",
+        "sdk": "10.0.402",
+        "netstandard20": {
+          "status": "passed",
+          "hosts": {
+            "net48": "passed (.NET Framework 4.8.9363.0, volume=6000.0;min=5.000000;evals=2;step=15416, netstandard20-汉字.step 350 ents)",
+            "net10.0": "passed (.NET 10.0.16, volume=6000.0;min=5.000000;evals=2;step=15416, netstandard20-汉字.step 350 ents)"
+          }
+        },
+        "netframework": {
+          "net462": {
+            "no_rid_x64": "passed 10/10 (.NET Framework 4.8.9363.0, 64-bit, provenance)"
+          },
+          "net472": {
+            "no_rid_x64": "passed 10/10 (.NET Framework 4.8.9363.0, 64-bit, provenance)"
+          },
+          "net48": {
+            "no_rid_x64": "passed 10/10",
+            "explicit_rid_win_x64": "passed 10/10",
+            "negatives": "7/7 (real x86 DLL)",
+            "x86_build_guard": "passed_rejected_x86"
+          },
+          "net481": {
+            "no_rid_x64": "passed 10/10 (.NET Framework 4.8.9363.0, 64-bit, provenance)"
+          }
+        }
+      },
+      "samples": "s111-01 passed_build_provenance_and_console_runtime (5/5 build/provenance, 4/4 console run)",
+      "path_unchanged": true
+    },
+    "win_x64_gles": "not_run",
+    "linux_x64": "not_run",
+    "regen_01": "not_run",
+    "automated_ui": "not_run",
+    "manual_ui": "not_run",
+    "clean_machine": "not_run",
+    "ci": "not_run",
+    "signing": "not_run",
+    "public_release": "not_authorized"
   },
   "preview26_icon_metadata_three_platform": {
     "date": "2026-12-28",

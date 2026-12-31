@@ -79,7 +79,16 @@ internal static class XdeCases
             finally { application.Close(document); }
         }
         byte[] start = new byte[5];
-        using (FileStream stream = File.OpenRead(path)) stream.ReadExactly(start);
+        using (FileStream stream = File.OpenRead(path))
+        {
+            int offset = 0;
+            while (offset < start.Length)
+            {
+                int read = stream.Read(start, offset, start.Length - offset);
+                Require.True(read > 0, $"The {format} file ended after {offset} bytes.");
+                offset += read;
+            }
+        }
         Require.True((format == "XmlXCAF") == start.AsSpan().SequenceEqual("<?xml"u8), $"The {format} file starts with {Convert.ToHexString(start)}.");
         using var reopened = new Handle_TDocStd_Document();
         var status = application.Open(nativePath, reopened);

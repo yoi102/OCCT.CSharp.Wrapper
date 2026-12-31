@@ -1,6 +1,6 @@
 # AI 开发规则
 
-本文件适用于整个仓库。项目使用 SWIG 封装 OCCT，首期为 `net10.0`、Windows x64。2026-10-24 用户明确要求“OCCT的全部模块都弄到swig做成C#的包装器，要全部覆盖”。这是当前开发目标，覆盖此前有限模块计划的完成结论。已允许本机生成、编译和测试；干净系统、CI 和发布状态仍分别记录。实际状态以 docs/progress.md 为准。
+本文件适用于整个仓库。项目使用 SWIG 封装 OCCT，当前支持双目标框架基线 **`net6.0;netstandard2.0`**（覆盖 `.NET 6 / 7 / 8 / 9 / 10 / 11`、`.NET Standard 2.0 / 2.1` 与 64 位 `.NET Framework 4.6.2–4.8.1`，见 D196），首期 RID 为 Windows x64（`win-x64`）。2026-10-24 用户明确要求“OCCT的全部模块都弄到swig做成C#的包装器，要全部覆盖”，2026-12-28–29 用户进一步要求支持 `.NET 6/7/8/9/11`、`.NET Standard` 与 `.NET Framework`。已允许本机生成、编译和测试；干净系统、CI 和发布状态仍分别记录。实际状态以 docs/progress.md 为准。
 
 ## 进入仓库时
 
@@ -17,11 +17,11 @@
 ## 固定技术边界
 
 - SWIG C# 后端生成代理、P/Invoke、C++ wrapper；bridge 为普通 C++，不使用 C++/CLI。
-- 目标仅 `net10.0`，不加入 .NET Framework TFM、Developer Pack、packages.config。
+- 目标框架为双基线 **`net6.0;netstandard2.0`**（D196）：`lib/net6.0/` 服务 `.NET 6–11+`（零外部 NuGet 依赖，裸 P/Invoke 库名兼容 Windows/Linux/macOS CoreCLR）；`lib/netstandard2.0/` 服务 `.NET Standard 2.0 / 2.1` 类库与 64 位 `.NET Framework 4.6.2–4.8.1`（仅 `OCCT.Wrapper.Modeling` 在 `netstandard2.0` 依赖 `System.Memory 4.5.5`，并通过 `#if NETSTANDARD2_0` `.dll` `NativeLibraryName` 与 `build/`+`buildTransitive/` `.targets` 自动部署 `win-x64` 原生库与 `x86` 拦截）。继续使用冻结的 `.NET SDK 10.0.402` 构建，不引入旧式 `packages.config`、非 SDK 风格项目或单独安装 .NET Framework Developer Pack。
 - 首期 RID 仅 `win-x64`；Linux、macOS、ARM64 是未来目标，不等于已支持。
 - 用户明确要求不要使用 Windows Sandbox。禁止启动或依赖它；以本机隔离目录、PackageReference 和实际发布输出验证，干净系统验证未执行时单列记录，不自动视作通过。
 - 用户此前的“暂不进入 P2”已由全部开发授权覆盖，后来“你可以用本机验证”恢复本机生成、编译、测试、打包和包消费。继续全部开发与适用本机检查；不自动执行干净系统、CI、签名或公共发布。实现状态与验证状态分开，历史通过不能冒充新源码通过。
-- Wrapper 版本前三段与冻结的 OCCT 正式版一致，后缀为 `-preview.N`，N 从 1 递增。当前最新通过三平台全量本机消费矩阵的 MIT 候选为 **`8.0.1-preview.26`**（2026-12-27–28，`e236512` 新增 128×128 包图标 `packages/icon.png` 与 `.nuspec` 仓库元数据；桌面 `p107`/`cp107-01` 177,032/179,602 + 示例 `s107-01` 5/5 + 严格 REGEN-01 `p107` vs `r107` 15,579/15,579 零差异，自动 UI `ui107-03` 9/9 通过（`ui107-01`/`ui107-02` 熄屏白屏失败记录保留）；GLES `g86`/`c86-01` 176,655/179,194；Linux `lp41`/`lc41-01` 177,210/179,451 WSLg `:0`；跨 RID 契约比对 `p107` vs `lp41`；全部 27 个 `.nupkg` 通过图标/元数据/MIT 校验且 `.cs` 较 `preview.25` 零差异；证据归档 `reports/preview26-20261228/`，发布/干净机验收包整理于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.26\`；2026-12-28 经所有者授权已推送 `main`（`b2829d5`）并将 `win-x64` 桌面版 9 个未签名 MIT 预览包提交至 NuGet.org（账号 `yoiri`，进入后台验证与索引队列），GitHub Prerelease `v8.0.1-preview.26` 及 GLES/Linux 公开分发尚未授权执行；后续任何修改重新打包须按 D178 递增至 `8.0.1-preview.27`）；上一套三平台 MIT 候选为 **`8.0.1-preview.25`**（D194，`p106`/`g85`/`lp40`，`reports/d194-20261225/`，其 `win-x64` 桌面 9 个未签名 MIT 预览包已于 2026-12-27 经所有者授权发布至 NuGet.org 与 GitHub Prerelease `v8.0.1-preview.25`）；更早候选为 `8.0.1-preview.24`（D193，FULL-05）、`8.0.1-preview.23`（D190–D192）与 `8.0.1-preview.22`（D189）；preview.19 只有桌面包 p99，cp99-01 失败，已被取代（D186）；ABI 指纹变化必须递增 N（D178）。新版本同步生产配置/项目/消费者/示例，不改写历史 Bootstrap 报告和旧包。
+- Wrapper 版本前三段与冻结的 OCCT 正式版一致，后缀为 `-preview.N`，N 从 1 递增。当前最新完成全量多框架与 `occt/native/` 统一子目录部署本地验证的 MIT 候选为 **`8.0.1-preview.28`**（D197，2026-12-30–31，双基线 `net6.0;netstandard2.0` + 统一 `occt/native/` 子目录部署，exe 根目录零原生库泄漏；三平台对齐同一 934 份冻结源码：桌面 `p113` 179,602 成员三侧归因 / 9 包 116.08 MiB / ABI `E40526D5…`、`cp113-01` 177,015/179,602、严格 `REGEN-01` `p113` vs `r112` 15,579/15,579 零差异、`mtfm113-01` `.NET 6–11` + 6× `Viewer.Wpf` + `netstandard2.0` 双宿主 + `.NET Framework 4.6.2–4.8.1` 全过、示例 `s113-01` 5/5、自动 UI `ui113-03` 9/9（保留夜间熄屏失败 `ui113-01`/`ui113-02`）；GLES `g87` 179,194 成员三侧归因 / 9 包 117.96 MiB / ABI `AA6B0626…`、`c87-02` 176,644/179,194（保留 `c87-01` 失败记录并补 `RunAlone`）、`c87-netfx-01` 全过；Linux `lp43` 179,451 成员三侧归因 / 9 包 276.38 MiB / ABI `031CD975…`、跨 RID 契约比对 `p113` vs `lp43` 确认 `status=different`；Linux 消费矩阵 `lc43-01` WSLg `:0` 通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 校验、在 12h 超时线处完成约 89% 扫描，完整重跑 `lc43-02` 按用户指示安排为后续项；持久 PATH 不变；证据归档 `reports/preview28-20261230/`，发布暂存 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.28\`；干净机 `CONSUME-02`、人工 UI、CI、签名与 GLES/Linux 公开分发尚未执行或未授权）。先前候选 `8.0.1-preview.27`（D196，`p111` 桌面多框架验证）、`8.0.1-preview.26`（`p107`/`g86`/`lp41`，`win-x64` 桌面 9 包已提交 NuGet.org）、`8.0.1-preview.25`（D194，已发布 NuGet.org 与 GitHub Prerelease `v8.0.1-preview.25`）、`8.0.1-preview.24`（D193，FULL-05）保留不变；ABI 指纹变化必须递增 N（D178）。新版本同步生产配置/项目/消费者/示例，不改写历史 Bootstrap 报告和旧包。
 - 全量分母必须联合 `adm/MODULES` 与源码 `PACKAGES.cmake`；包括 Draw、渲染后端、第三方集成及未列入 adm 的目标。输入配置、生成、双侧编译、打包、运行分别统计。缺少模块和不支持的公开 API 继续作为待办，不以排除表或原有 30 项任务通过宣布全量完成。共享后端源与 DRAWEXE 可执行程序按实际形态处理，不伪造重复 C# 类型或 DLL。
 - OCCT 文档基线为 8.0.1，SWIG 文档基线为 4.5.1，版本坐标读 [.doc/references/upstream-baseline.json](.doc/references/upstream-baseline.json)。它不是已验证的构建锁。
 - 实施冻结前核实官方最新正式版；如更新，统一修改版本组并重跑适用 Gate。不要把历史查询当作永久最新，也不要在构建中浮动获取 latest。
@@ -29,7 +29,7 @@
 - 一个产品模块一个托管程序集及对应 bridge；原生 Toolkit、第三方文件、资源均唯一归属，不建携带全部 native 的大包。
 - NuGet 包是分发单位，不等于模块：2026-11-19 用户确认把对外的包合并为 7 个产品包（Modeling、Visualization、Rendering、OCAF、DataExchange、IVtk、Draw）加 Essentials、All 两个元包。分组写在生成配置的 `nuget_package`，包间依赖由模块依赖推导；不得为减少包数合并程序集或 bridge，也不得让一个文件出现在两个包里。
 - 类型唯一拥有者，跨模块使用 `%import`；同时验证 C# internal 访问、继承转换和指针辅助成员，不能仅凭 SWIG 生成成功宣布拆包成功。
-- 使用 `lib/net10.0`、`runtimes/<rid>/native` 的标准 NuGet 结构。托管包和程序集依赖无环，禁止重复打包解决依赖环。
+- 使用 `lib/net6.0`、`lib/netstandard2.0`、`native/<rid>/`（通过 `build/`+`buildTransitive/` `.targets` 统一部署至消费输出目录的 `occt/native/`，保持 exe 根目录零原生库泄漏，D197）、`contentFiles/any/any/occt`、`build/`、`buildTransitive/` 的 NuGet 结构。托管包和程序集依赖无环，禁止重复打包解决依赖环。
 
 ## 实施工作循环
 

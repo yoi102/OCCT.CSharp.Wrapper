@@ -5,11 +5,32 @@ using System.Security.Cryptography;
 using System.Text.Json;
 
 // Read metadata as data. Never Assembly.Load, execute initializers or invoke P/Invoke.
-if (args.Length < 2) throw new ArgumentException("Usage: ManagedContract <new-report.json> <assembly.dll> [...]");
-string output = Path.GetFullPath(args[0]);
+string? requiredFramework = null;
+int argIndex = 0;
+if (args.Length >= 2 && args[0] == "--framework")
+{
+    requiredFramework = args[1];
+    argIndex = 2;
+}
+if (args.Length - argIndex < 2)
+    throw new ArgumentException("Usage: ManagedContract [--framework <tfm>] <new-report.json> <assembly.dll> [...]");
+string[] allowedTargetFrameworks = requiredFramework is null
+    ? [".NETCoreApp,Version=v6.0", ".NETCoreApp,Version=v7.0", ".NETCoreApp,Version=v8.0", ".NETCoreApp,Version=v9.0", ".NETCoreApp,Version=v10.0", ".NETCoreApp,Version=v11.0", ".NETStandard,Version=v2.0"]
+    : [requiredFramework switch
+    {
+        "net6.0" => ".NETCoreApp,Version=v6.0",
+        "net7.0" => ".NETCoreApp,Version=v7.0",
+        "net8.0" => ".NETCoreApp,Version=v8.0",
+        "net9.0" => ".NETCoreApp,Version=v9.0",
+        "net10.0" => ".NETCoreApp,Version=v10.0",
+        "net11.0" => ".NETCoreApp,Version=v11.0",
+        "netstandard2.0" => ".NETStandard,Version=v2.0",
+        _ => throw new ArgumentException("Unsupported --framework value: " + requiredFramework),
+    }];
+string output = Path.GetFullPath(args[argIndex]);
 if (File.Exists(output)) throw new IOException("Use a new contract report path.");
 var assemblies = new SortedDictionary<string, object>(StringComparer.Ordinal);
-foreach (string input in args.Skip(1))
+foreach (string input in args.Skip(argIndex + 1))
 {
     string path = Path.GetFullPath(input);
     using FileStream stream = File.OpenRead(path);
@@ -21,10 +42,11 @@ foreach (string input in args.Skip(1))
         throw new BadImageFormatException("Expected a platform-neutral IL wrapper assembly.", path);
     MetadataReader reader = pe.GetMetadataReader();
     if (!reader.IsAssembly) throw new BadImageFormatException("Expected an assembly, not a netmodule.", path);
-    var contract = new Contract(reader);
+    var contract = new Contract(reader, allowedTargetFrameworks);
     AssemblyDefinition definition = reader.GetAssemblyDefinition();
     string name = reader.GetString(definition.Name);
-    if (!assemblies.TryAdd(name, new { path, sha256 = hash, name, version = definition.Version.ToString(), rows = contract.Read(),
+    var rows = contract.Read();
+    if (!assemblies.TryAdd(name, new { path, sha256 = hash, name, version = definition.Version.ToString(), target_framework = contract.ObservedTargetFramework, rows,
         binding_evidence = BindingEvidence.Read(pe, reader, contract.Member) }))
         throw new InvalidOperationException("Duplicate assembly identity: " + name);
 }
@@ -35,9 +57,10 @@ using (var stream = new FileStream(output, FileMode.CreateNew, FileAccess.Write,
         runtime = "not_run" }, new JsonSerializerOptions { WriteIndented = true });
 return 0;
 
-internal sealed class Contract(MetadataReader reader) : ISignatureTypeProvider<string, object?>
+internal sealed class Contract(MetadataReader reader, string[] allowedTargetFrameworks) : ISignatureTypeProvider<string, object?>
 {
     private readonly SortedDictionary<string, string> rows = new(StringComparer.Ordinal);
+    internal string? ObservedTargetFramework { get; private set; }
     private static string Json(object value) => JsonSerializer.Serialize(value);
     private string Blob(BlobHandle handle) => handle.IsNil ? "" : Convert.ToHexString(reader.GetBlobBytes(handle));
     private string Text(StringHandle handle) => reader.GetString(handle);
@@ -49,15 +72,18 @@ internal sealed class Contract(MetadataReader reader) : ISignatureTypeProvider<s
     {
         var assembly = reader.GetAssemblyDefinition();
         var attributes = Attributes(assembly.GetCustomAttributes());
-        bool net10 = false;
+        string? observedFramework = null;
         foreach (var handle in assembly.GetCustomAttributes())
         {
             var attribute = reader.GetCustomAttribute(handle);
             if (!Member(attribute.Constructor).Contains("System.Runtime.Versioning.TargetFrameworkAttribute::.ctor", StringComparison.Ordinal)) continue;
             var value = reader.GetBlobReader(attribute.Value);
-            net10 = value.ReadUInt16() == 1 && value.ReadSerializedString() == ".NETCoreApp,Version=v10.0";
+            if (value.ReadUInt16() == 1)
+                observedFramework = value.ReadSerializedString();
         }
-        if (!net10) throw new InvalidOperationException("Only net10.0 wrapper assemblies are admitted.");
+        if (observedFramework is null || !allowedTargetFrameworks.Contains(observedFramework, StringComparer.Ordinal))
+            throw new InvalidOperationException($"Unsupported wrapper assembly target framework {observedFramework ?? "<missing>"}; admitted: {string.Join(", ", allowedTargetFrameworks)}.");
+        ObservedTargetFramework = observedFramework;
         rows.Add("Assembly", Json(new { name = Text(assembly.Name), version = assembly.Version.ToString(), culture = Text(assembly.Culture),
             flags = (int)assembly.Flags, public_key = Blob(assembly.PublicKey), attributes }));
         // The wrapper currently uses external OCCT resources, not embedded managed

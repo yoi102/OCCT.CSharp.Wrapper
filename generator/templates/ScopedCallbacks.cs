@@ -25,7 +25,7 @@ public abstract class ScopedCallbackRegistration : IDisposable
     {
         lock (sync)
         {
-            ObjectDisposedException.ThrowIf(disposed, this);
+            if (disposed) throw new ObjectDisposedException(GetType().FullName);
             if (leases != 0) throw new InvalidOperationException("A callback registration is already in use.");
             IDisposable pin = PinNative(); // Independent owning Handle, not GC.KeepAlive of the same proxy.
             leases = 1;
@@ -96,7 +96,12 @@ public static class ScopedCallbackScope
         internal uint CallbackKind;
     }
 
-    [DllImport("OCCT.Wrapper.Foundation.Native", EntryPoint = "OCCTBinding_SetScopedCallbackDispatch", CallingConvention = CallingConvention.Cdecl)]
+#if NETSTANDARD2_0
+    private const string NativeLibraryName = "OCCT.Wrapper.Foundation.Native.dll";
+#else
+    private const string NativeLibraryName = "OCCT.Wrapper.Foundation.Native";
+#endif
+    [DllImport(NativeLibraryName, EntryPoint = "OCCTBinding_SetScopedCallbackDispatch", CallingConvention = CallingConvention.Cdecl)]
     private static extern void RegisterRouter(DispatchDelegate router);
 
     internal static void EnsureRouter()
@@ -147,29 +152,50 @@ public static class ScopedCallbackScope
         }
     }
 
+    private readonly struct Lease
+    {
+        internal readonly ScopedCallbackRegistration Registration;
+        internal readonly IDisposable NativePin;
+
+        internal Lease(ScopedCallbackRegistration registration, IDisposable nativePin)
+        {
+            Registration = registration;
+            NativePin = nativePin;
+        }
+    }
+
+    private static void Rethrow(Exception error)
+    {
+#if NETSTANDARD2_0
+        ExceptionDispatchInfo.Capture(error).Throw();
+#else
+        ExceptionDispatchInfo.Throw(error);
+#endif
+    }
+
     private static bool IsPersistenceKind(uint kind) => kind >= 1000 && kind <= 1024;
 
     public static void Invoke(Action action, params ScopedCallbackRegistration[] registrations)
     {
-        ArgumentNullException.ThrowIfNull(action);
+        if (action is null) throw new ArgumentNullException(nameof(action));
         ValidateSynchronous(action);
         Invoke(() => { action(); return true; }, registrations);
     }
 
     public static TResult Invoke<TResult>(Func<TResult> action, params ScopedCallbackRegistration[] registrations)
     {
-        ArgumentNullException.ThrowIfNull(action);
-        ArgumentNullException.ThrowIfNull(registrations);
+        if (action is null) throw new ArgumentNullException(nameof(action));
+        if (registrations is null) throw new ArgumentNullException(nameof(registrations));
         ValidateSynchronous(action);
         if (current is not null) throw new InvalidOperationException("Nested or reentrant scoped callback invocations are not supported.");
         if (typeof(System.Threading.Tasks.Task).IsAssignableFrom(typeof(TResult)))
             throw new InvalidOperationException("Scoped native callbacks require a synchronous action.");
-        if (typeof(TResult) == typeof(System.Threading.Tasks.ValueTask) || typeof(TResult).IsGenericType &&
-            typeof(TResult).GetGenericTypeDefinition() == typeof(System.Threading.Tasks.ValueTask<>))
+        string? resultTypeName = typeof(TResult).IsGenericType ? typeof(TResult).GetGenericTypeDefinition().FullName : typeof(TResult).FullName;
+        if (resultTypeName is "System.Threading.Tasks.ValueTask" or "System.Threading.Tasks.ValueTask`1")
             throw new InvalidOperationException("Scoped native callbacks do not accept ValueTask actions.");
         EnsureRouter();
         var invocation = new Invocation();
-        var leases = new List<(ScopedCallbackRegistration Registration, IDisposable NativePin)>();
+        var leases = new List<Lease>();
         ulong nativeScope = 0;
         TResult result = default!;
         Exception? actionError = null, cleanupError = null;
@@ -178,11 +204,12 @@ public static class ScopedCallbackScope
         {
             foreach (var registration in registrations)
             {
-                ArgumentNullException.ThrowIfNull(registration);
-                if (!invocation.Registrations.TryAdd(registration.NativeId, registration))
+                if (registration is null) throw new ArgumentNullException(nameof(registration));
+                if (invocation.Registrations.ContainsKey(registration.NativeId))
                     throw new ArgumentException("Callback registration repeated in one invocation.", nameof(registrations));
+                invocation.Registrations[registration.NativeId] = registration;
                 var pin = registration.Acquire();
-                try { leases.Add((registration, pin)); }
+                try { leases.Add(new Lease(registration, pin)); }
                 catch { try { pin.Dispose(); } finally { registration.ReleaseLease(); } throw; }
             }
             nativeScope = ScopedCallbackTransport.Begin();
@@ -207,9 +234,9 @@ public static class ScopedCallbackScope
             current = null;
         }
         invocation.CallbackError?.Throw();
-        if (invocation.CallbackFallbackError is { } originalError) ExceptionDispatchInfo.Throw(originalError);
-        if (actionError is not null) ExceptionDispatchInfo.Throw(actionError);
-        if (cleanupError is not null) ExceptionDispatchInfo.Throw(cleanupError);
+        if (invocation.CallbackFallbackError is { } originalError) Rethrow(originalError);
+        if (actionError is not null) Rethrow(actionError);
+        if (cleanupError is not null) Rethrow(cleanupError);
         return result;
     }
 }

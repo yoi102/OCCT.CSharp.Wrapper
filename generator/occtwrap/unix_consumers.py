@@ -219,7 +219,7 @@ def run(arguments) -> None:
 </configuration>
 ''', encoding="utf-8")
         environment = isolated_environment(matrix, dotnet, dict(os.environ), arguments.display)
-        state.update(rid=rid, version=config["wrapper_version"], input_build_evidence=str(build_run), source_feed=str(original_feed),
+        state.update(rid=rid, framework=arguments.framework, version=config["wrapper_version"], input_build_evidence=str(build_run), source_feed=str(original_feed),
                      local_feed=str(feed), dotnet=str(dotnet), dotnet_sha256=sha256(dotnet), python=str(Path(sys.executable).resolve()),
                      python_version=sys.version, environment=environment, packages=inspection["packages"])
 
@@ -242,7 +242,8 @@ def run(arguments) -> None:
         for mode, self_contained in (("framework-dependent", "false"), ("self-contained", "true")):
             published = matrix / "中文 日本語 publish" / mode
             restore = [str(dotnet), "restore", str(project), "--configfile", str(nuget), "--packages", str(matrix / "packages"),
-                       "--no-http-cache", "-r", rid, "-p:WrapperVersion=" + version, "-p:SelfContained=" + self_contained,
+                       "--no-http-cache", "-r", rid, "-p:WrapperVersion=" + version, "-p:ConsumerTargetFramework=" + arguments.framework,
+                       "-p:SelfContained=" + self_contained,
                        "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders=", "-nr:false"]
             if (source / "packages.lock.json").exists():
                 restore.append("--locked-mode")
@@ -252,12 +253,13 @@ def run(arguments) -> None:
             shutil.copyfile(source / "packages.lock.json", lock)
             invoke([str(dotnet), "publish", str(project), "--no-restore", "-c", "Release", "-r", rid,
                     "--self-contained", self_contained, "-o", str(published), "-p:WrapperVersion=" + version,
+                    "-p:ConsumerTargetFramework=" + arguments.framework,
                     "-p:UseSharedCompilation=false", "-nr:false"], source, mode + ".publish")
             if sha256(assets) != sha256(source / "obj/project.assets.json") or sha256(lock) != sha256(source / "packages.lock.json"):
                 raise ValueError("Publish changed the restored assets/lock inputs.")
             report = matrix / (mode + ".asset-provenance.json")
             try:
-                write_json(report, inspect_consumption(feed, inspection, assets, lock, matrix / "packages", published, project))
+                write_json(report, inspect_consumption(feed, inspection, assets, lock, matrix / "packages", published, project, framework=arguments.framework))
             except Exception as error:
                 write_json(report, {"status": "failed", "error": str(error), "runtime": "not_checked"})
                 raise
@@ -315,6 +317,7 @@ def main() -> int:
     parser.add_argument("--wrong-architecture-binary", type=Path)
     # The FULL-04 sweep (lc31-03; step 6, batch 14): on Linux each deployment took 8.2-8.3 h even alone (lc31-12).
     parser.add_argument("--display", help="X display for the consumer processes, such as :0 (default: none, a headless matrix)")
+    parser.add_argument("--framework", default="net10.0", help="Consumer target framework (net6.0 through net11.0)")
     parser.add_argument("--timeout-seconds", type=int, default=43200)
     arguments = parser.parse_args()
     if not 30 <= arguments.timeout_seconds <= 86400:

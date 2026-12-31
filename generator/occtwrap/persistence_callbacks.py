@@ -213,7 +213,7 @@ def managed_source(drivers, owner, namespace):
             callback_args += ', bool overrideNewEmpty'
             native_args += ', overrideNewEmpty'
         lines += [f'  public static ScopedCallbackRegistration<Handle_{native}> Create{native}({args}{callback_args}) {{',
-                  '    ArgumentNullException.ThrowIfNull(callback); ScopedCallbackScope.ValidateSynchronous(callback);',
+                  '    if (callback is null) throw new ArgumentNullException(nameof(callback)); ScopedCallbackScope.ValidateSynchronous(callback);',
                   f'    var tool = {factory}.Create{native}({native_args});', '    try {',
                   f'      return new ScopedCallbackRegistration<Handle_{native}>(tool, {factory}.Id{native}(tool), {row["kind"]},',
                   '        () => tool.Share(), (registration, context, retrieval) => {',

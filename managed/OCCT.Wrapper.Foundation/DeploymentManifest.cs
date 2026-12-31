@@ -1,4 +1,12 @@
+using System;
+using System.Collections.Generic;
+#if NETSTANDARD2_0
+using JsonElement = OCCT.MinimalJsonElement;
+using JsonProperty = OCCT.MinimalJsonProperty;
+using JsonValueKind = OCCT.MinimalJsonValueKind;
+#else
 using System.Text.Json;
+#endif
 
 namespace OCCT;
 

@@ -2,7 +2,7 @@
   <PropertyGroup>
     <WrapperModule>IVtk</WrapperModule>
     <PackageId>OCCT.Wrapper.IVtk</PackageId>
-    <Description>SWIG-generated OCCT IVtk bindings for .NET 10.</Description>
+    <Description>SWIG-generated OCCT IVtk bindings for .NET 6+, .NET Standard 2.0, and .NET Framework 4.6.2+.</Description>
   </PropertyGroup>
   <Import Project="../Module.props" Condition="'$(WrapperProfile)' != 'Bootstrap'" />
   <ItemGroup Condition="'$(WrapperProfile)' != 'Bootstrap' and !Exists('$(WrapperGeneratedRoot)/managed/$(WrapperModule).props')">

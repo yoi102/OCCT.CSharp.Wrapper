@@ -104,7 +104,7 @@ internal static class BorrowedDependents
 
     internal static T Register<T>(object?[] parents, T child) where T : class, IDisposable
     {
-        ArgumentNullException.ThrowIfNull(child);
+        if (child is null) throw new ArgumentNullException(nameof(child));
         try
         {
             foreach (object? parent in parents)
@@ -165,7 +165,7 @@ internal static class BorrowedDependents
     // whatever the old proxy depends on or holds now also backs the new one.
     internal static void MoveFrom(object source, object target)
     {
-        ArgumentNullException.ThrowIfNull(source);
+        if (source is null) throw new ArgumentNullException(nameof(source));
         if (ReferenceEquals(source, target))
             return;
         InvalidateChildren(source);

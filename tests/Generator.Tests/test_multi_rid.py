@@ -18,7 +18,7 @@ from occtwrap.provenance import inventory
 
 
 VERSION = "8.0.1-preview.1"
-CONTENT = "contentFiles/any/net10.0/"
+CONTENT = "contentFiles/any/net6.0/"
 
 
 def digest(value: bytes) -> str:
@@ -48,7 +48,7 @@ def fixture(root: Path, rid: str, resource=b"shared resource", signed=False, gro
 <id>{identifier}</id><version>{VERSION}</version><description>fixture</description>
 <license type="file">licenses/LICENSE_MIT.txt</license>
 <icon>icon.png</icon>
-<dependencies><group targetFramework="net10.0">{graph}</group></dependencies>
+<dependencies><group targetFramework="net6.0">{graph}</group></dependencies>
 </metadata></package>'''.encode(),
             "[Content_Types].xml": b'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="dll" ContentType="application/octet-stream" /></Types>',
             "README.md": b"fixture only", "icon.png": b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x80\x00\x00\x00\x80",
@@ -63,13 +63,15 @@ def fixture(root: Path, rid: str, resource=b"shared resource", signed=False, gro
                         "abi_fingerprint": plan["abi_fingerprint"], "depends_on": configured[name]["depends_on"], "files": [], "resources": []}
             if name != "All":
                 bridge = assembly + ".Native.dll" if rid.startswith("win-") else "lib" + assembly + ".Native.so"
-                payloads = [("managed", assembly + ".dll", managed + name.encode() if grouped else managed), ("bridge", bridge, (rid + name).encode() if grouped else rid.encode())]
+                payloads = [
+                    ("managed", "lib/net6.0/" + assembly + ".dll", assembly + ".dll", managed + name.encode() if grouped else managed),
+                    ("bridge", f"native/{rid}/{bridge}", "occt/native/" + bridge, (rid + name).encode() if grouped else rid.encode()),
+                ]
                 if name == "Foundation":
-                    payloads.append(("resource", "occt/resources/message.txt", resource))
+                    payloads.append(("resource", CONTENT + "occt/resources/message.txt", "occt/resources/message.txt", resource))
                     manifest["resources"] = [{"path": "occt/resources", "environment": "CSF_Test"}]
-                for kind, runtime_path, value in payloads:
-                    prefix = "lib/net10.0/" if kind == "managed" else CONTENT if kind == "resource" else f"runtimes/{rid}/native/"
-                    files[prefix + runtime_path] = value
+                for kind, pkg_path, runtime_path, value in payloads:
+                    files[pkg_path] = value
                     manifest["files"].append({"kind": kind, "runtime_path": runtime_path, "sha256": digest(value)})
             files[CONTENT + f"occt/manifests/{name}.json"] = json.dumps(manifest).encode()
         if signed:
@@ -126,12 +128,12 @@ class MultiRid(unittest.TestCase):
                 self.assertEqual(2, inspection["deployment_manifest_schema"])
             package = output / "feed" / f"OCCT.Wrapper.Foundation.{VERSION}.nupkg"
             with zipfile.ZipFile(package) as archive:
-                shared_hash = zip_hash(archive, "lib/net10.0/OCCT.Wrapper.Foundation.dll")
+                shared_hash = zip_hash(archive, "lib/net6.0/OCCT.Wrapper.Foundation.dll")
                 self.assertEqual(digest(b"win-x64 compiled fixture bytes"), shared_hash)
                 envelope = json.loads(archive.read(CONTENT + "occt/manifests/Foundation.json"))
                 for rid, manifest in envelope["variants"].items():
                     self.assertEqual(shared_hash, next(row["sha256"] for row in manifest["files"] if row["kind"] == "managed"))
-                    self.assertTrue(any(name.startswith(f"runtimes/{rid}/native/") for name in archive.namelist()))
+                    self.assertTrue(any(name.startswith(f"native/{rid}/") for name in archive.namelist()))
 
     def test_grouped_package_merges_every_member_manifest_and_assembly(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -150,9 +152,9 @@ class MultiRid(unittest.TestCase):
                     envelope = json.loads(archive.read(CONTENT + f"occt/manifests/{module}.json"))
                     self.assertEqual({"win-x64", "linux-x64"}, set(envelope["variants"]))
                     self.assertEqual({module}, {variant["module"] for variant in envelope["variants"].values()})
-                    self.assertIn(f"lib/net10.0/OCCT.Wrapper.{module}.dll", names)
-                    self.assertIn(f"runtimes/win-x64/native/OCCT.Wrapper.{module}.Native.dll", names)
-                    self.assertIn(f"runtimes/linux-x64/native/libOCCT.Wrapper.{module}.Native.so", names)
+                    self.assertIn(f"lib/net6.0/OCCT.Wrapper.{module}.dll", names)
+                    self.assertIn(f"native/win-x64/OCCT.Wrapper.{module}.Native.dll", names)
+                    self.assertIn(f"native/linux-x64/libOCCT.Wrapper.{module}.Native.so", names)
                 self.assertEqual(1, sum(name.startswith("buildTransitive/") for name in names))
             for rid in ("win-x64", "linux-x64"):
                 inspection = inspect_candidate(output, rid)
@@ -217,8 +219,8 @@ class MultiRid(unittest.TestCase):
             plans = {rid: read_json(output / "evidence" / rid / "binding-plan.json") for rid in ("win-x64", "linux-x64")}
             config = read_json(output / "evidence/win-x64/production-config.json")
             inspection = inspect_feed(output / "feed", config, plans["linux-x64"], "linux-x64", plans)
-            self.assertIn("libOCCT.Wrapper.Foundation.Native.so", inspection["runtime_owners"])
-            self.assertNotIn("OCCT.Wrapper.Foundation.Native.dll", inspection["runtime_owners"])
+            self.assertIn("occt/native/libOCCT.Wrapper.Foundation.Native.so", inspection["runtime_owners"])
+            self.assertNotIn("occt/native/OCCT.Wrapper.Foundation.Native.dll", inspection["runtime_owners"])
             altered = deepcopy(plans)
             altered["linux-x64"]["abi_fingerprint"] = "wrong"
             with self.assertRaisesRegex(ValueError, "abi_fingerprint"):

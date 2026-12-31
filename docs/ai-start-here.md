@@ -1,8 +1,8 @@
 # AI 工作入口
 
-更新日期：2026-12-28
+更新日期：2026-12-31
 
-项目用 SWIG 将正式 OCCT 封装为模块化 C# NuGet，首期只支持 .NET 10 和 Windows x64，未来可能扩展多平台。全部开发指令覆盖此前 P0/P1 限制；2026-10-23 用户已允许本机验证，版本采用 OCCT 版本加 preview 编号；2026-12-27（D195）用户要求去除硬编码的 `G:\proCache`，本地编译/测试独立工作副本改为可配置目录，默认位于当前仓库根目录下的 `.work/`（通过 `generator/config/workspace.json`、`artifacts/local-workspace.json`、`OCCTWRAP_CACHE_ROOT` 或 `--cache-root` 配置）；用户还明确要求使用 SWIG 批量生成，不逐类手工迁移。Windows Sandbox 仍禁止。
+项目用 SWIG 将正式 OCCT 封装为模块化 C# NuGet，支持双目标框架基线 **`net6.0;netstandard2.0`**（覆盖 `.NET 6 / 7 / 8 / 9 / 10 / 11`、`.NET Standard 2.0 / 2.1` 与 64 位 `.NET Framework 4.6.2–4.8.1`，见 D196），首期 RID 为 Windows x64（`win-x64`），未来可扩展更多 RID。全部开发指令覆盖此前 P0/P1 限制；2026-10-23 用户已允许本机验证，版本采用 OCCT 版本加 preview 编号；2026-12-27（D195）用户要求去除硬编码的 `G:\proCache`，本地编译/测试独立工作副本改为可配置目录，默认位于当前仓库根目录下的 `.work/`（通过 `generator/config/workspace.json`、`artifacts/local-workspace.json`、`OCCTWRAP_CACHE_ROOT` 或 `--cache-root` 配置）；用户还明确要求使用 SWIG 批量生成，不逐类手工迁移。Windows Sandbox 仍禁止。
 
 ## 阅读顺序
 
@@ -21,14 +21,14 @@
 
 ## 当前快照
 
-以下是 2026-12-28 的状态摘要；逐条记录在 [progress.md](progress.md)，更早的在 [progress-archive.md](progress-archive.md)。本节保持简短，不再逐条复制进度。
+以下是 2026-12-31 的状态摘要；逐条记录在 [progress.md](progress.md)，更早的在 [progress-archive.md](progress-archive.md)。本节保持简短，不再逐条复制进度。
 
-- **目标与版本**：OCCT 全部模块、全部公开 API 的 SWIG C# 包装已完成 FULL-01 至 FULL-05 本机开发与三平台本机验证；当前最新通过三平台全量本机消费矩阵的 MIT 候选为 **8.0.1-preview.26**（net10.0，2026-12-27–28：含 128×128 `packages/icon.png` 包图标与 `.nuspec` 仓库元数据；桌面 `p107`/`cp107-01` 177,032/179,602、示例 `s107-01` 5/5、严格 REGEN-01 `p107` vs `r107` 15,579/15,579 零差异，自动 UI `ui107-03` 9/9 通过（`ui107-01`/`ui107-02` 熄屏白屏失败记录保留）；GLES `g86`/`c86-01` 176,655/179,194；Linux `lp41`/`lc41-01` 177,210/179,451 WSLg `:0`；跨 RID 契约比对 `p107` vs `lp41`；27/27 `.nupkg` 全部零告警且 `.cs` 较 `preview.25` 零差异；证据归档 `reports/preview26-20261228/`，发布与干净机验收包整理于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.26\`；2026-12-28 经所有者授权已将 `win-x64` 桌面版 9 个未签名 MIT 预览包提交至 NuGet.org（账号 `yoiri`，验证/索引中），GitHub Prerelease `v8.0.1-preview.26` 尚未创建）。上一套三平台 MIT 候选为 **8.0.1-preview.25**（D194，`p106`/`g85`/`lp40`，其 `win-x64` 桌面版 9 个未签名预览包已于 2026-12-27 经所有者授权发布至 NuGet.org 与 GitHub Prerelease `v8.0.1-preview.25`）。干净系统 `CONSUME-02`（验收包已准备未执行）、人工 UI、CI、包签名与 GLES/Linux 公开分发仍独立未执行，见 [release-checklist.md](release-checklist.md)。更早的候选见[归档](progress-archive.md)。
+- **目标与版本**：OCCT 全部模块、全部公开 API 的 SWIG C# 包装已完成 FULL-01 至 FULL-05 及 D194–D197 实施。当前最新 MIT 候选为 **8.0.1-preview.28**（D197，2026-12-30–31，双基线 **`net6.0;netstandard2.0`** + 统一 **`occt/native/`** 子目录部署，消费端 exe 根目录零原生 DLL/SO 泄漏，三平台严格对齐同一 934 份冻结源码）：`win-x64` 桌面 **`p113`**（9 包 116.08 MiB，179,602 成员原生/`net6.0`/`netstandard2.0` 三侧全归因、`pending: 0`、ABI `E40526D5…`）已通过全量消费扫描 `cp113-01`（177,015/179,602）、严格 `REGEN-01`（`p113` vs `r112` 15,579/15,579 零差异）、全多框架矩阵 `mtfm113-01`（`.NET 6–11` + 6× `Viewer.Wpf` + `netstandard2.0` 双宿主 + `.NET Framework 4.6.2–4.8.1`）、5 份示例 `s113-01` 与亮屏自动 UI `ui113-03`（9/9；保留熄屏失败 `ui113-01`/`ui113-02`）；`win-x64` GLES **`g87`**（9 包 117.96 MiB，179,194 成员三侧归因）已通过全量消费扫描 `c87-02`（176,644/179,194；保留 `c87-01` 上游越界写失败并补 `RunAlone`）与 `c87-netfx-01`（`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`）；WSL `linux-x64` **`lp43`**（9 包 276.38 MiB，179,451 成员三侧归因）与跨 RID 契约比对（`p113` vs `lp43`，`status=different`）已完成，Linux 消费矩阵 `lc43-01`（WSLg `:0`）通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 校验、在 12h 超时线处完成约 89% 扫描，完整重跑 `lc43-02` 按用户要求安排为后续项；证据归档 `reports/preview28-20261230/`（89 文件 + `SHA256SUMS`），发布暂存于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.28\`。先前候选 `8.0.1-preview.27`（D196）、`8.0.1-preview.26`（`win-x64` 桌面 9 包已提交 NuGet.org）与 `8.0.1-preview.25`（已发布 NuGet.org 与 GitHub Prerelease `v8.0.1-preview.25`）见[归档](progress-archive.md)。
 - **包结构**：25 个模块（各一个程序集和一个 bridge）发布为 7 个产品包加 Essentials、All 两个元包，共 9 个 NuGet 包（D164、D165）。
 - **当前源码本机验证（2026-11-19）**：桌面 p60 完成 SWIG、native/managed 编译和 9 包 Pack，并通过 feed 检查；PowerShell 消费矩阵 c60-03 通过（两种部署各 51/51，7 个负例）；示例 s60-01 通过（Viewer.Wpf 只构建）。GLES 配置补齐 27 个漏掉的类别（D172）；g60 在 Clang 诊断审核失败，改用 GLES 独立审核清单（D173），g61 复用 g60 的 OCCT 和 AST 打包完成，GLES 消费矩阵 c61-01 通过（两种部署各 51/51，7 个负例）。
 - **SWIG 输入覆盖**：159256/172082 = 92.55%，剩 12826 个成员（D163）；p60 实际生成 156835 个成员，索引分母 170388。
-- **未运行**：Viewer.Wpf 人工验收未做（自动 UI 检查 `ui107-03`/`ui106-01`/`ui105-01` 九项均通过）。干净系统、CI、签名与公共发布未执行或未授权（MIT 许可与 LGPL 对应源码方案已于 D194 确立）。
-- **生成器单测**：842 项，840 通过，2 项平台跳过，0 失败（2026-12-27，含 D195 `test_workspace_config.py` 与 `packages/icon.png` 包图标校验）。
+- **未运行**：Viewer.Wpf 人工验收未做（自动 UI 检查 `ui113-03`/`ui107-03`/`ui106-01`/`ui105-01` 九项均通过）；`8.0.1-preview.28` Linux 全量扫描 `lc43-02`（`--timeout-seconds 86400`）待补跑。干净系统 `CONSUME-02`、CI、签名与 GLES/Linux 独立公共发布未执行或未授权。
+- **生成器单测**：852 项，850 通过，2 项平台跳过，0 失败（2026-12-30，含 D196 `test_frameworks.py` 与 D197 `occt/native/` 根目录零泄漏校验）。
 - **本机缓存**：G:\proCache\OCCT.CSharp.Wrapper 已于 2026-11-19 重建（D166）；当前输入与证据目录和已替代目录分别登记在 [manual-cleanup.md](manual-cleanup.md)。
 - **Cadoryx 缺口（D174）**：W1/W2/W4/W5/W6 已在生成器实现；p61、p62 的失败均已修正；桌面 p63 已打包，消费矩阵 cp63-01 56/56 通过；GLES g62 与消费矩阵 c62-01 56/56 通过（都仅本机矩阵）。Cadoryx 换包消息未送达，见 reports/full-coverage/20261119-local-validation-01/cadoryx-p63-migration.md。
 - **Linux（D176）与 Windows 回归（D177）**：linux-x64 本机全流程通过（lp16、lc16-03）；当前共用源码的 Windows 回归 p67/cp67-01 通过，覆盖与 p63 相同。细节见 reports/linux-x64-20261120/README.md 与 D177。待办：合包、Linux GLES、干净系统与 CI；版本已升为 preview.3（D178）：桌面 p68/cp68-01、Linux lp17/lc17-01、GLES g63/c63-01 均通过（仅本机）。
@@ -51,7 +51,7 @@
 - **FULL-04 第十七批（2026-12-10，完成）**：扫描第 9 步运行包装层自有的分配与引用计数成员，22 个默认值确定的 gp 值类型计为有效参数；cp97-03、c76-02、lc32-03 本机矩阵通过；桌面运行观察成员 101514 → 141574（共 179383）。第十八批（两阶段扫描，cp97-04、c76-03、lc32-04）2026-12-11 三平台通过，桌面 149012；第十九批并入 preview.19（D179、D184）。
 - **FULL-05 与 8.0.1-preview.24（D193，2026-12-25，三平台本机通过）**：集中落地实施计划登记的全部 7 项复核与安全修复（可修改引用写回/借用视图、`hidden_friend_operator` 排除原因、`BVH_Transform<float/double, 4>`、对象数组指针改 `NativeAddress`、`StdObjMgt_ReadData::CreatePersistentObject` 审核成员模板、`OpenGl_GlFunctions::load` 寿命保持、VrmlData 迭代器类型化回归 49→31），三平台打包/不可变候选/消费矩阵（p105/cp105-02、g84/c84-01、lp39/lc39-07）、示例 s105-01 与自动 UI ui105-01（9/9）均通过；跨 RID 托管契约比对确认平台差异（保持独立 RID 候选）；REGEN-01 复现比对证明全部 15,578 个 `.cs`/`.cxx`/`.props` 逐字节一致，仅 `modules.cmake` 含 50 处运行目录绝对路径导致严格比对 `status=failed`（已如实登记为后续改进项）。证据在 `reports/full05-20261224/`。
 - **D194（2026-12-26，`8.0.1-preview.25`，三平台本机完整通过）**：按所有者决定确立 Wrapper 采用 **MIT License**（根目录 `LICENSE` + 随包 `LICENSE_MIT.txt` + `.nuspec` 声明由 `inspect_feed` 强校验），完善 `THIRD-PARTY-NOTICES.md` 与 [release-checklist.md](release-checklist.md)，修复 `modules.cmake` 50 处运行目录路径。三平台 MIT 打包、不可变候选与全量消费矩阵全部一次通过（桌面 `p106`/`cp106-01` 177,027/179,602、`s106-01` 5/5、`ui106-01` 9/9、严格 `REGEN-01` 15,579/15,579 零差异；GLES `g85`/`c85-01` 176,652/179,194；Linux `lp40`/`lc40-01` 177,210/179,451 WSLg `:0`；跨 RID 契约比对 `p106` vs `lp40` 确认 `status=different`），三平台生成 `.cs` 较 `preview.24` 零差异，持久 PATH 不变；证据完整归档于 `reports/d194-20261225/`（72 文件 + `SHA256SUMS`）。
-- **下一任务**：全部本机可运行检查（含 `ui107-03` 9/9）已完成，且 `8.0.1-preview.26`（`win-x64` 桌面版 9 包）已于 2026-12-28 提交至 NuGet.org；按 [release-checklist.md](release-checklist.md) 与 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.26\RELEASE-NOTES-8.0.1-preview.26.md` 由所有者与外部环境执行干净系统验证（`CONSUME-02`）、人工 UI 验收、手动触发 CI、包签名及决定是否发布 GitHub Prerelease `v8.0.1-preview.26`（附 LGPL 对应源码与 GLES/Linux 独立归档）；后续若改动代码或重新打包须按 D178 先递增至 `8.0.1-preview.27`。
+- **下一任务**：提交并推送 `8.0.1-preview.28`（D197）至 `main` 并将已全量通过验证的 `win-x64` 桌面版 9 个包（`feeds\8.0.1-preview.28-p113`）上传至 NuGet.org，随后补跑 WSL Linux 全量扫描 `lc43-02`（`--timeout-seconds 86400`）；外部发布门禁（干净系统 `CONSUME-02`、人工 UI、手动 CI、包签名及 GitHub Prerelease/GLES/Linux 分发）见 [release-checklist.md](release-checklist.md)。
 
 不要启动 Windows Sandbox、CI 或公共发布。历史失败和来源证据不得删除；废弃目录经核对、归档校验后由 AI 直接删除（用户 2026-11-25 授权），登记到 [manual-cleanup.md](manual-cleanup.md)。
 
@@ -83,13 +83,13 @@
 docs/project-state.json、.doc/OCCT.CSharp.Wrapper_Implementation_Spec.md、
 docs/implementation-plan.md、docs/validation.md 和 docs/decisions.md。
 根据实际状态继续全部开发任务，按配置批量生成 SWIG 输入，不逐类手工迁移。
-只支持 net10.0 / win-x64，使用 SWIG，冻结官方最新正式 OCCT。
+只支持双基线 net6.0;netstandard2.0（覆盖 .NET 6–11、.NET Standard 2.0/2.1 与 64 位 .NET Framework 4.6.2–4.8.1，D196）/ win-x64，使用 SWIG，冻结官方最新正式 OCCT。
 遵守用户要求，不使用 Windows Sandbox；未执行的干净系统验收单独记录。
 允许从官方渠道下载所需源码和工具；先核验现有环境并校验下载。
 遇到可修复问题直接修复并保留日志，无法运行的 Gate 如实记录。
 在可配置的独立工作副本（默认仓库内 `.work/`，可通过 `OCCTWRAP_CACHE_ROOT` / `artifacts/local-workspace.json` / `--cache-root` 修改）进行适用本机生成、编译、测试和包消费。
 不要启动 Windows Sandbox、CI 或公共发布；干净系统验收延期。
-版本前三段与冻结 OCCT 一致，后缀为 -preview.N；当前最新三平台本机验证候选 8.0.1-preview.26（MIT + 包图标/仓库元数据，三平台本机全量矩阵、自动 UI 与严格 REGEN-01 通过，win-x64 桌面 9 个未签名预览包已提交 NuGet.org 验证/索引中，GitHub Prerelease 仍为 v8.0.1-preview.25）；干净系统（验收包已准备未执行）、人工 UI、CI、签名与 GLES/Linux 公开分发独立待办；后续任何重新打包须先递增至 8.0.1-preview.27。
+版本前三段与冻结 OCCT 一致，后缀为 -preview.N；当前最新 MIT 候选为 8.0.1-preview.28（D197，双基线 net6.0;netstandard2.0 + 统一 occt/native/ 子目录部署：win-x64 桌面 p113/cp113-01/r112/mtfm113-01/s113-01/ui113-03 与 win-x64 GLES g87/c87-02/c87-netfx-01 全过，linux-x64 lp43 与跨 RID 契约比对完成，lc43-02 待补跑）；干净系统、人工 UI、CI、签名与 GLES/Linux 公开分发独立待办。
 ```
 
 ## 文件维护方式

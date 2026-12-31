@@ -376,7 +376,8 @@ def emit(workspace: Path, config: dict, discovery: dict, index: dict, output: Pa
         production_toolchain = config["production_toolchain"]
         if production_toolchain["identity"]["rid"] != config["rid"]:
             raise ValueError("Production toolchain RID differs from generation configuration.")
-        abi_inputs = {"framework": config["framework"], "rid": config["rid"],
+        from .frameworks import package_frameworks
+        abi_inputs = {"framework": config["framework"], "frameworks": list(package_frameworks(config)), "rid": config["rid"],
                       "toolchain_fingerprint": production_toolchain["fingerprint"],
                       "abi": production_toolchain["identity"]["abi"]}
     else:

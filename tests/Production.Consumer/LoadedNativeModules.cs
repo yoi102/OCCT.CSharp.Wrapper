@@ -11,7 +11,9 @@ internal static class LoadedNativeModules
         if (OperatingSystem.IsWindows())
         {
             using Process process = Process.GetCurrentProcess();
-            return process.Modules.Cast<ProcessModule>().Select(module => new Image(module.FileName, "Process.Modules")).ToArray();
+            return process.Modules.Cast<ProcessModule>()
+                .Where(module => !string.IsNullOrEmpty(module.FileName))
+                .Select(module => new Image(module.FileName!, "Process.Modules")).ToArray();
         }
         if (OperatingSystem.IsLinux()) return LinuxSnapshot();
         if (OperatingSystem.IsMacOS()) return MacSnapshot();

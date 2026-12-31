@@ -249,8 +249,12 @@ internal static partial class SweepCases
     // GeomFill_LocFunction::DN copies 12 doubles (96 bytes) through its `double& Result` output parameter
     // (GeomFill_LocFunction.cxx:98-132); passing a single boxed double via reflection overwrites 88 bytes of the managed
     // GC heap past the boxed double and makes libcoreclr.so SIGSEGV on a later GC outside any target (lc39-03, part-258938).
+    // Interface_MSG::TDate (Interface_MSG.cxx:514) and Interface_FloatWriter::Convert (Interface_FloatWriter.cxx:125)
+    // cast their `const char* const text` parameter to `char*` and Sprintf formatted output directly into the pinned
+    // 5-byte managed UTF-8 buffer ("occt\0"), corrupting adjacent GC heap objects and causing 0xC0000005 on a later GC
+    // (c87-01, part-059243: 10/10 repro on 59517..59643, 0/1 when skipping 59572).
     private static readonly System.Text.RegularExpressions.Regex RunAlone =
-        new(@"^((call|default|returned)\|OCCT\.(NCollection_LinearVector_[^|]*\|(Set|View)?Operator(Call|Index)(Mutable)?|ViewerTest_CmdParser\|GetOptionNameByKey|Handle_BRepCheck_(Edge|Face)\|Init|Handle_(OpenGl|D3DHost)_FrameBuffer\|ColorTexture|Handle_TNaming_TranslateTool\|UpdateVertex)\(|(call|default|returned|workflow)\|OCCT\.GeomFill_LocFunction\|DN\(|static\|OCCT\.BOPTools_AlgoTools\|IsHole\(|static\|OCCT\.(ViewerTest\|(PickShapes?|ViewerInit|InitViewName)\(|Units\|DictionaryOfUnits\(Boolean\)|(PLib|BSplCLib|BSplSLib)\|[^|]*(Double&|NCollection_(H?Array|LocalArray)))|(ctor|call|default)\|OCCT\.Geom2dAPI_PointsToBSpline\|(\.ctor|Init)\(NCollection_Array1_double,Double,Double\)( |$)|(ctor|call|default|made)\|OCCT\.Geom(2d)?API_PointsToBSpline(Surface)?\|[^|]*(\.ctor|Init)\(NCollection_Array[12]_gp_Pnt(2d)?,Double,Double,Double[,)])"
+        new(@"^((call|default|returned)\|OCCT\.(NCollection_LinearVector_[^|]*\|(Set|View)?Operator(Call|Index)(Mutable)?|ViewerTest_CmdParser\|GetOptionNameByKey|Handle_BRepCheck_(Edge|Face)\|Init|Handle_(OpenGl|D3DHost)_FrameBuffer\|ColorTexture|Handle_TNaming_TranslateTool\|UpdateVertex)\(|(call|default|returned|workflow)\|OCCT\.GeomFill_LocFunction\|DN\(|static\|OCCT\.BOPTools_AlgoTools\|IsHole\(|static\|OCCT\.(Interface_MSG\|TDate|Interface_FloatWriter\|Convert)\(|static\|OCCT\.(ViewerTest\|(PickShapes?|ViewerInit|InitViewName)\(|Units\|DictionaryOfUnits\(Boolean\)|(PLib|BSplCLib|BSplSLib)\|[^|]*(Double&|NCollection_(H?Array|LocalArray)))|(ctor|call|default)\|OCCT\.Geom2dAPI_PointsToBSpline\|(\.ctor|Init)\(NCollection_Array1_double,Double,Double\)( |$)|(ctor|call|default|made)\|OCCT\.Geom(2d)?API_PointsToBSpline(Surface)?\|[^|]*(\.ctor|Init)\(NCollection_Array[12]_gp_Pnt(2d)?,Double,Double,Double[,)])"
             + @"|made\|OCCT\.Handle_BSplSLib_Cache\|BuildCache\([^)]*,NCollection_Array2_double\) ");
 
     // Reviewed step-3 and step-4 categories (cp93-05, cp94-03; each fault read): the object is valid but not in the state the
@@ -1868,7 +1872,7 @@ internal static partial class SweepCases
         // Steps 1 and 2 are done: the forms that did not pass, then all steps (the phases in the header).
         File.WriteAllLines(Path.Combine(directory, FailedForms), Enumerable.Range(0, formsEnd)
             .Where(i => targets[i].Kind is "ctor" or "create" && (!outcomes.TryGetValue(i, out var o) || o.State != "passed"))
-            .Select(i => targets[i].Key).Order(StringComparer.Ordinal));
+            .Select(i => targets[i].Key).OrderBy(static k => k, StringComparer.Ordinal));
         List<Target> all = Targets(ReadFailedForms(directory));
         if (!all.Take(formsEnd).Select(t => t.Key).SequenceEqual(targets.Select(t => t.Key), StringComparer.Ordinal))
             throw new InvalidOperationException("Steps 1 and 2 differ between the phases of the sweep.");
@@ -1929,10 +1933,10 @@ internal static partial class SweepCases
             total = targets.Count;
             Phase(from, total);
         }
-        string[] open = [.. OpenTypes.Select(t => t.FullName!).Order(StringComparer.Ordinal)];
+        string[] open = [.. OpenTypes.Select(t => t.FullName!).OrderBy(static n => n, StringComparer.Ordinal)];
         foreach ((string pattern, string joined) in ((string, string)[])[("part-*.jsonl", sweepLog), ("alone-*.jsonl", Path.Combine(directory, "alone.jsonl"))])
         {
-            string[] parts = [.. Directory.GetFiles(directory, pattern).Order(StringComparer.Ordinal)];
+            string[] parts = [.. Directory.GetFiles(directory, pattern).OrderBy(static p => p, StringComparer.Ordinal)];
             File.WriteAllLines(joined, parts.SelectMany(File.ReadLines));
             foreach (string file in parts) File.Delete(file);
         }

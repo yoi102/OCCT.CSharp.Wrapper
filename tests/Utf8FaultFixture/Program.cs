@@ -17,7 +17,7 @@ GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect();
 var callbackHelper = typeof(OCCTFoundationPINVOKE).GetNestedType("Utf8ExceptionHelper", BindingFlags.NonPublic) ?? throw new InvalidOperationException("Missing UTF-8 exception callback helper.");
 foreach (var type in callbackHelper.GetNestedTypes(BindingFlags.Public))
     foreach (var parameter in type.GetMethod("Invoke")!.GetParameters())
-        if (parameter.GetCustomAttribute<MarshalAsAttribute>()?.Value != UnmanagedType.LPUTF8Str)
+        if (parameter.ParameterType != typeof(IntPtr) && parameter.GetCustomAttribute<MarshalAsAttribute>()?.Value != UnmanagedType.LPUTF8Str)
             throw new InvalidOperationException("Native exception callback depends on the ANSI code page.");
 string text = string.Concat(Enumerable.Repeat("汉字 日本語 🚀 \0 ", 24));
 var options = new JsonSerializerOptions { WriteIndented = true };

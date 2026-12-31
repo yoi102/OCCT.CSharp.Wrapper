@@ -16,7 +16,7 @@ static_assert(std::is_nothrow_copy_constructible_v<OCCTBinding::NativeMemoryStre
 %typemap(cscode) OCCTBinding::NativeObject %{
   public byte[] Read(long count) {
     _ = swigCPtr;
-    if (count < 0 || count > global::System.Array.MaxLength)
+    if (count < 0 || count > global::OCCT.Utf8Interop.MaxArrayLength)
       throw new global::System.ArgumentOutOfRangeException(nameof(count));
     return ReadNative(count);
   }
@@ -50,7 +50,7 @@ static_assert(std::is_nothrow_copy_constructible_v<OCCTBinding::NativeMemoryStre
 %typemap(cscode) OCCTBinding::NativeMemoryStream %{
   public byte[] Read(long count) {
     _ = swigCPtr;
-    if (count < 0 || count > global::System.Array.MaxLength)
+    if (count < 0 || count > global::OCCT.Utf8Interop.MaxArrayLength)
       throw new global::System.ArgumentOutOfRangeException(nameof(count));
     return ReadNative(count);
   }

@@ -10,6 +10,15 @@ import json
 import struct
 
 from .model import confined, meta_packages, read_json, sha256, write_json
+from .frameworks import (
+    content_files_include,
+    content_prefix,
+    extra_package_dependencies,
+    has_netstandard,
+    lib_prefix,
+    package_framework_label,
+    package_frameworks,
+)
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 MAX_ICON_BYTES = 1024 * 1024
@@ -24,6 +33,8 @@ def _verify_icon(path: Path) -> None:
     width, height = struct.unpack(">II", data[16:24])
     if (width, height) != (128, 128):
         raise ValueError(f"Package icon must be 128x128 px for NuGet: {path} ({width}x{height})")
+
+
 from .binary import dependency_closure, inspect
 from .versioning import validate_version
 from .occt_features import verify_dependency_files
@@ -44,7 +55,7 @@ def third_party_assets(dependencies: list[dict], assets: dict, owners: dict, rid
             if owner not in assets:
                 raise ValueError('Unknown third-party owner: ' + owner)
             owners[path.name] = owner
-            assets[owner].append({'source': str(path), 'package_path': f'runtimes/{rid}/native/{path.name}',
+            assets[owner].append({'source': str(path), 'package_path': f'native/{rid}/{path.name}',
                                   'sha256': sha256(path), 'kind': 'third_party'})
         for owner in dependency['license_owners']:
             if owner not in licenses:
@@ -76,6 +87,10 @@ def toolkit_asset(install: Path, toolkit: str, kind: str, rid: str) -> tuple[Pat
 def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_root: Path, rid: str, configuration: str, output: Path) -> dict:
     install = workspace / config["install_root"]
     version = validate_version(config, read_json(workspace / config["source_lock"]))
+    frameworks = package_frameworks(config)
+    primary_framework = frameworks[0]
+    content = content_prefix(frameworks)
+    content_include = content_files_include(frameworks)
     owners: dict[str, str] = {}
     assets: dict[str, list[dict]] = {module["name"]: [] for module in config["modules"]}
     for toolkit, owner in sorted(discovery["toolkit_owners"].items()):
@@ -100,7 +115,7 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
             if binary.name in owners:
                 raise ValueError("Duplicate native asset: " + binary.name)
             owners[binary.name] = owner
-            assets[owner].append({"source": str(binary), "package_path": f"runtimes/{rid}/native/{binary.name}", "sha256": sha256(binary), "kind": asset_kind})
+            assets[owner].append({"source": str(binary), "package_path": f"native/{rid}/{binary.name}", "sha256": sha256(binary), "kind": asset_kind})
     for module in plan["modules"]:
         name = module["name"]
         path = native_root / "bin" / native_name(f"OCCT.Wrapper.{name}.Native", rid)
@@ -109,7 +124,7 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
         if path.name in owners:
             raise ValueError("Duplicate native bridge: " + path.name)
         owners[path.name] = name
-        assets[name].append({"source": str(path), "package_path": f"runtimes/{rid}/native/{path.name}", "sha256": sha256(path), "kind": "bridge"})
+        assets[name].append({"source": str(path), "package_path": f"native/{rid}/{path.name}", "sha256": sha256(path), "kind": "bridge"})
     licenses = third_party_assets(config.get('occt_feature_inputs', {}).get('dependencies', []), assets, owners, rid)
     # Metadata is not enough: inspect actual PE imports (including delay imports),
     # ELF NEEDED/RPATH, and Mach-O load commands before preparing any package.
@@ -126,7 +141,7 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
         for path in sorted(directory.rglob("*")):
             if not path.is_file():
                 continue
-            target = "contentFiles/any/net10.0/occt/" + item["target"] + "/" + path.relative_to(directory).as_posix()
+            target = content + "occt/" + item["target"] + "/" + path.relative_to(directory).as_posix()
             if target in resource_paths:
                 if resource_paths[target] != owner:
                     raise ValueError("Resource has multiple owners: " + target)
@@ -146,26 +161,52 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
         files = list(assets[name])
         if name not in meta:
             managed_root = workspace / config.get("managed_root", "managed")
-            assembly = managed_root / f"OCCT.Wrapper.{name}" / "bin" / configuration / "net10.0" / f"OCCT.Wrapper.{name}.dll"
-            if not assembly.is_file():
-                raise FileNotFoundError("Managed module is not built: " + str(assembly))
-            files.append({"source": str(assembly), "package_path": f"lib/net10.0/{assembly.name}", "sha256": sha256(assembly), "kind": "managed"})
+            for fw in frameworks:
+                assembly = managed_root / f"OCCT.Wrapper.{name}" / "bin" / configuration / fw / f"OCCT.Wrapper.{name}.dll"
+                if not assembly.is_file():
+                    raise FileNotFoundError("Managed module is not built: " + str(assembly))
+                files.append({
+                    "source": str(assembly),
+                    "package_path": f"{lib_prefix(fw)}{assembly.name}",
+                    "sha256": sha256(assembly),
+                    "kind": "managed",
+                    "framework": fw,
+                })
         deployed = []
         for item in files:
-            runtime_path = item["package_path"].removeprefix("contentFiles/any/net10.0/") if item["kind"] == "resource" else Path(item["source"]).name
-            deployed.append({"runtime_path": runtime_path, "sha256": item["sha256"], "kind": item["kind"]})
+            if item["kind"] == "resource":
+                runtime_path = item["package_path"].removeprefix(content)
+            elif item["kind"] == "managed":
+                runtime_path = Path(item["source"]).name
+            else:
+                runtime_path = "occt/native/" + Path(item["source"]).name
+            entry = {"runtime_path": runtime_path, "sha256": item["sha256"], "kind": item["kind"]}
+            if item["kind"] == "managed" and len(frameworks) > 1:
+                entry["framework"] = item["framework"]
+            deployed.append(entry)
         manifest = {"schema_version": 1, "module": name, "version": version, "rid": rid, "configuration": configuration, "abi_fingerprint": plan["abi_fingerprint"], "files": deployed, "resources": resources[name], "depends_on": module["depends_on"], "runtime_verification": "not_run"}
         manifest_path = output / f"{name}.manifest.json"
         write_json(manifest_path, manifest)
-        files.append({"source": str(manifest_path), "package_path": f"contentFiles/any/net10.0/occt/manifests/{name}.json"})
+        files.append({"source": str(manifest_path), "package_path": f"{content}occt/manifests/{name}.json"})
         module_files[name] = files
         manifests.append({"module": name, "manifest": str(manifest_path), "package": next(p for p, row in layout.items() if name in row["modules"])})
+    include_netfx_build = has_netstandard(frameworks)
     for name, package in layout.items():
         files = [item for member in package["modules"] for item in module_files[member]]
         target_path = output / f"OCCT.Wrapper.{name}.targets"
-        target_path.write_text(_targets(), encoding="utf-8", newline="\n")
+        target_path.write_text(_targets(frameworks, rid), encoding="utf-8", newline="\n")
         files.append({"source": str(target_path), "package_path": f"buildTransitive/OCCT.Wrapper.{name}.targets"})
-        dependencies = "".join(f'<dependency id="OCCT.Wrapper.{dependency}" version="[{version}]" />' for dependency in package["depends_on"])
+        if include_netfx_build:
+            files.append({"source": str(target_path), "package_path": f"build/OCCT.Wrapper.{name}.targets"})
+        dep_groups = []
+        for fw in frameworks:
+            wrapper_deps = "".join(f'<dependency id="OCCT.Wrapper.{dependency}" version="[{version}]" />' for dependency in package["depends_on"])
+            extra_deps = "".join(
+                f'<dependency id="{escape(dep_id)}" version="{escape(dep_ver)}" />'
+                for dep_id, dep_ver in sorted(extra_package_dependencies(package["modules"], fw).items())
+            )
+            dep_groups.append(f'<group targetFramework="{fw}">{wrapper_deps}{extra_deps}</group>')
+        dependencies_xml = "".join(dep_groups)
         root_license = workspace / "LICENSE"
         bundled_mit = workspace / "packages" / "licenses" / "LICENSE_MIT.txt"
         if root_license.is_file() and bundled_mit.is_file() and sha256(root_license) != sha256(bundled_mit):
@@ -190,19 +231,20 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
         members = "" if package["modules"] == [name] else " (" + ", ".join(package["modules"]) + ")"
         summary = escape(package["description"] or f"SWIG-generated OCCT {name}{members}")
         xml_files = "\n".join(f'    <file src="{escape(item["source"], {chr(34): "&quot;"})}" target="{item["package_path"]}" />' for item in files)
+        tags = "occt opencascade cad brep step iges 3d geometry swig csharp dotnet netstandard netframework" if include_netfx_build else "occt opencascade cad brep step iges 3d geometry swig csharp dotnet"
         nuspec = f"""<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>OCCT.Wrapper.{name}</id><version>{version}</version><authors>OCCT.CSharp.Wrapper contributors</authors>
-    <description>{summary}, .NET 10, {rid}. MIT-licensed wrapper bundling OCCT (LGPL-2.1 with OCCT exception); validation is recorded separately.</description>
+    <description>{summary}, {escape(package_framework_label(frameworks))}, {rid}. MIT-licensed wrapper bundling OCCT (LGPL-2.1 with OCCT exception); validation is recorded separately.</description>
     <license type="file">licenses/LICENSE_MIT.txt</license>
     <projectUrl>https://github.com/yoi102/OCCT.CSharp.Wrapper</projectUrl>
     <repository type="git" url="https://github.com/yoi102/OCCT.CSharp.Wrapper.git" />
     <icon>icon.png</icon>
-    <tags>occt opencascade cad brep step iges 3d geometry swig csharp dotnet</tags>
+    <tags>{tags}</tags>
     <readme>README.md</readme><requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <dependencies><group targetFramework="net10.0">{dependencies}</group></dependencies>
-    <contentFiles><files include="any/net10.0/occt/**/*" buildAction="None" copyToOutput="false" flatten="false" /></contentFiles>
+    <dependencies>{dependencies_xml}</dependencies>
+    <contentFiles><files include="{content_include}" buildAction="None" copyToOutput="false" flatten="false" /></contentFiles>
   </metadata>
   <files>
 {xml_files}
@@ -213,18 +255,44 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
         # The package is packed through the project of the module it is named after.
         packages.append({"package": name, "modules": package["modules"], "depends_on": package["depends_on"],
                          "project": f"managed/OCCT.Wrapper.{name}/OCCT.Wrapper.{name}.csproj", "nuspec": str(output / f"{name}.nuspec")})
-    report = {"status": "prepared_not_consumption_verified", "native_owners": owners, "resource_owners": resource_paths, "packages": packages, "modules": manifests, "native_dependencies": str(output / "native-dependencies.json"), "public_release": "not_authorized", "wrapper_license": "MIT"}
+    report = {"status": "prepared_not_consumption_verified", "framework": primary_framework, "frameworks": list(frameworks), "native_owners": owners, "resource_owners": resource_paths, "packages": packages, "modules": manifests, "native_dependencies": str(output / "native-dependencies.json"), "public_release": "not_authorized", "wrapper_license": "MIT"}
     write_json(output / "packaging-plan.json", report)
     return report
 
 
-def _targets() -> str:
-    return """<Project>
+def _targets(frameworks: str | tuple[str, ...] = "net6.0", rid: str = "win-x64") -> str:
+    content = content_prefix(frameworks)
+    netfx_blocks = ""
+    if has_netstandard(frameworks):
+        if rid == "win-x64":
+            netfx_blocks = """
+  <Target Name="CheckOCCTNetFrameworkArchitecture" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true' and '$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <Error Condition="'$(PlatformTarget)' == 'x86' or '$(Platform)' == 'x86'" Text="OCCT.CSharp.Wrapper bundles 64-bit native binaries only; set PlatformTarget to x64 and Prefer32Bit to false." />
+    <Warning Condition="'$(Prefer32Bit)' == 'true' and '$(PlatformTarget)' != 'x64'" Text="OCCT.CSharp.Wrapper requires a 64-bit process on .NET Framework; set PlatformTarget to x64 and Prefer32Bit to false." />
+  </Target>"""
+        else:
+            netfx_blocks = f"""
+  <Target Name="CheckOCCTNetFrameworkRid" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true' and '$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <Error Text="This OCCT.CSharp.Wrapper package bundles {rid} native binaries only and cannot run on .NET Framework (Windows x64 required)." />
+  </Target>"""
+    return f"""<Project>
+  <Target Name="CheckOCCTSingleRid" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true' and '$(RuntimeIdentifier)' != '' and '$(RuntimeIdentifier)' != '{rid}'">
+    <Error Text="This OCCT.CSharp.Wrapper package bundles {rid} native binaries only; requested RuntimeIdentifier '$(RuntimeIdentifier)' is not supported." />
+  </Target>{netfx_blocks}
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' != '.NETStandard'">
+    <None Include="$(MSBuildThisFileDirectory)../native/{rid}/**/*">
+      <Link>occt/native/%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <Visible>false</Visible>
+    </None>
+  </ItemGroup>
   <ItemGroup>
-    <Content Include="$(MSBuildThisFileDirectory)../contentFiles/any/net10.0/occt/**/*">
+    <Content Include="$(MSBuildThisFileDirectory)../{content}occt/**/*">
       <Link>occt/%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <Visible>false</Visible>
     </Content>
   </ItemGroup>
 </Project>

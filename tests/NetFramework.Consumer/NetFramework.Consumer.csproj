@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ConsumerTargetFramework Condition="'$(ConsumerTargetFramework)' == ''">net48</ConsumerTargetFramework>
+    <TargetFramework>$(ConsumerTargetFramework)</TargetFramework>
+    <PlatformTarget Condition="'$(PlatformTarget)' == ''">x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OCCT.Wrapper.All" Version="$(WrapperVersion)" />
+  </ItemGroup>
+</Project>

@@ -9,9 +9,10 @@ if (SweepCases.IsChild(args))
 // Every case but the sweep runs while another thread collects and finalizes without a pause: a proxy that the native side still
 // needs, but that nothing keeps alive, is then finalized in the middle of the case.
 bool collecting = args.Length == 3 && args[2] == "--collect-continuously";
-if (args.Length != 2 && !collecting)
+bool noSweep = args.Length == 3 && args[2] == "--no-sweep";
+if (args.Length != 2 && !collecting && !noSweep)
 {
-    Console.Error.WriteLine("Usage: Production.Consumer <new-result.json> <work-directory> [--collect-continuously]");
+    Console.Error.WriteLine("Usage: Production.Consumer <new-result.json> <work-directory> [--collect-continuously | --no-sweep]");
     return 2;
 }
 string report = Path.GetFullPath(args[0]);
@@ -35,6 +36,7 @@ void Save() => File.WriteAllText(report, JsonSerializer.Serialize(new
     abi = OcctRuntime.AbiFingerprint,
     member_trace_scope = "current_thread_completed_native_actions_in_passing_scenarios",
     collect_continuously = collecting,
+    sweep_skipped = collecting || noSweep,
     collections = GC.CollectionCount(2),
     binding_artifacts = bindingArtifacts,
     bridge_abi_checks = bridgeAbiChecks,
@@ -99,7 +101,9 @@ Run("deployment-and-bridge-abi", () =>
 if (failed) return 1;
 foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies().Where(a => a.GetName().Name?.StartsWith("OCCT.Wrapper.", StringComparison.Ordinal) == true))
     bindingArtifacts[Path.GetFileName(assembly.Location)] = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(assembly.Location)));
-foreach (string library in Directory.EnumerateFiles(AppContext.BaseDirectory, "*OCCT.Wrapper.*.Native.*"))
+string nativeDirectory = Path.Combine(AppContext.BaseDirectory, "occt", "native");
+string bridgeSearchDir = Directory.Exists(nativeDirectory) ? nativeDirectory : AppContext.BaseDirectory;
+foreach (string library in Directory.EnumerateFiles(bridgeSearchDir, "*OCCT.Wrapper.*.Native.*"))
     bindingArtifacts[Path.GetFileName(library)] = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(library)));
 if (collecting)
     new Thread(() =>
@@ -132,7 +136,7 @@ foreach ((string name, Action action) in ModuleRuntimeCases.All(work)) Run(name,
 foreach ((string name, Action action) in RuleRuntimeCases.All(work)) Run(name, action);
 foreach ((string name, Action action) in WorkflowCases.All(work)) Run(name, action);
 foreach ((string name, Action action) in RenderCases.All()) Run(name, action);
-if (!collecting)
+if (!collecting && !noSweep)
     foreach ((string name, Action action) in SweepCases.All(work)) Run(name, action);
 Run("actual-loaded-native-modules", () => DeploymentCases.CheckLoadedModules(Path.Combine(work, "loaded-native-modules.json")));
 return failed ? 1 : 0;

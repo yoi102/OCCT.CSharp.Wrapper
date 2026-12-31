@@ -34,36 +34,35 @@ static void SWIGUNUSED OCCT_MarkNativeStandardFailure(const Standard_Failure& er
         // Restore the same pending object before allocating metadata. No TLS
         // origin cache survives to contaminate a later exception or module.
         SWIGPendingException.Set(error);
-        var type = global::System.Runtime.InteropServices.Marshal.PtrToStringUTF8(nativeType);
+        var type = global::OCCT.Utf8Interop.PtrToStringUtf8(nativeType);
         if (type == null) return;
         error.Data["OCCT.Native.Type"] = type;
         error.Data["OCCT.Native.StandardFailure"] = true;
       } catch { /* Preserve the translated exception if metadata allocation fails. */ }
     }
-    public delegate void MessageDelegate(
-      [global::System.Runtime.InteropServices.MarshalAs(global::System.Runtime.InteropServices.UnmanagedType.LPUTF8Str)] string message);
-    public delegate void ArgumentDelegate(
-      [global::System.Runtime.InteropServices.MarshalAs(global::System.Runtime.InteropServices.UnmanagedType.LPUTF8Str)] string message,
-      [global::System.Runtime.InteropServices.MarshalAs(global::System.Runtime.InteropServices.UnmanagedType.LPUTF8Str)] string paramName);
+    [global::System.Runtime.InteropServices.UnmanagedFunctionPointer(global::System.Runtime.InteropServices.CallingConvention.Winapi)]
+    public delegate void MessageDelegate(global::System.IntPtr message);
+    [global::System.Runtime.InteropServices.UnmanagedFunctionPointer(global::System.Runtime.InteropServices.CallingConvention.Winapi)]
+    public delegate void ArgumentDelegate(global::System.IntPtr message, global::System.IntPtr paramName);
     static readonly MessageDelegate[] messages = {
-      m => SWIGPendingException.Set(new global::System.ApplicationException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.ArithmeticException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.DivideByZeroException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.IndexOutOfRangeException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.InvalidCastException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.InvalidOperationException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.IO.IOException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.NullReferenceException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.OutOfMemoryException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.OverflowException(m, SWIGPendingException.Retrieve())),
-      m => SWIGPendingException.Set(new global::System.SystemException(m, SWIGPendingException.Retrieve()))
+      m => SWIGPendingException.Set(new global::System.ApplicationException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.ArithmeticException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.DivideByZeroException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.IndexOutOfRangeException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.InvalidCastException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.InvalidOperationException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.IO.IOException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.NullReferenceException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.OutOfMemoryException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.OverflowException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve())),
+      m => SWIGPendingException.Set(new global::System.SystemException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), SWIGPendingException.Retrieve()))
     };
     static readonly ArgumentDelegate[] arguments = {
-      (m, p) => SWIGPendingException.Set(new global::System.ArgumentException(m, p, SWIGPendingException.Retrieve())),
-      (m, p) => { var e = SWIGPendingException.Retrieve(); if (e != null) m += " Inner Exception: " + e.Message;
-                  SWIGPendingException.Set(new global::System.ArgumentNullException(p, m)); },
-      (m, p) => { var e = SWIGPendingException.Retrieve(); if (e != null) m += " Inner Exception: " + e.Message;
-                  SWIGPendingException.Set(new global::System.ArgumentOutOfRangeException(p, m)); }
+      (m, p) => SWIGPendingException.Set(new global::System.ArgumentException(global::OCCT.Utf8Interop.PtrToStringUtf8(m), global::OCCT.Utf8Interop.PtrToStringUtf8(p), SWIGPendingException.Retrieve())),
+      (m, p) => { var text = global::OCCT.Utf8Interop.PtrToStringUtf8(m); var e = SWIGPendingException.Retrieve(); if (e != null) text += " Inner Exception: " + e.Message;
+                  SWIGPendingException.Set(new global::System.ArgumentNullException(global::OCCT.Utf8Interop.PtrToStringUtf8(p), text)); },
+      (m, p) => { var text = global::OCCT.Utf8Interop.PtrToStringUtf8(m); var e = SWIGPendingException.Retrieve(); if (e != null) text += " Inner Exception: " + e.Message;
+                  SWIGPendingException.Set(new global::System.ArgumentOutOfRangeException(global::OCCT.Utf8Interop.PtrToStringUtf8(p), text)); }
     };
     [global::System.Runtime.InteropServices.DllImport("$dllimport", EntryPoint="SWIGRegisterExceptionCallbacks_$module")]
     static extern void Register(MessageDelegate a, MessageDelegate b, MessageDelegate c, MessageDelegate d,

@@ -6,18 +6,18 @@
 
 [English](README.md) | **简体中文** | [日本語](README.ja.md)
 
-面向 **.NET 10（`net10.0`）** 的 **Open CASCADE Technology（OCCT 8.0.1）** 模块化 SWIG C# 封装库。
+面向 **`.NET 6 / 7 / 8 / 9 / 10 / 11`**、**`.NET Standard 2.0 / 2.1`** 与 **64 位 `.NET Framework 4.6.2–4.8.1`**（双基线多目标 `net6.0;netstandard2.0`）的 **Open CASCADE Technology（OCCT 8.0.1）** 模块化 SWIG C# 封装库。
 
 `OCCT.CSharp.Wrapper` 提供完整的自动化绑定流水线——从 OCCT CMake 元数据与 Clang AST 索引出发，经由 SWIG C# 后端生成托管代理与纯 C++ 原生桥接层（不使用 C++/CLI），最终按功能边界打包为模块化 NuGet 包，覆盖桌面 OpenGL 与 OpenGL ES 两种后端下的全部 75 个上游 OCCT 目标。
 
-> **当前状态**：最新通过三平台全量本机验证的 MIT 候选为 **`8.0.1-preview.25`**（Windows x64 桌面、Windows x64 GLES、Linux x64）。`win-x64` 桌面版未签名 MIT 预览包（`8.0.1-preview.25`，共 9 个包）已发布至 [NuGet.org](https://www.nuget.org/)，并同步发布 GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25)（附上游 OCCT 8.0.1 对应源码压缩包与 `SHA256SUMS`）。独立干净系统验证、人工 WPF UI 验收、CI 执行、包签名及 GLES/Linux 独立公开分发仍作为独立门禁待执行；详见[验证状态与发布边界](#验证状态与发布边界)及 [docs/release-checklist.md](docs/release-checklist.md)。
+> **当前状态**：最新 MIT 候选为 **`8.0.1-preview.28`**（D197，双基线 `net6.0;netstandard2.0` + 统一 **`occt/native/`** 原生子目录部署，消费端 exe 根目录零原生库泄漏）：`win-x64` 桌面版（`p113`/`cp113-01` 177,015/179,602、严格 `REGEN-01` 15,579/15,579 零差异、`mtfm113-01` `.NET 6.0–11.0` + 6× `Viewer.Wpf` + `.NET Standard 2.0` 双宿主 + `.NET Framework 4.6.2–4.8.1`、5/5 示例 `s113-01` 与 9/9 自动 UI `ui113-03`）及 `win-x64` GLES（`g87`/`c87-02` 176,644/179,194 + `c87-netfx-01`）已全部通过本地验收；`linux-x64`（`lp43`，179,451 成员）打包与跨 RID 契约比对（`p113` vs `lp43`）已完成（`lc43-01` 通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 校验、在 12h 超时线处达 ~89%，完整重跑 `lc43-02` 待补跑）。先前 `win-x64` 桌面预览版 **`8.0.1-preview.26`** 与 **`8.0.1-preview.25`**（附 GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25)）已发布至 [NuGet.org](https://www.nuget.org/)。独立干净系统验证、人工 WPF UI 验收、CI 执行、包签名及 GLES/Linux 独立公开分发仍作为独立门禁待执行；详见[验证状态与发布边界](#验证状态与发布边界)及 [docs/release-checklist.md](docs/release-checklist.md)。
 
 ---
 
 ## 核心特性
 
 - **OCCT 8.0.1 全量覆盖**：联合读取 OCCT `adm/MODULES` 与 `PACKAGES.cmake` 元数据并经 Clang AST 索引；桌面与 GLES 配置并集覆盖全部 **75** 个上游目标、**25** 个模块（`win-x64` 桌面版生成、原生编译与托管编译均达 **179,602** 个成员，`pending: 0`）。
-- **纯 C++ Bridge + P/Invoke**：基于 **SWIG 4.5.1** 与标准 C++17 原生桥接库（`OCCT.Wrapper.<Module>.Native`），无 C++/CLI（`/clr`）依赖，不支持旧版 .NET Framework。
+- **纯 C++ Bridge + 多框架 P/Invoke + 整洁 `occt/native/` 子目录**：基于 **SWIG 4.5.1** 与标准 C++17 原生桥接库（`OCCT.Wrapper.<Module>.Native`），无 C++/CLI（`/clr`）依赖。通过 `net6.0;netstandard2.0` 双基线同时覆盖 `.NET 6–11+`（零外部 NuGet 依赖）、`.NET Standard 2.0 / 2.1` 类库与 64 位 `.NET Framework 4.6.2–4.8.1`（仅 `OCCT.Wrapper.Modeling` 在 `netstandard2.0` 引入 `System.Memory 4.5.5`）。全部原生桥接、OCCT Toolkit、第三方原生库与 `DRAWEXE` 统一收纳部署至 **`occt/native/`**（与 `occt/manifests/`、`occt/<resources>/` 同处 `occt/` 下），保持消费应用 `exe` 根目录零原生库杂乱文件。
 - **确定性所有权与内存安全**：
   - `Handle_<T>` 代理管理 OCCT 入侵式 Handle，不直接 delete 底层 `Standard_Transient`。
   - 值返回自动安全复制；可变引用、借用视图、保活依赖与 C# 委托求值回调均有明确生命周期契约。
@@ -31,10 +31,10 @@
 
 | 项目 | 基线 |
 |---|---|
-| Wrapper 版本 | `8.0.1-preview.25`（前三段跟随冻结 OCCT，后缀 `-preview.N`） |
+| Wrapper 版本 | `8.0.1-preview.28`（前三段跟随冻结 OCCT，后缀 `-preview.N`） |
 | 上游 OCCT | `8.0.1`（`V8.0.1`，commit `b8f597c677811d1f9f4d8a97f5ae2825c0353a42`） |
 | 绑定生成器 | `SWIG 4.5.1`（`v4.5.1`，commit `88649f559942c29a228fa783dd01581e217bcb20`）+ Clang AST |
-| 目标框架 | `.NET 10`（`net10.0`；WPF 示例使用 `net10.0-windows`） |
+| 目标框架 | 双基线 **`net6.0;netstandard2.0`** — 支持 `.NET 6 / 7 / 8 / 9 / 10 / 11`、`.NET Standard 2.0 / 2.1` 与 64 位 `.NET Framework 4.6.2–4.8.1`（WPF 示例已验证 `net6.0-windows`–`net11.0-windows`） |
 | C++ 标准 | `C++17`（Release，Windows 使用动态 CRT） |
 | 已完成本机验证的 RID | `win-x64`（桌面 OpenGL 与 GLES）、`linux-x64`（Ubuntu 24.04 / glibc 2.39 基线） |
 | 规划中 RID（尚未验证） | `linux-arm64`、`osx-x64`、`osx-arm64` |
@@ -58,7 +58,7 @@
 | `OCCT.Wrapper.Essentials` *（元包）* | 依赖 `Modeling`、`Visualization`、`Rendering`、`OCAF`、`DataExchange` | 常规 CAD 应用推荐默认入口（不含 VTK 与 Draw） |
 | `OCCT.Wrapper.All` *（元包）* | 依赖 `Essentials`、`IVtk`、`Draw` | 完整 OCCT 全模块集合 |
 
-> **按 RID 独立分发**：跨 RID 托管契约比对（`p106` vs `lp40`）已确认各平台存在真实 API 与枚举底层宽度差异（如 `D3DHost`、`WNT_*`/`Xw_*`、MSVC 与 Clang 无作用域枚举宽度不同）。因此 `win-x64` 桌面、`win-x64` GLES 与 `linux-x64` 保持各自独立的单 RID feed——同一应用请统一使用完全一致的版本与 RID/后端配置。详见 [packages/README.md](packages/README.md) 与 [docs/release-policy.md](docs/release-policy.md)。
+> **按 RID 独立分发**：跨 RID 托管契约比对（`p113` vs `lp43`）已确认各平台存在真实 API 与枚举底层宽度差异（如 `D3DHost`、`WNT_*`/`Xw_*`、MSVC 与 Clang 无作用域枚举宽度不同）。因此 `win-x64` 桌面、`win-x64` GLES 与 `linux-x64` 保持各自独立的单 RID feed——同一应用请统一使用完全一致的版本与 RID/后端配置。详见 [packages/README.md](packages/README.md) 与 [docs/release-policy.md](docs/release-policy.md)。
 
 ---
 
@@ -69,6 +69,7 @@
 从 [NuGet.org](https://www.nuget.org/)（`win-x64` 桌面预览版）或本地候选 feed 引用精确版本，并显式指定目标 RID：
 
 ```xml
+<!-- 现代 .NET（net6.0 / net7.0 / net8.0 / net9.0 / net10.0 / net11.0） -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -76,15 +77,17 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OCCT.Wrapper.Essentials" Version="[8.0.1-preview.25]" />
+    <PackageReference Include="OCCT.Wrapper.Essentials" Version="[8.0.1-preview.28]" />
   </ItemGroup>
 </Project>
 ```
 
+对于 **64 位 `.NET Framework 4.6.2–4.8.1`**（SDK 风格 `PackageReference`），设置 `<PlatformTarget>x64</PlatformTarget>` 与 `<Prefer32Bit>false</Prefer32Bit>` 即可——包内 `buildTransitive/` 目标会在所有受支持的 `.NET` 与 `.NET Framework` 宿主中自动将原生库与资源部署至 `occt/native/` 与 `occt/`，并在编译期拦截 `PlatformTarget=x86` 或不匹配的 `RuntimeIdentifier`。通用类库可直接面向 `netstandard2.0`。
+
 或使用 .NET CLI 安装：
 
 ```powershell
-dotnet add package OCCT.Wrapper.Essentials --version 8.0.1-preview.25
+dotnet add package OCCT.Wrapper.Essentials --version 8.0.1-preview.28
 ```
 
 ### 2. 最小 C# 示例（创建盒体并导出 STEP）
@@ -112,7 +115,7 @@ if (writer.Write("box.step") != IFSelect_ReturnStatus.IFSelect_RetDone)
 
 ### 运行时注意事项
 
-- 调用任何 OCCT 原生 API 前须先调用 `OcctRuntime.Initialize()`；部署时保留标准 NuGet 的 `runtimes/<rid>/native` 与 `occt/` 资源目录。
+- 调用任何 OCCT 原生 API 前须先调用 `OcctRuntime.Initialize()`；部署时保留统一的 `occt/` 目录（含 `occt/native/`、`occt/manifests/` 与 `occt/<resources>/`），应用程序 `exe` 根目录不会散落原生 DLL/SO。
 - 所有拥有原生对象的代理都应及时 `Dispose()`（推荐使用 `using`）。不支持对同一代理实例并发调用方法与 `Dispose()`。
 - **Windows 前置条件**：即使采用自包含（self-contained）`.NET` 发布，目标机器仍须安装 **Microsoft Visual C++ x64 Runtime**。
 - **Linux 前置条件**：`linux-x64` 包基于 Ubuntu 24.04（`glibc 2.39` / `libstdc++`）构建。
@@ -217,22 +220,23 @@ $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
 
 项目严格区分生成、编译、本机包消费、干净系统、UI、CI 与公开发布各层状态，互不替代。
 
-### 最新三平台本机验证候选：`8.0.1-preview.25`（D194，MIT）
+### 最新本机验证候选：`8.0.1-preview.28`（D197，MIT，`net6.0;netstandard2.0` + `occt/native/`）
 
-| 平台 / 配置 | 构建 / 消费矩阵 | 生成与双侧编译成员 | 运行归因成员（FDD） | 消费矩阵与附加验证 |
-|---|---|---|---|---|
-| `win-x64` 桌面 | `p106` / `cp106-01` | 179,602（`pending: 0`） | 177,027（98.57%） | FDD/SCD 各 169/169、GC 压力 168/168、负例 7/7、示例 `s106-01` 5/5、自动 UI `ui106-01` 9/9、严格 `REGEN-01` 15,579/15,579 零差异 |
-| `win-x64` GLES | `g85` / `c85-01` | 179,194（`pending: 0`） | 176,652（98.58%） | FDD/SCD 各 169/169、GC 压力 168/168、负例 7/7 |
-| `linux-x64` | `lp40` / `lc40-01`（WSLg `:0`） | 179,451（`pending: 0`） | 177,210（98.75%） | FDD/SCD 各 165/165、GC 压力 164/164、负例 7/7 |
+| 平台 / 配置 | 构建 / 消费矩阵 | 生成与双侧编译成员 | 已验证目标框架与专项检查 |
+|---|---|---|---|
+| `win-x64` 桌面 | `p113` / `cp113-01` + `mtfm113-01` + `s113-01` + `ui113-03` | 179,602（`pending: 0`；原生、`net6.0`、`netstandard2.0` 三侧全量归因） | 全量扫描 `cp113-01` **177,015 / 179,602**（10/10，根目录 0 原生 DLL）；严格 `REGEN-01` `p113` vs `r112` **15,579 / 15,579** 零差异；`.NET 6.0–11.0`（6/6 + 6 版 `Viewer.Wpf`）；`.NET Standard 2.0` 双宿主；`.NET Framework 4.6.2–4.8.1`；示例 `s113-01` 5/5；自动 UI `ui113-03` **9/9** |
+| `win-x64` GLES | `g87` / `c87-02` + `c87-netfx-01` | 179,194（`pending: 0`；原生、`net6.0`、`netstandard2.0`） | 全量扫描 `c87-02` **176,644 / 179,194**（10/10，根目录 0 原生 DLL）；`c87-netfx-01`（`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`）全通过 |
+| `linux-x64`（WSL Ubuntu 24.04） | `lp43` / `lc43-01` *（部分完成）* | 179,451（`pending: 0`；原生、`net6.0`、`netstandard2.0`） | 打包、不可变候选与跨 RID 比对（`p113` vs `lp43`）完成；`lc43-01`（WSLg `:0`）通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 校验、在 12h 超时线处完成约 89%，完整重跑 `lc43-02` 待补跑 |
 
 ### 尚未执行的外部 / 所有者门禁（`not_run`）
 
 完整操作步骤见 [docs/release-checklist.md](docs/release-checklist.md)：
 
+- `8.0.1-preview.28` 的 `linux-x64` 完整全量扫描补跑 `lc43-02`（`--timeout-seconds 86400`）
 - 独立干净机器验证（`CONSUME-02`；项目明确禁止使用 Windows Sandbox）
 - `samples/Viewer.Wpf` 人工 UI 验收
 - 手动触发 CI（`.github/workflows/production-candidate.yml`，`workflow_dispatch`）
-- NuGet 包代码签名（当前 `8.0.1-preview.25` 预览包为未签名版本）
+- NuGet 包代码签名（当前 NuGet.org 预览包为未签名版本）
 - `win-x64` GLES 与 `linux-x64` 独立包源的公开分发方案
 
 ---
@@ -244,7 +248,7 @@ OCCT.CSharp.Wrapper/
 ├── generator/               Clang AST + SWIG 生成器、生产配置与 SWIG .i 接口
 │   └── config/workspace.json  默认本地工作副本缓存路径配置（.work）
 ├── native/                  通用 C++ 所有权/异常运行时、适配器与 OCCT 构建期源码覆盖
-├── managed/                 25 个 net10.0 模块类库与 Essentials / All 元包工程
+├── managed/                 25 个双基线（net6.0;netstandard2.0）模块类库与 Essentials / All 元包工程
 ├── packages/                包说明、MIT / LGPL / 第三方许可证声明
 ├── samples/                 5 个 PackageReference 示例应用（OCCT.CSharp.Wrapper.Samples.slnx）
 ├── tests/                   生成器单测、原生所有权测试与生产包消费测试套件

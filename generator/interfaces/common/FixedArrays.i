@@ -8,7 +8,7 @@
 %exception OCCTBinding::NAME::~NAME() { OCCT_AUTO_DESTRUCTOR_EXCEPTION }
 %typemap(cscode) OCCTBinding::NAME %{
   public static NAME From(params MANAGED[] values) {
-    global::System.ArgumentNullException.ThrowIfNull(values);
+    if (values is null) throw new global::System.ArgumentNullException(nameof(values));
     if (values.Length != EXTENT)
       throw new global::System.ArgumentException("Fixed array length must be " + EXTENT, nameof(values));
     var result = new NAME();

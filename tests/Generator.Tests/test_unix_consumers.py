@@ -43,12 +43,12 @@ class UnixConsumers(unittest.TestCase):
             foreign = root / "foreign.so"
             foreign.write_bytes(elf_image(machine=183))
             deployment = root / "negative"
-            deployment.mkdir()
-            bridge = deployment / "libOCCT.Wrapper.Foundation.Native.so"
+            (deployment / "occt/native").mkdir(parents=True)
+            bridge = deployment / "occt/native/libOCCT.Wrapper.Foundation.Native.so"
             bridge.write_bytes(elf_image(machine=62))
             original_hash = sha256(bridge)
             manifest = deployment / "occt/manifests/Foundation.json"
-            write_json(manifest, {"schema_version": 1, "rid": "linux-x64", "files": [{"kind": "bridge", "runtime_path": bridge.name, "sha256": original_hash}]})
+            write_json(manifest, {"schema_version": 1, "rid": "linux-x64", "files": [{"kind": "bridge", "runtime_path": "occt/native/" + bridge.name, "sha256": original_hash}]})
             self.assertEqual(("BadImageFormatException", "actual architecture"),
                              prepare_negative(deployment, "wrong-architecture-binary", "linux-x64", foreign))
             self.assertEqual(sha256(foreign), read_json(manifest)["files"][0]["sha256"])

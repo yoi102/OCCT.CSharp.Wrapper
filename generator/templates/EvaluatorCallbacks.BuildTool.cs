@@ -11,7 +11,7 @@ internal static class BuildToolEvaluators
 {
     internal static ulong Add(BVHBuildStep step)
     {
-        ArgumentNullException.ThrowIfNull(step);
+        if (step is null) throw new ArgumentNullException(nameof(step));
         return EvaluatorTable.Add((ref EvaluatorCall call) => step((int)call.Parameters[0]));
     }
 }
