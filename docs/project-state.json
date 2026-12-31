@@ -3,10 +3,10 @@
   "updated_on": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "current_scope": "full_occt_module_and_public_api_coverage",
-  "phase": "preview28_occt_native_subfolder_multi_tfm_desktop_gles_passed_linux_packed_ready_for_nuget_and_lc43_02",
+  "phase": "preview28_main_pushed_nuget_submitted_linux_lc43_02_followup_queued",
   "implementation_started": true,
-  "next_task_id": "PREVIEW28-PUSH-NUGET-AND-LINUX-LC43-02",
-  "next_task_condition": "2026-12-30-31 (D197): 8.0.1-preview.28 (MIT, dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder deployment with zero native DLLs/SOs in consumer exe root) completed aligned 3-platform Pack & immutable candidates across exact 934 source files (desktop p113 179602 members 9 nupkgs 116.08 MiB ABI E40526D5..., GLES g87 179194 members 9 nupkgs 117.96 MiB ABI AA6B0626..., Linux lp43 179451 members 9 nupkgs 276.38 MiB ABI 031CD975..., 0 unexpected pack warnings across all 27 nupkgs). Desktop passed full sweep cp113-01 (10/10, FDD 177015/179602, SCD 162962, 2708 classified), strict REGEN-01 p113 vs r112 (15579/15579 zero diffs), multi-TFM mtfm113-01 (.NET 6.0-11.0 + 6x Viewer.Wpf + netstandard2.0 dual-host + .NET Framework 4.6.2-4.8.1), samples s113-01 (5/5), and bright-screen automated UI ui113-03 (9/9; idle display-off failures ui113-01/ui113-02 retained). GLES passed full sweep c87-02 (10/10, FDD 176644/179194, SCD 162605, 2671 classified; retained c87-01 upstream Interface_MSG::TDate/Interface_FloatWriter::Convert buffer-overrun failure and isolated in SweepCases.cs RunAlone) and c87-netfx-01 (netstandard2.0 + .NET Framework 4.6.2-4.8.1). Cross-RID contract compare p113 vs lp43 confirmed status=different (0 framework diffs). Linux lc43-01 (WSLg :0) passed collecting (165/165) and 164 functional/occt/native/ checks and timed out at 12h (~89% of FDD sweep, zero regressions vs lc41-01); per owner choice, push main and upload win-x64 desktop 9 packages to NuGet.org now, then follow up full Linux sweep lc43-02 (--timeout-seconds 86400). Evidence archived in reports/preview28-20261230/ (89 files + SHA256SUMS); release staged at G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.28/. CONSUME-02 clean-machine, manual UI, CI workflow_dispatch, signing, and GLES/Linux public feeds remain not_run / not_authorized.",
+  "next_task_id": "PREVIEW28-LINUX-LC43-02-FOLLOWUP",
+  "next_task_condition": "2026-12-31 (D197): 8.0.1-preview.28 (MIT, dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder deployment with zero native DLLs/SOs in consumer exe root) pushed to origin/main (commit 56176c2) and win-x64 desktop 9/9 unsigned MIT packages (p113, 116.08 MiB, ABI E40526D5...) submitted to NuGet.org under owner account yoiri in strict dependency order (0 pre-submit alerts; validating/indexing). Release staging finalized at G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.28/ (including source tarball, RELEASE-NOTES, master SHA256SUMS.txt). Desktop (cp113-01 177015/179602, strict REGEN-01 15579/15579, mtfm113-01 .NET 6-11 + 6x Viewer.Wpf + netstandard2.0 + .NET Framework 4.6.2-4.8.1, s113-01 5/5, ui113-03 9/9) and GLES (g87/c87-02 176644/179194, c87-netfx-01) fully passed locally; Linux lp43 packed & cross-RID compared (status=different, 0 framework diffs). Next: run follow-up Linux full sweep lc43-02 (--timeout-seconds 86400) in WSL OCCT-Ubuntu-24.04; CONSUME-02 clean-machine, manual UI, CI workflow_dispatch, signing, GitHub Prerelease v8.0.1-preview.28, and GLES/Linux public feeds remain not_run / not_authorized.",
   "current_summary": {
     "as_of": "2026-12-31",
     "development_version": "8.0.1-preview.28",
@@ -285,7 +285,28 @@
     "clean_machine": "not_run",
     "ci": "not_run",
     "signing": "not_run",
-    "public_release": "authorized_for_win_x64_desktop_nuget_org_pending_upload"
+    "public_release": {
+      "status": "win_x64_desktop_submitted_to_nuget_org_validating_and_indexing",
+      "date": "2026-12-31",
+      "git_main_commit": "56176c2ff321839103ba83801a022dcefb7058d9",
+      "nuget_account": "yoiri",
+      "channel": "https://www.nuget.org/packages/manage/upload",
+      "signed": false,
+      "packages_submitted": [
+        "OCCT.Wrapper.Modeling 8.0.1-preview.28",
+        "OCCT.Wrapper.Visualization 8.0.1-preview.28",
+        "OCCT.Wrapper.Rendering 8.0.1-preview.28",
+        "OCCT.Wrapper.OCAF 8.0.1-preview.28",
+        "OCCT.Wrapper.DataExchange 8.0.1-preview.28",
+        "OCCT.Wrapper.IVtk 8.0.1-preview.28",
+        "OCCT.Wrapper.Draw 8.0.1-preview.28",
+        "OCCT.Wrapper.Essentials 8.0.1-preview.28",
+        "OCCT.Wrapper.All 8.0.1-preview.28"
+      ],
+      "pre_submit_alerts": 0,
+      "gles_and_linux_nuget_org": "not_pushed_by_policy_distinct_per_rid_feeds",
+      "github_prerelease_v8_0_1_preview_28": "not_run"
+    }
   },
   "preview27_multi_tfm_win_x64": {
     "date": "2026-12-29",
