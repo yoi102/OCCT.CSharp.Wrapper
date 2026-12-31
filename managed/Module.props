@@ -6,7 +6,7 @@
     <TargetFrameworks>$([MSBuild]::Unescape($(WrapperTargetFrameworks.Replace('+', ';'))))</TargetFrameworks>
     <AllowUnsafeBlocks Condition="'$(TargetFramework)' == 'netstandard2.0'">true</AllowUnsafeBlocks>
     <WrapperRid Condition="'$(WrapperRid)' == ''">win-x64</WrapperRid>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.29</WrapperVersion>
     <Version>$(WrapperVersion)</Version>
     <WrapperGeneratedRoot Condition="'$(WrapperGeneratedRoot)' == ''">$(MSBuildThisFileDirectory)../generated/production</WrapperGeneratedRoot>
     <WrapperNativeRoot>$(MSBuildThisFileDirectory)../artifacts/$(WrapperRid)/$(Configuration)/native-build</WrapperNativeRoot>

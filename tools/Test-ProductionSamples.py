@@ -11,6 +11,7 @@ from occtwrap.consumer_assets import build_workspace, inspect_consumption
 from occtwrap.delivery import inspect_feed
 from occtwrap.managed_contracts import independent_output
 from occtwrap.model import confined, read_json, sha256, write_json
+from occtwrap.packages import package_id_prefix
 from occtwrap.provenance import host_rid, inventory, now, run_logged, source_inventory, tool_environment
 
 
@@ -65,11 +66,12 @@ def main():
                 if path.is_file() and path.suffix in (".cs", ".csproj", ".xaml"):
                     shutil.copyfile(path, destination / path.name)
         write_json(out / "source-files.json", inventory(copied))
+        pkg_prefix = package_id_prefix(config)
         nuget = out / "NuGet.Config"
         nuget.write_text('<configuration><fallbackPackageFolders><clear/></fallbackPackageFolders>'
                          '<packageSources><clear/><add key="candidate" value="' + escape(str(feed), {'"': '&quot;'}) + '"/>'
                          '<add key="dotnet" value="https://api.nuget.org/v3/index.json"/></packageSources>'
-                         '<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="OCCT.Wrapper.*"/></packageSource>'
+                         '<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="' + pkg_prefix + '.*"/></packageSource>'
                          '<packageSource key="dotnet"><package pattern="Microsoft.NETCore.App.*"/><package pattern="Microsoft.WindowsDesktop.App.*"/>'
                          '<package pattern="Microsoft.AspNetCore.App.*"/></packageSource></packageSourceMapping></configuration>', encoding="utf-8")
         dotnet = descriptor["tools"]["dotnet"]["path"]
@@ -84,16 +86,20 @@ def main():
             project = copied / "samples" / name / (name + ".csproj")
             publish = out / "中文 日本語 publish" / name
             version = "-p:WrapperVersion=" + config["wrapper_version"]
+            prefix_prop = "-p:WrapperPackagePrefix=" + pkg_prefix
             invoke([dotnet, "restore", str(project), "--configfile", str(nuget), "--packages", str(cache), "--use-lock-file",
-                    "--no-http-cache", "-r", "win-x64", "-p:SelfContained=false", version,
+                    "--no-http-cache", "-r", "win-x64", "-p:SelfContained=false", version, prefix_prop,
                     "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders="], name + ".restore")
             assets, lock = project.parent / "obj/project.assets.json", project.parent / "packages.lock.json"
             restored = {str(path): sha256(path) for path in (assets, lock)}
             invoke([dotnet, "publish", str(project), "--no-restore", "-c", "Release", "-r", "win-x64", "--self-contained", "false",
-                    "-o", str(publish), version, "-p:UseSharedCompilation=false", "-nr:false", "-p:TreatWarningsAsErrors=true"], name + ".publish")
+                    "-o", str(publish), version, prefix_prop, "-p:UseSharedCompilation=false", "-nr:false", "-p:TreatWarningsAsErrors=true"], name + ".publish")
             if restored != {str(path): sha256(path) for path in (assets, lock)}:
                 raise ValueError("Publish changed restored asset inputs: " + name)
-            direct = {node.attrib["Include"].removeprefix("OCCT.Wrapper.") for node in ET.parse(project).iter("PackageReference")}
+            direct = {
+                node.attrib["Include"].replace("$(WrapperPackagePrefix)", pkg_prefix).removeprefix(pkg_prefix + ".")
+                for node in ET.parse(project).iter("PackageReference")
+            }
             selected, pending = set(), list(direct)
             while pending:
                 module = pending.pop()

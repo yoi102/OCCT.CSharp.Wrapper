@@ -4,9 +4,10 @@
     <SampleTargetFramework Condition="'$(SampleTargetFramework)' == ''">net10.0</SampleTargetFramework>
     <TargetFramework>$(SampleTargetFramework)</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.29</WrapperVersion>
+    <WrapperPackagePrefix Condition="'$(WrapperPackagePrefix)' == ''">OCCT.Wrapper</WrapperPackagePrefix>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OCCT.Wrapper.DataExchange" Version="[$(WrapperVersion)]" />
+    <PackageReference Include="$(WrapperPackagePrefix).DataExchange" Version="[$(WrapperVersion)]" />
   </ItemGroup>
 </Project>

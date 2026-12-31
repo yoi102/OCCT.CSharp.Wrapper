@@ -14,6 +14,34 @@ on:
         required: true
         default: false
         type: boolean
+      no_sweep:
+        description: Skip the multi-hour FULL-04 sweep in CI consumer matrix (still runs collecting + all functional + 7 negative checks + provenance)
+        required: true
+        default: true
+        type: boolean
+      jobs:
+        description: Parallel compile/Clang jobs (1-8)
+        required: true
+        default: '8'
+        type: choice
+        options: ['2', '4', '8']
+      swig_jobs:
+        description: Bounded parallel SWIG processes (1-2)
+        required: true
+        default: '2'
+        type: choice
+        options: ['1', '2']
+      use_verified_cache:
+        description: Allow runner-provided OCCTWRAP_REUSE_OCCT_RUN / OCCTWRAP_REPLAY_AST_RUN (strictly lock- and SHA-256-verified)
+        required: true
+        default: true
+        type: boolean
+      sign_mode:
+        description: Optional post-Pack NuGet signing mode (never pushes to any public feed)
+        required: true
+        default: none
+        type: choice
+        options: [none, pfx, store, trusted-signing]
 
 permissions:
   contents: read
@@ -27,15 +55,25 @@ jobs:
     # Dedicated runner with a reviewed descriptor and complete frozen tool lock.
     # This file creates no runner, hosted execution, release, or public feed.
     runs-on: [self-hosted, Windows, X64, occt-wrapper]
-    timeout-minutes: 240
+    timeout-minutes: 480
     defaults:
       run:
         shell: pwsh
     env:
-      WRAPPER_RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}-win-x64
+      # Keep RUN_ID concise so Windows MSVC object paths stay under MAX_PATH (260 chars).
+      WRAPPER_RUN_ID: ci-${{ github.run_id }}-${{ github.run_attempt }}
       WRAPPER_ACTION: ${{ inputs.action }}
+      WRAPPER_JOBS: ${{ inputs.jobs }}
+      WRAPPER_SWIG_JOBS: ${{ inputs.swig_jobs }}
+      WRAPPER_USE_VERIFIED_CACHE: ${{ inputs.use_verified_cache }}
+      WRAPPER_NO_SWEEP: ${{ inputs.no_sweep }}
+      WRAPPER_SIGN_MODE: ${{ inputs.sign_mode }}
       PYTHONDONTWRITEBYTECODE: '1'
       DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: '0'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+      DOTNET_CLI_HOME: ${{ runner.temp }}\dotnet-home
+      NUGET_HTTP_CACHE_PATH: ${{ runner.temp }}\nuget-http-cache
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -51,6 +89,9 @@ jobs:
           if ($env:WRAPPER_ACTION -ne 'Pack' -and '${{ inputs.consumers }}' -eq 'true') {
             throw 'Consumer matrix requires action Pack.'
           }
+          if ($env:WRAPPER_ACTION -ne 'Pack' -and $env:WRAPPER_SIGN_MODE -ne 'none') {
+            throw 'Package signing requires action Pack.'
+          }
           if ('${{ inputs.consumers }}' -eq 'true' -and !$env:OCCTWRAP_WRONG_ARCHITECTURE_DLL) {
             throw 'Full local matrix requires a separately built x86/ARM64 DLL in OCCTWRAP_WRONG_ARCHITECTURE_DLL.'
           }
@@ -59,16 +100,74 @@ jobs:
           ./tools/Initialize-Dependencies.ps1 -RunDir "reports/acquisition/$env:WRAPPER_RUN_ID"
       - name: Generate, build, or pack
         run: |
-          ./build.ps1 -Profile Production -Modules All -Action $env:WRAPPER_ACTION -RunId $env:WRAPPER_RUN_ID -Python $env:OCCTWRAP_PYTHON -ToolDescriptor $env:OCCTWRAP_TOOL_DESCRIPTOR -ToolchainLock versions/production/win-x64.lock.json
+          $buildArgs = @{
+            Profile = 'Production'
+            Modules = @('All')
+            Action = $env:WRAPPER_ACTION
+            RunId = $env:WRAPPER_RUN_ID
+            Python = $env:OCCTWRAP_PYTHON
+            ToolDescriptor = $env:OCCTWRAP_TOOL_DESCRIPTOR
+            ToolchainLock = 'versions/production/win-x64.lock.json'
+            Jobs = [int]$env:WRAPPER_JOBS
+            SwigJobs = [int]$env:WRAPPER_SWIG_JOBS
+          }
+          if ($env:WRAPPER_USE_VERIFIED_CACHE -eq 'true') {
+            if ($env:OCCTWRAP_REUSE_OCCT_RUN) { $buildArgs.ReuseOcctRun = $env:OCCTWRAP_REUSE_OCCT_RUN }
+            if ($env:OCCTWRAP_REPLAY_AST_RUN) { $buildArgs.ReplayAstRun = $env:OCCTWRAP_REPLAY_AST_RUN }
+          } else {
+            $buildArgs.ReuseOcctRun = ''
+            $buildArgs.ReplayAstRun = ''
+          }
+          ./build.ps1 @buildArgs
       - name: Preserve local candidate
         if: inputs.action == 'Pack'
         run: |
           & $env:OCCTWRAP_PYTHON ./tools/delivery.py candidate --run "reports/runs/$env:WRAPPER_RUN_ID" --output "artifacts/candidates/$env:WRAPPER_RUN_ID"
           if ($LASTEXITCODE -ne 0) { throw 'Candidate assembly failed.' }
+      - name: Optional package signing (non-mutating copy)
+        if: inputs.action == 'Pack' && inputs.sign_mode != 'none'
+        run: |
+          $signArgs = @(
+            './tools/Sign-Packages.py',
+            '--feed', "artifacts/candidates/$env:WRAPPER_RUN_ID/feed",
+            '--output', "artifacts/signed/$env:WRAPPER_RUN_ID",
+            '--build-run', "reports/runs/$env:WRAPPER_RUN_ID",
+            '--mode', $env:WRAPPER_SIGN_MODE
+          )
+          if ($env:OCCTWRAP_SIGN_TIMESTAMPER) { $signArgs += @('--timestamper', $env:OCCTWRAP_SIGN_TIMESTAMPER) }
+          if ($env:WRAPPER_SIGN_MODE -eq 'pfx') {
+            $signArgs += @('--certificate-path', $env:OCCTWRAP_SIGN_PFX_PATH)
+            if ($env:OCCTWRAP_SIGN_PFX_PASSWORD) { $signArgs += @('--certificate-password-env', 'OCCTWRAP_SIGN_PFX_PASSWORD') }
+          } elseif ($env:WRAPPER_SIGN_MODE -eq 'store') {
+            if ($env:OCCTWRAP_SIGN_CERT_FINGERPRINT) {
+              $signArgs += @('--certificate-fingerprint', $env:OCCTWRAP_SIGN_CERT_FINGERPRINT)
+            } elseif ($env:OCCTWRAP_SIGN_CERT_SUBJECT) {
+              $signArgs += @('--certificate-subject-name', $env:OCCTWRAP_SIGN_CERT_SUBJECT)
+            } else {
+              throw 'Set OCCTWRAP_SIGN_CERT_FINGERPRINT or OCCTWRAP_SIGN_CERT_SUBJECT on runner for store signing.'
+            }
+          } elseif ($env:WRAPPER_SIGN_MODE -eq 'trusted-signing') {
+            if ($env:OCCTWRAP_SIGN_TOOL) { $signArgs += @('--sign-tool', $env:OCCTWRAP_SIGN_TOOL) }
+            $signArgs += @(
+              '--trusted-signing-endpoint', $env:OCCTWRAP_TRUSTED_SIGNING_ENDPOINT,
+              '--trusted-signing-account', $env:OCCTWRAP_TRUSTED_SIGNING_ACCOUNT,
+              '--trusted-signing-profile', $env:OCCTWRAP_TRUSTED_SIGNING_PROFILE
+            )
+          }
+          & $env:OCCTWRAP_PYTHON @signArgs
+          if ($LASTEXITCODE -ne 0) { throw 'Package signing failed.' }
       - name: Windows local consumer matrix (explicit opt-in)
         if: inputs.action == 'Pack' && inputs.consumers
         run: |
-          ./tools/Test-ProductionConsumers.ps1 -RunDir "reports/runs/$env:WRAPPER_RUN_ID-consumers" -BuildRun "reports/runs/$env:WRAPPER_RUN_ID" -Python $env:OCCTWRAP_PYTHON -Feed "artifacts/production/win-x64/$env:WRAPPER_RUN_ID/feed" -WrongArchitectureBinary $env:OCCTWRAP_WRONG_ARCHITECTURE_DLL
+          $consumerArgs = @{
+            RunDir = "reports/runs/$env:WRAPPER_RUN_ID-consumers"
+            BuildRun = "reports/runs/$env:WRAPPER_RUN_ID"
+            Python = $env:OCCTWRAP_PYTHON
+            Feed = "artifacts/production/win-x64/$env:WRAPPER_RUN_ID/feed"
+            WrongArchitectureBinary = $env:OCCTWRAP_WRONG_ARCHITECTURE_DLL
+          }
+          if ($env:WRAPPER_NO_SWEEP -eq 'true') { $consumerArgs.NoSweep = $true }
+          ./tools/Test-ProductionConsumers.ps1 @consumerArgs
       - name: Preserve success and failure evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -79,6 +178,11 @@ jobs:
           path: |
             reports/runs/${{ env.WRAPPER_RUN_ID }}/
             reports/runs/${{ env.WRAPPER_RUN_ID }}-consumers/
+            !reports/runs/${{ env.WRAPPER_RUN_ID }}-consumers/**/packages/
+            !reports/runs/${{ env.WRAPPER_RUN_ID }}-consumers/**/negative/
+            !reports/runs/${{ env.WRAPPER_RUN_ID }}-consumers/**/feed/
+            !reports/runs/${{ env.WRAPPER_RUN_ID }}-consumers/**/*publish*/
             reports/acquisition/${{ env.WRAPPER_RUN_ID }}/
             artifacts/candidates/${{ env.WRAPPER_RUN_ID }}/
+            artifacts/signed/${{ env.WRAPPER_RUN_ID }}/
             artifacts/production/win-x64/${{ env.WRAPPER_RUN_ID }}/generated/

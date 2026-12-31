@@ -38,7 +38,7 @@ def _verify_icon(path: Path) -> None:
 from .binary import dependency_closure, inspect
 from .versioning import validate_version
 from .occt_features import verify_dependency_files
-from .packages import package_layout
+from .packages import DEFAULT_PACKAGE_ID_PREFIX, package_id, package_id_prefix, package_layout
 
 
 def third_party_assets(dependencies: list[dict], assets: dict, owners: dict, rid: str) -> dict:
@@ -191,16 +191,18 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
         module_files[name] = files
         manifests.append({"module": name, "manifest": str(manifest_path), "package": next(p for p, row in layout.items() if name in row["modules"])})
     include_netfx_build = has_netstandard(frameworks)
+    id_prefix = package_id_prefix(config)
     for name, package in layout.items():
+        pkg_id = package_id(name, config)
         files = [item for member in package["modules"] for item in module_files[member]]
-        target_path = output / f"OCCT.Wrapper.{name}.targets"
+        target_path = output / f"{pkg_id}.targets"
         target_path.write_text(_targets(frameworks, rid), encoding="utf-8", newline="\n")
-        files.append({"source": str(target_path), "package_path": f"buildTransitive/OCCT.Wrapper.{name}.targets"})
+        files.append({"source": str(target_path), "package_path": f"buildTransitive/{pkg_id}.targets"})
         if include_netfx_build:
-            files.append({"source": str(target_path), "package_path": f"build/OCCT.Wrapper.{name}.targets"})
+            files.append({"source": str(target_path), "package_path": f"build/{pkg_id}.targets"})
         dep_groups = []
         for fw in frameworks:
-            wrapper_deps = "".join(f'<dependency id="OCCT.Wrapper.{dependency}" version="[{version}]" />' for dependency in package["depends_on"])
+            wrapper_deps = "".join(f'<dependency id="{package_id(dependency, config)}" version="[{version}]" />' for dependency in package["depends_on"])
             extra_deps = "".join(
                 f'<dependency id="{escape(dep_id)}" version="{escape(dep_ver)}" />'
                 for dep_id, dep_ver in sorted(extra_package_dependencies(package["modules"], fw).items())
@@ -232,11 +234,16 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
         summary = escape(package["description"] or f"SWIG-generated OCCT {name}{members}")
         xml_files = "\n".join(f'    <file src="{escape(item["source"], {chr(34): "&quot;"})}" target="{item["package_path"]}" />' for item in files)
         tags = "occt opencascade cad brep step iges 3d geometry swig csharp dotnet netstandard netframework" if include_netfx_build else "occt opencascade cad brep step iges 3d geometry swig csharp dotnet"
+        if config.get("backend_profile") == "gles" or id_prefix.endswith(".GLES"):
+            tags += " gles opengles angle"
+        elif rid.startswith("linux-") or id_prefix.endswith(".Linux"):
+            tags += " linux"
+        profile_suffix = "" if id_prefix == DEFAULT_PACKAGE_ID_PREFIX else f" [{id_prefix}]"
         nuspec = f"""<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
-    <id>OCCT.Wrapper.{name}</id><version>{version}</version><authors>OCCT.CSharp.Wrapper contributors</authors>
-    <description>{summary}, {escape(package_framework_label(frameworks))}, {rid}. MIT-licensed wrapper bundling OCCT (LGPL-2.1 with OCCT exception); validation is recorded separately.</description>
+    <id>{pkg_id}</id><version>{version}</version><authors>OCCT.CSharp.Wrapper contributors</authors>
+    <description>{summary}, {escape(package_framework_label(frameworks))}, {rid}{escape(profile_suffix)}. MIT-licensed wrapper bundling OCCT (LGPL-2.1 with OCCT exception); validation is recorded separately.</description>
     <license type="file">licenses/LICENSE_MIT.txt</license>
     <projectUrl>https://github.com/yoi102/OCCT.CSharp.Wrapper</projectUrl>
     <repository type="git" url="https://github.com/yoi102/OCCT.CSharp.Wrapper.git" />
@@ -253,9 +260,9 @@ def prepare(workspace: Path, config: dict, discovery: dict, plan: dict, native_r
 """
         (output / f"{name}.nuspec").write_text(nuspec, encoding="utf-8", newline="\n")
         # The package is packed through the project of the module it is named after.
-        packages.append({"package": name, "modules": package["modules"], "depends_on": package["depends_on"],
+        packages.append({"package": name, "id": pkg_id, "modules": package["modules"], "depends_on": package["depends_on"],
                          "project": f"managed/OCCT.Wrapper.{name}/OCCT.Wrapper.{name}.csproj", "nuspec": str(output / f"{name}.nuspec")})
-    report = {"status": "prepared_not_consumption_verified", "framework": primary_framework, "frameworks": list(frameworks), "native_owners": owners, "resource_owners": resource_paths, "packages": packages, "modules": manifests, "native_dependencies": str(output / "native-dependencies.json"), "public_release": "not_authorized", "wrapper_license": "MIT"}
+    report = {"status": "prepared_not_consumption_verified", "framework": primary_framework, "frameworks": list(frameworks), "package_id_prefix": id_prefix, "native_owners": owners, "resource_owners": resource_paths, "packages": packages, "modules": manifests, "native_dependencies": str(output / "native-dependencies.json"), "public_release": "not_authorized", "wrapper_license": "MIT"}
     write_json(output / "packaging-plan.json", report)
     return report
 

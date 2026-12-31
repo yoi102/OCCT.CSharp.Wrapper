@@ -1,8 +1,33 @@
 """NuGet package layout: packages group whole modules; assemblies and bridges stay per module."""
 from __future__ import annotations
 
+import re
+
 from .model import meta_packages
 from .source import topological_order
+
+
+DEFAULT_PACKAGE_ID_PREFIX = "OCCT.Wrapper"
+PACKAGE_ID_PREFIX_PATTERN = re.compile(r"^OCCT\.Wrapper(?:\.[A-Za-z][A-Za-z0-9-]*)*$")
+
+
+def package_id_prefix(config: dict | None = None) -> str:
+    """Return the validated NuGet package ID prefix for a profile (default: OCCT.Wrapper)."""
+    if not config:
+        return DEFAULT_PACKAGE_ID_PREFIX
+    value = config.get("package_id_prefix", DEFAULT_PACKAGE_ID_PREFIX)
+    if not isinstance(value, str) or not PACKAGE_ID_PREFIX_PATTERN.fullmatch(value):
+        raise ValueError(
+            f"Invalid package_id_prefix {value!r}; expected 'OCCT.Wrapper' or 'OCCT.Wrapper.<Profile>'."
+        )
+    return value
+
+
+def package_id(group: str, config: dict | None = None) -> str:
+    """Return the full NuGet package ID for a package group under a profile."""
+    if not isinstance(group, str) or not group:
+        raise ValueError("Invalid package group name: " + repr(group))
+    return f"{package_id_prefix(config)}.{group}"
 
 
 def package_layout(config: dict, plan: dict | None = None) -> dict[str, dict]:

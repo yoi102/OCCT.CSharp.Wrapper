@@ -100,10 +100,12 @@ Build/Pack 使用 tools/ManagedContract：以独立输出编译该工具，再�
 
 ## 手动 CI 与发布边界
 
-.github/workflows/production-candidate.yml 仅有 workflow_dispatch，没有 push/PR/schedule。使用有 occt-wrapper 标签的 Windows x64 专用 runner、外置工具描述文件和已冻结生产锁。Action 固定到已核实 commit，checkout 不保留仓库凭据；该文件不会创建 runner、GitHub release 或公共 feed。
+.github/workflows/production-candidate.yml 仅有 workflow_dispatch，没有 push/PR/schedule。使用带 `[self-hosted, Windows, X64, occt-wrapper]` 标签的 Windows x64 专用 runner、外置工具描述文件和已冻结生产锁；Action 固定到已核实 commit，checkout 不保留仓库凭据，该文件不会创建 runner、GitHub release 或公共 feed。
 
-CI 可以显式选择 Pack 后运行本地消费者矩阵，此时 runner 还须提供 OCCTWRAP_WRONG_ARCHITECTURE_DLL，指向独立构建的 x86/ARM64 DLL；构建说明见 tests/WrongArchitectureProbe。消费者保存实际加载模块路径/哈希，但它仍不等于干净机器。成功和失败报告都保留；候选为可下载 CI artifact，尚未签名或公开发布。目前 workflow 只是源码，未触发。
+workflow 支持显式输入 `action`（`Generate`/`Build`/`Pack`）、`consumers`（是否执行本地消费者矩阵）、`no_sweep`（默认 `true`，跳过数小时 FULL-04 扫描但保留持续 GC、全部具名用例、7 项负向部署与资产溯源校验）、`jobs`（1–8）、`swig_jobs`（1–2）、`use_verified_cache`（默认 `true`，允许 runner 通过 `OCCTWRAP_REUSE_OCCT_RUN` / `OCCTWRAP_REPLAY_AST_RUN` 提供经生产锁与完整哈希校验的 OCCT/AST 复用输入，SWIG/C#/bridge/托管/打包始终重跑）与 `sign_mode`（`none`/`pfx`/`store`/`trusted-signing`，调用 [tools/Sign-Packages.py](../tools/Sign-Packages.py) 输出到 `artifacts/signed/<run_id>/`，不覆写候选也不自动推送）。`WRAPPER_RUN_ID` 使用紧凑格式 `ci-<run_id>-<attempt>`，配合短 runner 工作目录（如 `G:\ar` + `--work w`），确保 Windows MSVC `.obj` 路径不超过 260 字符 `MAX_PATH`。
 
-Linux/macOS 已有独立消费编排源码 tools/Test-ProductionConsumers.py，复用本页的来源检查，并通过 dl_iterate_phdr/dyld 记录实际加载模块。参数与平台边界见 [平台矩阵](platforms.md)。它没有接入自动构建或 CI，也没有执行记录；Windows 的 workflow 不代表 Unix 已完成 CI。
+CI 可以显式选择 Pack 后运行本地消费者矩阵，此时 runner 还须提供 OCCTWRAP_WRONG_ARCHITECTURE_DLL，指向独立构建的 x86/ARM64 DLL；构建说明见 tests/WrongArchitectureProbe。消费者保存实际加载模块路径/哈希，但它仍不等于干净机器。成功和失败报告都保留；候选为可下载 CI artifact。
 
-发布前的独立条件与操作手册见 [许可与版本](release-policy.md)、[平台矩阵](platforms.md)与[发布检查清单](release-checklist.md)。没有公共发布授权时只形成可审阅本地候选。
+Linux/macOS 已有独立消费编排源码 tools/Test-ProductionConsumers.py，复用本页的来源检查，并通过 dl_iterate_phdr/dyld 记录实际加载模块。参数与平台边界见 [平台矩阵](platforms.md)。它没有接入自动构建或 CI；Windows 的 workflow 不代表 Unix 已完成 CI。
+
+发布前的独立条件与操作手册见 [许可与版本](release-policy.md)、[多平台分发方案](distribution.md)、[代码签名指南](signing.md)、[平台矩阵](platforms.md)与[发布检查清单](release-checklist.md)。没有公共发布授权时只形成可审阅本地候选。

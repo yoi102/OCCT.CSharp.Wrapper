@@ -20,7 +20,7 @@ from .frameworks import (
     package_frameworks,
 )
 from .model import confined, meta_packages, read_json, sha256, write_json
-from .packages import package_layout
+from .packages import DEFAULT_PACKAGE_ID_PREFIX, package_id, package_id_prefix, package_layout
 from .provenance import capture_tools, fingerprint, inventory, now, source_inventory
 
 
@@ -38,6 +38,8 @@ def zip_hash(archive: zipfile.ZipFile, name: str) -> str:
 def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: dict[str, dict] | None = None) -> dict:
     """Inspect actual nupkg contents, independent of their packing input files."""
     version = config["wrapper_version"]
+    pkg_prefix = package_id_prefix(config)
+    id_prefix = pkg_prefix + "."
     frameworks = package_frameworks(config)
     primary_framework = frameworks[0]
     lib_prefixes = {fw: lib_prefix(fw) for fw in frameworks}
@@ -75,8 +77,8 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
             if metadata is None:
                 raise ValueError("Missing nuspec metadata.")
             identifier = metadata.findtext("n:id", namespaces=NS)
-            group = (identifier or "").removeprefix("OCCT.Wrapper.")
-            if identifier != "OCCT.Wrapper." + group or group not in layout or group in found:
+            group = (identifier or "").removeprefix(id_prefix)
+            if identifier != id_prefix + group or group not in layout or group in found:
                 raise ValueError("Unexpected or duplicate package: " + str(identifier))
             if metadata.findtext("n:version", namespaces=NS) != version:
                 raise ValueError("Mixed package version: " + str(identifier))
@@ -93,7 +95,7 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
                 dependencies = dep_group.findall("n:dependency", NS)
                 actual = {item.attrib["id"]: item.attrib["version"] for item in dependencies}
                 expected = {
-                    **{"OCCT.Wrapper." + name: f"[{version}]" for name in layout[group]["depends_on"]},
+                    **{package_id(name, config): f"[{version}]" for name in layout[group]["depends_on"]},
                     **extra_package_dependencies(layout[group]["modules"], fw),
                 }
                 if actual != expected or len(dependencies) != len(actual):
@@ -184,8 +186,11 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
                     raise ValueError("Required notice is missing from " + group + ": " + required)
             if not archive.read("icon.png").startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("Package icon.png must be a valid PNG image: " + group)
-            rows.append({"package": group, "modules": layout[group]["modules"], "depends_on": layout[group]["depends_on"],
-                         "path": package.name, "sha256": sha256(package), "entries": len(names), "assets": assets})
+            row = {"package": group, "modules": layout[group]["modules"], "depends_on": layout[group]["depends_on"],
+                   "path": package.name, "sha256": sha256(package), "entries": len(names), "assets": assets}
+            if pkg_prefix != DEFAULT_PACKAGE_ID_PREFIX:
+                row["id"] = identifier
+            rows.append(row)
             found.add(group)
     if found != set(layout):
         raise ValueError("Candidate feed does not contain the complete package group: " + ", ".join(sorted(set(layout) - found)))
@@ -201,6 +206,8 @@ def inspect_feed(feed: Path, config: dict, plan: dict, rid: str, variant_plans: 
               "framework": primary_framework, "frameworks": list(frameworks), "rid": rid,
               "abi_fingerprint": plans[rid]["abi_fingerprint"], "packages": rows, "runtime_owners": runtime_owners,
               "native_dependency_closure": "not_checked_by_this_inspector", "runtime": "not_run"}
+    if pkg_prefix != DEFAULT_PACKAGE_ID_PREFIX:
+        result["package_id_prefix"] = pkg_prefix
     if variant_plans is not None:
         result.update(rids=sorted(plans), deployment_manifest_schema=2)
     return result

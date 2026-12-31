@@ -20,6 +20,7 @@ from .delivery import inspect_feed
 from .managed_contracts import independent_output
 from .multi_rid import inspect_candidate
 from .model import confined, read_json, sha256, write_json
+from .packages import package_id_prefix
 from .provenance import host_rid, inventory, now
 
 
@@ -208,12 +209,13 @@ def run(arguments) -> None:
         driver_files = [workspace / "tools/Test-ProductionConsumers.py", workspace / "tools/Attribute-RuntimeMembers.py",
                         *(workspace / "generator/occtwrap" / name for name in ("unix_consumers.py", "consumer_assets.py", "delivery.py", "multi_rid.py", "managed_contracts.py", "binary.py", "model.py", "provenance.py"))]
         write_json(matrix / "driver-sources.json", inventory(workspace, driver_files))
+        pkg_prefix = package_id_prefix(config)
         nuget = matrix / "NuGet.Config"
         nuget.write_text(f'''<configuration>
   <fallbackPackageFolders><clear/></fallbackPackageFolders>
   <packageSources><clear/><add key="candidate" value="{escape(str(feed), {chr(34): '&quot;'})}"/><add key="dotnet" value="https://api.nuget.org/v3/index.json"/></packageSources>
   <packageSourceMapping><clear/>
-    <packageSource key="candidate"><package pattern="OCCT.Wrapper.*"/></packageSource>
+    <packageSource key="candidate"><package pattern="{pkg_prefix}.*"/></packageSource>
     <packageSource key="dotnet"><package pattern="Microsoft.NETCore.App.*"/><package pattern="Microsoft.AspNetCore.App.*"/><package pattern="Microsoft.WindowsDesktop.App.*"/></packageSource>
   </packageSourceMapping>
 </configuration>
@@ -242,7 +244,8 @@ def run(arguments) -> None:
         for mode, self_contained in (("framework-dependent", "false"), ("self-contained", "true")):
             published = matrix / "中文 日本語 publish" / mode
             restore = [str(dotnet), "restore", str(project), "--configfile", str(nuget), "--packages", str(matrix / "packages"),
-                       "--no-http-cache", "-r", rid, "-p:WrapperVersion=" + version, "-p:ConsumerTargetFramework=" + arguments.framework,
+                       "--no-http-cache", "-r", rid, "-p:WrapperVersion=" + version, "-p:WrapperPackagePrefix=" + pkg_prefix,
+                       "-p:ConsumerTargetFramework=" + arguments.framework,
                        "-p:SelfContained=" + self_contained,
                        "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders=", "-nr:false"]
             if (source / "packages.lock.json").exists():
@@ -253,6 +256,7 @@ def run(arguments) -> None:
             shutil.copyfile(source / "packages.lock.json", lock)
             invoke([str(dotnet), "publish", str(project), "--no-restore", "-c", "Release", "-r", rid,
                     "--self-contained", self_contained, "-o", str(published), "-p:WrapperVersion=" + version,
+                    "-p:WrapperPackagePrefix=" + pkg_prefix,
                     "-p:ConsumerTargetFramework=" + arguments.framework,
                     "-p:UseSharedCompilation=false", "-nr:false"], source, mode + ".publish")
             if sha256(assets) != sha256(source / "obj/project.assets.json") or sha256(lock) != sha256(source / "packages.lock.json"):

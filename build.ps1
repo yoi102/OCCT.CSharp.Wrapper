@@ -12,6 +12,10 @@ param(
     [string]$ToolchainLock = 'versions/production/win-x64.lock.json',
     [string]$ProductionConfig = 'generator/config/production.json',
     [string]$RunId = ([DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(9)).ToString('yyyyMMdd-HHmmss') + '-p0p1-win-x64'),
+    [ValidateRange(1,8)][int]$Jobs = 2,
+    [ValidateRange(1,2)][int]$SwigJobs = 1,
+    [string]$ReuseOcctRun = $env:OCCTWRAP_REUSE_OCCT_RUN,
+    [string]$ReplayAstRun = $env:OCCTWRAP_REPLAY_AST_RUN,
     [switch]$RequireAllGates
 )
 . "$PSScriptRoot/tools/Build.Common.ps1"
@@ -23,7 +27,7 @@ if ($Profile -eq 'Production') {
     if (!$Python -or !$ToolDescriptor) { throw 'Production requires -Python and -ToolDescriptor with a frozen -ToolchainLock. See docs/delivery.md. No tools are auto-frozen.' }
     if ($PSBoundParameters.ContainsKey('Clang')) { throw 'Set the Clang path in -ToolDescriptor; a standalone -Clang cannot identify the complete production toolchain.' }
     if ($Modules.Count -ne 1 -or $Modules[0] -ne 'All') { throw 'Production builds the complete configured module group; use -Modules All.' }
-    & "$PSScriptRoot/tools/Build-Production.ps1" -RunId $RunId -Python $Python -ToolDescriptor $ToolDescriptor -ToolchainLock $ToolchainLock -ProductionConfig $ProductionConfig -Configuration $Configuration -Rid $Rid -Action $Action
+    & "$PSScriptRoot/tools/Build-Production.ps1" -RunId $RunId -Python $Python -ToolDescriptor $ToolDescriptor -ToolchainLock $ToolchainLock -ProductionConfig $ProductionConfig -Configuration $Configuration -Rid $Rid -Action $Action -Jobs $Jobs -SwigJobs $SwigJobs -ReuseOcctRun $ReuseOcctRun -ReplayAstRun $ReplayAstRun
     if ($RequireAllGates) { throw 'Production runtime, consumption, clean-system and platform gates are separate; see the run record.' }
     return
 }

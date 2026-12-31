@@ -20,6 +20,7 @@ from .frameworks import (
 )
 from .managed_contracts import compare_inputs, independent_output, load_candidate
 from .model import meta_packages, read_json, sha256, write_json
+from .packages import DEFAULT_PACKAGE_ID_PREFIX, package_id, package_id_prefix
 from .provenance import inventory, now, tree_files
 
 
@@ -83,14 +84,15 @@ def _entry(name: str) -> zipfile.ZipInfo:
 
 
 def compose_package(packages: dict[str, Path], canonical: str, group: str, modules: list[str], output: Path,
-                    frameworks: str | tuple[str, ...] = DEFAULT_PACKAGE_FRAMEWORK) -> dict:
+                    frameworks: str | tuple[str, ...] = DEFAULT_PACKAGE_FRAMEWORK,
+                    id_prefix: str = DEFAULT_PACKAGE_ID_PREFIX) -> dict:
     """Call only with already inspected, compatible single-RID packages."""
     fws = (frameworks,) if isinstance(frameworks, str) else tuple(frameworks)
     primary = fws[0]
     content = content_prefix(fws)
     libs = {fw: lib_prefix(fw) for fw in fws}
     manifest_names = {module: content + f"occt/manifests/{module}.json" for module in modules}
-    identifier = "OCCT.Wrapper." + group
+    identifier = f"{id_prefix}.{group}"
     variants, sources, replacements = {module: {} for module in modules}, {}, {}
     common = None
     managed_hashes: dict[tuple[str, str], str] = {}
@@ -200,12 +202,15 @@ def merge(candidates: list[Path], output: Path, managed_rid: str | None = None) 
         members = {name: row["modules"] for name, row in package_groups[canonical].items()}
         if any({name: row["modules"] for name, row in group.items()} != members for group in package_groups.values()):
             raise ValueError("RID candidates contain different package groups.")
+        id_prefix = package_id_prefix(first["config"])
+        if any(package_id_prefix(item["config"]) != id_prefix for item in by_rid.values()):
+            raise ValueError("RID candidates use different NuGet package_id_prefix values and cannot be merged.")
         frameworks = package_frameworks(first["config"])
         primary = frameworks[0]
         rows = []
         for name in sorted(members):
             paths = {rid: Path(item["root"]) / "feed" / package_groups[rid][name]["path"] for rid, item in by_rid.items()}
-            row = compose_package(paths, canonical, name, members[name], feed / package_groups[canonical][name]["path"], frameworks=frameworks)
+            row = compose_package(paths, canonical, name, members[name], feed / package_groups[canonical][name]["path"], frameworks=frameworks, id_prefix=id_prefix)
             for rid in by_rid:
                 if row["input_packages"][rid]["sha256"] != package_groups[rid][name]["sha256"]:
                     raise ValueError("Source package changed during composition.")

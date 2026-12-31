@@ -6,11 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.29</WrapperVersion>
+    <WrapperPackagePrefix Condition="'$(WrapperPackagePrefix)' == ''">OCCT.Wrapper</WrapperPackagePrefix>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OCCT.Wrapper.Modeling" Version="[$(WrapperVersion)]" />
-    <PackageReference Include="OCCT.Wrapper.DataExchange" Version="[$(WrapperVersion)]" />
+    <PackageReference Include="$(WrapperPackagePrefix).Modeling" Version="[$(WrapperVersion)]" />
+    <PackageReference Include="$(WrapperPackagePrefix).DataExchange" Version="[$(WrapperVersion)]" />
     <Compile Include="../Common/MeshSnapshot.cs" LinkBase="Common" />
   </ItemGroup>
 </Project>

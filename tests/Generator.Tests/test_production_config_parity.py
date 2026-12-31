@@ -10,7 +10,7 @@ CONFIG = ROOT / "generator" / "config"
 # the backend-specific Clang command. Every wrapper generation category is
 # shared, so a consumer of one backend's packages compiles unchanged against
 # the other.
-BACKEND_KEYS = {"modules", "occt_build", "semantic_diagnostic_reviews"}
+BACKEND_KEYS = {"modules", "occt_build", "semantic_diagnostic_reviews", "package_id_prefix"}
 GLES_ONLY = {"backend_profile"}
 # Fields a backend review may change: the command it binds and its provenance.
 REVIEW_BACKEND_FIELDS = {"command_template_fingerprint", "observed_in", "reason", "backend",
@@ -37,6 +37,10 @@ class ProductionConfigParity(unittest.TestCase):
         # The TKXSBase fixes are backend independent; a GLES OCCT without them
         # would ship different native behaviour under the same version.
         self.assertEqual(load("production.json")["occt_source_overrides"], load("production-gles.json")["occt_source_overrides"])
+
+    def test_package_id_prefixes_separate_desktop_and_gles_on_nuget_org(self):
+        self.assertEqual("OCCT.Wrapper", load("production.json")["package_id_prefix"])
+        self.assertEqual("OCCT.Wrapper.GLES", load("production-gles.json")["package_id_prefix"])
 
     def test_gles_reviews_mirror_desktop_template_reviews(self):
         # A GLES row may only rebind the backend command; the warnings, the

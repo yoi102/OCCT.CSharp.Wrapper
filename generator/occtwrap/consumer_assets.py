@@ -26,9 +26,11 @@ from .frameworks import (
     validate_consumer_framework,
 )
 from .model import confined, read_json, sha256, write_json
+from .packages import package_id_prefix
 
 
 PREFIX = "OCCT.Wrapper."
+ASSEMBLY_PREFIX = "OCCT.Wrapper."
 
 
 def build_workspace(run: Path, requested: Path | None = None) -> Path:
@@ -63,8 +65,8 @@ def hash512(path: Path) -> str:
     return base64.b64encode(digest.digest()).decode("ascii")
 
 
-def wrapper_entries(values: dict) -> dict:
-    return {key: value for key, value in values.items() if key.casefold().startswith(PREFIX.casefold())}
+def wrapper_entries(values: dict, prefix: str = PREFIX) -> dict:
+    return {key: value for key, value in values.items() if key.casefold().startswith(prefix.casefold())}
 
 
 def select_manifest(document: dict, rid: str) -> dict:
@@ -81,8 +83,8 @@ def select_manifest(document: dict, rid: str) -> dict:
 
 
 def check_dependencies(actual: dict, dependencies: list[str], version: str, context: str,
-                       extra: dict[str, str] | None = None) -> None:
-    expected_wrapper = {PREFIX + name for name in dependencies}
+                       extra: dict[str, str] | None = None, prefix: str = PREFIX) -> None:
+    expected_wrapper = {prefix + name for name in dependencies}
     extra = extra or {}
     if set(actual) != expected_wrapper | set(extra):
         raise ValueError("Resolved dependency graph differs from candidate: " + context)
@@ -107,6 +109,7 @@ def inspect_consumption(feed: Path, inspection: dict, assets_path: Path, lock_pa
     lib_root = lib_prefix(selected_pkg_framework)
     expect_build_targets = has_netstandard(pkg_frameworks)
     rid, version = inspection["rid"], inspection["version"]
+    pkg_prefix = package_id_prefix(inspection) + "."
     rids = set(inspection.get("rids", [rid]))
     manifest_schema = inspection.get("deployment_manifest_schema", 1)
     if rid not in rids or manifest_schema not in (1, 2) or (manifest_schema == 1 and rids != {rid}):
@@ -126,7 +129,7 @@ def inspect_consumption(feed: Path, inspection: dict, assets_path: Path, lock_pa
         raise ValueError("Consumer source contains a ProjectReference or direct assembly Reference.")
     if any(value.get("type") != "package" for value in assets["libraries"].values()):
         raise ValueError("Resolved assets include a source project or non-package library.")
-    allowed_prefixes = (PREFIX, "Microsoft.NETCore.App.", "Microsoft.AspNetCore.App.", "Microsoft.WindowsDesktop.App.")
+    allowed_prefixes = (pkg_prefix, "Microsoft.NETCore.App.", "Microsoft.AspNetCore.App.", "Microsoft.WindowsDesktop.App.")
     if selected_pkg_framework == "netstandard2.0":
         allowed_prefixes = (*allowed_prefixes, *NETSTANDARD_ALLOWED_EXTERNAL_PREFIXES)
     for identity in assets["libraries"]:
@@ -152,11 +155,11 @@ def inspect_consumption(feed: Path, inspection: dict, assets_path: Path, lock_pa
     lock_groups = locked.get("dependencies", {})
     if not lock_groups or not set(lock_groups) <= {lock_framework, lock_framework + "/" + rid}:
         raise ValueError("Lock file has an unexpected framework/RID.")
-    expected = {PREFIX + row["package"] + "/" + version: row for row in inspection["packages"]}
-    if not expected or set(wrapper_entries(assets["libraries"])) != set(expected):
+    expected = {pkg_prefix + row["package"] + "/" + version: row for row in inspection["packages"]}
+    if not expected or set(wrapper_entries(assets["libraries"], pkg_prefix)) != set(expected):
         raise ValueError("Resolved wrapper package group/version differs from the candidate.")
     for target in targets.values():
-        if set(wrapper_entries(target)) != set(expected):
+        if set(wrapper_entries(target, pkg_prefix)) != set(expected):
             raise ValueError("Restore target has a missing, extra or mixed wrapper package.")
     # Record all input hashes, including non-wrapper SDK/runtime pack references.
     rows, deployed, foreign_names = [], {}, set()
@@ -208,14 +211,14 @@ def inspect_consumption(feed: Path, inspection: dict, assets_path: Path, lock_pa
             dependencies = row["depends_on"]
             extra_deps = extra_package_dependencies(row["modules"], selected_pkg_framework)
             for match in matches:
-                check_dependencies(match.get("dependencies", {}), dependencies, version, "lock " + identity, extra=extra_deps)
+                check_dependencies(match.get("dependencies", {}), dependencies, version, "lock " + identity, extra=extra_deps, prefix=pkg_prefix)
             used = managed | all_native | build_all | content
             if not used <= set(library.get("files", [])):
                 raise ValueError("Restore file inventory omits package assets: " + identity)
             is_transitive = all(match["type"] == "Transitive" for match in matches)
             for target_name, target in targets.items():
                 item = target[identity]
-                check_dependencies(item.get("dependencies", {}), dependencies, version, target_name + " " + identity, extra=extra_deps)
+                check_dependencies(item.get("dependencies", {}), dependencies, version, target_name + " " + identity, extra=extra_deps, prefix=pkg_prefix)
                 if item.get("type") != "package" or set(item.get("compile", {})) != managed or set(item.get("runtime", {})) != managed:
                     raise ValueError("Compile/runtime asset selection differs: " + identity)
                 selected_build = set(item.get("build", {})) | set(item.get("buildTransitive", {}))
@@ -258,7 +261,7 @@ def inspect_consumption(feed: Path, inspection: dict, assets_path: Path, lock_pa
                          "managed": sorted(managed), "native": sorted(native), "packaged_native": sorted(all_native),
                          "depends_on": dependencies, "extra_dependencies": extra_deps})
     for group in lock_groups.values():
-        if any(identifier + "/" + value.get("resolved", "") not in expected for identifier, value in wrapper_entries(group).items()):
+        if any(identifier + "/" + value.get("resolved", "") not in expected for identifier, value in wrapper_entries(group, pkg_prefix).items()):
             raise ValueError("Lock file contains an extra/mixed wrapper package.")
     if consumer_family != "netstandard":
         expected_content = {value["path"] for value in deployed.values() if value["path"].startswith("occt/")}
@@ -266,7 +269,7 @@ def inspect_consumption(feed: Path, inspection: dict, assets_path: Path, lock_pa
         if expected_content != actual_content:
             raise ValueError("Published OCCT resources/manifests differ from the candidate inventory.")
         for path in publish.rglob("*"):
-            if not path.is_file() or (path.name not in foreign_names and not path.name.startswith((PREFIX, "lib" + PREFIX, "TK", "libTK"))):
+            if not path.is_file() or (path.name not in foreign_names and not path.name.startswith((ASSEMBLY_PREFIX, "lib" + ASSEMBLY_PREFIX, "TK", "libTK"))):
                 continue
             relative = path.relative_to(publish).as_posix()
             key = relative.casefold() if rid.startswith("win-") else relative
@@ -286,13 +289,13 @@ def inspect_consumption(feed: Path, inspection: dict, assets_path: Path, lock_pa
         # library with no runtime/native asset (an Essentials-style metapackage)
         # from deps.json together with the edges to it. Only that exact set may be
         # absent; direct references and every package with assets must remain.
-        direct = {identifier for group in lock_groups.values() for identifier, value in wrapper_entries(group).items()
+        direct = {identifier for group in lock_groups.values() for identifier, value in wrapper_entries(group, pkg_prefix).items()
                   if value.get("type") == "Direct"}
         trimmed = {row["identity"] for row in rows
                    if not row["managed"] and not row["native"] and row["identity"].split("/", 1)[0] not in direct}
-        if set(wrapper_entries(deps["libraries"])) != set(expected) - trimmed or set(wrapper_entries(runtime)) != set(expected) - trimmed:
+        if set(wrapper_entries(deps["libraries"], pkg_prefix)) != set(expected) - trimmed or set(wrapper_entries(runtime, pkg_prefix)) != set(expected) - trimmed:
             raise ValueError("Published deps wrapper package group differs.")
-        trimmed_packages = {identity.split("/", 1)[0].removeprefix(PREFIX) for identity in trimmed}
+        trimmed_packages = {identity.split("/", 1)[0].removeprefix(pkg_prefix) for identity in trimmed}
         for row in rows:
             identity = row["identity"]
             if identity in trimmed:
@@ -302,7 +305,7 @@ def inspect_consumption(feed: Path, inspection: dict, assets_path: Path, lock_pa
                 raise ValueError("Published deps package identity/hash differs: " + identity)
             item = runtime[identity]
             kept = [name for name in row["depends_on"] if name not in trimmed_packages]
-            check_dependencies(item.get("dependencies", {}), kept, version, "deps " + identity, extra=row["extra_dependencies"])
+            check_dependencies(item.get("dependencies", {}), kept, version, "deps " + identity, extra=row["extra_dependencies"], prefix=pkg_prefix)
             if set(item.get("runtime", {})) != set(row["managed"]) or item.get("native") or item.get("runtimeTargets"):
                 raise ValueError("Published deps asset selection differs: " + identity)
     return {"schema_version": 1, "status": "passed_asset_provenance_only", "rid": rid, "version": version,

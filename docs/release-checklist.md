@@ -51,12 +51,13 @@
 
 ## 门禁 3：手动触发 CI（`.github/workflows/production-candidate.yml`）
 
-1. **Runner 准备**：配置带标签 `[self-hosted, Windows, X64, occt-wrapper]` 的专用 Windows x64 runner，确保工具版本与 `versions/production/win-x64.lock.json` 完全一致。
-2. **环境变量**：在 runner 上设置：
-   - `OCCTWRAP_PYTHON`：锁定 Python 3.12.14 绝对路径
+1. **Runner 准备**：配置带标签 `[self-hosted, Windows, X64, occt-wrapper]` 的专用 Windows x64 runner（推荐使用短安装目录如 `G:\ar` 及 `--work w` 以满足 Windows MSVC 260 字符 `MAX_PATH` 预算），确保工具版本与 `versions/production/win-x64.lock.json` 完全一致，并在 runner 子进程内（不写入持久 PATH）提供 `pwsh` 7.4+。
+2. **环境变量**：在 runner 进程环境设置：
+   - `OCCTWRAP_PYTHON`：锁定 Python 3.12 绝对路径
    - `OCCTWRAP_TOOL_DESCRIPTOR`：本机工具描述文件绝对路径
    - `OCCTWRAP_WRONG_ARCHITECTURE_DLL`：独立编译的 x86/ARM64 DLL 路径（用于负面场景）
-3. **触发**：在 GitHub Actions 中手动触发 `Production candidate (manual only)`（`workflow_dispatch`），参数选择 `action=Pack`、`consumers=true`。
+   - （可选）`OCCTWRAP_REUSE_OCCT_RUN` / `OCCTWRAP_REPLAY_AST_RUN`：经生产锁与完整 SHA-256 校验的已验证输入（SWIG/C#/原生桥接/托管编译/打包仍全量执行）
+3. **触发**：在 GitHub Actions 中手动触发 `Production candidate (manual only)`（`workflow_dispatch`），按需选择 `action=Pack`、`consumers=true`、`no_sweep=true|false`、`jobs=8`、`swig_jobs=2` 与 `sign_mode`。
 4. **归档核验**：下载 CI 上传的 `production-ci-*` artifact，核对 `package-inspection.json`、`candidate.json`（`wrapper_license: "MIT"`）及消费者矩阵结果，登记 run URL 与摘要至 `docs/progress.md`。
 
 ---
@@ -76,27 +77,15 @@
 
 ## 门禁 5：多 RID 分发策略、包签名与正式推送
 
-### 5.1 多 RID 分发策略（已由跨 RID 契约比对确立）
+### 5.1 多 RID 双轨分发策略（详见 [docs/distribution.md](distribution.md)）
 
-`Compare-ManagedContracts.py` 已证实 `win-x64`（桌面）、`win-x64`（GLES）与 `linux-x64` 托管契约存在真实平台差异（`D3DHost`、`WNT_*`/`Xw_*` 及 MSVC/Clang 无作用域枚举底层宽度不同），**不合并为单一多 RID 包**。公开发布时三套包需保持独立源或独立包分发策略，绝不在同一 NuGet 源中用不同 RID 的同 ID/同版本号包互相覆盖：
-- 首期公开 NuGet.org 主通道默认对应 **`win-x64` 桌面版**（与规格首期 RID 一致）；
-- `win-x64` GLES 与 `linux-x64` 通过独立发布资产（如 GitHub Release per-RID feed 归档或独立包源）分发，后续如要在同一 NuGet.org 源并存需另行确定包 ID 命名方案并经 D178 审查。
+`Compare-ManagedContracts.py` 已证实 `win-x64`（桌面）、`win-x64`（GLES）与 `linux-x64` 托管契约存在真实平台差异（`D3DHost`、`WNT_*`/`Xw_*` 及 MSVC/Clang 无作用域枚举底层宽度不同），**不合并为单一多 RID 包**。公开分发采用双轨方案（D198）：
+- **`8.0.1-preview.28`（已发布）**：NuGet.org 托管 `win-x64` 桌面版 9 包（`OCCT.Wrapper.*`）；GitHub Prerelease [`v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28) 附带三平台独立离线 feed 归档、逐包 `SHA256SUMS.txt` 与完整 LGPL 2.1 对应源码。
+- **`8.0.1-preview.29+`**：通过 `package_id_prefix` 区分三个 profile 的 NuGet 包 ID——桌面 `OCCT.Wrapper.*`、GLES `OCCT.Wrapper.GLES.*`、Linux `OCCT.Wrapper.Linux.*`（程序集与 `OCCT` 命名空间保持完全一致），三套包均可免鉴权直推 NuGet.org 且零冲突。
 
-### 5.2 包签名与校验（需所有者代码签名证书）
+### 5.2 包签名与校验（详见 [docs/signing.md](signing.md)）
 
-```powershell
-# 对目标候选 feed 下的全部 9 个 .nupkg 签名并加时间戳
-foreach ($pkg in Get-ChildItem "<候选目录>\feed\*.nupkg") {
-  dotnet nuget sign $pkg.FullName `
-    --certificate-path "<证书.pfx>" `
-    --certificate-password "<密码>" `
-    --timestamper "http://timestamp.digicert.com"
-}
-# 逐包校验签名完整性
-foreach ($pkg in Get-ChildItem "<候选目录>\feed\*.nupkg") {
-  dotnet nuget verify --all $pkg.FullName
-}
-```
+使用非原地改写的统一签名与校验入口 [tools/Sign-Packages.py](../tools/Sign-Packages.py)（支持 `--mode pfx` / `--mode store` / `--mode trusted-signing`，自动执行 `dotnet nuget verify --all -v detailed`、重新核验 `delivery.inspect_feed`、生成 `SHA256SUMS` 与 `signing-report.json`，且绝不将密码写入日志或污染持久 `PATH`）。向 NuGet.org 发布作者签名包必须使用链接至 Windows 公开根 CA 的证书并加 RFC 3161 时间戳（自签名证书仅用于加 `--allow-untrusted-root` 的本地演练，报告强制记 `nuget_org_eligible: false`）。
 
 ### 5.3 推送（仅在以上门禁全部完成且经所有者最终确认后执行）
 

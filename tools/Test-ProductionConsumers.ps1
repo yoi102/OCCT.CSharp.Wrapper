@@ -6,7 +6,7 @@ param(
     [Parameter(Mandatory, ParameterSetName='Build')][string]$BuildRun,
     [Parameter(Mandatory, ParameterSetName='Merged')][string]$MergedCandidate,
     [Parameter(Mandatory)][string]$Python,
-    [string]$Version = '8.0.1-preview.28',
+    [string]$Version = '8.0.1-preview.29',
     [ValidatePattern('^net(?:6|7|8|9|10|11)\.0$')][string]$Framework = 'net10.0',
     [string]$SdkVersion,
     [string]$Dotnet,
@@ -148,7 +148,8 @@ try {
         if ($module.PSObject.Properties['nuget_package'] -and $module.nuget_package) { $packageName = $module.nuget_package }
         if (!$packageNames.Contains($packageName)) { $packageNames.Add($packageName) }
     }
-    $expectedFiles = @($packageNames | ForEach-Object { "OCCT.Wrapper.$_.$Version.nupkg" })
+    $packagePrefix = if ($configuration.PSObject.Properties['package_id_prefix'] -and $configuration.package_id_prefix) { [string]$configuration.package_id_prefix } else { 'OCCT.Wrapper' }
+    $expectedFiles = @($packageNames | ForEach-Object { "$packagePrefix.$_.$Version.nupkg" })
     $feedFiles = @(Get-ChildItem -LiteralPath $sourceFeed -Filter '*.nupkg' -File | ForEach-Object Name)
     $unexpected = @($feedFiles | Where-Object { $_ -notin $expectedFiles })
     if ($unexpected.Count) { throw "Candidate feed has packages outside the configured package set: $($unexpected -join ', ')" }
@@ -187,7 +188,7 @@ try {
   <packageSources><clear/><add key="candidate" value="$escapedFeed"/><add key="dotnet" value="https://api.nuget.org/v3/index.json"/></packageSources>
   <packageSourceMapping>
     <clear/>
-    <packageSource key="candidate"><package pattern="OCCT.Wrapper.*"/></packageSource>
+    <packageSource key="candidate"><package pattern="$packagePrefix.*"/></packageSource>
     <packageSource key="dotnet"><package pattern="Microsoft.NETCore.App.*"/><package pattern="Microsoft.AspNetCore.App.*"/><package pattern="Microsoft.WindowsDesktop.App.*"/></packageSource>
   </packageSourceMapping>
 </configuration>
@@ -199,12 +200,12 @@ try {
         foreach ($mode in @('framework-dependent','self-contained')) {
             $selfContained = if ($mode -eq 'self-contained') {'true'} else {'false'}
             $publish = Join-Path $matrix "中文 日本語 publish/$mode"
-            $restoreArguments = @('restore',$project,'--configfile',$nuget,'--packages',$cache,'--no-http-cache','-r',$Rid,"-p:WrapperVersion=$Version","-p:ConsumerTargetFramework=$Framework","-p:SelfContained=$selfContained",'-p:RestoreFallbackFolders=','-p:RestoreAdditionalProjectFallbackFolders=')
+            $restoreArguments = @('restore',$project,'--configfile',$nuget,'--packages',$cache,'--no-http-cache','-r',$Rid,"-p:WrapperVersion=$Version","-p:WrapperPackagePrefix=$packagePrefix","-p:ConsumerTargetFramework=$Framework","-p:SelfContained=$selfContained",'-p:RestoreFallbackFolders=','-p:RestoreAdditionalProjectFallbackFolders=')
             if (Test-Path -LiteralPath (Join-Path $source 'packages.lock.json')) { $restoreArguments += '--locked-mode' }
             Invoke-Logged $dotnet $restoreArguments (Join-Path $matrix "$mode.restore.log")
             Copy-Item -LiteralPath (Join-Path $source 'obj/project.assets.json') -Destination (Join-Path $matrix "$mode.assets.json")
             Copy-Item -LiteralPath (Join-Path $source 'packages.lock.json') -Destination (Join-Path $matrix "$mode.packages.lock.json")
-            Invoke-Logged $dotnet @('publish',$project,'--no-restore','-c','Release','-r',$Rid,'--self-contained',$selfContained,'-o',$publish,"-p:WrapperVersion=$Version","-p:ConsumerTargetFramework=$Framework") (Join-Path $matrix "$mode.publish.log")
+            Invoke-Logged $dotnet @('publish',$project,'--no-restore','-c','Release','-r',$Rid,'--self-contained',$selfContained,'-o',$publish,"-p:WrapperVersion=$Version","-p:WrapperPackagePrefix=$packagePrefix","-p:ConsumerTargetFramework=$Framework") (Join-Path $matrix "$mode.publish.log")
             if ((Get-FileHash -LiteralPath (Join-Path $source 'obj/project.assets.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $matrix "$mode.assets.json")).Hash -or
                 (Get-FileHash -LiteralPath (Join-Path $source 'packages.lock.json')).Hash -ne (Get-FileHash -LiteralPath (Join-Path $matrix "$mode.packages.lock.json")).Hash) {
                 throw 'Publish changed the restored asset/lock inputs.'

@@ -23,6 +23,7 @@ from occtwrap.delivery import inspect_feed
 from occtwrap.frameworks import SUPPORTED_NET_PACKAGE_FRAMEWORKS, framework_major
 from occtwrap.managed_contracts import independent_output
 from occtwrap.model import confined, read_json, sha256, write_json
+from occtwrap.packages import package_id_prefix
 from occtwrap.provenance import host_rid, now, run_logged, source_inventory
 from occtwrap.targeting_pack import bundled_version
 
@@ -79,7 +80,8 @@ def _isolated_run_env(out_dir: Path, dotnet: Path, base_env: dict[str, str]) -> 
     return run_env
 
 
-def _write_nuget_config(path: Path, feed: Path, *, include_netstandard_deps: bool = False) -> None:
+def _write_nuget_config(path: Path, feed: Path, *, include_netstandard_deps: bool = False,
+                        pkg_prefix: str = "OCCT.Wrapper") -> None:
     dotnet_patterns = (
         '<package pattern="Microsoft.NETCore.App.*"/>'
         '<package pattern="Microsoft.WindowsDesktop.App.*"/>'
@@ -98,19 +100,21 @@ def _write_nuget_config(path: Path, feed: Path, *, include_netstandard_deps: boo
         '<configuration><fallbackPackageFolders><clear/></fallbackPackageFolders>'
         '<packageSources><clear/><add key="candidate" value="' + escape(str(feed), {'"': '&quot;'}) + '"/>'
         '<add key="dotnet" value="https://api.nuget.org/v3/index.json"/></packageSources>'
-        '<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="OCCT.Wrapper.*"/></packageSource>'
+        f'<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="{pkg_prefix}.*"/></packageSource>'
         f'<packageSource key="dotnet">{dotnet_patterns}</packageSource></packageSourceMapping></configuration>',
         encoding="utf-8",
     )
 
 
 def _subset_inspection(inspection: dict, project: Path) -> dict:
+    pkg_prefix = package_id_prefix(inspection)
+    id_prefix = pkg_prefix + "."
     packages = {row["package"]: row["depends_on"] for row in inspection["packages"]}
-    direct = {
-        node.attrib["Include"].removeprefix("OCCT.Wrapper.")
-        for node in ET.parse(project).iter("PackageReference")
-        if node.attrib.get("Include", "").startswith("OCCT.Wrapper.")
-    }
+    direct = set()
+    for node in ET.parse(project).iter("PackageReference"):
+        include = node.attrib.get("Include", "").replace("$(WrapperPackagePrefix)", pkg_prefix)
+        if include.startswith(id_prefix):
+            direct.add(include.removeprefix(id_prefix))
     selected, pending = set(), list(direct)
     while pending:
         pkg = pending.pop()
@@ -191,14 +195,16 @@ def _verify_wpf_publish(workspace: Path, feed: Path, inspection: dict, dotnet: P
         for path in (workspace / "samples" / folder).iterdir():
             if path.is_file() and path.suffix in (".cs", ".csproj", ".xaml"):
                 shutil.copyfile(path, dest / path.name)
+    pkg_prefix = package_id_prefix(inspection)
+    prefix_prop = "-p:WrapperPackagePrefix=" + pkg_prefix
     nuget = out_dir / "NuGet.Config"
-    _write_nuget_config(nuget, feed, include_netstandard_deps=False)
+    _write_nuget_config(nuget, feed, include_netstandard_deps=False, pkg_prefix=pkg_prefix)
     project = copied / "samples" / "Viewer.Wpf" / "Viewer.Wpf.csproj"
     version_prop = "-p:WrapperVersion=" + inspection["version"]
     tfm_prop = "-p:SampleTargetFramework=" + wpf_tfm
     run_logged(
         [str(dotnet), "restore", str(project), "--configfile", str(nuget), "--packages", str(cache), "--use-lock-file",
-         "--no-http-cache", "-r", "win-x64", "-p:SelfContained=false", version_prop, tfm_prop,
+         "--no-http-cache", "-r", "win-x64", "-p:SelfContained=false", version_prop, prefix_prop, tfm_prop,
          "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders="],
         copied, run_env, out_dir, "wpf.restore",
     )
@@ -207,7 +213,7 @@ def _verify_wpf_publish(workspace: Path, feed: Path, inspection: dict, dotnet: P
     restored = {str(p): sha256(p) for p in (assets, lock)}
     run_logged(
         [str(dotnet), "publish", str(project), "--no-restore", "-c", "Release", "-r", "win-x64",
-         "--self-contained", "false", "-o", str(publish), version_prop, tfm_prop,
+         "--self-contained", "false", "-o", str(publish), version_prop, prefix_prop, tfm_prop,
          "-p:UseSharedCompilation=false", "-nr:false", "-p:TreatWarningsAsErrors=true"],
         copied, run_env, out_dir, "wpf.publish",
     )
@@ -229,9 +235,11 @@ def _verify_netframework(workspace: Path, feed: Path, inspection: dict, dotnet: 
                          *, run_negatives_and_rid: bool = False) -> dict:
     out_dir.mkdir(parents=True, exist_ok=False)
     run_env = _isolated_run_env(out_dir, dotnet, base_env)
+    pkg_prefix = package_id_prefix(inspection)
+    prefix_prop = "-p:WrapperPackagePrefix=" + pkg_prefix
     cache = out_dir / "packages"
     nuget = out_dir / "NuGet.Config"
-    _write_nuget_config(nuget, feed, include_netstandard_deps=True)
+    _write_nuget_config(nuget, feed, include_netstandard_deps=True, pkg_prefix=pkg_prefix)
     foreign_cwd = out_dir / "foreign-cwd"
     foreign_cwd.mkdir()
 
@@ -253,7 +261,7 @@ def _verify_netframework(workspace: Path, feed: Path, inspection: dict, dotnet: 
         rid_args = ["-r", "win-x64"] if with_rid else []
         run_logged(
             [str(dotnet), "restore", str(project), "--configfile", str(nuget), "--packages", str(cache),
-             "--no-http-cache", *rid_args, version_prop, tfm_prop,
+             "--no-http-cache", *rid_args, version_prop, prefix_prop, tfm_prop,
              "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders=", "-nr:false"],
             src_dir, run_env, mode_dir, f"{mode_name}.restore",
         )
@@ -262,7 +270,7 @@ def _verify_netframework(workspace: Path, feed: Path, inspection: dict, dotnet: 
         restored = {str(p): sha256(p) for p in (assets, lock)}
         run_logged(
             [str(dotnet), "publish", str(project), "--no-restore", "-c", "Release", *rid_args,
-             "-o", str(pub_dir), version_prop, tfm_prop,
+             "-o", str(pub_dir), version_prop, prefix_prop, tfm_prop,
              "-p:UseSharedCompilation=false", "-nr:false"],
             src_dir, run_env, mode_dir, f"{mode_name}.publish",
         )
@@ -324,13 +332,13 @@ def _verify_netframework(workspace: Path, feed: Path, inspection: dict, dotnet: 
         x86_proj = x86_src / "NetFramework.Consumer.csproj"
         run_logged(
             [str(dotnet), "restore", str(x86_proj), "--configfile", str(nuget), "--packages", str(cache),
-             "--no-http-cache", "-p:WrapperVersion=" + inspection["version"], "-p:ConsumerTargetFramework=" + tfm,
+             "--no-http-cache", "-p:WrapperVersion=" + inspection["version"], prefix_prop, "-p:ConsumerTargetFramework=" + tfm,
              "-p:PlatformTarget=x86", "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders=", "-nr:false"],
             x86_src, run_env, x86_dir, "x86.restore",
         )
         proc = subprocess.run(
             [str(dotnet), "build", str(x86_proj), "--no-restore", "-c", "Release",
-             "-p:WrapperVersion=" + inspection["version"], "-p:ConsumerTargetFramework=" + tfm,
+             "-p:WrapperVersion=" + inspection["version"], prefix_prop, "-p:ConsumerTargetFramework=" + tfm,
              "-p:PlatformTarget=x86", "-p:UseSharedCompilation=false", "-nr:false"],
             cwd=x86_src, env=run_env, capture_output=True, text=True, check=False,
         )
@@ -347,9 +355,11 @@ def _verify_netstandard20_library(workspace: Path, feed: Path, inspection: dict,
     """Build a netstandard2.0 class library against the feed and run it from both net48 and net10.0 hosts."""
     out_dir.mkdir(parents=True, exist_ok=False)
     run_env = _isolated_run_env(out_dir, dotnet, base_env)
+    pkg_prefix = package_id_prefix(inspection)
+    prefix_prop = "-p:WrapperPackagePrefix=" + pkg_prefix
     cache = out_dir / "packages"
     nuget = out_dir / "NuGet.Config"
-    _write_nuget_config(nuget, feed, include_netstandard_deps=True)
+    _write_nuget_config(nuget, feed, include_netstandard_deps=True, pkg_prefix=pkg_prefix)
     src = out_dir / "source"
     lib_dir = src / "NetStandard.Consumer"
     lib_dir.mkdir(parents=True)
@@ -363,11 +373,11 @@ def _verify_netstandard20_library(workspace: Path, feed: Path, inspection: dict,
     ver_prop = "-p:WrapperVersion=" + inspection["version"]
     run_logged(
         [str(dotnet), "restore", str(lib_proj), "--configfile", str(nuget), "--packages", str(cache),
-         "--no-http-cache", ver_prop, "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders=", "-nr:false"],
+         "--no-http-cache", ver_prop, prefix_prop, "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders=", "-nr:false"],
         src, run_env, out_dir, "ns20.restore",
     )
     run_logged(
-        [str(dotnet), "build", str(lib_proj), "--no-restore", "-c", "Release", ver_prop,
+        [str(dotnet), "build", str(lib_proj), "--no-restore", "-c", "Release", ver_prop, prefix_prop,
          "-p:UseSharedCompilation=false", "-nr:false"],
         src, run_env, out_dir, "ns20.build",
     )
@@ -402,12 +412,12 @@ def _verify_netstandard20_library(workspace: Path, feed: Path, inspection: dict,
         pub = out_dir / f"publish-{host_tfm}"
         run_logged(
             [str(dotnet), "restore", str(host_dir / "Host.csproj"), "--configfile", str(nuget), "--packages", str(cache),
-             "--no-http-cache", *rid_args, ver_prop, "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders=", "-nr:false"],
+             "--no-http-cache", *rid_args, ver_prop, prefix_prop, "-p:RestoreFallbackFolders=", "-p:RestoreAdditionalProjectFallbackFolders=", "-nr:false"],
             src, run_env, out_dir, f"ns20.{host_tfm}.restore",
         )
         run_logged(
             [str(dotnet), "publish", str(host_dir / "Host.csproj"), "--no-restore", "-c", "Release", *rid_args,
-             "-o", str(pub), ver_prop, "-p:UseSharedCompilation=false", "-nr:false"],
+             "-o", str(pub), ver_prop, prefix_prop, "-p:UseSharedCompilation=false", "-nr:false"],
             src, run_env, out_dir, f"ns20.{host_tfm}.publish",
         )
         _run_isolated_exe(pub / exe_name, [str(out_dir / f"work-{host_tfm}")], foreign_cwd, dotnet, out_dir, f"ns20.{host_tfm}.run")

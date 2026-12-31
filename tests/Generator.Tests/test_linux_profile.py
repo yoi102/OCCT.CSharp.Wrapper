@@ -20,6 +20,7 @@ PLATFORM_KEYS = {
     "occt_source_overrides",  # same replacements, manifest bound to linux-x64
     "semantic_diagnostic_reviews",  # reviews bind the platform's own Clang commands
     "stream_callee_library",  # libclang.so of the linux-x64 lock
+    "package_id_prefix",  # distinct NuGet.org package ID namespace (OCCT.Wrapper.Linux.*)
 }
 
 
@@ -34,6 +35,9 @@ class LinuxProfile(unittest.TestCase):
         self.assertEqual({"stream_standard_include"}, set(linux) - set(desktop))
         differing = {key for key in desktop if key in linux and desktop[key] != linux[key]}
         self.assertLessEqual(differing, PLATFORM_KEYS)
+
+    def test_linux_profile_uses_distinct_nuget_package_id_prefix(self):
+        self.assertEqual("OCCT.Wrapper.Linux", load("production-linux-x64.json")["package_id_prefix"])
 
     def test_only_direct3d_is_removed_from_the_module_graph(self):
         desktop, linux = load("production.json"), load("production-linux-x64.json")

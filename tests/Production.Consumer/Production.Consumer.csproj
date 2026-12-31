@@ -6,7 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>14.0</LangVersion>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.29</WrapperVersion>
+    <WrapperPackagePrefix Condition="'$(WrapperPackagePrefix)' == ''">OCCT.Wrapper</WrapperPackagePrefix>
     <!-- dotnet restore -r sets RuntimeIdentifiers (plural); defaulting the singular RID then would
          restore a second, unrequested win-x64 graph on other hosts. -->
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(RuntimeIdentifiers)' == ''">win-x64</RuntimeIdentifier>
@@ -16,7 +17,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OCCT.Wrapper.All" Version="[$(WrapperVersion)]" />
+    <PackageReference Include="$(WrapperPackagePrefix).All" Version="[$(WrapperVersion)]" />
     <Compile Include="../../samples/Common/*.cs" LinkBase="Samples" Condition="Exists('../../samples/Common')" />
   </ItemGroup>
 </Project>

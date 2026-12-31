@@ -6,12 +6,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.29</WrapperVersion>
+    <WrapperPackagePrefix Condition="'$(WrapperPackagePrefix)' == ''">OCCT.Wrapper</WrapperPackagePrefix>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(RuntimeIdentifiers)' == ''">win-x64</RuntimeIdentifier>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OCCT.Wrapper.OCAF" Version="[$(WrapperVersion)]" />
-    <PackageReference Include="OCCT.Wrapper.Modeling" Version="[$(WrapperVersion)]" />
+    <PackageReference Include="$(WrapperPackagePrefix).OCAF" Version="[$(WrapperVersion)]" />
+    <PackageReference Include="$(WrapperPackagePrefix).Modeling" Version="[$(WrapperVersion)]" />
   </ItemGroup>
 </Project>

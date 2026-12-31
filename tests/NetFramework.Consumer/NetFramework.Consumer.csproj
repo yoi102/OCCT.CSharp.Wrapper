@@ -8,9 +8,10 @@
     <LangVersion>14.0</LangVersion>
     <Nullable>enable</Nullable>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.28</WrapperVersion>
+    <WrapperVersion Condition="'$(WrapperVersion)' == ''">8.0.1-preview.29</WrapperVersion>
+    <WrapperPackagePrefix Condition="'$(WrapperPackagePrefix)' == ''">OCCT.Wrapper</WrapperPackagePrefix>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="OCCT.Wrapper.All" Version="$(WrapperVersion)" />
+    <PackageReference Include="$(WrapperPackagePrefix).All" Version="$(WrapperVersion)" />
   </ItemGroup>
 </Project>
