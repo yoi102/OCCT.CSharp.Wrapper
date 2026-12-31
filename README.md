@@ -10,7 +10,7 @@ Modular, SWIG-generated C# bindings for **Open CASCADE Technology (OCCT 8.0.1)**
 
 `OCCT.CSharp.Wrapper` automates the full binding pipeline—from OCCT CMake metadata and Clang AST indexing to SWIG C# code generation, plain C++ per-module native bridges (no C++/CLI), and modular NuGet packages covering all 75 upstream OCCT targets across desktop OpenGL and OpenGL ES profiles.
 
-> **Current status**: Latest MIT candidate is **`8.0.1-preview.28`** (D197, dual-base `net6.0;netstandard2.0` + unified **`occt/native/`** subfolder deployment with zero native DLLs/SOs in the consumer executable root): `win-x64` desktop (`p113` / `cp113-01` 177,015/179,602, strict `REGEN-01` 15,579/15,579 zero diffs, `mtfm113-01` `.NET 6.0–11.0` + 6× `Viewer.Wpf` + `.NET Standard 2.0` dual-host + `.NET Framework 4.6.2–4.8.1`, `s113-01` 5/5 samples, `ui113-03` 9/9 automated UI) and `win-x64` GLES (`g87` / `c87-02` 176,644/179,194 + `c87-netfx-01`) all passed local validation; `linux-x64` (`lp43`, 179,451 members) and cross-RID contract compare (`p113` vs `lp43`) are complete (`lc43-01` passed `collecting` 165/165 and 164 functional/`occt/native/` checks and hit the 12h timeout at ~89% of the full sweep; full `lc43-02` rerun is queued). Previous `win-x64` desktop prereleases **`8.0.1-preview.26`** and **`8.0.1-preview.25`** (plus GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25)) are on [NuGet.org](https://www.nuget.org/). Independent clean-machine validation, manual WPF UI acceptance, CI execution, package signing, and separate GLES/Linux public feeds remain open release gates; see [Verification Status](#verification-status--release-boundaries) and [docs/release-checklist.md](docs/release-checklist.md).
+> **Current status**: Latest published MIT prerelease is **`8.0.1-preview.28`** (D197, dual-base `net6.0;netstandard2.0` + unified **`occt/native/`** subfolder deployment with zero native DLLs/SOs in the consumer executable root): `win-x64` desktop 9/9 packages are live on [NuGet.org](https://www.nuget.org/), and [GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28) provides all 3 per-RID offline feed archives (`win-x64` desktop, `win-x64` GLES, `linux-x64`) plus LGPL 2.1 corresponding source. Development has advanced to **`8.0.1-preview.29`** (D198) with profile-scoped NuGet package IDs (`OCCT.Wrapper.*`, `OCCT.Wrapper.GLES.*`, `OCCT.Wrapper.Linux.*` — see [docs/distribution.md](docs/distribution.md)), a non-mutating NuGet signing pipeline (`tools/Sign-Packages.py` & [docs/signing.md](docs/signing.md), locally verified via self-signed smoke `sign-smoke-20261231-02`), and a passing manual self-hosted CI run ([Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174)). Remaining open gates: `linux-x64` full sweep `lc43-02`, independent clean-machine `CONSUME-02`, manual WPF UI acceptance, and public CA NuGet author signing; see [Verification Status](#verification-status--release-boundaries) and [docs/release-checklist.md](docs/release-checklist.md).
 
 ---
 
@@ -228,16 +228,19 @@ Verification layers are tracked independently—generation, compilation, local p
 | `win-x64` GLES | `g87` / `c87-02` + `c87-netfx-01` | 179,194 (`pending: 0`; native, `net6.0`, `netstandard2.0`) | Full sweep `c87-02` **176,644 / 179,194** (10/10, 0 root native DLLs); `c87-netfx-01` (`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`) passed |
 | `linux-x64` (WSL Ubuntu 24.04) | `lp43` / `lc43-01` *(partial)* | 179,451 (`pending: 0`; native, `net6.0`, `netstandard2.0`) | Pack + immutable candidate + cross-RID compare (`p113` vs `lp43`) complete; `lc43-01` (WSLg `:0`) passed `collecting` 165/165 and 164 functional/`occt/native/` checks, timed out at 12h (~89% of full sweep); full `lc43-02` (`--timeout-seconds 86400`) queued |
 
-### Remaining External / Owner Gates (`not_run`)
+### Completed & Remaining External / Owner Gates
 
-See [docs/release-checklist.md](docs/release-checklist.md) for the step-by-step checklist:
+See [docs/release-checklist.md](docs/release-checklist.md), [docs/distribution.md](docs/distribution.md), and [docs/signing.md](docs/signing.md):
 
-- Follow-up full `linux-x64` sweep `lc43-02` (`--timeout-seconds 86400`) for `8.0.1-preview.28`
-- Independent clean-machine validation (`CONSUME-02`; Windows Sandbox is explicitly forbidden by project policy)
-- Manual human UI acceptance of `samples/Viewer.Wpf`
-- Manual CI run via `.github/workflows/production-candidate.yml` (`workflow_dispatch`)
-- NuGet package code signing (current NuGet.org prerelease packages are unsigned)
-- Separate public distribution channel for `win-x64` GLES and `linux-x64` feeds
+- **Completed (D198)**:
+  - Manual self-hosted CI `workflow_dispatch` ([Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174), `8.0.1-preview.29` `ci-52941140174-1`: 9 MIT packages, 179,602 members×3, fast consumer matrix 168/168×3 + 7/7 negatives, artifact uploaded)
+  - Public per-RID distribution: [GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28) (all 3 feed archives + LGPL 2.1 corresponding source) + profile-scoped NuGet package IDs (`OCCT.Wrapper.GLES.*` / `OCCT.Wrapper.Linux.*`) for `8.0.1-preview.29+`
+  - Non-mutating NuGet signing & verification pipeline (`tools/Sign-Packages.py`) verified locally via self-signed smoke (`sign-smoke-20261231-02`, DigiCert RFC 3161 TSA, `nuget_org_eligible=false`)
+- **Remaining (`not_run`)**:
+  - Follow-up full `linux-x64` sweep `lc43-02` (`--timeout-seconds 86400`) for `8.0.1-preview.28`
+  - Independent clean-machine validation (`CONSUME-02`; Windows Sandbox is explicitly forbidden by project policy)
+  - Manual human UI acceptance of `samples/Viewer.Wpf`
+  - Publicly trusted CA NuGet author signing (current NuGet.org prerelease packages are unsigned; requires a CA-trusted cert / Microsoft Artifact Signing / SignPath.io)
 
 ---
 
@@ -263,7 +266,7 @@ OCCT.CSharp.Wrapper/
 - **For AI contributors**: start with [AGENTS.md](AGENTS.md) and [docs/ai-start-here.md](docs/ai-start-here.md).
 - **Live status & history**: [docs/progress.md](docs/progress.md), [docs/project-state.json](docs/project-state.json), [docs/decisions.md](docs/decisions.md).
 - **Technical specification**: [.doc/OCCT.CSharp.Wrapper_Implementation_Spec.md](.doc/OCCT.CSharp.Wrapper_Implementation_Spec.md) ([Word copy](.doc/OCCT.CSharp.Wrapper_Implementation_Spec.docx)) and [docs/implementation-plan.md](docs/implementation-plan.md).
-- **Engineering & release guides**: [docs/generator.md](docs/generator.md), [docs/delivery.md](docs/delivery.md), [docs/validation.md](docs/validation.md), [docs/platforms.md](docs/platforms.md), [docs/release-policy.md](docs/release-policy.md), [docs/release-checklist.md](docs/release-checklist.md).
+- **Engineering & release guides**: [docs/generator.md](docs/generator.md), [docs/delivery.md](docs/delivery.md), [docs/validation.md](docs/validation.md), [docs/platforms.md](docs/platforms.md), [docs/distribution.md](docs/distribution.md), [docs/signing.md](docs/signing.md), [docs/release-policy.md](docs/release-policy.md), [docs/release-checklist.md](docs/release-checklist.md).
 
 ---
 

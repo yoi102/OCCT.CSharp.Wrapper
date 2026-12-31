@@ -202,6 +202,7 @@
 | D195 | 2026-12-27 | 整理中日英三语 README，去除硬编码 `G:\proCache`，本地工作副本/缓存目录改为可配置并默认位于当前仓库根目录 `.work/` | 本文件 |
 | D196 | 2026-12-29 | 双目标框架基线 `net6.0;netstandard2.0`（支持 `.NET 6–11`、`.NET Standard 2.0/2.1` 与 64 位 `.NET Framework 4.6.2–4.8.1`），修复 Win32 `LoadLibrary` 含点 DLL 名规则并完成 `8.0.1-preview.27` `win-x64` 桌面打包与全框架本地消费矩阵 | 本文件 |
 | D197 | 2026-12-30 | 统一 `occt/native/` 原生子目录部署（`native/<rid>/` 打包、每模块 `[ModuleInitializer]` `DllImportResolver` + Windows `AddDllDirectory`/`SetDllDirectoryW`、exe 根目录零原生库泄漏）与 `8.0.1-preview.28` 三平台打包及桌面/GLES 全量本机验证 | 本文件 |
+| D198 | 2026-12-31 | 手动 CI 实跑通过（Run `52941140174`，`8.0.1-preview.29`）、NuGet 签名流水线与自签名本地演练、多平台双轨公开分发（GitHub Prerelease `v8.0.1-preview.28` + 按 profile 区分包 ID `OCCT.Wrapper.{GLES,Linux}.*`） | 本文件 |
 
 ## D011 全部开发先行，验证暂缓
 
@@ -1063,6 +1064,23 @@ p85（w83，preview.8）：SWIG 与原生各 173374，托管编译失败（CS011
 4. 发现 OCCT 缺陷：`gce_MakeCirc` 三点重合时不给 `TheError` 赋值就返回（`gce_MakeCirc.cxx:48-54`）。包与 ABI 未变。
 
 （p84 轮）生成器单测 659 项，2 项平台跳过。新增 4 个消费用例（`d179-using-directive-base`、`d179-used-template-instance`、`d179-size-result-is-64-bit`、`d179-function-address-field`）均在 cp84-01 两种部署中通过。
+
+## D198 手动 CI 实跑、NuGet 签名流水线与多平台双轨公开分发（2026-12-31）
+
+状态：已完成实现、861 项单测（859 通过、2 项平台跳过、0 失败）、GitHub Prerelease `v8.0.1-preview.28` 发布、本地自签名端到端演练（`sign-smoke-20261231-02`，`nuget_org_eligible=false`）及手动自托管 CI 完整通过（Run [`52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174)，`ci-52941140174-1`，`8.0.1-preview.29`）；证据归档于 `reports/signing-smoke-20261231/` 与 `reports/ci-20261231/`，持久 Windows `PATH` 全程不变。公网受信任 CA 代码签名（需所有者提供公开 CA 证书 / Microsoft Artifact Signing / SignPath.io）、`8.0.1-preview.28` Linux 全量补跑 `lc43-02`、`8.0.1-preview.29` GLES/Linux 构建、干净机 `CONSUME-02` 与人工 UI 仍独立跟踪。
+
+1. **多平台双轨公开分发（[docs/distribution.md](distribution.md)）。**
+   - **轨道一（`8.0.1-preview.28` 已上线）**：确认 `win-x64` 桌面版 9 包已在 NuGet.org 全部上线索引；基于精确提交 `56176c2` 发布 GitHub Prerelease [`v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28)，附带 `win-x64-desktop.zip`、`win-x64-gles.zip`、`linux-x64.tar.gz`、逐包 `SHA256SUMS.txt`、完整 LGPL 2.1 对应源码（`occt-8.0.1.tar.gz` + `OCCT.CSharp.Wrapper-8.0.1-preview.28-source.tar.gz`）及总 `SHA256SUMS.txt`。
+   - **轨道二（`8.0.1-preview.29+`）**：鉴于 `linux-x64` `Modeling` 单包 105.26 MiB 超过 GitHub Git 100 MB 限制（但远低于 NuGet.org 250 MiB 上限）且 GitHub Packages NuGet 对公开仓库强制 PAT 鉴权与单一命名空间冲突，在生成器（`packages.py`/`packaging.py`/`delivery.py`/`consumer_assets.py`/`multi_rid.py`/`unix_consumers.py`）与全部消费者/示例工程实现 `package_id_prefix`（桌面 `OCCT.Wrapper`、GLES `OCCT.Wrapper.GLES`、Linux `OCCT.Wrapper.Linux`），自动同步 `.nuspec` `<id>`/依赖与 `build/`+`buildTransitive/<PackageId>.targets`，保持程序集名与 `OCCT` 命名空间完全不变；按 D178 递增开发版本至 `8.0.1-preview.29`。默认前缀 `OCCT.Wrapper` 保持 `inspect_feed` 历史 schema 100% 兼容。
+2. **NuGet 代码签名与校验流水线（[tools/Sign-Packages.py](../tools/Sign-Packages.py)、[docs/signing.md](signing.md)）。**
+   - 实现非原地改写的 `generator/occtwrap/signing.py`，支持 `pfx`（密码仅读环境变量并日志脱敏 `<REDACTED>`）、`store`（Windows 证书存储 SHA-256+ 指纹或主题名）与 `trusted-signing`（Microsoft Artifact Signing CLI），默认强制 RFC 3161 时间戳与公开受信任 CA 验证；本地自签名演练必须显式传 `--allow-untrusted-root` 并强制记 `nuget_org_eligible: false`。
+   - 在 `feeds/8.0.1-preview.28-p113` 隔离副本上使用本机自签名证书 `CN=yoiri` + DigiCert RFC 3161 时间戳实测：首跑 `sign-smoke-20261231-01` 暴露 `dotnet nuget verify --all` 简版输出在 `NU3018` 下省略 `Timestamp:` 行（保留失败报告）；补加 `-v detailed` 后重跑 `sign-smoke-20261231-02` 9/9 通过（均含 `.signature.p7s`、DigiCert SHA-256 RSA4096 时间戳、`NU3018` 准确识别、签后 `delivery.inspect_feed` 返回 `package_contents_checked`、原 feed 与持久 `PATH` 均不变）。
+3. **手动 CI 实跑（[production-candidate.yml](../.github/workflows/production-candidate.yml)）与两处真实 CI 缺陷修复。**
+   - 修正 `WRAPPER_RUN_ID` 为紧凑 `ci-<run_id>-<attempt>`（避开 Windows MSVC 260 字符 `MAX_PATH` 限制），在 `build.ps1`/`Build-Production.ps1`/workflow 新增 `jobs`、`swig_jobs`、`no_sweep`、`use_verified_cache`、`sign_mode` 并排除消费临时大目录上传。
+   - 在 `G:\ar`（`--work w --ephemeral`，零持久 PATH 改动）注册临时自托管 runner 并触发 `workflow_dispatch`，前两轮暴露并修复两处仅在洁净 Git 检出下复现的真实 CI 缺陷（均保留失败证据于 `reports/ci-20261231/`）：
+     - Run `52938946654`（`ae5484e`）：`.gitignore` 排除 `versions/production/history/` 导致迁移锁历史文件缺失 → 新增只读外置目录环境变量 `OCCTWRAP_LOCK_HISTORY_DIR`（仍强制精确 SHA-256 与迁移收据校验）并透传至 `generation` 子环境（`4672d0b`）。
+     - Run `52940389361`（`4672d0b`）：`.gitattributes` 未锁定 `native/occt-patches/*` 与迁移 JSON 换行符，Windows `actions/checkout` 自动转 CRLF 导致 `prepare_source_overrides` 哈希失败 → 在 `.gitattributes` 按原锁精确固定各文件 `eol=lf`/`eol=crlf`（`3d31c13`）。
+   - 第三轮 **Run [`52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174)**（`ci-52941140174-1`，`headSha: 3d31c13`，耗时 2h31m51s）**全部通过（`conclusion: success`）**：完成官方源码归档下载与 SHA-256 校验、工具链锁与 OCCT 复用校验、AST 重放与 SWIG 25 模块生成、原生/双框架托管编译（三侧各 **179,602 成员 / 193,161 变体**，`pending: 0`）、9 包打包（`8.0.1-preview.29`，116.08 MiB，ABI `F680678C…`，`package_contents_checked`）、不可变候选整理、快速消费者矩阵（`passed_local_tfm_matrix_no_sweep`：持续 GC 168/168、FDD 168/168、SCD 168/168、7/7 负向部署含真实 x86 DLL）与 CI artifact 上传（`production-ci-52941140174-1`，906.28 MiB）；临时 runner 已自动注销（当前仓库注册 runner 数为 0），持久 `PATH` 前后逐字节一致。
 
 ## D197 统一 `occt/native/` 原生子目录部署与 `8.0.1-preview.28` 三平台打包验证（2026-12-30–31）
 

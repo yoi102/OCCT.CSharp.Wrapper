@@ -10,7 +10,7 @@
 
 `OCCT.CSharp.Wrapper` は、OCCT の CMake メタデータおよび Clang AST 解析から、SWIG C# コード生成、純粋な C++ ネイティブブリッジ（C++/CLI 不使用）、機能別のモジュール式 NuGet パッケージ構築までを一貫して自動化し、デスクトップ OpenGL と OpenGL ES の両プロファイルを通じて上流 OCCT の全 75 ターゲットをカバーします。
 
-> **現在のステータス**：最新の MIT 候補は **`8.0.1-preview.28`**（D197、デュアルベース `net6.0;netstandard2.0` + 統一 **`occt/native/`** サブフォルダ配置により実行ファイル直下のネイティブ DLL/SO 散乱ゼロ）です。`win-x64` デスクトップ（`p113`/`cp113-01` 177,015/179,602、厳密 `REGEN-01` 15,579/15,579 差分ゼロ、`mtfm113-01` `.NET 6.0–11.0` + 6 版 `Viewer.Wpf` + `.NET Standard 2.0` 両ホスト + `.NET Framework 4.6.2–4.8.1`、5/5 サンプル `s113-01`、9/9 自動 UI `ui113-03`）および `win-x64` GLES（`g87`/`c87-02` 176,644/179,194 + `c87-netfx-01`）がすべてローカル検証に合格し、`linux-x64`（`lp43`、179,451 メンバー）パッケージ化と RID 間契約比較（`p113` 対 `lp43`）も完了しています（`lc43-01` は `collecting` 165/165 と 164 機能/`occt/native/` 検証に合格し 12 時間タイムアウト時点で約 89%、完全再実行 `lc43-02` を後続予定）。先行版 **`8.0.1-preview.26`** および **`8.0.1-preview.25`**（GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25) 付）は [NuGet.org](https://www.nuget.org/) に提出・公開済みです。詳細は[検証状況とリリース境界](#検証状況とリリース境界)および [docs/release-checklist.md](docs/release-checklist.md) を参照してください。
+> **現在のステータス**：最新の公開済み MIT プレリリースは **`8.0.1-preview.28`**（D197、デュアルベース `net6.0;netstandard2.0` + 統一 **`occt/native/`** サブフォルダ配置により実行ファイル直下のネイティブ DLL/SO 散乱ゼロ）です。`win-x64` デスクトップ版 9/9 パッケージは [NuGet.org](https://www.nuget.org/) に公開・インデックス済みで、[GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28) には 3 プラットフォーム独立フィードアーカイブ（`win-x64` デスクトップ / GLES / `linux-x64`）と LGPL 2.1 対応ソースを添付しています。開発バージョンは **`8.0.1-preview.29`**（D198）へ進み、プロファイル別 NuGet パッケージ ID（`OCCT.Wrapper.*` / `OCCT.Wrapper.GLES.*` / `OCCT.Wrapper.Linux.*`、[docs/distribution.md](docs/distribution.md)）、非破壊署名パイプライン（`tools/Sign-Packages.py`・[docs/signing.md](docs/signing.md)、自己署名ローカル検証 `sign-smoke-20261231-02` 合格）、および手動セルフホスト CI 実行（[Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174)）の完全合格を達成しました。残りのゲートは `linux-x64` 完全スイープ `lc43-02`・クリーン環境 `CONSUME-02`・手動 WPF UI・公的 CA コード署名です。詳細は[検証状況とリリース境界](#検証状況とリリース境界)および [docs/release-checklist.md](docs/release-checklist.md) を参照してください。
 
 ---
 
@@ -228,16 +228,19 @@ $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
 | `win-x64` GLES | `g87` / `c87-02` + `c87-netfx-01` | 179,194（`pending: 0`；ネイティブ・`net6.0`・`netstandard2.0`） | 全量スイープ `c87-02` **176,644 / 179,194**（10/10、ルート直下ネイティブ 0）；`c87-netfx-01`（`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`）全合格 |
 | `linux-x64`（WSL Ubuntu 24.04） | `lp43` / `lc43-01` *（部分完了）* | 179,451（`pending: 0`；ネイティブ・`net6.0`・`netstandard2.0`） | パッケージ化・不変候補・RID 間契約比較（`p113` 対 `lp43`）完了；`lc43-01`（WSLg `:0`）は `collecting` 165/165 と 164 機能/`occt/native/` 検証に合格し 12 時間タイムアウト時点で約 89%、完全再実行 `lc43-02` を後続予定 |
 
-### 未実施の外部／オーナー確認ゲート（`not_run`）
+### 完了済み・未実施の外部／オーナー確認ゲート
 
-具体的な実施手順は [docs/release-checklist.md](docs/release-checklist.md) を参照してください。
+具体的な手順は [docs/release-checklist.md](docs/release-checklist.md)、[docs/distribution.md](docs/distribution.md)、および [docs/signing.md](docs/signing.md) を参照してください。
 
-- `8.0.1-preview.28` の `linux-x64` 完全スイープ再実行 `lc43-02`（`--timeout-seconds 86400`）
-- 独立したクリーン環境での検証（`CONSUME-02`、プロジェクト方針により Windows Sandbox は使用禁止）
-- `samples/Viewer.Wpf` の手動 UI 受入テスト
-- `.github/workflows/production-candidate.yml` の手動 CI 実行（`workflow_dispatch`）
-- NuGet パッケージのコード署名（現在の NuGet.org プレリリースは未署名）
-- `win-x64` GLES および `linux-x64` 向け独立フィードの公開配布方式の確定
+- **完了済み（D198）**：
+  - 手動セルフホスト CI（[Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174)、`8.0.1-preview.29` `ci-52941140174-1`：9 パッケージ・179,602 メンバー×3・高速消費マトリクス 168/168×3 + 7/7 負例・artifact アップロード合格）
+  - マルチプラットフォーム二系統公開配布：[GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28)（3 プラットフォーム独立アーカイブ + LGPL 2.1 対応ソース）および `8.0.1-preview.29+` 向けプロファイル別 NuGet パッケージ ID（`OCCT.Wrapper.GLES.*` / `OCCT.Wrapper.Linux.*`）
+  - 非破壊 NuGet 署名・検証パイプライン（`tools/Sign-Packages.py`）の実装および自己署名ローカル検証（`sign-smoke-20261231-02`、DigiCert RFC 3161 TSA、`nuget_org_eligible=false`）
+- **未実施（`not_run`）**：
+  - `8.0.1-preview.28` の `linux-x64` 完全スイープ再実行 `lc43-02`（`--timeout-seconds 86400`）
+  - 独立したクリーン環境での検証（`CONSUME-02`、プロジェクト方針により Windows Sandbox は使用禁止）
+  - `samples/Viewer.Wpf` の手動 UI 受入テスト
+  - 公的信頼 CA による NuGet 署名（現在の NuGet.org プレリリースは未署名。公開 CA 証明書 / Microsoft Artifact Signing / SignPath.io が必要）
 
 ---
 
@@ -263,7 +266,7 @@ OCCT.CSharp.Wrapper/
 - **AI 開発者向け入口**：[AGENTS.md](AGENTS.md) および [docs/ai-start-here.md](docs/ai-start-here.md) から参照してください。
 - **進捗と意思決定**：[docs/progress.md](docs/progress.md)、[docs/project-state.json](docs/project-state.json)、[docs/decisions.md](docs/decisions.md)。
 - **技術仕様と計画**：[.doc/OCCT.CSharp.Wrapper_Implementation_Spec.md](.doc/OCCT.CSharp.Wrapper_Implementation_Spec.md)（[Word 版](.doc/OCCT.CSharp.Wrapper_Implementation_Spec.docx)）、[docs/implementation-plan.md](docs/implementation-plan.md)。
-- **開発・配布ガイド**：[docs/generator.md](docs/generator.md)、[docs/delivery.md](docs/delivery.md)、[docs/validation.md](docs/validation.md)、[docs/platforms.md](docs/platforms.md)、[docs/release-policy.md](docs/release-policy.md)、[docs/release-checklist.md](docs/release-checklist.md)。
+- **開発・配布ガイド**：[docs/generator.md](docs/generator.md)、[docs/delivery.md](docs/delivery.md)、[docs/validation.md](docs/validation.md)、[docs/platforms.md](docs/platforms.md)、[docs/distribution.md](docs/distribution.md)、[docs/signing.md](docs/signing.md)、[docs/release-policy.md](docs/release-policy.md)、[docs/release-checklist.md](docs/release-checklist.md)。
 
 ---
 

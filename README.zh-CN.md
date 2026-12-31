@@ -10,7 +10,7 @@
 
 `OCCT.CSharp.Wrapper` 提供完整的自动化绑定流水线——从 OCCT CMake 元数据与 Clang AST 索引出发，经由 SWIG C# 后端生成托管代理与纯 C++ 原生桥接层（不使用 C++/CLI），最终按功能边界打包为模块化 NuGet 包，覆盖桌面 OpenGL 与 OpenGL ES 两种后端下的全部 75 个上游 OCCT 目标。
 
-> **当前状态**：最新 MIT 候选为 **`8.0.1-preview.28`**（D197，双基线 `net6.0;netstandard2.0` + 统一 **`occt/native/`** 原生子目录部署，消费端 exe 根目录零原生库泄漏）：`win-x64` 桌面版（`p113`/`cp113-01` 177,015/179,602、严格 `REGEN-01` 15,579/15,579 零差异、`mtfm113-01` `.NET 6.0–11.0` + 6× `Viewer.Wpf` + `.NET Standard 2.0` 双宿主 + `.NET Framework 4.6.2–4.8.1`、5/5 示例 `s113-01` 与 9/9 自动 UI `ui113-03`）及 `win-x64` GLES（`g87`/`c87-02` 176,644/179,194 + `c87-netfx-01`）已全部通过本地验收；`linux-x64`（`lp43`，179,451 成员）打包与跨 RID 契约比对（`p113` vs `lp43`）已完成（`lc43-01` 通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 校验、在 12h 超时线处达 ~89%，完整重跑 `lc43-02` 待补跑）。先前 `win-x64` 桌面预览版 **`8.0.1-preview.26`** 与 **`8.0.1-preview.25`**（附 GitHub Prerelease [`v8.0.1-preview.25`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.25)）已发布至 [NuGet.org](https://www.nuget.org/)。独立干净系统验证、人工 WPF UI 验收、CI 执行、包签名及 GLES/Linux 独立公开分发仍作为独立门禁待执行；详见[验证状态与发布边界](#验证状态与发布边界)及 [docs/release-checklist.md](docs/release-checklist.md)。
+> **当前状态**：最新公开发布的 MIT 预览版为 **`8.0.1-preview.28`**（D197，双基线 `net6.0;netstandard2.0` + 统一 **`occt/native/`** 原生子目录部署，消费端 exe 根目录零原生库泄漏）：`win-x64` 桌面版 9/9 包已在 [NuGet.org](https://www.nuget.org/) 上线索引，[GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28) 附带三平台独立离线 feed 归档（`win-x64` 桌面 / `win-x64` GLES / `linux-x64`）与 LGPL 2.1 对应源码。开发版本已推进至 **`8.0.1-preview.29`**（D198），完成按 profile 区分 NuGet 包 ID（`OCCT.Wrapper.*` / `OCCT.Wrapper.GLES.*` / `OCCT.Wrapper.Linux.*`，详见 [docs/distribution.md](docs/distribution.md)）、非原地改写 NuGet 签名流水线（`tools/Sign-Packages.py` 与 [docs/signing.md](docs/signing.md)，已完成本地自签名演练 `sign-smoke-20261231-02`）及手动自托管 CI 完整通过（[Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174)）。剩余外部/后续门禁：`linux-x64` 全量补跑 `lc43-02`、独立干净系统 `CONSUME-02`、人工 WPF UI 验收与公网 CA 代码签名；详见[验证状态与发布边界](#验证状态与发布边界)及 [docs/release-checklist.md](docs/release-checklist.md)。
 
 ---
 
@@ -228,16 +228,19 @@ $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
 | `win-x64` GLES | `g87` / `c87-02` + `c87-netfx-01` | 179,194（`pending: 0`；原生、`net6.0`、`netstandard2.0`） | 全量扫描 `c87-02` **176,644 / 179,194**（10/10，根目录 0 原生 DLL）；`c87-netfx-01`（`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`）全通过 |
 | `linux-x64`（WSL Ubuntu 24.04） | `lp43` / `lc43-01` *（部分完成）* | 179,451（`pending: 0`；原生、`net6.0`、`netstandard2.0`） | 打包、不可变候选与跨 RID 比对（`p113` vs `lp43`）完成；`lc43-01`（WSLg `:0`）通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 校验、在 12h 超时线处完成约 89%，完整重跑 `lc43-02` 待补跑 |
 
-### 尚未执行的外部 / 所有者门禁（`not_run`）
+### 已完成与待执行的外部 / 所有者门禁
 
-完整操作步骤见 [docs/release-checklist.md](docs/release-checklist.md)：
+完整操作步骤见 [docs/release-checklist.md](docs/release-checklist.md)、[docs/distribution.md](docs/distribution.md) 与 [docs/signing.md](docs/signing.md)：
 
-- `8.0.1-preview.28` 的 `linux-x64` 完整全量扫描补跑 `lc43-02`（`--timeout-seconds 86400`）
-- 独立干净机器验证（`CONSUME-02`；项目明确禁止使用 Windows Sandbox）
-- `samples/Viewer.Wpf` 人工 UI 验收
-- 手动触发 CI（`.github/workflows/production-candidate.yml`，`workflow_dispatch`）
-- NuGet 包代码签名（当前 NuGet.org 预览包为未签名版本）
-- `win-x64` GLES 与 `linux-x64` 独立包源的公开分发方案
+- **已完成（D198）**：
+  - 手动触发自托管 CI（[Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174)，`8.0.1-preview.29` `ci-52941140174-1`：9 包打包、179,602 成员×3、快速消费者矩阵 168/168×3 + 7/7 负例、artifact 上传通过）
+  - 多平台双轨公开分发：[GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28)（附三平台独立归档与 LGPL 2.1 对应源码）+ 面向 `8.0.1-preview.29+` 的按 profile 区分 NuGet 包 ID（`OCCT.Wrapper.GLES.*` / `OCCT.Wrapper.Linux.*`）
+  - 非原地改写 NuGet 签名与校验流水线（`tools/Sign-Packages.py`），已完成自签名本地端到端演练（`sign-smoke-20261231-02`，DigiCert RFC 3161 时间戳，`nuget_org_eligible=false`）
+- **尚未执行（`not_run`）**：
+  - `8.0.1-preview.28` 的 `linux-x64` 完整全量扫描补跑 `lc43-02`（`--timeout-seconds 86400`）
+  - 独立干净机器验证（`CONSUME-02`；项目明确禁止使用 Windows Sandbox）
+  - `samples/Viewer.Wpf` 人工 UI 验收
+  - 公网受信任 CA 的 NuGet 作者签名（当前 NuGet.org 预览包为未签名版本，待所有者接入公开 CA / Microsoft Artifact Signing / SignPath.io）
 
 ---
 
@@ -263,7 +266,7 @@ OCCT.CSharp.Wrapper/
 - **交给 AI 开发入口**：先阅读 [AGENTS.md](AGENTS.md) 与 [AI 工作入口](docs/ai-start-here.md)。
 - **当前状态与决策**：[项目进度](docs/progress.md)、[结构化状态](docs/project-state.json)、[决策记录](docs/decisions.md)。
 - **技术规格与计划**：[实施规格书](.doc/OCCT.CSharp.Wrapper_Implementation_Spec.md)（[Word 阅读版](.doc/OCCT.CSharp.Wrapper_Implementation_Spec.docx)）、[实施任务](docs/implementation-plan.md)。
-- **工程与发布指南**：[自动生成开发文档](docs/generator.md)、[生产交付与候选包](docs/delivery.md)、[验证规则](docs/validation.md)、[平台矩阵](docs/platforms.md)、[许可与发布策略](docs/release-policy.md)、[发布检查清单](docs/release-checklist.md)。
+- **工程与发布指南**：[自动生成开发文档](docs/generator.md)、[生产交付与候选包](docs/delivery.md)、[验证规则](docs/validation.md)、[平台矩阵](docs/platforms.md)、[多平台公开分发方案](docs/distribution.md)、[代码签名指南](docs/signing.md)、[许可与发布策略](docs/release-policy.md)、[发布检查清单](docs/release-checklist.md)。
 
 ---
 

@@ -3,13 +3,13 @@
   "updated_on": "2026-12-31",
   "timezone": "Asia/Tokyo",
   "current_scope": "full_occt_module_and_public_api_coverage",
-  "phase": "preview28_main_pushed_nuget_submitted_linux_lc43_02_followup_queued",
+  "phase": "d198_ci_passed_signing_pipeline_and_dual_track_distribution_completed",
   "implementation_started": true,
   "next_task_id": "PREVIEW28-LINUX-LC43-02-FOLLOWUP",
-  "next_task_condition": "2026-12-31 (D197): 8.0.1-preview.28 (MIT, dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder deployment with zero native DLLs/SOs in consumer exe root) pushed to origin/main (commit 56176c2) and win-x64 desktop 9/9 unsigned MIT packages (p113, 116.08 MiB, ABI E40526D5...) submitted to NuGet.org under owner account yoiri in strict dependency order (0 pre-submit alerts; validating/indexing). Release staging finalized at G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.28/ (including source tarball, RELEASE-NOTES, master SHA256SUMS.txt). Desktop (cp113-01 177015/179602, strict REGEN-01 15579/15579, mtfm113-01 .NET 6-11 + 6x Viewer.Wpf + netstandard2.0 + .NET Framework 4.6.2-4.8.1, s113-01 5/5, ui113-03 9/9) and GLES (g87/c87-02 176644/179194, c87-netfx-01) fully passed locally; Linux lp43 packed & cross-RID compared (status=different, 0 framework diffs). Next: run follow-up Linux full sweep lc43-02 (--timeout-seconds 86400) in WSL OCCT-Ubuntu-24.04; CONSUME-02 clean-machine, manual UI, CI workflow_dispatch, signing, GitHub Prerelease v8.0.1-preview.28, and GLES/Linux public feeds remain not_run / not_authorized.",
+  "next_task_condition": "2026-12-31 (D198): (1) GitHub Prerelease v8.0.1-preview.28 published from commit 56176c2 with all 3 per-RID feed archives + LGPL 2.1 corresponding source + SHA256SUMS.txt, and win-x64 desktop 9/9 packages confirmed live & indexed on NuGet.org; profile-scoped NuGet package IDs (OCCT.Wrapper / OCCT.Wrapper.GLES / OCCT.Wrapper.Linux) implemented for 8.0.1-preview.29+ (docs/distribution.md). (2) Non-mutating NuGet signing & verification pipeline (tools/Sign-Packages.py, docs/signing.md) implemented and locally verified end-to-end on isolated preview.28 copy with self-signed CN=yoiri + DigiCert RFC 3161 TSA (sign-smoke-20261231-02 9/9 passed, post_inspect=package_contents_checked, nuget_org_eligible=false, PATH unchanged; first failure sign-smoke-20261231-01 retained). (3) Manual self-hosted CI workflow_dispatch (.github/workflows/production-candidate.yml) passed end-to-end on Run 52941140174 (ci-52941140174-1, 8.0.1-preview.29, headSha 3d31c13, 2h31m51s, 9 MIT packages 116.08 MiB, 179602 members x3, fast consumer matrix 168/168 x3 + 7/7 negatives, artifact production-ci-52941140174-1 906.28 MiB, ephemeral runner auto-removed, PATH unchanged; prior CI failures 52938946654 & 52940389361 retained after fixing OCCTWRAP_LOCK_HISTORY_DIR & .gitattributes). 861 generator unit tests (859 passed, 2 skipped, 0 failed). Next: WSL Linux full sweep lc43-02 (--timeout-seconds 86400), public CA code-signing onboarding, clean-machine CONSUME-02, manual UI, and 8.0.1-preview.29 3-platform build/release.",
   "current_summary": {
     "as_of": "2026-12-31",
-    "development_version": "8.0.1-preview.28",
+    "development_version": "8.0.1-preview.29",
     "last_consumer_validated_candidate": "8.0.1-preview.28 (2026-12-30-31, D197, MIT, dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder): win-x64 desktop p113/cp113-01 (177015/179602) + strict REGEN-01 (p113 vs r112 15579/15579) + mtfm113-01 (.NET 6-11 + 6x Viewer.Wpf + netstandard2.0 + .NET Framework 4.6.2-4.8.1) + s113-01 (5/5) + ui113-03 (9/9); win-x64 GLES g87/c87-02 (176644/179194) + c87-netfx-01; linux-x64 lp43 packed & cross-RID compared (lc43-01 passed collecting 165/165 & 164 functional checks, timed out at 12h ~89%, lc43-02 follow-up queued)",
     "packages": {
       "product_modules": 25,
@@ -59,11 +59,11 @@
       "gc_fault_matrix": "not_run"
     },
     "generator_unit_tests": {
-      "total": 852,
-      "passed": 850,
+      "total": 861,
+      "passed": 859,
       "skipped": 2,
       "failed": 0,
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     "workspace_cache_config": {
       "decision": "D195",
@@ -77,7 +77,7 @@
       "cli_override": "--cache-root"
     },
     "wrapper_license": "MIT (owner decided 2026-12-25, D194; LICENSE + packages/licenses/LICENSE_MIT.txt + THIRD-PARTY-NOTICES.md)",
-    "local_cache": "Cleaned through Rounds 52-54 (2026-12-30, docs/manual-cleanup.md): Round 52 freed 90.482 GiB (superseded preview.27 work dirs, retaining feeds/8.0.1-preview.27-p111); Round 53 freed 128.007 GiB (superseded p112 series & verified r112 after archiving reports); Round 54 WSL archived & removed superseded lp42. Active preview.28 artifacts retained: w113, cp113-01, c116, s113-01, ui113-01..03, g87, c87-01..02, WSL lp43/lc43-01, feeds/8.0.1-preview.28-*, contract-compare-p113-lp43, regen-compare-p113-r112, release-staging-8.0.1-preview.28.",
+    "local_cache": "Cleaned through Round 55 (2026-12-31, docs/manual-cleanup.md): Round 55 trimmed preview.28 build intermediates (w113 30.219 GiB, g87 29.959 GiB, WSL lp43 30.270 GiB) & regenerable consumer/sample binaries (c116 44.764 GiB, c87-01 10.765 GiB, c87-02 4.753 GiB, cp113-01 4.700 GiB, s113-01 3.243 GiB, WSL lc43-01 3.021 GiB), and archived+deleted superseded preview.26 work dirs (w107, g86, cp107-01, c86-01, s107-01, ui107-01..03, regen-compare-p107-r107, contract-compare-p107-lp41, 8 root logs; WSL lp41, lc41-01, 2 logs) into evidence-archive-20261231-{round55,linux-r55}. Gross deleted: 141.377 GiB Windows + 39.769 GiB WSL = 181.146 GiB (G: free 104.85 -> 226.35 GiB; WSL used 98 -> 58 GiB, fstrim done, ext4.vhdx 130.58 GiB pending admin Optimize-VHD; persistent PATH unchanged). Retained intact: all reuse roots (w54/g60/w74/g81, WSL lp03/lp40), preview.28 immutable candidates & reports (w113/g87/lp43, c116, c87-01..02, cp113-01, s113-01, ui113-01..03, WSL lc43-01), feeds/*, release-staging-8.0.1-preview.{26,28}, contract-compare-p113-lp43, regen-compare-p112/p113-r112.",
     "next": [
       "D197 (8.0.1-preview.28, 2026-12-30-31): dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder (0 native DLLs/SOs in consumer exe root) packed on all 3 platforms (p113/g87/lp43, 852 unit tests, 0 unexpected pack warnings); desktop (cp113-01 177015/179602, strict REGEN-01 15579/15579, mtfm113-01, s113-01 5/5, ui113-03 9/9) and GLES (c87-02 176644/179194, c87-netfx-01) fully passed; cross-RID p113 vs lp43 status=different; Linux lc43-01 passed collecting 165/165 & 164 functional checks and timed out at 12h (~89%) -> push main & upload win-x64 desktop 9 packages to NuGet.org first per user choice, then follow up lc43-02 (--timeout-seconds 86400)",
       "D196 (8.0.1-preview.27, 2026-12-29): dual-base net6.0;netstandard2.0 supporting .NET 6-11, .NET Standard 2.0/2.1, and 64-bit .NET Framework 4.6.2-4.8.1 implemented and verified on win-x64 desktop (851 unit tests, p111 179602 members native/net6.0/netstandard2.0, mtfm111-03 6/6 .NET + 6x Viewer.Wpf, mtfm111-netfx-01 netstandard2.0 dual-host + 4/4 .NET Framework incl. no-RID auto-deploy/explicit RID/7 negatives/x86 guard, s111-01 5/5 samples, PATH unchanged, archived in reports/preview27-20261229/); remaining for preview.27: win-x64 GLES, linux-x64, strict REGEN-01, UI, CONSUME-02, CI, signing, public release",
@@ -92,7 +92,7 @@
       "FULL-03 SafeReferences attribute callbacks, driver NewEmpty, XML AddNamespace timing"
     ],
     "toolchain": "win-x64 lock re-frozen on 2026-12-11 via the vs_servicing_update migration (D185) after a Visual Studio update; SDK 10.0.402 and all compilers unchanged",
-    "latest_packed": "8.0.1-preview.28 (2026-12-30-31, D197, MIT, dual-base net6.0;netstandard2.0 + unified occt/native/): desktop p113 (116.08 MiB), GLES g87 (117.96 MiB), linux-x64 lp43 (276.38 MiB), all 3 aligned on exact 934 source files",
+    "latest_packed": "8.0.1-preview.29 CI win-x64 desktop ci-52941140174-1 (2026-12-31, D198, 116.08 MiB, passed fast CI consumer matrix); 3-platform aligned release: 8.0.1-preview.28 (D197: desktop p113 116.08 MiB, GLES g87 117.96 MiB, linux-x64 lp43 276.38 MiB)",
     "target_frameworks": {
       "decision": "D196",
       "package_frameworks": [
@@ -122,6 +122,105 @@
         ]
       },
       "frozen_build_sdk": "10.0.402"
+    }
+  },
+  "d198_ci_signing_and_distribution": {
+    "id": "D198",
+    "date": "2026-12-31",
+    "development_version": "8.0.1-preview.29",
+    "generator_unit_tests": {
+      "total": 861,
+      "passed": 859,
+      "skipped": 2,
+      "failed": 0
+    },
+    "dual_track_distribution": {
+      "status": "track1_published_track2_implemented_and_unit_tested",
+      "doc": "docs/distribution.md",
+      "track1_github_prerelease_v8_0_1_preview_28": {
+        "url": "https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28",
+        "target_commit": "56176c2ff321839103ba83801a022dcefb7058d9",
+        "assets": [
+          "OCCT.Wrapper.8.0.1-preview.28-win-x64-desktop.zip",
+          "OCCT.Wrapper.8.0.1-preview.28-win-x64-desktop.SHA256SUMS.txt",
+          "OCCT.Wrapper.8.0.1-preview.28-win-x64-gles.zip",
+          "OCCT.Wrapper.8.0.1-preview.28-win-x64-gles.SHA256SUMS.txt",
+          "OCCT.Wrapper.8.0.1-preview.28-linux-x64.tar.gz",
+          "OCCT.Wrapper.8.0.1-preview.28-linux-x64.SHA256SUMS.txt",
+          "occt-8.0.1.tar.gz",
+          "OCCT.CSharp.Wrapper-8.0.1-preview.28-source.tar.gz",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "track2_profile_package_id_prefixes": {
+        "win_x64_desktop": "OCCT.Wrapper",
+        "win_x64_gles": "OCCT.Wrapper.GLES",
+        "linux_x64": "OCCT.Wrapper.Linux",
+        "gles_and_linux_preview29_pack": "not_run"
+      }
+    },
+    "nuget_signing": {
+      "tooling": "tools/Sign-Packages.py (generator/occtwrap/signing.py)",
+      "doc": "docs/signing.md",
+      "supported_modes": [
+        "pfx",
+        "store",
+        "trusted-signing"
+      ],
+      "local_self_signed_smoke": {
+        "run": "sign-smoke-20261231-02",
+        "status": "signed_and_verified_local_untrusted_root_only",
+        "input_feed": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.28-p113",
+        "output": "G:/proCache/OCCT.CSharp.Wrapper/sign-smoke-20261231-02",
+        "certificate_subject": "CN=yoiri",
+        "certificate_sha256": "FC47DBB9276EA33A8BA08BFB936DCDB070BEC054FBE48C670E2433F50466BFB8",
+        "timestamper": "http://timestamp.digicert.com",
+        "packages_signed_and_verified": 9,
+        "post_sign_feed_inspection": "package_contents_checked",
+        "nuget_org_eligible": false,
+        "path_unchanged": true,
+        "prior_failure_retained": "sign-smoke-20261231-01 (default dotnet nuget verify omitted Timestamp line on NU3018 -> fixed with -v detailed)",
+        "evidence_archive": "reports/signing-smoke-20261231/"
+      },
+      "public_ca_signing": "not_run_awaiting_owner_public_ca_certificate"
+    },
+    "manual_ci_workflow_dispatch": {
+      "workflow": ".github/workflows/production-candidate.yml",
+      "status": "passed_self_hosted_ci_pack_and_fast_consumer_matrix",
+      "run_id": 52941140174,
+      "wrapper_run_id": "ci-52941140174-1",
+      "url": "https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174",
+      "head_sha": "3d31c13b645154c319a4fc0da4e5c540956c38c9",
+      "version": "8.0.1-preview.29",
+      "duration": "2h31m51s",
+      "runner": "occt-win-x64-ephemeral (G:/ar, --work w --ephemeral, auto-unregistered after job; active runners=0)",
+      "packages_count": 9,
+      "total_nupkg_mib": 116.08,
+      "abi_fingerprint": "F680678C53FB730E7027979DF2772A5695DB5A475F9EEA24789F6720402ED52F",
+      "source_fingerprint": "2766CB2A5B0F199E3B6DA2149E5A79967483F4C98B112AD9DEA969BAA2FE287E",
+      "native_net6_netstandard20_complete_members": 179602,
+      "complete_variants": 193161,
+      "pending": 0,
+      "package_inspection": "package_contents_checked",
+      "consumer_matrix": {
+        "status": "passed_local_tfm_matrix_no_sweep",
+        "collecting": "168/168 (.NET 10.0.16)",
+        "fdd": "168/168 (.NET 10.0.16)",
+        "scd": "168/168 (.NET 10.0.13)",
+        "negatives": "7/7 (incl. real x86 DLL)"
+      },
+      "artifact": {
+        "id": 18327423893,
+        "name": "production-ci-52941140174-1",
+        "size_in_bytes": 950303348
+      },
+      "feed_backup": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.29-ci-52941140174-1",
+      "path_unchanged": true,
+      "prior_failures_retained": [
+        "Run 52938946654 (ci-52938946654-1, ae5484e): git-ignored versions/production/history missing on clean checkout -> fixed via OCCTWRAP_LOCK_HISTORY_DIR (4672d0b)",
+        "Run 52940389361 (ci-52940389361-1, 4672d0b): Windows actions/checkout autocrlf changed native/occt-patches/* & migration JSON SHA-256 -> fixed via exact .gitattributes eol rules (3d31c13)"
+      ],
+      "evidence_archive": "reports/ci-20261231/"
     }
   },
   "preview28_occt_native_three_platform": {
@@ -286,7 +385,7 @@
     "ci": "not_run",
     "signing": "not_run",
     "public_release": {
-      "status": "win_x64_desktop_submitted_to_nuget_org_validating_and_indexing",
+      "status": "live_indexed_nuget_org_win_x64_desktop_and_github_prerelease_v8_0_1_preview_28",
       "date": "2026-12-31",
       "git_main_commit": "56176c2ff321839103ba83801a022dcefb7058d9",
       "nuget_account": "yoiri",
@@ -304,8 +403,8 @@
         "OCCT.Wrapper.All 8.0.1-preview.28"
       ],
       "pre_submit_alerts": 0,
-      "gles_and_linux_nuget_org": "not_pushed_by_policy_distinct_per_rid_feeds",
-      "github_prerelease_v8_0_1_preview_28": "not_run"
+      "gles_and_linux_nuget_org": "distributed_via_github_prerelease_v8_0_1_preview_28_archives_and_profile_ids_implemented_for_preview_29",
+      "github_prerelease_v8_0_1_preview_28": "https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28"
     }
   },
   "preview27_multi_tfm_win_x64": {
