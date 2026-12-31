@@ -27,7 +27,7 @@
 - **包结构**：25 个模块（各一个程序集和一个 bridge）发布为 7 个产品包加 Essentials、All 两个元包，共 9 个 NuGet 包（D164、D165）。
 - **当前源码本机验证（2026-11-19）**：桌面 p60 完成 SWIG、native/managed 编译和 9 包 Pack，并通过 feed 检查；PowerShell 消费矩阵 c60-03 通过（两种部署各 51/51，7 个负例）；示例 s60-01 通过（Viewer.Wpf 只构建）。GLES 配置补齐 27 个漏掉的类别（D172）；g60 在 Clang 诊断审核失败，改用 GLES 独立审核清单（D173），g61 复用 g60 的 OCCT 和 AST 打包完成，GLES 消费矩阵 c61-01 通过（两种部署各 51/51，7 个负例）。
 - **SWIG 输入覆盖**：159256/172082 = 92.55%，剩 12826 个成员（D163）；p60 实际生成 156835 个成员，索引分母 170388。
-- **未运行**：Viewer.Wpf 人工验收未做（自动 UI 检查 `ui113-03` 九项通过）；`8.0.1-preview.28` Linux 全量扫描 `lc43-02`（`--timeout-seconds 86400`）待补跑；干净系统 `CONSUME-02`、公网受信任 CA 包签名（本地自签名演练已通过）及 `8.0.1-preview.29` GLES/Linux 构建待执行。
+- **未运行**：`8.0.1-preview.28` Linux 全量扫描 `lc43-02`（`--timeout-seconds 86400`）进行中；`8.0.1-preview.29` 三平台全量构建与验证（`OCCT.Wrapper` / `OCCT.Wrapper.GLES` / `OCCT.Wrapper.Linux`）进行中；外部项仅剩干净系统 `CONSUME-02` 与公网受信任 CA 包签名（本地自签名演练已通过）。`Viewer.Wpf` 人工 UI 验收已由所有者于 2026-12-31 确认通过（连同自动 UI `ui113-03` 9/9）。
 - **生成器单测**：861 项，859 通过，2 项平台跳过，0 失败（2026-12-31，含 D198 `test_distribution_and_signing.py`）。
 - **本机缓存**：G:\proCache\OCCT.CSharp.Wrapper 已于 2026-11-19 重建（D166）；当前输入与证据目录和已替代目录分别登记在 [manual-cleanup.md](manual-cleanup.md)。
 - **Cadoryx 缺口（D174）**：W1/W2/W4/W5/W6 已在生成器实现；p61、p62 的失败均已修正；桌面 p63 已打包，消费矩阵 cp63-01 56/56 通过；GLES g62 与消费矩阵 c62-01 56/56 通过（都仅本机矩阵）。Cadoryx 换包消息未送达，见 reports/full-coverage/20261119-local-validation-01/cadoryx-p63-migration.md。
