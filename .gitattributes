@@ -1,6 +1,15 @@
 * text=auto
 *.sh text eol=lf
 LICENSE text eol=lf
-packages/licenses/LICENSE_MIT.txt text eol=lf
+packages/licenses/** text eol=lf
+native/occt-patches/** text eol=lf
+versions/production/win-x64.lock.json text eol=crlf
+versions/production/linux-x64.lock.json text eol=lf
+versions/production/*.libclang.lock.json text eol=lf
+versions/production/third-party-*.lock.json text eol=lf
+versions/production/migrations/20261211-*.json text eol=lf
+generator/config/semantic-diagnostics.json text eol=crlf
+generator/config/semantic-diagnostics-gles.json text eol=lf
+generator/config/semantic-diagnostics-linux-x64.json text eol=lf
 *.docx binary
 *.png binary
