@@ -26,9 +26,9 @@
 - **`win-x64` GLES 与 `linux-x64`**：随 [GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28) 附带独立 feed 归档、逐包 `SHA256SUMS.txt` 与完整 LGPL 2.1 对应源码（`occt-8.0.1.tar.gz` + `OCCT.CSharp.Wrapper-8.0.1-preview.28-source.tar.gz`）。
 - 消费方式：下载并校验对应平台归档，解压至本地目录后通过 `NuGet.Config` `<packageSourceMapping>` 锁定 `OCCT.Wrapper.*` 指向本地源（同机同时消费桌面与 GLES/Linux 时使用独立 `--packages` 缓存目录隔离）。
 
-### 轨道二（`8.0.1-preview.29+` 起全面启用）：按 Profile 区分 NuGet.org 包 ID（免鉴权零冲突）
+### 轨道二（`8.0.1-preview.29+` 已上线）：按 Profile 区分 NuGet.org 包 ID（免鉴权零冲突）
 
-自 `8.0.1-preview.29` 起，生成器通过各生产配置的 `package_id_prefix` 字段为三个平台分配互不冲突的 NuGet 包 ID 前缀，使三套包均能**直接发布到 NuGet.org 免鉴权消费**，同时保持 C# 命名空间（`OCCT`）、托管程序集文件名（`OCCT.Wrapper.<Module>.dll`）与原生桥接名完全一致：
+自 **`8.0.1-preview.29`** 起（全部 27 包已提交至 [NuGet.org](https://www.nuget.org/)，离线归档与 LGPL 2.1 对应源码同步发布于 [GitHub Prerelease `v8.0.1-preview.29`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.29)），生成器通过各生产配置的 `package_id_prefix` 字段为三个平台分配互不冲突的 NuGet 包 ID 前缀，使三套包均能**直接发布到 NuGet.org 免鉴权消费**，同时保持 C# 命名空间（`OCCT`）、托管程序集文件名（`OCCT.Wrapper.<Module>.dll`）与原生桥接名完全一致：
 
 | 平台配置 | 配置文件 | `package_id_prefix` | 示例包 ID（推荐默认 / 全量） | 托管命名空间与程序集 |
 |---|---|---|---|---|

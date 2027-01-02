@@ -10,7 +10,7 @@ Modular, SWIG-generated C# bindings for **Open CASCADE Technology (OCCT 8.0.1)**
 
 `OCCT.CSharp.Wrapper` automates the full binding pipeline—from OCCT CMake metadata and Clang AST indexing to SWIG C# code generation, plain C++ per-module native bridges (no C++/CLI), and modular NuGet packages covering all 75 upstream OCCT targets across desktop OpenGL and OpenGL ES profiles.
 
-> **Current status**: Latest published MIT prerelease is **`8.0.1-preview.28`** (D197, dual-base `net6.0;netstandard2.0` + unified **`occt/native/`** subfolder deployment with zero native DLLs/SOs in the consumer executable root): `win-x64` desktop 9/9 packages are live on [NuGet.org](https://www.nuget.org/), and [GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28) provides all 3 per-RID offline feed archives (`win-x64` desktop, `win-x64` GLES, `linux-x64`) plus LGPL 2.1 corresponding source. Development has advanced to **`8.0.1-preview.29`** (D198) with profile-scoped NuGet package IDs (`OCCT.Wrapper.*`, `OCCT.Wrapper.GLES.*`, `OCCT.Wrapper.Linux.*` — see [docs/distribution.md](docs/distribution.md)), a non-mutating NuGet signing pipeline (`tools/Sign-Packages.py` & [docs/signing.md](docs/signing.md), locally verified via self-signed smoke `sign-smoke-20261231-02`), and a passing manual self-hosted CI run ([Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174)). Remaining open gates: `linux-x64` full sweep `lc43-02`, independent clean-machine `CONSUME-02`, manual WPF UI acceptance, and public CA NuGet author signing; see [Verification Status](#verification-status--release-boundaries) and [docs/release-checklist.md](docs/release-checklist.md).
+> **Current status**: Latest published MIT prerelease is **`8.0.1-preview.29`** (D198, dual-base `net6.0;netstandard2.0` + unified **`occt/native/`** subfolder layout with zero native DLLs/SOs in the consumer executable root + profile-scoped NuGet package IDs): all **27 / 27** packages across `win-x64` Desktop (`OCCT.Wrapper.*`), `win-x64` GLES (`OCCT.Wrapper.GLES.*`), and `linux-x64` (`OCCT.Wrapper.Linux.*`) have been published to [NuGet.org](https://www.nuget.org/) (currently unsigned; see [docs/distribution.md](docs/distribution.md)), and [GitHub Prerelease `v8.0.1-preview.29`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.29) provides offline per-profile feed archives plus complete LGPL 2.1 corresponding source. Both `8.0.1-preview.28` and `8.0.1-preview.29` passed 100% 3-platform local validation (including strict `REGEN-01` `15,579/15,579` zero diffs, multi-TFM `.NET 6–11` / `netstandard2.0` / `.NET Framework 4.6.2–4.8.1`, automated + owner manual `Viewer.Wpf` UI acceptance, self-hosted CI [Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174), and local self-signed signing smoke `sign-smoke-20261231-02`). Remaining external gates: independent clean-machine `CONSUME-02` and publicly trusted CA author signing for `8.0.1-preview.30+` ([docs/signing.md](docs/signing.md), [docs/release-checklist.md](docs/release-checklist.md)).
 
 ---
 
@@ -31,7 +31,7 @@ Modular, SWIG-generated C# bindings for **Open CASCADE Technology (OCCT 8.0.1)**
 
 | Item | Baseline |
 |---|---|
-| Wrapper version | `8.0.1-preview.28` (follows frozen OCCT version + `-preview.N`) |
+| Wrapper version | `8.0.1-preview.29` (follows frozen OCCT version + `-preview.N`) |
 | Upstream OCCT | `8.0.1` (`V8.0.1`, commit `b8f597c677811d1f9f4d8a97f5ae2825c0353a42`) |
 | Binding generator | `SWIG 4.5.1` (`v4.5.1`, commit `88649f559942c29a228fa783dd01581e217bcb20`) + Clang AST |
 | Target frameworks | Dual-base **`net6.0;netstandard2.0`** — supports `.NET 6 / 7 / 8 / 9 / 10 / 11`, `.NET Standard 2.0 / 2.1`, and 64-bit `.NET Framework 4.6.2–4.8.1` (`Viewer.Wpf` verified `net6.0-windows`–`net11.0-windows`) |
@@ -220,13 +220,13 @@ $env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = '0'
 
 Verification layers are tracked independently—generation, compilation, local package consumption, clean-machine testing, UI acceptance, CI, and public release are never conflated.
 
-### Latest Locally Verified Candidate: `8.0.1-preview.28` (D197, MIT, `net6.0;netstandard2.0` + `occt/native/`)
+### Latest Locally Verified & Published Candidate: `8.0.1-preview.29` (D198, MIT, `net6.0;netstandard2.0` + `occt/native/` + Profile Package IDs)
 
-| Profile / RID | Build / Matrix | Generated & Compiled Members | Verified Target Frameworks & Checks |
+| Profile / RID (NuGet Prefix) | Build / Matrix | Generated & Compiled Members | Verified Target Frameworks & Checks |
 |---|---|---|---|
-| `win-x64` Desktop | `p113` / `cp113-01` + `mtfm113-01` + `s113-01` + `ui113-03` | 179,602 (`pending: 0`; native, `net6.0`, and `netstandard2.0` all attributed) | Full sweep `cp113-01` **177,015 / 179,602** (10/10, 0 root native DLLs); strict `REGEN-01` `p113` vs `r112` **15,579 / 15,579** zero diffs; `.NET 6.0 / 7.0 / 8.0 / 9.0 / 10.0 / 11.0` (168/168, 7/7 negatives, 6× `Viewer.Wpf`); `.NET Standard 2.0` (`net48` & `net10.0` hosts); `.NET Framework 4.6.2 / 4.7.2 / 4.8 / 4.8.1`; Samples `s113-01` 5/5; Automated UI `ui113-03` **9/9** |
-| `win-x64` GLES | `g87` / `c87-02` + `c87-netfx-01` | 179,194 (`pending: 0`; native, `net6.0`, `netstandard2.0`) | Full sweep `c87-02` **176,644 / 179,194** (10/10, 0 root native DLLs); `c87-netfx-01` (`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`) passed |
-| `linux-x64` (WSL Ubuntu 24.04) | `lp43` / `lc43-01` *(partial)* | 179,451 (`pending: 0`; native, `net6.0`, `netstandard2.0`) | Pack + immutable candidate + cross-RID compare (`p113` vs `lp43`) complete; `lc43-01` (WSLg `:0`) passed `collecting` 165/165 and 164 functional/`occt/native/` checks, timed out at 12h (~89% of full sweep); full `lc43-02` (`--timeout-seconds 86400`) queued |
+| `win-x64` Desktop (`OCCT.Wrapper.*`) | `p114` / `cp114-01` + `mtfm114-01` + `s114-01` + `ui114-02` | 179,602 (`pending: 0`; native, `net6.0`, and `netstandard2.0` all attributed) | Full sweep `cp114-01` **177,015 / 179,602** (10/10, 0 root native DLLs); strict `REGEN-01` `p114` vs `r114` **15,579 / 15,579** zero diffs; `.NET 6.0 / 7.0 / 8.0 / 9.0 / 10.0 / 11.0` (168/168, 7/7 negatives, 6× `Viewer.Wpf`); `.NET Standard 2.0` (`net48` & `net10.0` hosts); `.NET Framework 4.6.2 / 4.7.2 / 4.8 / 4.8.1`; Samples `s114-01` 5/5; Automated UI `ui114-02` **9/9** + Owner manual UI acceptance |
+| `win-x64` GLES (`OCCT.Wrapper.GLES.*`) | `g89` / `c89-02` + `c89-netfx-01` | 179,194 (`pending: 0`; native, `net6.0`, `netstandard2.0`) | Full sweep `c89-02` **176,644 / 179,194** (10/10, 0 root native DLLs); `c89-netfx-01` (`netstandard2.0` + `.NET Framework 4.6.2–4.8.1`) passed |
+| `linux-x64` (`OCCT.Wrapper.Linux.*`, WSL Ubuntu 24.04) | `lp44` / `lc44-01` | 179,451 (`pending: 0`; native, `net6.0`, `netstandard2.0`) | Full sweep `lc44-01` (WSLg `:0`) **177,164 / 179,451** (10/10, 7/7 negatives incl. real ARM64 ELF, 0 root `.so`); cross-RID compare (`p114` vs `lp44`, 0 `framework` diffs). Prior `8.0.1-preview.28` also completed `lc43-03` (**177,160 / 179,451**, 10/10) |
 
 ### Completed & Remaining External / Owner Gates
 
@@ -234,13 +234,12 @@ See [docs/release-checklist.md](docs/release-checklist.md), [docs/distribution.m
 
 - **Completed (D198)**:
   - Manual self-hosted CI `workflow_dispatch` ([Run `52941140174`](https://github.com/yoi102/OCCT.CSharp.Wrapper/actions/runs/52941140174), `8.0.1-preview.29` `ci-52941140174-1`: 9 MIT packages, 179,602 members×3, fast consumer matrix 168/168×3 + 7/7 negatives, artifact uploaded)
-  - Public per-RID distribution: [GitHub Prerelease `v8.0.1-preview.28`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28) (all 3 feed archives + LGPL 2.1 corresponding source) + profile-scoped NuGet package IDs (`OCCT.Wrapper.GLES.*` / `OCCT.Wrapper.Linux.*`) for `8.0.1-preview.29+`
+  - Multi-profile public distribution: all 27 `8.0.1-preview.29` packages (`OCCT.Wrapper.*`, `OCCT.Wrapper.GLES.*`, `OCCT.Wrapper.Linux.*`) submitted to [NuGet.org](https://www.nuget.org/), plus [GitHub Prerelease `v8.0.1-preview.29`](https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.29) (and `v8.0.1-preview.28`) with offline feed archives & LGPL 2.1 corresponding source
+  - Owner manual `Viewer.Wpf` UI acceptance (2026-12-31, paired with automated UI `ui113-03` & `ui114-02` 9/9)
   - Non-mutating NuGet signing & verification pipeline (`tools/Sign-Packages.py`) verified locally via self-signed smoke (`sign-smoke-20261231-02`, DigiCert RFC 3161 TSA, `nuget_org_eligible=false`)
-- **Remaining (`not_run`)**:
-  - Follow-up full `linux-x64` sweep `lc43-02` (`--timeout-seconds 86400`) for `8.0.1-preview.28`
+- **Remaining (`not_run`, requires external hardware/CA certificate)**:
   - Independent clean-machine validation (`CONSUME-02`; Windows Sandbox is explicitly forbidden by project policy)
-  - Manual human UI acceptance of `samples/Viewer.Wpf`
-  - Publicly trusted CA NuGet author signing (current NuGet.org prerelease packages are unsigned; requires a CA-trusted cert / Microsoft Artifact Signing / SignPath.io)
+  - Publicly trusted CA NuGet author signing for `8.0.1-preview.30+` (current NuGet.org prerelease packages are unsigned; requires a CA-trusted cert / Microsoft Artifact Signing / SignPath.io)
 
 ---
 

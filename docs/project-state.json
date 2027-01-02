@@ -3,10 +3,10 @@
   "updated_on": "2027-01-02",
   "timezone": "Asia/Tokyo",
   "current_scope": "full_occt_module_and_public_api_coverage",
-  "phase": "preview28_and_preview29_three_platform_full_local_validation_passed",
+  "phase": "preview29_three_platform_public_prerelease_published_unsigned",
   "implementation_started": true,
-  "next_task_id": "EXTERNAL-RELEASE-GATES-PREVIEW29",
-  "next_task_condition": "2027-01-01-02: Both 8.0.1-preview.28 and 8.0.1-preview.29 have now completed 100% three-platform full local validation (PATH unchanged): (1) 8.0.1-preview.28 closed its Linux full sweep via lc43-03 (10/10 passed, WSLg :0, 7h32m55s, FDD 177160/179451, SCD 163311/179451, 2433 classified / wrapper_gap 7 / open 132; prior lc43-01 timeout & lc43-02 restart interruption retained; archived in reports/preview28-20261230/ 104 files), alongside owner manual Viewer.Wpf UI acceptance (2026-12-31). (2) 8.0.1-preview.29 (D198 profile-scoped NuGet package IDs OCCT.Wrapper.* / OCCT.Wrapper.GLES.* / OCCT.Wrapper.Linux.*, exact commit 80c0700, 939/939 authored source files byte-identical across all 3 platforms) completed 3-platform Pack + full consumer matrices + strict REGEN-01 + cross-RID compare + multi-TFM + samples + automated UI: win-x64 desktop p114 (9 MIT nupkg 116.08 MiB, 179602 x3, cp114-01 10/10 FDD 177015/179602 SCD 162961/179602, mtfm114-01 .NET 6-11 + 6x Viewer.Wpf + netstandard2.0 + net462-481, s114-01 5/5, ui114-02 9/9 with ui114-01 retained, strict REGEN-01 p114 vs r114 15579/15579 zero diffs); win-x64 GLES g89 (9 MIT OCCT.Wrapper.GLES.* 117.96 MiB, 179194 x3, c89-02 10/10 FDD 176644/179194 SCD 162600/179194, c89-netfx-01 netstandard2.0 + net462-481; prior g88 .pyc diff & c89-01 restart interruption retained); linux-x64 lp44 (9 MIT OCCT.Wrapper.Linux.* 276.38 MiB, 179451 x3, lc44-01 10/10 WSLg :0 FDD 177164/179451 SCD 163311/179451, cross-RID contract-compare-p114-lp44 status=different 93408 diffs / 0 framework diffs); archived in reports/preview29-20270102/ (63 files + SHA256SUMS). Remaining open items are strictly external/owner-only: public CA code-signing certificate onboarding (local self-signed smoke sign-smoke-20261231-02 passed), independent clean-machine CONSUME-02 (Windows Sandbox forbidden), and owner authorization to publish 8.0.1-preview.29 (all 3 package families) to NuGet.org and GitHub Prerelease.",
+  "next_task_id": "EXTERNAL-GATES-PUBLIC-CA-SIGNING-AND-CONSUME02",
+  "next_task_condition": "2027-01-02: 8.0.1-preview.29 (D198, MIT, dual-base net6.0;netstandard2.0, unified occt/native/, profile-scoped NuGet package IDs OCCT.Wrapper.* / OCCT.Wrapper.GLES.* / OCCT.Wrapper.Linux.*, 939/939 source files aligned to commit 80c07004cb5c) is now publicly released per owner authorization (unsigned; public CA signing deferred to 8.0.1-preview.30+ once owner provisions a trusted CA / Microsoft Artifact Signing certificate): (1) All 27/27 .nupkg packages across all 3 profile families submitted to NuGet.org (account yoiri, 0 pre-submit alerts/errors; 19/27 already Published & 8/27 Linux packages validating/indexing at completion). (2) GitHub Prerelease v8.0.1-preview.29 published (https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.29, target 80c07004cb5cc23954265bdddabda4577d384f24) with all 9 assets (3 per-profile feed archives + 3 per-feed SHA256SUMS.txt + occt-8.0.1.tar.gz + OCCT.CSharp.Wrapper-8.0.1-preview.29-source.tar.gz + top-level SHA256SUMS.txt), staged at G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.29/. Both 8.0.1-preview.28 (lc43-03 + owner manual Viewer.Wpf UI) and 8.0.1-preview.29 passed 100% 3-platform local validation (PATH unchanged). Remaining external/owner-only gates: public CA / Microsoft Artifact Signing onboarding for preview.30+ and independent clean-machine CONSUME-02 (Windows Sandbox forbidden).",
   "current_summary": {
     "as_of": "2027-01-02",
     "development_version": "8.0.1-preview.29",
@@ -135,7 +135,7 @@
       "failed": 0
     },
     "dual_track_distribution": {
-      "status": "track1_published_track2_three_platform_locally_verified",
+      "status": "track1_and_track2_published_27_packages_nuget_org_and_github_prereleases",
       "doc": "docs/distribution.md",
       "track1_github_prerelease_v8_0_1_preview_28": {
         "url": "https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28",
@@ -375,8 +375,23 @@
     },
     "ci": "passed_self_hosted_run_52941140174 (ci-52941140174-1)",
     "clean_machine": "not_run",
-    "public_ca_signing": "not_run_awaiting_owner_public_ca_certificate",
-    "public_release": "not_authorized"
+    "public_ca_signing": "deferred_to_preview30_by_owner_pending_public_ca_certificate",
+    "public_release": {
+      "status": "submitted_27_of_27_nuget_org_and_published_github_prerelease_v8_0_1_preview_29",
+      "date": "2027-01-02",
+      "git_build_commit": "80c07004cb5cc23954265bdddabda4577d384f24",
+      "nuget_account": "yoiri",
+      "channel": "https://www.nuget.org/packages/manage/upload (local NUGET_API_KEY expired HTTP 403)",
+      "signed": false,
+      "pre_submit_alerts": 0,
+      "packages_submitted": {
+        "win_x64_desktop": "9/9 OCCT.Wrapper.* 8.0.1-preview.29 (Published)",
+        "win_x64_gles": "9/9 OCCT.Wrapper.GLES.* 8.0.1-preview.29 (Published)",
+        "linux_x64": "9/9 OCCT.Wrapper.Linux.* 8.0.1-preview.29 (1 Published + 8 validating/indexing at completion)"
+      },
+      "github_prerelease_v8_0_1_preview_29": "https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.29",
+      "release_staging": "G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.29/"
+    }
   },
   "preview28_occt_native_three_platform": {
     "date": "2026-12-31",
