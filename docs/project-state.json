@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-31",
+  "updated_on": "2027-01-02",
   "timezone": "Asia/Tokyo",
   "current_scope": "full_occt_module_and_public_api_coverage",
-  "phase": "d198_ci_passed_signing_pipeline_and_dual_track_distribution_completed",
+  "phase": "preview28_and_preview29_three_platform_full_local_validation_passed",
   "implementation_started": true,
-  "next_task_id": "PREVIEW28-LINUX-LC43-02-FOLLOWUP",
-  "next_task_condition": "2026-12-31 (D198): (1) GitHub Prerelease v8.0.1-preview.28 published from commit 56176c2 with all 3 per-RID feed archives + LGPL 2.1 corresponding source + SHA256SUMS.txt, and win-x64 desktop 9/9 packages confirmed live & indexed on NuGet.org; profile-scoped NuGet package IDs (OCCT.Wrapper / OCCT.Wrapper.GLES / OCCT.Wrapper.Linux) implemented for 8.0.1-preview.29+ (docs/distribution.md). (2) Non-mutating NuGet signing & verification pipeline (tools/Sign-Packages.py, docs/signing.md) implemented and locally verified end-to-end on isolated preview.28 copy with self-signed CN=yoiri + DigiCert RFC 3161 TSA (sign-smoke-20261231-02 9/9 passed, post_inspect=package_contents_checked, nuget_org_eligible=false, PATH unchanged; first failure sign-smoke-20261231-01 retained). (3) Manual self-hosted CI workflow_dispatch (.github/workflows/production-candidate.yml) passed end-to-end on Run 52941140174 (ci-52941140174-1, 8.0.1-preview.29, headSha 3d31c13, 2h31m51s, 9 MIT packages 116.08 MiB, 179602 members x3, fast consumer matrix 168/168 x3 + 7/7 negatives, artifact production-ci-52941140174-1 906.28 MiB, ephemeral runner auto-removed, PATH unchanged; prior CI failures 52938946654 & 52940389361 retained after fixing OCCTWRAP_LOCK_HISTORY_DIR & .gitattributes). (4) Owner confirmed manual Viewer.Wpf UI acceptance on 2026-12-31 (paired with automated UI ui113-03 9/9). 861 generator unit tests (859 passed, 2 skipped, 0 failed). Next: WSL Linux full sweep lc43-02 (--timeout-seconds 86400), 8.0.1-preview.29 3-platform build & verification (OCCT.Wrapper / OCCT.Wrapper.GLES / OCCT.Wrapper.Linux), public CA code-signing onboarding, and clean-machine CONSUME-02.",
+  "next_task_id": "EXTERNAL-RELEASE-GATES-PREVIEW29",
+  "next_task_condition": "2027-01-01-02: Both 8.0.1-preview.28 and 8.0.1-preview.29 have now completed 100% three-platform full local validation (PATH unchanged): (1) 8.0.1-preview.28 closed its Linux full sweep via lc43-03 (10/10 passed, WSLg :0, 7h32m55s, FDD 177160/179451, SCD 163311/179451, 2433 classified / wrapper_gap 7 / open 132; prior lc43-01 timeout & lc43-02 restart interruption retained; archived in reports/preview28-20261230/ 104 files), alongside owner manual Viewer.Wpf UI acceptance (2026-12-31). (2) 8.0.1-preview.29 (D198 profile-scoped NuGet package IDs OCCT.Wrapper.* / OCCT.Wrapper.GLES.* / OCCT.Wrapper.Linux.*, exact commit 80c0700, 939/939 authored source files byte-identical across all 3 platforms) completed 3-platform Pack + full consumer matrices + strict REGEN-01 + cross-RID compare + multi-TFM + samples + automated UI: win-x64 desktop p114 (9 MIT nupkg 116.08 MiB, 179602 x3, cp114-01 10/10 FDD 177015/179602 SCD 162961/179602, mtfm114-01 .NET 6-11 + 6x Viewer.Wpf + netstandard2.0 + net462-481, s114-01 5/5, ui114-02 9/9 with ui114-01 retained, strict REGEN-01 p114 vs r114 15579/15579 zero diffs); win-x64 GLES g89 (9 MIT OCCT.Wrapper.GLES.* 117.96 MiB, 179194 x3, c89-02 10/10 FDD 176644/179194 SCD 162600/179194, c89-netfx-01 netstandard2.0 + net462-481; prior g88 .pyc diff & c89-01 restart interruption retained); linux-x64 lp44 (9 MIT OCCT.Wrapper.Linux.* 276.38 MiB, 179451 x3, lc44-01 10/10 WSLg :0 FDD 177164/179451 SCD 163311/179451, cross-RID contract-compare-p114-lp44 status=different 93408 diffs / 0 framework diffs); archived in reports/preview29-20270102/ (63 files + SHA256SUMS). Remaining open items are strictly external/owner-only: public CA code-signing certificate onboarding (local self-signed smoke sign-smoke-20261231-02 passed), independent clean-machine CONSUME-02 (Windows Sandbox forbidden), and owner authorization to publish 8.0.1-preview.29 (all 3 package families) to NuGet.org and GitHub Prerelease.",
   "current_summary": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-02",
     "development_version": "8.0.1-preview.29",
-    "last_consumer_validated_candidate": "8.0.1-preview.28 (2026-12-30-31, D197, MIT, dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder): win-x64 desktop p113/cp113-01 (177015/179602) + strict REGEN-01 (p113 vs r112 15579/15579) + mtfm113-01 (.NET 6-11 + 6x Viewer.Wpf + netstandard2.0 + .NET Framework 4.6.2-4.8.1) + s113-01 (5/5) + ui113-03 (9/9); win-x64 GLES g87/c87-02 (176644/179194) + c87-netfx-01; linux-x64 lp43 packed & cross-RID compared (lc43-01 passed collecting 165/165 & 164 functional checks, timed out at 12h ~89%, lc43-02 follow-up queued)",
+    "last_consumer_validated_candidate": "8.0.1-preview.29 (2027-01-01-02, D198, MIT, profile-scoped NuGet IDs OCCT.Wrapper / OCCT.Wrapper.GLES / OCCT.Wrapper.Linux, dual-base net6.0;netstandard2.0 + unified occt/native/ subfolder, 939/939 source files aligned to commit 80c0700): win-x64 desktop p114/cp114-01 (177015/179602) + strict REGEN-01 (p114 vs r114 15579/15579) + mtfm114-01 + s114-01 (5/5) + ui114-02 (9/9) + CI ci-52941140174-1; win-x64 GLES g89/c89-02 (176644/179194) + c89-netfx-01; linux-x64 lp44/lc44-01 (177164/179451, WSLg :0) + cross-RID compare. Prior 8.0.1-preview.28 also completed 3-platform validation via lc43-03 (177160/179451) + owner manual Viewer.Wpf UI acceptance.",
     "packages": {
       "product_modules": 25,
       "product_packages": 7,
@@ -31,7 +31,7 @@
       "level": "inputs_only"
     },
     "latest_actual": {
-      "desktop_full_pipeline": "p113 2026-12-30 (D197): dual-TFM net6.0;netstandard2.0 + unified occt/native/ subfolder Pack (9 MIT nupkg 116.08 MiB, 0 unexpected pack warnings), immutable candidate 8.0.1-preview.28-p113, strict REGEN-01 p113 vs r112 (15579/15579 zero diffs), cp113-01 full sweep (177015/179602), mtfm113-01 (.NET 6.0-11.0 + 6x Viewer.Wpf + netstandard2.0 + net462/472/48/481), samples s113-01 (5/5), and automated UI ui113-03 (9/9) all passed (local only)",
+      "desktop_full_pipeline": "p114 2027-01-01-02 (8.0.1-preview.29, D198, commit 80c0700): dual-TFM net6.0;netstandard2.0 + unified occt/native/ + profile-scoped NuGet IDs Pack (9 MIT nupkg 116.08 MiB, 0 unexpected pack warnings), immutable candidate 8.0.1-preview.29-p114, strict REGEN-01 p114 vs r114 (15579/15579 zero diffs), cp114-01 full sweep (177015/179602), mtfm114-01 (.NET 6.0-11.0 + 6x Viewer.Wpf + netstandard2.0 + net462/472/48/481), samples s114-01 (5/5), and automated UI ui114-02 (9/9) all passed (local only)",
       "desktop_member_counts": {
         "candidate_public_members": 185393,
         "swig_generated": 179602,
@@ -40,7 +40,7 @@
         "excluded": 5791,
         "pending": 0,
         "runtime_attributed": 177015,
-        "runtime_source": "cp113-01 (full sweep on preview.28 p113; 177015/179602 FDD, 162962/179602 SCD, 2708 classified)",
+        "runtime_source": "cp114-01 (full sweep on preview.29 p114; 177015/179602 FDD, 162961/179602 SCD, 2708 classified)",
         "managed_net6_compiled": 179602,
         "managed_netstandard20_compiled": 179602
       },
@@ -92,7 +92,7 @@
       "FULL-03 SafeReferences attribute callbacks, driver NewEmpty, XML AddNamespace timing"
     ],
     "toolchain": "win-x64 lock re-frozen on 2026-12-11 via the vs_servicing_update migration (D185) after a Visual Studio update; SDK 10.0.402 and all compilers unchanged",
-    "latest_packed": "8.0.1-preview.29 CI win-x64 desktop ci-52941140174-1 (2026-12-31, D198, 116.08 MiB, passed fast CI consumer matrix); 3-platform aligned release: 8.0.1-preview.28 (D197: desktop p113 116.08 MiB, GLES g87 117.96 MiB, linux-x64 lp43 276.38 MiB)",
+    "latest_packed": "8.0.1-preview.29 3-platform aligned (2027-01-01-02, D198, commit 80c0700): desktop p114 (OCCT.Wrapper.*, 116.08 MiB) + GLES g89 (OCCT.Wrapper.GLES.*, 117.96 MiB) + linux-x64 lp44 (OCCT.Wrapper.Linux.*, 276.38 MiB) + CI ci-52941140174-1; prior 3-platform release: 8.0.1-preview.28 (p113/g87/lp43)",
     "target_frameworks": {
       "decision": "D196",
       "package_frameworks": [
@@ -135,7 +135,7 @@
       "failed": 0
     },
     "dual_track_distribution": {
-      "status": "track1_published_track2_implemented_and_unit_tested",
+      "status": "track1_published_track2_three_platform_locally_verified",
       "doc": "docs/distribution.md",
       "track1_github_prerelease_v8_0_1_preview_28": {
         "url": "https://github.com/yoi102/OCCT.CSharp.Wrapper/releases/tag/v8.0.1-preview.28",
@@ -156,7 +156,7 @@
         "win_x64_desktop": "OCCT.Wrapper",
         "win_x64_gles": "OCCT.Wrapper.GLES",
         "linux_x64": "OCCT.Wrapper.Linux",
-        "gles_and_linux_preview29_pack": "not_run"
+        "gles_and_linux_preview29_pack": "passed_three_platform_p114_g89_lp44"
       }
     },
     "nuget_signing": {
@@ -223,6 +223,161 @@
       "evidence_archive": "reports/ci-20261231/"
     }
   },
+  "preview29_profile_ids_three_platform": {
+    "date": "2027-01-02",
+    "decision": "D198",
+    "version": "8.0.1-preview.29",
+    "source_commit": "80c0700",
+    "source_files_aligned_across_3_platforms": 939,
+    "wrapper_license": "MIT",
+    "frameworks": [
+      "net6.0",
+      "netstandard2.0"
+    ],
+    "native_layout": "native/<rid>/ deployed into occt/native/ (0 native binaries in consumer exe root)",
+    "status": "passed_local_three_platform_full_matrices_regen_multi_tfm_samples_ui_and_ci",
+    "development_status": "implemented",
+    "evidence_archive": "reports/preview29-20270102/",
+    "win_x64_desktop": {
+      "package_id_prefix": "OCCT.Wrapper",
+      "build_run": "p114",
+      "source_fingerprint": "1D47D2F6558831F0CAFE6AC7913B2FBB90480633758DB688C78CC0ABFE62FB85",
+      "abi_fingerprint": "5761D64A4303EAE29AB15B933C6DD4C3C7FEBB072F92EE2B15BCFAE3706B2540",
+      "pack_status": "packed",
+      "package_inspection": "package_contents_checked",
+      "packages_count": 9,
+      "total_nupkg_mib": 116.08,
+      "native_complete_members": 179602,
+      "managed_net6_complete_members": 179602,
+      "managed_netstandard20_complete_members": 179602,
+      "complete_variants": 193161,
+      "pending": 0,
+      "candidate": "G:/proCache/OCCT.CSharp.Wrapper/w114/workspace/artifacts/candidates/8.0.1-preview.29-p114",
+      "feed_backup": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.29-p114",
+      "consumer_sweep": {
+        "run": "cp114-01",
+        "status": "passed_local_matrix_only",
+        "cases_passed": "10/10",
+        "fdd_runtime_members": 177015,
+        "scd_runtime_members": 162961,
+        "not_observed_classified": 2708,
+        "wrapper_gap": 6,
+        "open": 52,
+        "path_unchanged": true
+      },
+      "regen_01": {
+        "run": "regen-compare-p114-r114",
+        "left": "p114",
+        "right": "r114",
+        "status": "passed",
+        "files_compared": 15579,
+        "differences": 0
+      },
+      "multi_tfm": {
+        "run": "mtfm114-01",
+        "status": "passed_local_multi_tfm_matrix",
+        "modern_net": [
+          "net6.0",
+          "net7.0",
+          "net8.0",
+          "net9.0",
+          "net10.0",
+          "net11.0"
+        ],
+        "viewer_wpf_tfms": 6,
+        "netstandard20": "passed (net48 + net10.0 hosts)",
+        "netframework": [
+          "net462",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "path_unchanged": true
+      },
+      "samples": "s114-01 passed_build_provenance_and_console_runtime (5/5)",
+      "automated_ui": {
+        "run": "ui114-02",
+        "status": "passed_automated_local_ui",
+        "cases": "9/9",
+        "viewer_sha256": "1b87c0cf83be0636a9ee3068b0f22eb1e9a10a9b4350f288f460eba0e36923f2",
+        "prior_failure_retained": "ui114-01 (sample-box-render passed; drag blocked by desktop lock/focus)",
+        "path_unchanged": true
+      }
+    },
+    "win_x64_gles": {
+      "package_id_prefix": "OCCT.Wrapper.GLES",
+      "build_run": "g89",
+      "source_fingerprint": "1D47D2F6558831F0CAFE6AC7913B2FBB90480633758DB688C78CC0ABFE62FB85",
+      "abi_fingerprint": "8011EDD86E18601C4BA9A38A4638FDB8C3FF41CD61400D5AA88E53684DBB6B54",
+      "pack_status": "packed",
+      "package_inspection": "package_contents_checked",
+      "packages_count": 9,
+      "total_nupkg_mib": 117.96,
+      "native_complete_members": 179194,
+      "managed_net6_complete_members": 179194,
+      "managed_netstandard20_complete_members": 179194,
+      "complete_variants": 192728,
+      "pending": 0,
+      "candidate": "G:/proCache/OCCT.CSharp.Wrapper/g89/workspace/artifacts/candidates/8.0.1-preview.29-gles-g89",
+      "feed_backup": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.29-gles-g89",
+      "prior_failure_retained": "g88 (frozen python sdk_roots had stale Lib/__pycache__/difflib.cpython-312.pyc -> removed and rebuilt cleanly as g89)",
+      "consumer_sweep": {
+        "run": "c89-02",
+        "status": "passed_local_matrix_only",
+        "cases_passed": "10/10",
+        "fdd_runtime_members": 176644,
+        "scd_runtime_members": 162600,
+        "not_observed_classified": 2671,
+        "wrapper_gap": 6,
+        "open": 45,
+        "prior_interruption_retained": "c89-01 (FDD passed 176642/179194; interrupted at ~90% SCD by server restart)",
+        "path_unchanged": true
+      },
+      "netfx_and_netstandard": {
+        "run": "c89-netfx-01",
+        "status": "passed_local_multi_tfm_matrix",
+        "path_unchanged": true
+      }
+    },
+    "linux_x64": {
+      "package_id_prefix": "OCCT.Wrapper.Linux",
+      "build_run": "lp44",
+      "source_fingerprint": "16CD1DBA2E6EEE6E67619734B0835F204B923154FA3017B024B689A679A8B090",
+      "abi_fingerprint": "39CA8B684E40F2A2FCE3ABA9A03FD160B287FB0D9881F1CA88A137912A26FA4C",
+      "pack_status": "packed",
+      "package_inspection": "package_contents_checked",
+      "packages_count": 9,
+      "total_nupkg_mib": 276.38,
+      "native_complete_members": 179451,
+      "managed_net6_complete_members": 179451,
+      "managed_netstandard20_complete_members": 179451,
+      "complete_variants": 193041,
+      "pending": 0,
+      "candidate": "/opt/occtwrap/work/lp44/workspace/artifacts/candidates/8.0.1-preview.29-linux-lp44",
+      "feed_backup": "G:/proCache/OCCT.CSharp.Wrapper/feeds/8.0.1-preview.29-linux-lp44",
+      "cross_rid_contract_compare": {
+        "run": "contract-compare-p114-lp44",
+        "status": "different",
+        "total_differences": 93408,
+        "framework_diffs": 0
+      },
+      "consumer_matrix": {
+        "run": "lc44-01",
+        "status": "passed_local_matrix_only",
+        "display": ":0 (WSLg)",
+        "cases_passed": "10/10",
+        "fdd_runtime_members": 177164,
+        "scd_runtime_members": 163311,
+        "not_observed_classified": 2429,
+        "wrapper_gap": 7,
+        "open": 128
+      }
+    },
+    "ci": "passed_self_hosted_run_52941140174 (ci-52941140174-1)",
+    "clean_machine": "not_run",
+    "public_ca_signing": "not_run_awaiting_owner_public_ca_certificate",
+    "public_release": "not_authorized"
+  },
   "preview28_occt_native_three_platform": {
     "date": "2026-12-31",
     "decision": "D197",
@@ -233,7 +388,7 @@
       "netstandard2.0"
     ],
     "native_layout": "native/<rid>/ in .nupkg deployed via build/+buildTransitive/ .targets into occt/native/ (0 native binaries in consumer exe root)",
-    "status": "passed_local_desktop_gles_full_and_linux_pack_cross_rid_lc43_02_followup_queued",
+    "status": "passed_local_three_platform_full_matrices_and_owner_manual_ui",
     "development_status": "implemented",
     "evidence_archive": "reports/preview28-20261230/",
     "release_staging": "G:/proCache/OCCT.CSharp.Wrapper/release-staging-8.0.1-preview.28/",
@@ -372,12 +527,20 @@
         "framework_diffs": 0
       },
       "consumer_matrix": {
-        "run": "lc43-01",
-        "status": "timed_out_at_12h_partial_89pct",
-        "collecting": "passed (165/165)",
-        "functional_and_occt_native_checks": "passed",
-        "sweep_parts_completed": 582,
-        "note": "Steps 1-11 process_ended counts matched lc41-01 to single digit (zero regressions); WSL /wsl-capture-crash pipe added ~3.3s/crash hitting default 43200s limit. Per owner choice, lc43-02 (--timeout-seconds 86400) queued after win-x64 NuGet.org upload."
+        "run": "lc43-03",
+        "status": "passed_local_matrix_only",
+        "display": ":0 (WSLg)",
+        "duration": "7h32m55s",
+        "cases_passed": "10/10",
+        "fdd_runtime_members": 177160,
+        "scd_runtime_members": 163311,
+        "not_observed_classified": 2433,
+        "wrapper_gap": 7,
+        "open": 132,
+        "prior_attempts_retained": [
+          "lc43-01 (timed out at 12h default 43200s around 89% FDD after passing collecting 165/165 & 164 functional checks)",
+          "lc43-02 (interrupted during FDD by server restart after passing collecting)"
+        ]
       }
     },
     "manual_ui": "passed_owner_manual_acceptance_20261231",

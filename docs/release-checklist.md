@@ -4,12 +4,12 @@
 
 ## 发布前置状态核对
 
-在执行以下外部步骤前，确认目标预览版本（当前最新 MIT 候选 **`8.0.1-preview.28`**，D197，双基线 `net6.0;netstandard2.0` + 统一 `occt/native/` 原生子目录部署，证据归档 `reports/preview28-20261230/`，发布归档与 `CONSUME-02` 干净机离线验收包已整理于 `G:\proCache\OCCT.CSharp.Wrapper\release-staging-8.0.1-preview.28\`）已满足：
+在执行以下外部步骤前，确认目标预览版本（当前已公开 MIT 候选 **`8.0.1-preview.28`**，D197，证据归档 `reports/preview28-20261230/`；最新三平台全量本机通过的按 profile 包 ID 候选 **`8.0.1-preview.29`**，D198，证据归档 `reports/preview29-20270102/`）已满足：
 
-- [x]（`preview.25`–`preview.28` 均已核验）根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
-- [x]（`preview.25`–`preview.28` 均已核验）[THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
-- [x]（`preview.28` 三平台 `p113`/`g87`/`lp43` 已完成 `Pack`、`inspect_feed` 与不可变候选；`cp113-01`/`mtfm113-01`/`s113-01`/`ui113-03` 与 `c87-02`/`c87-netfx-01` 全量通过；`lc43-01` 通过 `collecting` 165/165 及 164 项功能与 `occt/native/` 校验、12h 超时处达 89%，完整重跑 `lc43-02` 待补跑）全部 27 个 `.nupkg` 核验含双目标框架 `lib/net6.0/` + `lib/netstandard2.0/`、`native/<rid>/`（零 `runtimes/`）、MIT 许可与 `icon.png`。
-- [x]（`preview.28` 已通过 `p113` vs `r112` 15,579/15,579 零差异）严格 `REGEN-01`（`tools/delivery.py compare-generation`）返回 `status: "passed"`（0 差异，含 `modules.cmake`）。
+- [x]（`preview.25`–`preview.29` 均已核验）根目录 [LICENSE](../LICENSE) 与 [packages/licenses/LICENSE_MIT.txt](../packages/licenses/LICENSE_MIT.txt) 逐字节一致（MIT License）。
+- [x]（`preview.25`–`preview.29` 均已核验）[THIRD-PARTY-NOTICES.md](../packages/licenses/THIRD-PARTY-NOTICES.md) 与当前冻结锁中的 OCCT 8.0.1、`native/occt-patches/interface-paramset.json` 及全部第三方依赖版本/哈希一致。
+- [x]（`preview.28` 三平台 `p113`/`g87`/`lp43` 与 `cp113-01`/`mtfm113-01`/`s113-01`/`ui113-03`/`c87-02`/`c87-netfx-01`/`lc43-03` 全部通过；`preview.29` 三套包 ID `p114` `OCCT.Wrapper.*` / `g89` `OCCT.Wrapper.GLES.*` / `lp44` `OCCT.Wrapper.Linux.*` 与 `cp114-01`/`mtfm114-01`/`s114-01`/`ui114-02`/`c89-02`/`c89-netfx-01`/`lc44-01` 全部通过）全部 27 个 `.nupkg` 核验含双目标框架 `lib/net6.0/` + `lib/netstandard2.0/`、`native/<rid>/`（零 `runtimes/`）、MIT 许可与 `icon.png`。
+- [x]（`preview.28` `p113` vs `r112` 与 `preview.29` `p114` vs `r114` 均通过 15,579/15,579 零差异）严格 `REGEN-01`（`tools/delivery.py compare-generation`）返回 `status: "passed"`（0 差异，含 `modules.cmake`）。
 
 ---
 
